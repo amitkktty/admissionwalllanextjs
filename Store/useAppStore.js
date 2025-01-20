@@ -42,7 +42,7 @@ const useAppStore = create((set) => ({
   fetchTableCount: async (tableName) => {
     try {
       set({ isLoading: true });
-      const response = await fetch(`/api/count?table=${tableName}`, { method: "GET" });
+      const response = await fetch(`/api/count/${tableName}`, { method: "GET" });
 
       if (!response.ok) throw new Error(`Failed to fetch ${tableName} count`);
 
@@ -57,9 +57,9 @@ const useAppStore = create((set) => ({
   fetchCount: async () => {
     try {
       set({ isLoading: true });
-      const responseCollege = await fetch("/api/count?table=college", { method: "GET" });
-      const responseCourse = await fetch("/api/count?table=course", { method: "GET" });
-      const responseExam = await fetch("/api/count?table=exam", { method: "GET" });
+      const responseCollege = await fetch("/api/count/college", { method: "GET" });
+      const responseCourse = await fetch("/api/count/course", { method: "GET" });
+      const responseExam = await fetch("/api/count/exam", { method: "GET" });
 
       if (!responseCollege.ok) throw new Error("Failed to fetch colleges count");
       if (!responseCourse.ok) throw new Error("Failed to fetch colleges count");

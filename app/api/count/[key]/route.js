@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import pool from "@/dbConnect/connect";
 
-export async function GET(req) {
+export async function GET(params) {
   try {
     // Ensure the table name is passed correctly
-    const tableQueryFrom = req.nextUrl.searchParams.get("table"); 
-    const queryTableName = `tbl_${tableQueryFrom}`;
+    // const tableQueryFrom = req.nextUrl.searchParams.get("table"); 
+    const queryTableName = `tbl_${params.key}`;
     
 
     // Fetch all data from the database
