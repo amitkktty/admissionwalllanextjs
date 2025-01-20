@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Ahom&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+:root {
+  --badge-bg-color: #ffb800;
+  --h-bg-color: #211375;
+  --light-color: #c8c2f0;
+  --bg-light-color: #524796;
+  --lighter-bg-color: #f7f7f7;
+  --college-card-bg-color: #f6f6f7;
+  --active-color: #190e58;
+
+  --muted-color: #858585;
+  --brown-color: #984c02;
+  --brown-btn-color: #fd7f04;
+  --brown-btn-hover: #f17d09;
+  --light-green-color: #ebfeff;
+
+  --border-bottom-color: #19b7c1;
+  --exam-prep-bg-color: #ffe5cd;
+
+  --footer-bg-color: #050a0a;
+
+  --banner-bg-color: #000000c4;
+  --share-bg-color: #190e58fa;
+  --ask-question-bg-color: #cfd3de;
+  --online-btn-bg:#a0a7bd;
+
+  --color1: #944747;
+  --color2: #c04849;
+}
+header li {
+  cursor: pointer;
+}
+.image-scale-anim {
+  transform-origin: top right;
+  animation: anim 2s ease-in-out infinite;
+}
+.custom-bg {
+  background-color: transparent;
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.custom-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 100vh;
+  background-color: #ffcfbc;
+  z-index: -1;
+  transform: rotate(45deg) scale(2);
+  transform-origin: right center;
+}
+.custom-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fe7943;
+  z-index: -2;
+}
+.social-icon {
+  font-size: 1.5rem;
+  color: var(--light-color);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  background-color: transparent;
+  z-index: 1;
+  overflow: hidden;
+}
+.social-icon::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  z-index: -1;
+  transition: all 0.25s ease;
+}
+.social-icon:hover::before {
+  height: 100%;
+}
+
+@keyframes anim {
+  0%,
+  100% {
+    transform: scale(1);
+    transform: translateY(0);
+  }
+  50% {
+    transform: scale(1.01);
+    transform: translateY(-5px);
+  }
+}
+.both-side-padding {
+  padding-left: 8% !important ;
+  padding-right: 8% !important ;
+  max-width: 1220px !important;
+}
+
+@media (max-width: 768px) {
+  .both-side-padding {
+    /* overflow-x: hidden; */
+    padding-left: 10px !important ;
+    padding-right: 10px !important ;
+    overflow: hidden;
+  }
+  .custom-bg::before {
+    width: 20%;
+  }
+}
+@media (max-width: 576px) {
+  .custom-bg::before {
+    width: 0%;
+  }
+}
+@media (min-width: 768px) {
+  .outet-timeline::before {
+    content: "";
+    position: absolute;
+    height: 30px;
+    width: 30px;
+    background-color: var(--light-color);
+    transform-origin: right center;
+    transform: translateX(-60%) rotate(45deg);
+    border-radius: 3px;
+    bottom: -40%;
+    left: 50%;
+    z-index: -1;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-bottom-slider {
+  box-shadow: 10px 10px 20px #000;
+}
+.vertical-step:last-child{
+  position: relative;
+}
+.vertical-step:last-child span{
+  margin-left: -20px;
+  z-index: 5;
+}
+
+.vertical-step:last-child::before{
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 20px;
+  z-index: 3;
+  left: -35px;
+  top: 10px;
+  background-color: var(--college-card-bg-color);
+}
+
+/* .custom-dropdown-btn{
+  position: relative;
+  z-index: 2;
+}
+.custom-dropdown-btn::before{
+  position: absolute;
+  content: '';
+  background-color: var(--active-color);
+  height: 20px;
+  width: 20px;
+  bottom: -40%;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  left: 5px;
+  z-index: 1;
+} */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    --radius: 0.5rem;
+  }
+}

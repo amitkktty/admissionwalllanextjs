@@ -1,0 +1,23 @@
+'use client'
+import useAppStore from "@/Store/useAppStore";
+
+const HeroSearchBox = () => {
+    const { toggleSearch } = useAppStore();
+
+  return (
+    <div onClick={toggleSearch} className="bg-white md:mt-5 relative rounded-full py-4 focus:border pl-5  cursor-pointer flex md:w-full mx-3 md:mx-0 text-black">
+      <input
+        type="text"
+        placeholder="Search for, college, course or exam ......"
+        className="w-[65%] md:w-full h-4  !md:flex-1 bg-transparent border-none outline-none  cursor-pointer "
+        
+        
+      />
+      <button className="bg-[var(--light-color)] absolute px-4 rounded-full text-sm py-1 top-0 right-2 mt-[10px] text-[var(--active-color)] font-semibold">
+        Search
+      </button>
+    </div>
+  );
+};
+
+export default HeroSearchBox;
