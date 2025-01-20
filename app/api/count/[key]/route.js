@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import pool from "@/dbConnect/connect";
 
-export async function GET(params) {
+export async function GET(req,{params}) {
+   
   try {
     // Ensure the table name is passed correctly
     // const tableQueryFrom = req.nextUrl.searchParams.get("table"); 

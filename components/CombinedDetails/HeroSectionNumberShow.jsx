@@ -2,6 +2,7 @@
 import useAppStore from "@/Store/useAppStore";
 import NumberTicker from "../ui/number-ticker";
 import { useEffect } from "react";
+import Link from "next/link";
 
 const HeroSectionNumberShow = () => {
     const {fetchCount,collegeCount,courseCount,examCount} = useAppStore();
@@ -13,7 +14,7 @@ const HeroSectionNumberShow = () => {
       }, []);
   return (
     <div className="grid grid-cols-3 mx-3 md:mx-0  md:w-full  gap-5">
-      <div className="bg-[var(--bg-light-color)] border cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-lg">
+      <Link href={'/colleges'} className="bg-[var(--bg-light-color)] border cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-lg">
         <img
           src="/hero-section/College.png"
           alt="colleges"
@@ -26,8 +27,8 @@ const HeroSectionNumberShow = () => {
           />
           <span>Colleges</span>
         </p>
-      </div>
-      <div className="bg-[var(--bg-light-color)] border cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-lg">
+      </Link>
+      <Link href={'/courses'} className="bg-[var(--bg-light-color)] border cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-lg">
         <img
           src="/hero-section/courses.png"
           alt="courses"
@@ -40,8 +41,8 @@ const HeroSectionNumberShow = () => {
           />
           <span>Courses</span>
         </p>
-      </div>
-      <div className="bg-[var(--bg-light-color)] border cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-lg">
+      </Link>
+      <Link href={'/exams'} className="bg-[var(--bg-light-color)] border cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-lg">
         <img
           src="/hero-section/exam.png"
           alt="exam"
@@ -54,7 +55,7 @@ const HeroSectionNumberShow = () => {
           />
           <span>Exams</span>
         </p>
-      </div>
+      </Link>
     </div>
   );
 };
