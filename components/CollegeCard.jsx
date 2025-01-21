@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { Bookmark, ChevronRight, MapPin, Pin } from "lucide-react";
 import { FaStar } from "react-icons/fa";
 import MoreDropDownMenu from "./MoreDropDownMenu";
@@ -15,25 +15,24 @@ const CollegeCard = ({ object }) => {
   //   fee = `${(fee / 100000).toFixed(1)} Lac`;
   // }
 
-
   function removeDoubleQuotes(input) {
-    // if (!input) return '';
-    // return input.replace(/"/g, "");
-    return input;
+    if (!input) return "";
+    return input.replace(/"/g, "");
   }
-   
-  const [open,setOpen] = useState(false);
+
+  const [open, setOpen] = useState(false);
   const refUL = useRef(null);
   const handleClickOutsided = (event) => {
     if (refUL.current && !refUL.current.contains(event.target) && open) {
-        setOpen(false);
+      setOpen(false);
     }
   };
- 
-  
 
   return (
-    <div onClick={handleClickOutsided} className=" bg-white my-3 border  rounded-lg overflow-hidden shadow-md hover:shadow-none transition-all duration-200 ease-in-out group min-w-[300px]  ">
+    <div
+      onClick={handleClickOutsided}
+      className=" bg-white my-3 border  rounded-lg overflow-hidden shadow-md hover:shadow-none transition-all duration-200 ease-in-out group min-w-[300px]  "
+    >
       <div className="top-section h-[200px] w-full overflow-hidden relative">
         <img
           src={`${image_base_url + object.banner}`}
@@ -81,24 +80,36 @@ const CollegeCard = ({ object }) => {
         </span>
         <div className="font-bold font-raleway text-sm -mt-1 flex justify-between px-4">
           <h4 className=" whitespace-nowrap">
-            {removeDoubleQuotes(object.popular_courses)}
-            <div className={`inline-block`}>
-              <button onClick={()=>setOpen(!open)} className={`outline-none ${open && 'mb-2'} -mb-2 border-none font-bold font-sans text-[var(--active-color)] underline cursor-pointer`}>
+            {object.popular_courses &&
+              removeDoubleQuotes(object.popular_courses)}
+            {!removeDoubleQuotes(object.popular_courses) &&
+              removeDoubleQuotes(object.courses[0].value)}
+            <div className={`inline-block course-num `}>
+              <button
+                onClick={() => setOpen(!open)}
+                className={`outline-none ${
+                  open && "mb-2"
+                } -mb-2 border-none font-bold font-sans text-[var(--active-color)] underline cursor-pointer`}
+              >
                 {" "}
                 +{object.courses && object.courses.length}
               </button>
-              <div ref={refUL} className={`max-h-[150px] ${!open && 'hidden'} px-2 py-2 rounded-md bottom-2 right-2  left-2 bg-white border shadow-lg absolute`}>
+              <div
+                ref={refUL}
+                className={`max-h-[150px] course-num-dropdown overflow-hidden  px-2 py-2 rounded-md bottom-2 top-9 right-2  left-2 bg-white border shadow-lg absolute`}
+              >
                 <ul className="  max-h-[140px] pr-2 overflow-auto">
-                  {object.courses && object.courses
-                    .map((item, index) => (
-                      <Link href={`/course_details/${item.id+'-'+removeDoubleQuotes(item.value)}`} key={index}>
-                      <li 
-                      className="text-[var(--active-color)] text-wrap bg-white border mb-1 p-1 rounded-md text-sm font-semibold hover:text-white hover:bg-[var(--active-color)] cursor-pointer "
-
+                  {object.courses &&
+                    object.courses.map((item, index) => (
+                      <Link
+                        href={`/course_details/${
+                          item.id + "-" + removeDoubleQuotes(item.value)
+                        }`}
+                        key={index}
                       >
-                        
-                        {removeDoubleQuotes(item.value)}
-                      </li>
+                        <li className="text-[var(--active-color)] text-wrap bg-white border mb-1 p-1 rounded-md text-sm font-semibold hover:text-white hover:bg-[var(--active-color)] cursor-pointer ">
+                          {removeDoubleQuotes(item.value)}
+                        </li>
                       </Link>
                     ))}
                 </ul>
@@ -115,7 +126,7 @@ const CollegeCard = ({ object }) => {
           <h4 className="text-[var(--active-color)]">
             {removeDoubleQuotes(object.fee || 50000)}{" "}
             <span className=" font-[500] text-xs text-[var(--muted-color)]">
-              {removeDoubleQuotes(object.fee_duration || '1st Yr Fees')}
+              {removeDoubleQuotes(object.fee_duration || "1st Yr Fees")}
             </span>
           </h4>
           <p className="flex gap-1 justify-center items-center font-[500]  text-[var(--muted-color)]">
@@ -129,7 +140,9 @@ const CollegeCard = ({ object }) => {
         {/* <p className="py-1 px-2 text-[var(--muted-color)] font-[500] text-xs line-clamp-1 font-sans">{object.description}</p> */}
         <hr />
         <Link
-          href={`/college_details/${object.id + "-" + object.popular_name}?active=CourseFee`}
+          href={`/college_details/${
+            object.id + "-" + object.popular_name
+          }?active=CourseFee`}
         >
           <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)] font-raleway text-sm cursor-pointer p-1 flex font-semibold justify-between">
             <span className="">View All Courses & Fees</span>

@@ -18,6 +18,8 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useState } from "react";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaQuora, FaSnapchatGhost, FaTelegramPlane, FaWhatsapp, FaYoutube } from "react-icons/fa";
+import { FaSnapchat, FaXTwitter } from "react-icons/fa6";
 
 const ShareDiv = () => {
     const [isCopy,setIsCopy]= useState(false);
@@ -69,6 +71,35 @@ const handleCopy = () => {
             {isCopy?<CheckCheck />:<Copy />}
           </Button>
         </div>
+        <div className="flex items-center gap-2 justify-between">
+                  <span className="h-10 w-10 social-icon before:bg-[#25d366] border-[#25d366] text-[#25d366] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+                    <FaWhatsapp />
+                  </span>
+                  <span className="h-10 w-10 social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+                    <FaFacebookF />
+                  </span>
+                  <span className="h-10 w-10 social-icon before:bg-[#fc2448] border-[#fc2448] text-[#fc2448] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+                    <FaInstagram />
+                  </span>
+                  <span className="h-10 w-10 social-icon before:bg-[#31a8df] border-[#31a8df] text-[#31a8df] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+                    <FaTelegramPlane />
+                  </span>
+                  <span className="h-10 w-10 social-icon before:bg-[#fffc00] border-[#fffc00] text-[#fffc00] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+                    <FaSnapchatGhost />
+                  </span>
+                  <span className="h-10 w-10 social-icon before:bg-[#f52936] border-[#f52936] text-[#f52936] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+                    <FaQuora />
+                  </span>
+                  <span className="h-10 w-10 social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+                    <FaLinkedinIn />
+                  </span>
+                  <span className="h-10 w-10 social-icon before:bg-[black] border-[black] text-black hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+                    <FaXTwitter />
+                  </span>
+                  
+                  
+                  
+                </div>
         <DialogFooter className="sm:justify-start">
           <DialogClose asChild>
             <Button type="button" variant="secondary">
