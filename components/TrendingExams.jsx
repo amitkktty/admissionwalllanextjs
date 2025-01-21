@@ -18,7 +18,6 @@ const TrendingExams = ({ object }) => {
   }
 
   const handleNavigate = (url) => {
-    console.log(url);
     if (url) {
       router.push(`exam_details/${url}`);
     }

@@ -16,7 +16,6 @@ export async function GET(req) {
 
     const jsonData = JSON.parse(rawResponse);
     const data = jsonData?.data || null;
-     console.log('hello123',data);
     return NextResponse.json(data, { status: 200 });
   } catch (error) {
     console.error("Error fetching data:", error);

@@ -559,12 +559,12 @@ const page = () => {
           className=" absolute top-3 h-[250px]"
         />
       </div>
-      <div className="both-side-padding !container mx-auto">
+      {/* <div className="both-side-padding !container mx-auto">
         <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
           <span className=" border-b-2 border-black">Recomended</span> Colleges
         </h2>
         <CollegeCardSlide object={recommendedColleges} />
-      </div>
+      </div> */}
 
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 className="text-lg mb-5 font-raleway font-bold">
