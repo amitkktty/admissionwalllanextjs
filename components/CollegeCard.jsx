@@ -37,13 +37,13 @@ const CollegeCard = ({ object }) => {
         <img
           src={`${image_base_url + object.banner}`}
           alt={object.college_name}
-          className="absolute group-hover:scale-110 transition-all duration-200 ease-in-out top-0 left-0 h-full w-full z-[1]"
+          className="absolute object-cover group-hover:scale-110 transition-all duration-200 ease-in-out top-0 left-0 h-full w-full z-[1]"
         />
         <div className=" absolute flex items-end h-full bg-[#0000006e] z-[2] top-0 left-0 text-white w-full ">
           <Link
             href={`/college_details/${object.id + "-" + object.popular_name}`}
           >
-            <div className="flex gap-3 p-3">
+            <div className="flex gap-3 p-3  ">
               <img
                 src={`${image_base_url + object.logo}`}
                 alt={object.college_name + "logo"}
@@ -75,11 +75,11 @@ const CollegeCard = ({ object }) => {
         </div>
       </div>
       <div className="bottom-section mt-2 relative ">
-        <span className="text-xs font-bold text-[var(--active-color)] px-4">
+        <span className="text-sm font-raleway font-bold text-[var(--active-color)] px-4">
           Popular Course :-
         </span>
-        <div className="font-bold font-raleway text-sm -mt-1 flex justify-between px-4">
-          <h4 className=" whitespace-nowrap">
+        <div className="font-bold font-raleway text-sm  flex justify-between px-4">
+          <h4 className=" text-xs font-semibold whitespace-nowrap">
             {object.popular_courses &&
               removeDoubleQuotes(object.popular_courses)}
             {!removeDoubleQuotes(object.popular_courses) &&
@@ -87,9 +87,7 @@ const CollegeCard = ({ object }) => {
             <div className={`inline-block course-num `}>
               <button
                 onClick={() => setOpen(!open)}
-                className={`outline-none ${
-                  open && "mb-2"
-                } -mb-2 border-none font-bold font-sans text-[var(--active-color)] underline cursor-pointer`}
+                className={`outline-none pl-1 text-[13px] font-bold border-none font-sans text-[var(--active-color)] underline cursor-pointer`}
               >
                 {" "}
                 +{object.courses && object.courses.length}
@@ -117,7 +115,7 @@ const CollegeCard = ({ object }) => {
             </div>
             {/* <MoreDropDownMenu object={object.course_names} /> */}
           </h4>
-          <p className="flex gap-1 justify-center items-center">
+          <p className="flex text-md gap-1 justify-center items-center">
             <FaStar className="text-yellow-500 text-md" />
             {object.rating || 5}/10
           </p>

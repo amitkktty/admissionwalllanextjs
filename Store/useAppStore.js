@@ -19,6 +19,8 @@ const useAppStore = create((set) => ({
   region:[],
   collegeNews: [],
   topColleges: [],
+  courseNameList:[],
+  topCourses: [],
   topCollegeBasedOnCourse:[],
   trendingCourses: [],
   trendingCities: [],
@@ -26,6 +28,9 @@ const useAppStore = create((set) => ({
   error: null,
  
  // Action to toggle the search state
+  activeCourseId: null, // Default state
+  setActiveCourseId: (id) => set({ activeCourseId: id }),
+
   isSearchOpen: false, // Default state
   toggleSearch: () => set((state) => ({ isSearchOpen: !state.isSearchOpen })),
   setSearchOpen: (isOpen) => set({ isSearchOpen: isOpen }),
@@ -98,6 +103,26 @@ const useAppStore = create((set) => ({
       const response = await fetch("/api/colleges/top_colleges");
       const {data} = await response.json();
       set({ topColleges: data, isLoading: false });
+    } catch (error) {
+      set({ error: error.message, isLoading: false });
+    }
+  },
+  fetchTopCourses: async () => {
+    try {
+      set({ isLoading: true });
+      const response = await fetch("/api/courses/top_courses");
+      const data = await response.json();
+      set({ topCourses: data, isLoading: false });
+    } catch (error) {
+      set({ error: error.message, isLoading: false });
+    }
+  },
+  fetchCourseNameList: async () => {
+    try {
+      set({ isLoading: true });
+      const response = await fetch("/api/courses/course_list");
+      const data = await response.json();
+      set({ courseNameList: data, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });
     }

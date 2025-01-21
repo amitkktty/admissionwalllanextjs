@@ -1,17 +1,28 @@
-'use client'
+"use client";
 
 import useAppStore from "@/Store/useAppStore";
 import { useEffect } from "react";
 
 const FetchApiCallClientSide = () => {
-    const {topColleges,fetchTopColleges } = useAppStore();
+  const {
+    topColleges,
+    fetchTopColleges,
+    topCourses,
+    fetchTopCourses,
+    fetchCourseNameList,
+    courseNameList,
+    colleges, fetchColleges,
+  } = useAppStore();
 
+  useEffect(() => {
+    if (topColleges.length === 0) {
+      fetchTopColleges();
+    }
+    if (topCourses.length === 0) {
+      fetchTopCourses();
+    }
+  
+  }, []);
+};
 
-    useEffect(()=>{
-      if (topColleges.length === 0) {
-        fetchTopColleges();
-      }
-    },[]);
-}
-
-export default FetchApiCallClientSide
+export default FetchApiCallClientSide;

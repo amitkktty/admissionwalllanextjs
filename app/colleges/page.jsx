@@ -458,11 +458,11 @@ const CollegeList = () => {
           </div>
         </div>
 
-        <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
+        {/* <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
           <span className=" border-b-2 border-black">College Under 100</span> km
           around your search
         </h2>
-        <CollegeCardSlide object={collegeUnderDistance} />
+        <CollegeCardSlide object={collegeUnderDistance} /> */}
       </div>
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 className="text-lg mb-5 font-raleway font-bold">

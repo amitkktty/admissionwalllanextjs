@@ -1,3 +1,4 @@
+import PopularCollegeCourses from "@/components/CombinedDetails/PopularCollegeCourses";
 import PopularCollegesFilled from "@/components/CombinedDetails/PopularCollegesFilled";
 import HeroBottomCarsouel from "@/components/HeroBottomCarsouel";
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
@@ -486,21 +487,17 @@ const page = () => {
         <h2 className="text-xl mt-3 mb-2 font-raleway font-bold">
           Top Colleges
         </h2>
-        <div className="flex mb-3 gap-2 overflow-x-auto scrollbar-hide">
-          {CourseName.map((course, index) => (
-            <SmButton key={index} object={course} />
-          ))}
-        </div>
+        <PopularCollegeCourses/>
         <PopularCollegesFilled/>
         <h2 className="text-xl mt-5 mb-2 font-raleway font-bold">
           Popular City
         </h2>
-        <PopularCitySlide object={indiaPopularCities} />
+        <PopularCitySlide/>
 
         <div className="grid my-6 lg:grid-cols-2  justify-between">
           <div className="flex gap-5 flex-col">
             <div className=" max-w-[544px] bg-white shadow-lg border p-4 rounded-lg h-full">
-              <TrendingCourses object={trendingCollegeDegrees} />
+              <TrendingCourses />
             </div>
             <div className="max-w-[544px] bg-white shadow-lg border p-4 rounded-lg h-full">
               <TrendingExams object={trendingExams} />

@@ -1408,7 +1408,7 @@ const Navbar = () => {
           </li>
         ))}
       </ul>
-      <div className="z-[999] sticky top-[-5px] md:top-0">
+      <div className="z-30 sticky top-[-5px] md:top-0">
       <header className="bg-[var(--active-color)]  relative border-b border-[var(--muted-color)] pb-3 md:py-0    left-0 overflow-x-hidden ">
         <div className="max-w-[1220px] md:px-[8%] px-2  !container mx-auto bg-[var(--active-color)]">
           <div className="md:flex">

@@ -8,6 +8,8 @@ import Navbar from "@/components/Navbar";
 import NewsLetter from "@/components/MajorComponents/NewsLetter";
 import MegaSearch from "@/components/MajorComponents/MegaSearch";
 import FetchApiCallClientSide from "@/components/FetchApiCallClientSide";
+import ScrollProgress from "@/components/ui/scroll-progress";
+import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
 
 
 const geistSans = localFont({
@@ -33,12 +35,13 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased !overflow-x-hidden `}
       >
         <Navbar />
+        {/* <ScrollProgress className="top-0" /> */}
         <FetchApiCallClientSide/>
         <div className="both-side-padding !container mx-auto ">
           <MegaSearch />
         </div>
         {children}
-
+{/* <CompareDrawer/> */}
         <div className="bg-[var(--active-color)]">
           <div className=" py-5 pb-8 both-side-padding !container mx-auto">
             <NewsLetter />

@@ -906,7 +906,7 @@ const Course = () => {
         />
       </div>
 
-      <div className="both-side-padding !container mx-auto">
+      {/* <div className="both-side-padding !container mx-auto">
         <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
           <span className=" border-b-2 border-black">Recomended</span> Colleges
         </h2>
@@ -914,7 +914,7 @@ const Course = () => {
         <div className="p-3 pb-6 rounded-lg mt-5 bg-[var(--college-card-bg-color)]">
           <MajorTable tableData={bTechCourseHighlight} />
         </div>
-      </div>
+      </div> */}
 
       <div className="bg-[var(--active-color)] relative py-1 mt-4">
         <div className="both-side-padding py-10 md:py-0 !container mx-auto flex justify-between items-center">

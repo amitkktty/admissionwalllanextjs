@@ -7,6 +7,10 @@ import useAppStore from "@/Store/useAppStore";
 const CollegeCardsFilled = () => {
   const { colleges, fetchColleges } = useAppStore();
 
+
+  
+
+
   useEffect(() => {
     if (colleges.length === 0) {
       fetchColleges();
