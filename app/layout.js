@@ -35,7 +35,7 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased !overflow-x-hidden `}
       >
         <Navbar />
-        {/* <ScrollProgress className="top-0" /> */}
+        <ScrollProgress className="top-0" />
         <FetchApiCallClientSide/>
         <div className="both-side-padding !container mx-auto ">
           <MegaSearch />
