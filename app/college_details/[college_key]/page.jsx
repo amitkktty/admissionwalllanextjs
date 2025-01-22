@@ -22,9 +22,10 @@ const CollegeDetails =  async({ params, searchParams }) => {
   }
 
   function removeDoubleQuotes(input) {
-    if (!input) return '';
-    if (input.includes('"')) return input.replace(/"/g, ""); 
-    return input;
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
   }
 
   const college_id = parseInt(params.college_key.split('-')[0]); // Extract the dynamic route parameter

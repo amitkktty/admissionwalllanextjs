@@ -18,7 +18,10 @@ const MegaSearch = () => {
   const [searchResult, setSearchResult] = useState([]); // Holds search results
 
   function removeDoubleQuotes(input) {
-    return input.replace(/"/g, "");
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
   }
   // Update query when the input changes
   const handleInputChange = (e) => {

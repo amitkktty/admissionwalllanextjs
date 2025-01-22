@@ -53,7 +53,7 @@ const HeroBottomCarsouel = ({ object }) => {
       </div>
       
     </Swiper>
-    <div className=" md:absolute hidden md:block -mt-2 md:mt-0 w-[106%] h-0 top-[12%] left-[-3%] z-[1] ">
+    <div className={` md:absolute hidden md:block ${((object.length < 3)?'':'md:hidden') }${((object.length < 1)?'':'hidden')} -mt-2 md:mt-0 w-[106%] h-0 top-[12%] left-[-3%] z-[1] `}>
         <div className="flex justify-center md:justify-between">
         <button className="custom-prev  h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full ml-1 ">
           <FaArrowLeft />

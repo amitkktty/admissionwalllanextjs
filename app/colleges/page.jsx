@@ -449,12 +449,7 @@ const CollegeList = () => {
           </div>
           <div className="flex-1">
             <CollegeCardsFilled />
-            {/* load more button */}
-            <div className="flex justify-center mt-5 my-4">
-              <button className="py-2 px-3  whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
-                Load More Colleges
-              </button>
-            </div>
+            
           </div>
         </div>
 

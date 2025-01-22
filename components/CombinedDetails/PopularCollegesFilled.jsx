@@ -1,13 +1,35 @@
-'use client'
-import useAppStore from '@/Store/useAppStore';
-import CollegeCardSlide from '../MajorComponents/CollegeCardSlide'
+"use client";
+import useAppStore from "@/Store/useAppStore";
+import CollegeCardSlide from "../MajorComponents/CollegeCardSlide";
+import { useEffect, useState } from "react";
 
 const PopularCollegesFilled = () => {
-    const {topColleges,fetchTopColleges } = useAppStore();
-    
-  return (
-    <CollegeCardSlide object={topColleges} />
-  )
-}
+  const {
+    topColleges,
+    activeCourseId,
+    topCollegeBasedOnCourse,
+    fetchTopCollegeBasedOnCourse,
+  } = useAppStore();
+  const [colleges, setColleges] = useState([]);
+  useEffect(() => {
+    if (activeCourseId) {
+      fetchTopCollegeBasedOnCourse(activeCourseId);
+    } else {
+      setColleges(topColleges);
+    }
+  }, [activeCourseId]);
 
-export default PopularCollegesFilled
+  useEffect(() => {
+    if (activeCourseId) {
+      setColleges(topCollegeBasedOnCourse);
+    }else{
+      setColleges(topColleges);
+    }
+  }, [topCollegeBasedOnCourse,topColleges]);
+
+  if (!colleges.length) return <p>Loading.....</p>;
+  
+  return <CollegeCardSlide object={colleges} />;
+};
+
+export default PopularCollegesFilled;

@@ -9,7 +9,10 @@ const CollegeListingCard = ({ object }) => {
 
   const coloredStars = 8 / 2;
   function removeDoubleQuotes(input) {
-    return input.replace(/"/g, '');
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
   }
   return (
     <div className="mb-3 relative  border rounded-lg p-3">

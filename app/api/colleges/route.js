@@ -1,20 +1,40 @@
-// pages/api/colleges.js
 import { NextResponse } from "next/server";
 import pool from "@/dbConnect/connect";
 
-export async function GET() {
-    let dataQuery = 'tbl_college.college_name,tbl_college.popular_name,tbl_college.approved_by,tbl_college.recognized_by,tbl_college.naac_grade,tbl_college.established_year,tbl_college.logo,tbl_college.type_of_institute,tbl_college.display_rank,tbl_college.id,tbl_city.city_name'
-  try {
-    // Fetch all data from the database
-    const [rows] = await pool.query(`SELECT ${dataQuery} FROM tbl_college LEFT JOIN tbl_city ON tbl_college.city_id = tbl_city.id LIMIT 30`);
+export async function GET(req) {
+  const startIndex = req.nextUrl.searchParams.get("start");
+  const endIndex = req.nextUrl.searchParams.get("end");
 
-    // Return data as JSON
-    return NextResponse.json(rows, { status: 200 });
+  try {
+    let response;
+    // Fetch data from the external API
+    if (!startIndex || !endIndex) {
+      response = await fetch("https://admissioninnepal.in/api/college-listing-data?key=12321", {
+        method: "GET",
+      });
+    } else {
+      const fullUrl = `https://admissioninnepal.in/api/college-listing-data?key=12321&start=${startIndex}&end=${endIndex}`;
+      response = await fetch(fullUrl, {
+        method: "GET",
+      });
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        `Failed to fetch from external API. Status: ${response.status}`
+      );
+    }
+
+    // Parse the response data
+    const { data } = await response.json();
+
+    // Return the fetched data as JSON
+    return NextResponse.json({ data }, { status: 200 });
   } catch (error) {
     // Log error and send a response with status 500
     console.error("Database query error:", error);
     return NextResponse.json(
-      { error: "Failed to fetch college data" },
+      { error: `Failed to fetch count of tbl_${query || "unknown"}` },
       { status: 500 }
     );
   }

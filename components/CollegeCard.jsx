@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const CollegeCard = ({ object }) => {
+  console.log("CollegeCard", object);
+
   const image_base_url = process.env.NEXT_PUBLIC_IMAGE_URL;
   // let fee = parseInt(object.fee);
 
@@ -17,7 +19,9 @@ const CollegeCard = ({ object }) => {
 
   function removeDoubleQuotes(input) {
     if (!input) return "";
-    return input.replace(/"/g, "");
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
   }
 
   const [open, setOpen] = useState(false);
@@ -83,7 +87,7 @@ const CollegeCard = ({ object }) => {
             {object.popular_courses &&
               removeDoubleQuotes(object.popular_courses)}
             {!removeDoubleQuotes(object.popular_courses) &&
-              removeDoubleQuotes(object.courses[0].value)}
+              removeDoubleQuotes(object.courses[0].course_name)}
             <div className={`inline-block course-num `}>
               <button
                 onClick={() => setOpen(!open)}
@@ -101,12 +105,12 @@ const CollegeCard = ({ object }) => {
                     object.courses.map((item, index) => (
                       <Link
                         href={`/course_details/${
-                          item.id + "-" + removeDoubleQuotes(item.value)
+                          item.id + "-" + removeDoubleQuotes(item.course_name)
                         }`}
                         key={index}
                       >
                         <li className="text-[var(--active-color)] text-wrap bg-white border mb-1 p-1 rounded-md text-sm font-semibold hover:text-white hover:bg-[var(--active-color)] cursor-pointer ">
-                          {removeDoubleQuotes(item.value)}
+                          {removeDoubleQuotes(item.course_name)}
                         </li>
                       </Link>
                     ))}

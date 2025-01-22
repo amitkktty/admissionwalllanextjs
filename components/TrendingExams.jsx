@@ -13,8 +13,9 @@ const TrendingExams = ({ object }) => {
   const testId = "001";
   function removeDoubleQuotes(input) {
     if (!input) return "";
-    if (input.includes('"')) return input.replace(/"/g, "");
-    return input;
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
   }
 
   const handleNavigate = (url) => {

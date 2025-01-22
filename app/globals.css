@@ -156,7 +156,10 @@ header li {
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-  display: none;
+  height: 6px;
+}
+.scrollbar-hide{
+  padding-bottom: 3px;
 }
 
 .hero-bottom-slider {
@@ -311,6 +314,19 @@ header li {
     60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
   -webkit-animation: keyboard05 var(--duration) linear infinite;
   animation: keyboard05 var(--duration) linear infinite;
+}
+
+
+/* Share Button */
+.makeStyles-iconContainer-3{
+  padding: 0px !important;
+  padding-inline: 5px !important;
+  display: flex;
+  justify-content: space-between;
+}
+.react-share__ShareButton{
+  flex: none !important;
+  margin: 0px !important;
 }
 
 @keyframes bounce05 {

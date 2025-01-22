@@ -80,11 +80,17 @@ const useAppStore = create((set) => ({
     }
   },
   
-  fetchColleges: async () => {
+  fetchColleges: async (start,end) => {
     try {
       set({ isLoading: true });
-      // const response = await fetch("/api/colleges", { method: "GET" });
-      const response = await fetch("https://admissioninnepal.in/api/college-list?key=12321");
+      let fullUrl = `/api/colleges`;
+      if (start) {
+        fullUrl += `?start=${start}`;
+        if (end) {
+          fullUrl += `&end=${end}`;
+        }
+      }
+      const response = await fetch(fullUrl, { method: "GET" });
       if (!response.ok) {
         throw new Error("Failed to fetch colleges");
       }
@@ -96,6 +102,7 @@ const useAppStore = create((set) => ({
       set({ error: error.message, isLoading: false });
     }
   },
+  toggleEmptyColleges: () => set(() => ({ colleges: [] })),
 
   fetchTopColleges: async () => {
     try {
@@ -127,10 +134,10 @@ const useAppStore = create((set) => ({
       set({ error: error.message, isLoading: false });
     }
   },
-  fetchTopCollegeBasedOnCourse: async (courseName) => {
+  fetchTopCollegeBasedOnCourse: async (id) => {
     try {
       set({ isLoading: true });
-      const response = await fetch(`/api/colleges/top_colleges?course=${courseName}`);
+      const response = await fetch(`/api/colleges/top_colleges?course_id=${id}`);
       const {data} = await response.json();
       set({ topCollegeBasedOnCourse: data, isLoading: false });
     } catch (error) {

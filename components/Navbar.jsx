@@ -1409,10 +1409,10 @@ const Navbar = () => {
         ))}
       </ul>
       <div className="z-30 sticky top-[-5px] md:top-0">
-      <header className="bg-[var(--active-color)]  relative border-b border-[var(--muted-color)] pb-3 md:py-0    left-0 overflow-x-hidden ">
+      <header className="bg-[var(--active-color)]  relative border-b border-[white] pb-3 md:py-0    left-0 overflow-x-hidden ">
         <div className="max-w-[1220px] md:px-[8%] px-2  !container mx-auto bg-[var(--active-color)]">
           <div className="md:flex">
-            <div className={`flex md:border-r ${isMenuOpen?'border-b pb-3':''} pt-3 border-[var(--muted-color)]  items-center md:py-5 md:pr-5 justify-between bg-[var(--active-color)] z-30`}>
+            <div className={`flex md:border-r ${isMenuOpen?'border-b pb-3':''} pt-3 border-[white]  items-center md:py-5 md:pr-5 justify-between bg-[var(--active-color)] z-30`}>
               <Link href={"/"}>
                 <div className="flex gap-2  items-center   text-white">
                   <div className="p-2 h-12 w-12 rounded-full flex items-center justify-center bg-[#ffffff36]">
@@ -1518,8 +1518,8 @@ const Navbar = () => {
                 </li>
 
                 <Avatar className="h-8 w-8 ">
-                  <AvatarImage src="https://github.com/shadcn.png" />
-                  <AvatarFallback className="bg-transparent border-2">CN</AvatarFallback>
+                  <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                  <AvatarFallback className="bg-transparent border-2">A</AvatarFallback>
                 </Avatar>
                 <li
                   className="md:flex  items-center hidden text-lg gap-1 group "
@@ -1531,7 +1531,7 @@ const Navbar = () => {
             </div>
           </div>
         </div>
-        <div className="h-[1px] hidden md:block bg-[var(--muted-color)] absolute top-[50%] md:left-[35.2dvw] lg:left-[30.5dvw] xl:left-[25.4dvw] 2xl:left-[22.1dvw]  w-full "></div>
+        <div className="h-[1px] hidden md:block bg-[white] absolute top-[50%] md:left-[35.2dvw] lg:left-[30.5dvw] xl:left-[25.4dvw] 2xl:left-[22.1dvw]  w-full "></div>
 
         {isMegaMenuOpenCourse && (
           <MegaDropDown

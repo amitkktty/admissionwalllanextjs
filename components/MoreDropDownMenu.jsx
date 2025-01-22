@@ -9,9 +9,12 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 const MoreDropDownMenu = ({object}) => {
-    function removeDoubleQuotes(input) {
-        return input.replace(/"/g, ''); 
-    }
+  function removeDoubleQuotes(input) {
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
+  }
   return (
     <DropdownMenu >
     <DropdownMenuTrigger asChild>
