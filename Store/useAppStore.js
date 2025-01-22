@@ -22,8 +22,7 @@ const useAppStore = create((set) => ({
   courseNameList:[],
   topCourses: [],
   topCollegeBasedOnCourse:[],
-  trendingCourses: [],
-  trendingCities: [],
+  
   isLoading: false,
   error: null,
  
@@ -159,64 +158,6 @@ const useAppStore = create((set) => ({
     }
   },
   
-  // fetchNews: async () => {
-  //   try {
-  //     set({ isLoading: true });
-  //     const response = await fetch("/api/news");
-  //     const data = await response.json();
-  //     set({ news: data, isLoading: false });
-  //   } catch (error) {
-  //     set({ error: error.message, isLoading: false });
-  //   }
-  // },
-  // fetchCollegeNews: async () => {
-  //   try {
-  //     set({ isLoading: true });
-  //     const response = await fetch("/api/college-news");
-  //     const data = await response.json();
-  //     set({ collegeNews: data, isLoading: false });
-  //   } catch (error) {
-  //     set({ error: error.message, isLoading: false });
-  //   }
-  // },
-  
-  // fetchTrendingCourses: async () => {
-  //   try {
-  //     set({ isLoading: true });
-  //     const response = await fetch("/api/trending-courses");
-  //     const data = await response.json();
-  //     set({ trendingCourses: data, isLoading: false });
-  //   } catch (error) {
-  //     set({ error: error.message, isLoading: false });
-  //   }
-  // },
-  // fetchTrendingCities: async () => {
-  //   try {
-  //     set({ isLoading: true });
-  //     const response = await fetch("/api/trending-cities");
-  //     const data = await response.json();
-  //     set({ trendingCities: data, isLoading: false });
-  //   } catch (error) {
-  //     set({ error: error.message, isLoading: false });
-  //   }
-  // },
-  // fetchAllData: async () => {
-  //   set({ isLoading: true });
-  //   try {
-  //     await Promise.all([
-  //       useAppStore.getState().fetchColleges(),
-  //       useAppStore.getState().fetchNews(),
-  //       useAppStore.getState().fetchCollegeNews(),
-  //       useAppStore.getState().fetchTopColleges(),
-  //       useAppStore.getState().fetchTrendingCourses(),
-  //       useAppStore.getState().fetchTrendingCities(),
-  //     ]);
-  //   } catch (error) {
-  //     set({ error: error.message });
-  //   } finally {
-  //     set({ isLoading: false });
-  //   }
-  // },
 }));
 
 export default useAppStore;

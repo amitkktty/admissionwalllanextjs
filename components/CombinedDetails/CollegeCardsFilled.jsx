@@ -15,14 +15,14 @@ const CollegeCardsFilled = () => {
   } = useAppStore();
 
   const [collegesData, setCollegesData] = useState([]);
-  const [start, setStart] = useState(2);
-  const [end, setEnd] = useState(4);
+  const [start, setStart] = useState(0);
+  const [end, setEnd] = useState(10);
 
   const handleLoadMore = () => {
     toggleEmptyColleges();
     if (collegeCount !== end) {
       setStart(end);
-      setEnd(end + 1);
+      setEnd(end + 5);
     }
   };
 
@@ -42,12 +42,6 @@ const CollegeCardsFilled = () => {
 
   return (
     <div className="">
-      <button
-            onClick={handleLoadMore}
-            className="text-[var(--active-color)] bg-white border border-[var(--active-color)] hover:bg-[var(--active-color)] hover:text-white hover:shadow-md shadow-[var(--active-color)] py-2 px-4 rounded-md"
-          >
-            Load More
-          </button>
       {collegesData.map((college, index) => (
         <span key={index}>
           <CollegeListingCard object={college} />
@@ -58,14 +52,13 @@ const CollegeCardsFilled = () => {
         {isLoading || collegesData.length === 0 ? (
           <CustomLoading />
         ) : (
-         ''
-        )}
-         <button
+          <button
             onClick={handleLoadMore}
-            className="bg-primary text-white py-2 px-4 rounded-md"
+            className="py-2 px-3  whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize "
           >
-            Load More
+            Load More Colleges
           </button>
+        )}
       </div>
     </div>
   );
