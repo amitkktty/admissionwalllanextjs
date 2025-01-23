@@ -8,7 +8,7 @@ export async function GET(req) {
   try {
 
 
-    const response = await fetch(`${server_url}/fetch-data-by-column?key=12321&table_name=tbl_exam&columns=id,exam_name&condition=trending_exam,1`);
+    const response = await fetch(`${server_url}/fetch-data-by-column?key=12321&table_name=tbl_exam&columns=id,exam_title,exam_name,short_description,long_description&condition=trending_exam,1`);
 
     const rawResponse = await response.text();
 

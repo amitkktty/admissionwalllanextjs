@@ -47,6 +47,7 @@ const ShareDiv = () => {
         college_details: "College",
         university_details: "University",
         blog_details: "Blog",
+        news_details: "News",
       };
   
       const type = typeMap[match[1]]; // Map route type
@@ -56,7 +57,7 @@ const ShareDiv = () => {
     }
   
     // Handle other static routes
-    if (/\/(exams|courses|colleges|universities|blogs)$/.test(input)) {
+    if (/\/(exams|courses|colleges|universities|blogs|news)$/.test(input)) {
       return input.replace("_details", "");
     }
   
@@ -64,7 +65,7 @@ const ShareDiv = () => {
     return input;
   }
   
-   console.log('pathURL', transformUrl(path));
+  //  console.log('pathURL', transformUrl(path));
   const handleOpen = () => {
     setUrl(window.location.href);
   };

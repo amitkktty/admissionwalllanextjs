@@ -9,9 +9,12 @@ const FetchApiCallClientSide = () => {
     fetchTopColleges,
     topCourses,
     fetchTopCourses,
+    topExams,
+    fetchTopExams,
     fetchCourseNameList,
     courseNameList,
     colleges, fetchColleges,
+
   } = useAppStore();
 
   useEffect(() => {
@@ -20,6 +23,9 @@ const FetchApiCallClientSide = () => {
     }
     if (topCourses.length === 0) {
       fetchTopCourses();
+    }
+    if (topExams.length === 0) {
+      fetchTopExams();
     }
   
   }, []);

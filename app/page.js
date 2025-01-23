@@ -159,30 +159,49 @@ const page = () => {
 
   const data = [
     {
-      num: 24,
-      des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      id: "1",
+      des: "IIT Patna has recently introduced a comprehensive AI-based curriculum designed for undergraduate students. This initiative aims to prepare students for the evolving demands of the tech industry, focusing on machine learning, deep learning, and real-world applications.",
+      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2025-01-23",
+      time: "10:00 AM",
     },
     {
-      num: 14,
-      des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      id: "2",
+      des: "VIT Vellore continues to shine as one of the top private universities in India. Known for its cutting-edge research and innovation, the institution has recently established a dedicated center for renewable energy and sustainability studies.",
+      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2025-01-22",
+      time: "03:30 PM",
     },
     {
-      num: 10,
-      des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      id: "3",
+      des: "Delhi University has announced its updated admission guidelines for the 2025 academic year. The revised process aims to streamline admissions through a centralized portal while emphasizing diversity and inclusivity in student intake.",
+      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2025-01-21",
+      time: "12:45 PM",
     },
     {
-      num: 2,
-      des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      id: "4",
+      des: "JNU students have once again showcased their technical expertise by winning the national robotics championship held in Bangalore. The winning team developed a fully autonomous robot designed for disaster response scenarios.",
+      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2025-01-20",
+      time: "05:15 PM",
     },
     {
-      num: 20,
-      des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      id: "5",
+      des: "Lalit Narayan Mithila University (LNMU) has launched a new scholarship program aimed at supporting economically disadvantaged students. This program is expected to benefit over 1,000 students annually, providing both financial aid and mentorship opportunities.",
+      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2025-01-19",
+      time: "09:30 AM",
     },
     {
-      num: 29,
-      des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      id: "6",
+      des: "BITS Pilani has partnered with leading tech companies to conduct advanced research in semiconductor technology. This collaboration aims to boost India’s capabilities in microchip production and establish the university as a global hub for semiconductor innovation.",
+      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2025-01-18",
+      time: "11:00 AM",
     },
   ];
+
   const news = [
     {
       title: "College Fest 2024: A Grand Celebration",
@@ -487,12 +506,12 @@ const page = () => {
         <h2 className="text-xl mt-3 mb-2 font-raleway font-bold">
           Top Colleges
         </h2>
-        <PopularCollegeCourses/>
-        <PopularCollegesFilled/>
+        <PopularCollegeCourses />
+        <PopularCollegesFilled />
         <h2 className="text-xl mt-5 mb-2 font-raleway font-bold">
           Popular City
         </h2>
-        <PopularCitySlide/>
+        <PopularCitySlide />
 
         <div className="grid my-6 lg:grid-cols-2  justify-between">
           <div className="flex gap-5 flex-col">
@@ -565,19 +584,19 @@ const page = () => {
             className="lg:h-[220px] md:h-[200px] h-0"
           />
           <div className="lg:w-[47%] md:w-[35%]">
-            <h3 className=" uppercase font-raleway font-bold text-lg text-[var(--brown-color)]">
-              Lorem
+            <h3 className="font-raleway font-bold text-lg uppercase text-white">
+              <span className=" border-b-2 border-white">
+                Personalized College
+              </span>{" "}
+              Counseling for Your Future
             </h3>
             <p className=" text-sm text-white  font-sans">
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Minus
-              perspiciatis dolor natus quo, Lorem, ipsum dolor sit amet
-              consectetur adipisicing elit. Praesentium sequi quo veritatis
-              dolorem nostrum. Impedit et in dicta expedita sed. veritatis rem
-              blanditiis totam reiciendis cum labore quaerat dolores placeat
-              molestias eum quis quas omnis minima accusamus praesentium veniam
-              ducimus libero saepe? Dignissimos ducimus laboriosam quisquam et
-              nobis! Culpa consequatur illo possimus cupiditate aspernatur
-              distinctio.
+              Find the perfect college to match your goals and aspirations with
+              our expert counseling services. From understanding your strengths
+              and interests to recommending the best-fit colleges, we guide you
+              every step of the way. Explore tailored advice on programs,
+              scholarships, application strategies, and more to make your
+              college journey stress-free and successful!
             </p>
             <button className=" text-sm font-semibold font-raleway  text-white hover:font-semibold mt-3 shadow-xl rounded-lg border hover:scale-95  py-2 px-3 transition-all duration-300 ease-in-out ">
               Free Counselling
@@ -595,7 +614,6 @@ const page = () => {
           <GetInTouch/>
         </div>
       </div> */}
-      
     </>
   );
 };

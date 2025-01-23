@@ -5,7 +5,11 @@ import News from "@/components/MajorComponents/News";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
-const CollegeList = () => {
+const CollegeList = ({searchParams}) => {
+
+  console.log('searchParams', searchParams)
+
+
   const collegeUnderDistance = [
     {
       name: "Indian School of Business (ISB)",

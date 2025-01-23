@@ -1,0 +1,29 @@
+import { NextResponse } from "next/server";
+import qs from "qs";
+
+export async function GET(req) {
+  const server_url = process.env.NEXT_PUBLIC_SERVER_URL;
+//   const searchId = req.nextUrl.searchParams.get("id");
+
+  try {
+ 
+    const response = await fetch(`${server_url}/fetch-data-by-column?key=12321&table_name=tbl_country&columns=id,country_name as name,flag&start=0&end=8`);
+   
+
+    const rawResponse = await response.text();
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch from external API. Status: ${response.status}`);
+    }
+
+    const jsonData = JSON.parse(rawResponse);
+    const data = jsonData?.data || null;
+    return NextResponse.json(data, { status: 200 });
+  } catch (error) {
+    console.error("Error fetching data:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch country details" },
+      { status: 500 }
+    );
+  }
+}

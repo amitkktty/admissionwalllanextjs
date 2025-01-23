@@ -41,7 +41,7 @@ const CollegeCardsFilled = () => {
   // if (isLoading) return <CustomLoading />;
 
   return (
-    <div className="">
+    <div>
       {collegesData.map((college, index) => (
         <span key={index}>
           <CollegeListingCard object={college} />

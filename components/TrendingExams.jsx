@@ -8,16 +8,14 @@ import Link from "next/link";
 
 const TrendingExams = ({ object }) => {
   const router = useRouter();
-  // const { topCourses } = useAppStore();
+  const { topExams } = useAppStore();
 
-  const testId = "001";
   function removeDoubleQuotes(input) {
     if (!input) return "";
     const strInput = String(input);
     if (strInput.includes('"')) return strInput.replace(/"/g, "");
     return strInput;
   }
-
   const handleNavigate = (url) => {
     if (url) {
       router.push(`exam_details/${url}`);
@@ -32,25 +30,24 @@ const TrendingExams = ({ object }) => {
             Trending Exams
           </h3>
           <p className="text-[var(--muted-color)] leading-4 text-[14px]">
-            Explore the top 10 B.Tech courses offered by reputable institutions
+            Explore the top exams offered by reputable institutions
             across India
           </p>
         </div>
       </div>
       <div className="flex flex-wrap gap-1 md:gap-2 mt-3">
-        {object.map((exam, index) => (
+        {topExams.map((exam, index) => (
           <SmButton
             key={index}
             onClickC={handleNavigate}
-            id={testId}
-            isMerge={true}
-            object={exam}
+            id={exam.id}
+            isMerge = {true}
+            object={
+              removeDoubleQuotes(exam.exam_name)
+            }
           />
         ))}
-        <Link
-          href={"/exams"}
-          className="py-1 flex justify-between items-center h-8 text-nowrap hover:bg-[var(--active-color)] hover:text-white px-4 text-[var(--active-color)] font-semibold rounded-full text-sm border border-[var(--active-color)] transition-all duration-300 ease-linear   bg-[var(--lighter-bg-color)]"
-        >
+        <Link href={'/courses'} className="py-1 flex justify-between items-center h-8 text-nowrap hover:bg-[var(--active-color)] hover:text-white px-4 text-[var(--active-color)] font-semibold rounded-full text-sm border border-[var(--active-color)] transition-all duration-300 ease-linear   bg-[var(--lighter-bg-color)]">
           View More <ChevronRight className="h-4 font-extrabold" />
         </Link>
       </div>

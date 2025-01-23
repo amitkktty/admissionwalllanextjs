@@ -6,8 +6,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const CollegeCard = ({ object }) => {
-  console.log("CollegeCard", object);
-
   const image_base_url = process.env.NEXT_PUBLIC_IMAGE_URL;
   // let fee = parseInt(object.fee);
 

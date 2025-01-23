@@ -21,6 +21,7 @@ const useAppStore = create((set) => ({
   topColleges: [],
   courseNameList:[],
   topCourses: [],
+  topExams: [],
   topCollegeBasedOnCourse:[],
   
   isLoading: false,
@@ -139,6 +140,17 @@ const useAppStore = create((set) => ({
       const response = await fetch(`/api/colleges/top_colleges?course_id=${id}`);
       const {data} = await response.json();
       set({ topCollegeBasedOnCourse: data, isLoading: false });
+    } catch (error) {
+      set({ error: error.message, isLoading: false });
+    }
+  },
+
+  fetchTopExams: async () => {
+    try {
+      set({ isLoading: true });
+      const response = await fetch("/api/exams/top_exams");
+      const data = await response.json();
+      set({ topExams: data, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });
     }

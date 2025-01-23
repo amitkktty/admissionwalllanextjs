@@ -118,9 +118,14 @@ header li {
   }
 }
 .both-side-padding {
-  padding-left: 8% !important ;
-  padding-right: 8% !important ;
   max-width: 1220px !important;
+}
+
+@media (min-width: 992px) {
+  .both-side-padding {
+    padding-left: 8% !important;
+    padding-right: 8% !important;
+  }
 }
 
 @media (max-width: 768px) {
