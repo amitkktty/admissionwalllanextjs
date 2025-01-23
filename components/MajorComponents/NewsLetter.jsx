@@ -1,43 +1,21 @@
 "use client";
-import React, { useState } from "react";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import useAppStore from "@/Store/useAppStore";
+import { useState } from "react";
 const NewsLetter = () => {
-  const courseNames = [
-    "MBA",
-    "M.Tech",
-    "MCA",
-    "MA in English",
-    "M.Sc in Physics",
-    "Master of Public Health (MPH)",
-    "M.Des (Master of Design)",
-    "LLM (Master of Laws)",
-    "M.Ed (Master of Education)",
-    "Master of Fine Arts (MFA)",
-    "MBA",
-    "M.Tech",
-    "MCA",
-    "MA in English",
-    "M.Sc in Physics",
-    "Master of Public Health (MPH)",
-    "M.Des (Master of Design)",
-    "LLM (Master of Laws)",
-    "M.Ed (Master of Education)",
-    "Master of Fine Arts (MFA)",
-  ];
+  const {courseNameList} = useAppStore();
+
   const [selectedCourse, setSelectedCourse] = useState("");
   const handleSelect = (e) => {
     setSelectedCourse(e.target.value);
   };
+
+  function removeDoubleQuotes(input) {
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
+  }
 
   return (
     <>
@@ -77,9 +55,9 @@ const NewsLetter = () => {
             onChange={handleSelect}
             value={selectedCourse} >
             <option value="" disabled>Select a Course</option>
-            {courseNames.map((course, index) => (
-              <option key={index} value={course}>
-                {course}
+            {courseNameList.map((course, index) => (
+              <option key={index} value={`${course.id + '-'+ course.course_short_name}`}>
+                {removeDoubleQuotes(course.course_short_name?course.course_short_name:course.course_name)}
               </option>
             ))}
           </select>

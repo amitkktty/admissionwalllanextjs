@@ -14,6 +14,8 @@ const FetchApiCallClientSide = () => {
     fetchCourseNameList,
     courseNameList,
     colleges, fetchColleges,
+    fetchTopCountries,
+    topCountries
 
   } = useAppStore();
 
@@ -26,6 +28,9 @@ const FetchApiCallClientSide = () => {
     }
     if (topExams.length === 0) {
       fetchTopExams();
+    }
+    if (topCountries.length === 0) {
+      fetchTopCountries();
     }
   
   }, []);

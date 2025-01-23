@@ -1,5 +1,5 @@
 import { create } from "zustand";
-
+import qs from "qs";
 const useAppStore = create((set) => ({
   // Initial states
   
@@ -22,8 +22,9 @@ const useAppStore = create((set) => ({
   courseNameList:[],
   topCourses: [],
   topExams: [],
+  topCountries:[],
   topCollegeBasedOnCourse:[],
-  
+  filterData:[],
   isLoading: false,
   error: null,
  
@@ -167,6 +168,64 @@ const useAppStore = create((set) => ({
       set({ region: data, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });
+    }
+  },
+  fetchTopCountries: async () => {
+    try {
+      set({ isLoading: true });
+      const response = await fetch("/api/countries/top_countries");
+      if (!response.ok) {
+        throw new Error("Failed to fetch regions");
+      }
+      const data = await response.json();
+      set({ topCountries: data, isLoading: false });
+    } catch (error) {
+      set({ error: error.message, isLoading: false });
+    }
+  },
+
+
+
+
+  loadFilterData: async (table_names) => {
+    try {
+      set({ isLoading: true }); // Set loading state to true
+  
+      const response = await fetch("https://admissioninnepal.in/api/fetch-filter-data", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: qs.stringify({
+          table_names: table_names.join(','), // Send comma-separated table names
+          key: "12321", // Replace with your dynamic key
+        }),
+      });
+  
+      if (!response.ok) throw new Error("Failed to fetch filter data");
+  
+      const result = await response.json();
+      const data = result.data; // Assuming the API returns an object with keys as table names
+  
+      console.log("Data fetched:", data);
+      set((state) => {
+        const updatedFilterData = { ...state.filterData }; // Copy the current state
+  
+        // Merge fetched data into filterData
+        Object.keys(data).forEach((table_name) => {
+          let final_table_name = table_name.replace("tbl_", "");
+          updatedFilterData[final_table_name] = data[table_name];
+        });
+  
+        return {
+          filterData: updatedFilterData,
+          isLoading: false,
+          error: null,
+        };
+      });
+    } catch (error) {
+      console.error("Error while fetching filter data:", error);
+      set({ error: error.message, isLoading: false }); // Set error if fetching fails
     }
   },
   

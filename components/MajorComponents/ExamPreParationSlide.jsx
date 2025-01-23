@@ -6,48 +6,7 @@ import { FaArrowLeft, FaArrowRight, FaLongArrowAltRight } from "react-icons/fa";
 import useAppStore from "@/Store/useAppStore";
 const ExamPreParationSlide = () => {
   const { topExams } = useAppStore();
-  // const data = [
-  //      {
-  //         title: "aieee",
-  //         img:'/exam-prep/aieee.png',
-  //         des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  //       },
-  //       {
-  //         title: "neet",
-  //         img:'/exam-prep/neet.png',
-  //         des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  //       },
-  //       {
-  //         title: "aieee",
-  //         img:'/exam-prep/aieee.png',
-  //         des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  //       },
-  //       {
-  //         title: "neet",
-  //         img:'/exam-prep/neet.png',
-  //         des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  //       },
-  //       {
-  //         title: "aieee",
-  //         img:'/exam-prep/aieee.png',
-  //         des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  //       },
-  //       {
-  //         title: "neet",
-  //         img:'/exam-prep/neet.png',
-  //         des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  //       },
-  //       {
-  //         title: "aieee",
-  //         img:'/exam-prep/aieee.png',
-  //         des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  //       },
-  //       {
-  //         title: "neet",
-  //         img:'/exam-prep/neet.png',
-  //         des: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  //       },
-  //   ];
+  
   const object = topExams;
   return (
     <div className=" relative">
@@ -75,7 +34,7 @@ const ExamPreParationSlide = () => {
         <div className="px-5  mx-5">
           {topExams.map((item, index) => (
             <SwiperSlide key={index}>
-              <div className="bg-[#11235a3d] h-[200px] relative p-4 py-5 rounded-md ">
+              <div className="bg-[#11235a3d] min-h-[220px] h-full relative p-4 py-5 rounded-md ">
                 <h3 className=" uppercase text-2xl font-raleway font-bold text-[var(--active-color)]">
                   {item.exam_name}
                 </h3>
