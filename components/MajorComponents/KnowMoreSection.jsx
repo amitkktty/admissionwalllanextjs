@@ -3,7 +3,7 @@ import React from 'react'
 
 const KnowMoreSection = () => {
   return (
-    <div className=" h-[250px] relative text-center  bg-[url('/Others/know-chance-img.jpeg')] w-full object-cover">
+    <div className=" h-[250px] relative text-center know-your-chance  w-full object-cover">
         <div className=" flex justify-center items-center flex-col bg-[#4f19cc9a] absolute top-0 left-0 h-full w-full">
           <h1 className=" md:text-4xl text-2xl font-bold font-raleway  text-white">
             Know ipsum dolor sit amet.

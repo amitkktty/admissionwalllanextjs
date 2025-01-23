@@ -26,7 +26,7 @@ const ExamPreParationSlide = () => {
         breakpoints={{
           768: {
             slidesPerView: 2,
-            spaceBetween: 10,
+            spaceBetween: 30,
           },
         }}
         modules={[Autoplay, Navigation, Pagination]}

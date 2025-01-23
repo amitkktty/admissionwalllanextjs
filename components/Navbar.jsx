@@ -13,6 +13,7 @@ import Link from "next/link";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import ShareDiv from "./MajorComponents/ShareDiv";
+import { GoShare } from "react-icons/go";
 
 const Navbar = () => {
 
@@ -1409,10 +1410,10 @@ const Navbar = () => {
         ))}
       </ul>
       <div className="z-30 sticky top-[-5px] md:top-0">
-      <header className="bg-[var(--active-color)]  relative border-b border-[white] pb-3 md:py-0    left-0 overflow-x-hidden ">
+      <header className="bg-[var(--active-color)]  relative  pb-3 md:py-0    left-0 overflow-x-hidden ">
         <div className="both-side-padding !container mx-auto bg-[var(--active-color)]">
           <div className="md:flex">
-            <div className={`flex md:border-r ${isMenuOpen?'border-b pb-3':''} pt-3 border-[white]  items-center md:py-5 md:pr-5 justify-between bg-[var(--active-color)] z-30`}>
+            <div className={`flex  ${isMenuOpen?'border-b pb-3':''} pt-3 items-center md:py-5 md:pr-5 justify-between bg-[var(--active-color)] z-30`}>
               <Link href={"/"}>
                 <div className="flex gap-2  items-center   text-white">
                   <div className="p-2 h-12 w-12 rounded-full flex items-center justify-center bg-[#ffffff36]">
@@ -1421,7 +1422,7 @@ const Navbar = () => {
                       className="h-9 object-contain"
                     />
                   </div>
-                  <p className="text-xl font-bold capitalize font-raleway whitespace-nowrap">
+                  <p className="text-xl font-bold capitalize  whitespace-nowrap">
                     admission wala
                   </p>
                 </div>
@@ -1450,14 +1451,14 @@ const Navbar = () => {
                 isMenuOpen ? "pb-10 py-5" : "ml-[100%]  h-0"
               } overflow-hidden  transition-all duration-500 ease-in-out md:ml-0  md:py-4 md:flex  flex-col md:h-auto  md:pl-5  justify-between`}
             >
-              <ul className="md:flex hidden justify-end pr-2 -mt-1 pb-1 pt-2 gap-8 text-sm text-white">
+              <ul className="md:flex hidden justify-end pr-2 gap-8  text-white">
                 {badge.map((item, index) => (
                   <li key={index}>
                     <CustomBadge object={item} />
                   </li>
                 ))}
               </ul>
-              <ul className="flex flex-col md:flex-row justify-between md:items-center md:justify-end mx-2 md:mx-0  gap-5 text-lg  md:text-sm font-semibold font-raleway -mb-3 -mt-3 md:mt-0 text-white">
+              <ul className="flex flex-col md:flex-row py-3  justify-between md:items-center md:justify-end mx-2 md:mx-0  gap-5 text-lg  md:text-sm font-semibold  -mb-3 -mt-3 md:mt-0 text-white">
                 <li
                   onClick={() => handleMegaMenu("college")}
                   onMouseEnter={() => handleMegaMenu("college")}
@@ -1527,11 +1528,17 @@ const Navbar = () => {
                 >
                   <IoSearchSharp />
                 </li>
+                <li
+                className=" flex flex-col items-center justify-center text-center"
+                >
+                <GoShare className="text-lg" />
+                <span className=" text-xs font-normal">Share</span>
+                </li>
               </ul>
             </div>
           </div>
         </div>
-        <div className="h-[1px] hidden md:block bg-[white] absolute top-[50%] md:left-[35.2dvw] lg:left-[30.5dvw] xl:left-[25.4dvw] 2xl:left-[22.1dvw]  w-full "></div>
+        {/* <div className="h-[1px] hidden md:block bg-[white] absolute top-[50%] md:left-[35.2dvw] lg:left-[30.5dvw] xl:left-[25.4dvw] 2xl:left-[22.1dvw]  w-full "></div> */}
 
         {isMegaMenuOpenCourse && (
           <MegaDropDown
@@ -1562,7 +1569,7 @@ const Navbar = () => {
           />
         )}
       </header>
-      <ShareDiv />
+      {/* <ShareDiv /> */}
       </div>
     </>
   );

@@ -13,8 +13,8 @@ const HeroSectionNumberShow = () => {
         }
       }, []);
   return (
-    <div className="grid grid-cols-3 mx-3 md:mx-0  md:w-full  gap-5">
-      <Link href={'/colleges'} className="bg-[var(--bg-light-color)] border cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-lg">
+    <div className="grid grid-cols-3 mb-5 mx-3 md:mx-0  md:w-full  gap-5">
+      <Link href={'/colleges'} className="bg-[var(--bg-light-color)]  cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-xl">
         <img
           src="/hero-section/College.png"
           alt="colleges"
@@ -28,7 +28,7 @@ const HeroSectionNumberShow = () => {
           <span>Colleges</span>
         </p>
       </Link>
-      <Link href={'/courses'} className="bg-[var(--bg-light-color)] border cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-lg">
+      <Link href={'/courses'} className="bg-[var(--bg-light-color)]  cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-xl">
         <img
           src="/hero-section/courses.png"
           alt="courses"
@@ -42,7 +42,7 @@ const HeroSectionNumberShow = () => {
           <span>Courses</span>
         </p>
       </Link>
-      <Link href={'/exams'} className="bg-[var(--bg-light-color)] border cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-lg">
+      <Link href={'/exams'} className="bg-[var(--bg-light-color)]  cursor-pointer hover:scale-95 transition-all duration-200 ease-in-out hover:opacity-80 text-center p-3 rounded-xl">
         <img
           src="/hero-section/exam.png"
           alt="exam"

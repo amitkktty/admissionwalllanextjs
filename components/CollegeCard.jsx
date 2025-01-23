@@ -33,7 +33,7 @@ const CollegeCard = ({ object }) => {
   return (
     <div
       onClick={handleClickOutsided}
-      className=" bg-white my-3 border  rounded-lg overflow-hidden shadow-md hover:shadow-none transition-all duration-200 ease-in-out group min-w-[300px]  "
+      className=" bg-[var(--lighter-bg-color)] my-3 overflow-hidden  transition-all duration-200 ease-in-out group min-w-[300px]  "
     >
       <div className="top-section h-[200px] w-full overflow-hidden relative">
         <img
@@ -52,7 +52,7 @@ const CollegeCard = ({ object }) => {
                 className="w-[43px] object-cover h-[39px] rounded-xl"
               />
               <div>
-                <p className=" font-raleway font-semibold text-sm leading-4">
+                <p className="   text-sm leading-4">
                   {object.popular_name}
                 </p>
                 <div className="flex justify-between items-start -ml-2 mt-1 mr-3 ">
@@ -60,13 +60,13 @@ const CollegeCard = ({ object }) => {
                     <MapPin className="h-3" />
                     {object.city_name}
                   </p>
-                  <p className="text-[10px]  font-raleway mt-1 font-bold uppercase justify-center flex">
+                  <p className="text-[10px]   mt-1  uppercase justify-center flex">
                     <Bookmark className="h-3 " />
                     <span className=" whitespace-nowrap -mt-[2px]">
                       {removeDoubleQuotes(object.approved_by)}
                     </span>
                   </p>
-                  <p className="text-[12px] font-semibold  justify-center items-center flex">
+                  <p className="text-[12px]   justify-center items-center flex">
                     <Pin className="h-3" />
                     {object.established_year}
                   </p>
@@ -77,11 +77,11 @@ const CollegeCard = ({ object }) => {
         </div>
       </div>
       <div className="bottom-section mt-2 relative ">
-        <span className="text-sm font-raleway font-bold text-[var(--active-color)] px-4">
+        <span className="text-sm   text-[var(--active-color)] px-4">
           Popular Course :-
         </span>
-        <div className="font-bold font-raleway text-sm  flex justify-between px-4">
-          <h4 className=" text-xs font-semibold whitespace-nowrap">
+        <div className="  text-sm  flex justify-between px-4">
+          <h4 className=" text-xs  whitespace-nowrap">
             {object.popular_courses &&
               removeDoubleQuotes(object.popular_courses)}
             {!removeDoubleQuotes(object.popular_courses) &&
@@ -89,7 +89,7 @@ const CollegeCard = ({ object }) => {
             <div className={`inline-block course-num `}>
               <button
                 onClick={() => setOpen(!open)}
-                className={`outline-none pl-1 text-[13px] font-bold border-none font-sans text-[var(--active-color)] underline cursor-pointer`}
+                className={`outline-none pl-1 text-[13px]  border-none font-sans text-[var(--active-color)] underline cursor-pointer`}
               >
                 {" "}
                 +{object.courses && object.courses.length}
@@ -107,7 +107,7 @@ const CollegeCard = ({ object }) => {
                         }`}
                         key={index}
                       >
-                        <li className="text-[var(--active-color)] text-wrap bg-white border mb-1 p-1 rounded-md text-sm font-semibold hover:text-white hover:bg-[var(--active-color)] cursor-pointer ">
+                        <li className="text-[var(--active-color)] text-wrap bg-white border mb-1 p-1 rounded-md text-sm  hover:text-white hover:bg-[var(--active-color)] cursor-pointer ">
                           {removeDoubleQuotes(item.course_name)}
                         </li>
                       </Link>
@@ -122,7 +122,7 @@ const CollegeCard = ({ object }) => {
             {object.rating || 5}/10
           </p>
         </div>
-        <div className=" mt-2 font-bold font-sans pb-2 text-sm flex justify-between px-4">
+        <div className=" mt-2  font-sans pb-2 text-xs flex justify-between px-4">
           <h4 className="text-[var(--active-color)]">
             {removeDoubleQuotes(object.fee || 50000)}{" "}
             <span className=" font-[500] text-xs text-[var(--muted-color)]">
@@ -130,7 +130,7 @@ const CollegeCard = ({ object }) => {
             </span>
           </h4>
           <p className="flex gap-1 justify-center items-center font-[500]  text-[var(--muted-color)]">
-            <span className="text-[var(--active-color)] font-bold">
+            <span className="text-[var(--active-color)] ">
               {object.reviewCount || 200}
             </span>
             <span className="text-xs">Reviews</span>
@@ -144,7 +144,7 @@ const CollegeCard = ({ object }) => {
             object.id + "-" + object.popular_name
           }?active=CourseFee`}
         >
-          <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)] font-raleway text-sm cursor-pointer p-1 flex font-semibold justify-between">
+          <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)]  text-xs cursor-pointer p-1 flex  justify-between">
             <span className="">View All Courses & Fees</span>
             <span>
               <ChevronRight absoluteStrokeWidth className="h-5" />
@@ -152,14 +152,14 @@ const CollegeCard = ({ object }) => {
           </p>
         </Link>
         <hr />
-        <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)] font-raleway text-sm cursor-pointer p-1 flex font-semibold justify-between">
+        <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)]  text-xs cursor-pointer p-1 flex  justify-between">
           <span>Download Brochure</span>
           <span>
             <ChevronRight absoluteStrokeWidth className="h-5" />
           </span>
         </p>
         <hr />
-        <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)] font-raleway text-sm cursor-pointer p-1 flex font-semibold justify-between">
+        <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)]  text-xs cursor-pointer p-1 flex  justify-between">
           <span>Compare</span>
           <span>
             <ChevronRight absoluteStrokeWidth className="h-5" />

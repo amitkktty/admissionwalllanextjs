@@ -502,20 +502,20 @@ const page = () => {
       <div className="  -mt-10  both-side-padding !container mx-auto">
         <HeroBottomCarsouel object={data} />
       </div>
-      <div className="  both-side-padding !container mx-auto">
-        <h2 className="text-xl mt-3 mb-2 font-raleway font-bold">
+      <div className="py-5  both-side-padding !container mx-auto">
+        <h2 className="text-xl py-5  font-bold">
           Top Colleges
         </h2>
         <PopularCollegeCourses />
         <PopularCollegesFilled />
-        <h2 className="text-xl mt-5 mb-2 font-raleway font-bold">
+        <h2 className="text-xl mt-5 pt-5 mb-2  font-bold">
           Popular City
         </h2>
         <PopularCitySlide />
 
-        <div className="grid my-6 lg:grid-cols-2  justify-between">
-          <div className="flex gap-5 flex-col">
-            <div className=" max-w-[544px] bg-white shadow-lg border p-4 rounded-lg h-full">
+        <div className="grid my-6 lg:grid-cols-2 py-5 pt-8 justify-between">
+          <div className="flex gap-8 flex-col">
+            <div className=" max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
               <TrendingCourses />
             </div>
             <div className="max-w-[544px] bg-white shadow-lg border p-4 rounded-lg h-full">
@@ -534,7 +534,7 @@ const page = () => {
       <KnowMoreSection />
       <div className="  mt-4 both-side-padding !container mx-auto">
         {/* <Timeline/> */}
-        <h2 className="text-xl mb-5 font-raleway font-bold">
+        <h2 className="text-xl mb-5  font-bold">
           <span className="border-b-2 border-black">What</span> We Provide
         </h2>
         <WhatWeProvide />
@@ -542,7 +542,7 @@ const page = () => {
 
       <div className="bg-[url('/Others/wave-effect.png')] w-full object-cover  pt-12 pb-5 ">
         <div className="!container both-side-padding mx-auto">
-          <h2 className="text-xl mb-5 font-raleway font-bold">
+          <h2 className="text-xl mb-5  font-bold">
             <span className="border-b-2 border-black">Exam</span> Preparation
           </h2>
           <ExamPreParationSlide />
@@ -553,9 +553,9 @@ const page = () => {
       </div>
 
       {/* Study abroad */}
-      <div className="bg-[var(--light-green-color)] mt-5 pt-3">
+      <div className="bg-[var(--light-green-color)] mt-15 pt-3">
         <div className=" both-side-padding !container mx-auto">
-          <h2 className="text-xl mb-2 font-raleway font-bold">
+          <h2 className="text-xl mb-2  font-bold">
             <span className="border-b-2 border-black">Study</span> Abroad !
           </h2>
           <img
@@ -571,20 +571,20 @@ const page = () => {
         </div>
       </div>
       <div className=" mt-5 both-side-padding !container mx-auto">
-        <h2 className="text-xl mb-5 font-raleway font-bold">
+        <h2 className="text-xl mb-5  font-bold">
           <span className="border-b-2 border-black">Latest</span> News
         </h2>
         <News object={news} />
       </div>
-      <div className="custom-bg mt-5  py-2">
+      <div className="custom-bg mt-16  ">
         <div className=" flex justify-between !container both-side-padding mx-auto">
           <img
             src="/Others/free-counselling-left-area.png"
             alt=""
             className="lg:h-[220px] md:h-[200px] h-0"
           />
-          <div className="lg:w-[47%] md:w-[35%]">
-            <h3 className="font-raleway font-bold text-lg uppercase text-white">
+          <div className="lg:w-[47%] md:w-[35%] py-6">
+            <h3 className=" font-bold text-lg uppercase text-white">
               <span className=" border-b-2 border-white">
                 Personalized College
               </span>{" "}
@@ -598,14 +598,14 @@ const page = () => {
               scholarships, application strategies, and more to make your
               college journey stress-free and successful!
             </p>
-            <button className=" text-sm font-semibold font-raleway  text-white hover:font-semibold mt-3 shadow-xl rounded-lg border hover:scale-95  py-2 px-3 transition-all duration-300 ease-in-out ">
+            <button className=" text-sm font-semibold   text-white hover:font-semibold mt-3 shadow-xl rounded-lg border hover:scale-95  py-2 px-3 transition-all duration-300 ease-in-out ">
               Free Counselling
             </button>
           </div>
         </div>
       </div>
       {/* Country Freecouselling */}
-      <div className=" mt-5 both-side-padding !container mx-auto">
+      <div className=" mt-16 both-side-padding !container mx-auto">
         <CountryFreeCounselling />
       </div>
       {/* Get In Touch */}

@@ -1,6 +1,5 @@
 import Marquee from "../ui/marquee";
 
-
 function Testimonial() {
   const userTestimonials = [
     {
@@ -60,47 +59,64 @@ function Testimonial() {
     "Admission Criteria",
   ];
   return (
-    <>     
-      
-     <div className="flex  flex-col justify-between md:flex-row gap-10 items-center p-3 mt-5 ">
-      <div className="md:w-[30%] w-full flex flex-wrap justify-around gap-5 md:gap-3 md:grid  md:grid-cols-2 ">
-        <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg border aspect-square">
-          <img src="/Testimonial/courses.png" alt="" className="" />
-          <p className="mt-2 text-[var(--muted-color)]">Courses</p>
-        </div> 
-        <div className="flex p-3 justify-center  hover:shadow-lg cursor-pointer items-center flex-col rounded-lg border aspect-square">
-          <img src="/Testimonial/exams.png" alt="" className="" />
-          <p className="mt-2 text-[var(--muted-color)]">Exams</p>
+    <>
+      <h2 className="text-xl py-5 pt-10   font-bold">Our Testimonials</h2>
+      <div className="flex  flex-col md:flex-row gap-10">
+        <div className="md:w-[30%] w-full flex flex-wrap justify-around gap-5 md:gap-3 md:grid  md:grid-cols-2 ">
+          <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg bg-[var(--medium-light-color)] aspect-square">
+            <img src="/Testimonial/courses.png" alt="" className="" />
+            <p className="mt-2 text-[var(--muted-color)]">Courses</p>
+          </div>
+          <div className="flex p-3 justify-center  hover:shadow-lg cursor-pointer items-center flex-col rounded-lg bg-[var(--medium-light-color)] aspect-square">
+            <img src="/Testimonial/exams.png" alt="" className="" />
+            <p className="mt-2 text-[var(--muted-color)]">Exams</p>
+          </div>
+          <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer text-center items-center flex-col rounded-lg bg-[var(--medium-light-color)] aspect-square">
+            <img src="/Testimonial/study-materials.png" alt="" className="" />
+            <p className="mt-2 text-[var(--muted-color)]">Study Materials</p>
+          </div>
+          <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer items-center flex-col rounded-lg bg-[var(--medium-light-color)] aspect-square">
+            <img src="/Testimonial/quiz.png" alt="" className="" />
+            <p className="mt-2 text-[var(--muted-color)]">Quiz</p>
+          </div>
         </div>
-        <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer text-center items-center flex-col rounded-lg border aspect-square">
-          <img src="/Testimonial/study-materials.png" alt="" className="" />
-          <p className="mt-2 text-[var(--muted-color)]">Study Materials</p>
-        </div>
-        <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer items-center flex-col rounded-lg border aspect-square">
-          <img src="/Testimonial/quiz.png" alt="" className="" />
-          <p className="mt-2 text-[var(--muted-color)]">Quiz</p>
+        <div className="md:w-[70%] w-full">
+          <h3 className=" uppercase font-raleway font-bold text-xl">
+            What our student say
+          </h3>
+          <p className="text-[var(--muted-color)] mb-4 font-sans ">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil alias
+            quas velit voluptatum minus ab consequatur totam, quod autem
+            adipisci rerum assumenda, facere, culpa suscipit.
+          </p>
+          <Marquee
+            pauseOnHover
+            vertical
+            className="rounded-lg  md:h-[350px] h-[200px] "
+          >
+            {userTestimonials.map((testimonial, index) => (
+              <div
+                key={index}
+                className="p-4 bg-[var(--medium-light-color)] rounded-xl"
+              >
+                <p className="text-[var(--muted-color)] text-[15px]">
+                  {testimonial.description}
+                </p>
+                <div className="flex items-center gap-2 mt-3">
+                  <img
+                    src={testimonial.image}
+                    alt=""
+                    className="h-10 w-10 rounded-full"
+                  />
+                  <h2 className="text-[var(--active-color)] text-md font-semibold">
+                    {testimonial.title}
+                  </h2>
+                </div>
+              </div>
+            ))}
+          </Marquee>
         </div>
       </div>
-      <div className="md:w-[70%] w-full">
-        <h5 className=" uppercase text-[var(--muted-color)] font-raleway font-semibold text-lg" >Testimonials</h5>
-        <h3 className=" uppercase font-raleway font-bold text-xl">What our student say</h3>
-        <p className="text-[var(--muted-color)] mb-3 font-sans ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil alias quas velit voluptatum minus ab consequatur totam, quod autem adipisci rerum assumenda, facere, culpa suscipit.</p>
-        <Marquee pauseOnHover vertical className="rounded-lg border md:h-[250px] h-[200px] " >
-        {
-          userTestimonials.map((testimonial, index) => (
-            <div key={index} className="p-4 bg-white border rounded-xl">
-        <p className="text-[var(--muted-color)] text-[15px]">{testimonial.description}</p>
-        <div className="flex items-center gap-2 mt-3">
-          <img src={testimonial.image} alt="" className="h-10 w-10 rounded-full" />
-          <h2 className="text-[var(--active-color)] text-md font-semibold">{testimonial.title}</h2>
-        </div>
-      </div>
-          ))
-        }
-      </Marquee>
-      </div>
-     </div>
-      
     </>
   );
 }

@@ -60,20 +60,20 @@ const NewsCard = ({object}) => {
   const formattedDate = calculateDaysMonthsYears(days);
   
   return (
-    <div className="flex group bg-white border p-3 rounded-lg border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
+    <div className="flex group bg-[var(--medium-light-color)]  p-3 border-b-4 hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
             <div className="w-full overflow-hidden rounded-md h-[180px] ">
             <img src={'https://images.pexels.com/photos/6335/man-coffee-cup-pen.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'} alt="news" className="h-full w-full group-hover:scale-110 transition-all duration-200 ease-in-out" />
             </div>
             <div>
-            <div className="flex justify-between gap-5 text-sm font-raleway font-bold">
+            <div className="flex justify-between gap-5 text-sm font-semibold">
             <h3 className=" px-1  line-clamp-2   text-[var(--active-color)]">
                 {object.title}
             </h3>
-            <h3 className=" whitespace-nowrap font-semibold text-[var(--muted-color)] flex items-center justify-center gap-1"><MdOutlineAccessTime/><span>{formattedDate}</span></h3>
+            <h3 className=" whitespace-nowrap text-[var(--muted-color)] flex items-center justify-center gap-1"><MdOutlineAccessTime/><span>{formattedDate}</span></h3>
             </div>
-            <p className="text-sm line-clamp-5 px-1 mt-2 font-sans">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum deserunt neque id ab explicabo blanditiis provident voluptatum qui, quis harum alias nam rem! Tempore ut sequi vitae dolorem, aperiam dignissimos? Animi facilis doloribus quasi sapiente error quas alias a cumque, nemo est officiis, vitae quis enim numquam? Dolores odit culpa quidem, nostrum earum, cumque natus ex fuga ipsum voluptate, quod fugiat quae? Quae, fugiat optio temporibus obcaecati cum officia accusamus aliquid odio aliquam dolore architecto suscipit ipsum doloribus sapiente autem est iusto repellat, dolorem vero odit. Numquam repudiandae consectetur nam laboriosam, soluta placeat quibusdam, eaque vitae mollitia perspiciatis necessitatibus in?</p>
+            <p className="text-sm line-clamp-5 px-1 mt-2 text-[var(--muted-color)] font-sans">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum deserunt neque id ab explicabo blanditiis provident voluptatum qui, quis harum alias nam rem! Tempore ut sequi vitae dolorem, aperiam dignissimos? Animi facilis doloribus quasi sapiente error quas alias a cumque, nemo est officiis, vitae quis enim numquam? Dolores odit culpa quidem, nostrum earum, cumque natus ex fuga ipsum voluptate, quod fugiat quae? Quae, fugiat optio temporibus obcaecati cum officia accusamus aliquid odio aliquam dolore architecto suscipit ipsum doloribus sapiente autem est iusto repellat, dolorem vero odit. Numquam repudiandae consectetur nam laboriosam, soluta placeat quibusdam, eaque vitae mollitia perspiciatis necessitatibus in?</p>
             <div>
-                <button className="flex mt-4 items-center justify-center font-semibold gap-2 text-sm  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out">
+                <button className="flex mt-4 items-center justify-center gap-2 text-xs hover:underline  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out">
                 Read More <FaLongArrowAltRight/>
                 </button>
             </div>

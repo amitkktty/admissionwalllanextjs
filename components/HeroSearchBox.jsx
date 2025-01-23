@@ -9,7 +9,7 @@ const HeroSearchBox = () => {
       <input
         type="text"
         placeholder="Search for, college, course or exam ......"
-        className="w-[65%] md:w-full h-4  !md:flex-1 bg-transparent border-none outline-none  cursor-pointer "
+        className="w-[65%] md:w-full h-4   bg-transparent border-none outline-none  cursor-pointer "
         
         
       />
