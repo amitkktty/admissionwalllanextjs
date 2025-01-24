@@ -16,7 +16,6 @@ import ShareDiv from "./MajorComponents/ShareDiv";
 import { GoShare } from "react-icons/go";
 
 const Navbar = () => {
-
   const badge = [
     {
       name: "Study Material",
@@ -1333,8 +1332,7 @@ const Navbar = () => {
     "Write Review",
   ];
 
-  const { toggleSearch } = useAppStore();
-
+  const { toggleSearch, toggleShareMenu } = useAppStore();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMegaMenuOpenCollege, setIsMegaMenuOpenCollege] = useState(false);
@@ -1389,7 +1387,6 @@ const Navbar = () => {
       ) {
         if (!dropdownMenuRef.current.contains(event.target)) {
           handleMegaMenu("");
-        
         }
       }
     };
@@ -1402,7 +1399,7 @@ const Navbar = () => {
 
   return (
     <>
-      <ul className="flex md:hidden pb-1 pt-4 bg-[var(--active-color)] mb-0 border-b justify-around flex-wrap  px-3 whitespace-nowrap gap-8  text-sm text-white">
+      <ul className="flex md:hidden pb-1 pt-4 bg-[var(--active-color)] mb-0 border-b justify-around flex-wrap whitespace-nowrap text-sm text-white">
         {badge.map((item, index) => (
           <li key={index}>
             <CustomBadge object={item} />
@@ -1410,166 +1407,189 @@ const Navbar = () => {
         ))}
       </ul>
       <div className="z-30 sticky top-[-5px] md:top-0">
-      <header className="bg-[var(--active-color)]  relative  pb-3 md:py-0    left-0 overflow-x-hidden ">
-        <div className="both-side-padding !container mx-auto bg-[var(--active-color)]">
-          <div className="md:flex">
-            <div className={`flex  ${isMenuOpen?'border-b pb-3':''} pt-3 items-center md:py-5 md:pr-5 justify-between bg-[var(--active-color)] z-30`}>
-              <Link href={"/"}>
-                <div className="flex gap-2  items-center   text-white">
-                  <div className="p-2 h-12 w-12 rounded-full flex items-center justify-center bg-[#ffffff36]">
-                    <img
-                      src={"/icons/main-icon.png"}
-                      className="h-9 object-contain"
-                    />
+        <header className="bg-[var(--active-color)]  relative  pb-3 md:py-0    left-0 overflow-x-hidden ">
+          <div className="both-side-padding !container mx-auto bg-[var(--active-color)]">
+            <div className="md:flex">
+              <div
+                className={`flex  ${
+                  isMenuOpen ? "border-b pb-3" : ""
+                } pt-3 items-center md:py-5 md:pr-5 justify-between bg-[var(--active-color)] z-30`}
+              >
+                <Link href={"/"}>
+                  <div className="flex gap-2  items-center   text-white">
+                    <div className="p-2 h-12 w-12 rounded-full flex items-center justify-center bg-[#ffffff36]">
+                      <img
+                        src={"/icons/main-icon.png"}
+                        className="h-9 object-contain"
+                      />
+                    </div>
+                    <p className="text-xl font-bold capitalize  whitespace-nowrap">
+                      admission wala
+                    </p>
                   </div>
-                  <p className="text-xl font-bold capitalize  whitespace-nowrap">
-                    admission wala
-                  </p>
-                </div>
-              </Link>
-              <div className="md:hidden flex items-center gap-2">
-              <button
+                </Link>
+                <div className="md:hidden flex items-center gap-2">
+                  {/* <button
                   className="flex items-center rounded-full mt-1 px-2 text-sm py-1 bg-white gap-1 group "
                   onClick={toggleSearch}
                 >
                   <IoSearchSharp />
                   <span>Search</span>
-                </button>
-                
-                <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                  {isMenuOpen ? (
-                    <MdClose className="text-4xl text-white" />
-                  ) : (
-                    <LuMenu className="text-4xl text-white" />
-                  )}
-                </button>
-                
+                </button> */}
+
+                  <ul className="flex gap-2 text-white">
+                    <li
+                      className=" flex flex-col items-center justify-center text-center"
+                      onClick={toggleSearch}
+                    >
+                      <IoSearchSharp className="text-lg  font-bold" />
+                      <span className="text-xs font-normal">Search</span>
+                    </li>
+                    <li
+                      onClick={toggleShareMenu}
+                      className=" flex flex-col items-center justify-center text-center"
+                    >
+                      <GoShare className="text-lg  font-bold" />
+                      <span className=" text-xs font-normal">Share</span>
+                    </li>
+                  </ul>
+
+                  <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                    {isMenuOpen ? (
+                      <MdClose className="text-4xl text-white" />
+                    ) : (
+                      <LuMenu className="text-4xl text-white" />
+                    )}
+                  </button>
+                </div>
               </div>
-            </div>
-            <div
-              className={`flex-1 ${
-                isMenuOpen ? "pb-10 py-5" : "ml-[100%]  h-0"
-              } overflow-hidden  transition-all duration-500 ease-in-out md:ml-0  md:py-4 md:flex  flex-col md:h-auto  md:pl-5  justify-between`}
-            >
-              <ul className="md:flex hidden justify-end pr-2 gap-8  text-white">
-                {badge.map((item, index) => (
-                  <li key={index}>
-                    <CustomBadge object={item} />
-                  </li>
-                ))}
-              </ul>
-              <ul className="flex flex-col md:flex-row py-3  justify-between md:items-center md:justify-end mx-2 md:mx-0  gap-5 text-lg  md:text-sm font-semibold  -mb-3 -mt-3 md:mt-0 text-white">
-                <li
-                  onClick={() => handleMegaMenu("college")}
-                  onMouseEnter={() => handleMegaMenu("college")}
-                  className="flex college-nav items-center gap-1  "
-                >
-                  Colleges
-                  <IoIosArrowDown
-                    className={`text-lg transition-all duration-300 ease-in ${
-                      isMegaMenuOpenCollege ? "rotate-[-180deg]" : ""
-                    }`}
-                  />
-                  {}
-                </li>
-                <li
-                  onClick={() => handleMegaMenu("course")}
-                  onMouseEnter={() => handleMegaMenu("course")}
-                  className="flex college-nav items-center gap-1  "
-                >
-                  Courses
-                  <IoIosArrowDown
-                    className={`text-lg transition-all duration-300 ease-in ${
-                      isMegaMenuOpenCourse ? "rotate-[-180deg]" : ""
-                    }`}
-                  />
-                  {}
-                </li>
-                <li
-                  onClick={() => handleMegaMenu("exam")}
-                  onMouseEnter={() => handleMegaMenu("exam")}
-                  className="flex college-nav items-center gap-1  "
-                >
-                  Exams
-                  <IoIosArrowDown
-                    className={`text-lg transition-all duration-300 ease-in ${
-                      isMegaMenuOpenExam ? "rotate-[-180deg]" : ""
-                    }`}
-                  />
-                  {}
-                </li>
-
-                <li className="flex items-center gap-1 group ">
-                  News & Updates
-                </li>
-
-                <li
-                  className=" group "
-                  onClick={() => handleMegaMenu("more")}
-                  onMouseEnter={() => handleMegaMenu("more")}
-                >
-                  <div className="flex items-center gap-1">
-                    More
+              <div
+                className={`flex-1 ${
+                  isMenuOpen ? "pb-10 py-5" : "ml-[100%]  h-0"
+                } overflow-hidden  transition-all duration-500 ease-in-out md:ml-0  md:py-4 md:flex  flex-col md:h-auto  md:pl-5  justify-between`}
+              >
+                <ul className="md:flex hidden justify-end pr-2 gap-8  text-white">
+                  {badge.map((item, index) => (
+                    <li key={index}>
+                      <CustomBadge object={item} />
+                    </li>
+                  ))}
+                </ul>
+                <ul className="flex flex-col md:flex-row py-3  justify-between md:items-center md:justify-end mx-2 md:mx-0 gap-3 text-lg  md:text-sm font-semibold  -mb-3 -mt-3 md:mt-0 text-white">
+                  <li
+                    onClick={() => handleMegaMenu("college")}
+                    onMouseEnter={() => handleMegaMenu("college")}
+                    className="flex college-nav items-center gap-1  "
+                  >
+                    Colleges
                     <IoIosArrowDown
                       className={`text-lg transition-all duration-300 ease-in ${
-                        isNormalMenuOpenMore ? "rotate-[-180deg]" : ""
+                        isMegaMenuOpenCollege ? "rotate-[-180deg]" : ""
                       }`}
                     />
-                  </div>
-                </li>
+                    {}
+                  </li>
+                  <li
+                    onClick={() => handleMegaMenu("course")}
+                    onMouseEnter={() => handleMegaMenu("course")}
+                    className="flex college-nav items-center gap-1  "
+                  >
+                    Courses
+                    <IoIosArrowDown
+                      className={`text-lg transition-all duration-300 ease-in ${
+                        isMegaMenuOpenCourse ? "rotate-[-180deg]" : ""
+                      }`}
+                    />
+                    {}
+                  </li>
+                  <li
+                    onClick={() => handleMegaMenu("exam")}
+                    onMouseEnter={() => handleMegaMenu("exam")}
+                    className="flex college-nav items-center gap-1  "
+                  >
+                    Exams
+                    <IoIosArrowDown
+                      className={`text-lg transition-all duration-300 ease-in ${
+                        isMegaMenuOpenExam ? "rotate-[-180deg]" : ""
+                      }`}
+                    />
+                    {}
+                  </li>
 
-                <Avatar className="h-8 w-8 ">
-                  <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
-                  <AvatarFallback className="bg-transparent border-2">A</AvatarFallback>
-                </Avatar>
-                <li
-                  className="md:flex  items-center hidden text-lg gap-1 group "
-                  onClick={toggleSearch}
-                >
-                  <IoSearchSharp />
-                </li>
-                <li
-                className=" flex flex-col items-center justify-center text-center"
-                >
-                <GoShare className="text-lg" />
-                <span className=" text-xs font-normal">Share</span>
-                </li>
-              </ul>
+                  <li className="flex items-center gap-1 group ">Updates</li>
+
+                  <li
+                    className=" group "
+                    onClick={() => handleMegaMenu("more")}
+                    onMouseEnter={() => handleMegaMenu("more")}
+                  >
+                    <div className="flex items-center gap-1">
+                      More
+                      <IoIosArrowDown
+                        className={`text-lg transition-all duration-300 ease-in ${
+                          isNormalMenuOpenMore ? "rotate-[-180deg]" : ""
+                        }`}
+                      />
+                    </div>
+                  </li>
+
+                  <Avatar className="h-8 w-8 ">
+                    <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                    <AvatarFallback className="bg-transparent border-2">
+                      A
+                    </AvatarFallback>
+                  </Avatar>
+
+                  <li
+                    className=" flex flex-col items-center justify-center text-center"
+                    onClick={toggleSearch}
+                  >
+                    <IoSearchSharp className="text-lg  font-bold" />
+                    <span className="text-xs font-normal">Search</span>
+                  </li>
+                  <li
+                    onClick={toggleShareMenu}
+                    className=" flex flex-col items-center justify-center text-center"
+                  >
+                    <GoShare className="text-lg  font-bold" />
+                    <span className=" text-xs font-normal">Share</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
-        {/* <div className="h-[1px] hidden md:block bg-[white] absolute top-[50%] md:left-[35.2dvw] lg:left-[30.5dvw] xl:left-[25.4dvw] 2xl:left-[22.1dvw]  w-full "></div> */}
+          {/* <div className="h-[1px] hidden md:block bg-[white] absolute top-[50%] md:left-[35.2dvw] lg:left-[30.5dvw] xl:left-[25.4dvw] 2xl:left-[22.1dvw]  w-full "></div> */}
 
-        {isMegaMenuOpenCourse && (
-          <MegaDropDown
-            object={courses}
-            menuOpen={setIsMegaMenuOpenCourse}
-            refEle={dropdownMenuRef}
-          />
-        )}
-        {isMegaMenuOpenCollege && (
-          <MegaDropDown
-            object={colleges}
-            menuOpen={setIsMegaMenuOpenCollege}
-            refEle={dropdownMenuRef}
-          />
-        )}
-        {isMegaMenuOpenExam && (
-          <MegaDropDown
-            object={exams}
-            menuOpen={setIsMegaMenuOpenExam}
-            refEle={dropdownMenuRef}
-          />
-        )}
-        {isNormalMenuOpenMore && (
-          <NormalDropDown
-            object={moreMenuItems}
-            menuOpen={setIsNormalMenuOpenMore}
-            refEle={dropdownMenuRef}
-          />
-        )}
-      </header>
-      {/* <ShareDiv /> */}
+          {isMegaMenuOpenCourse && (
+            <MegaDropDown
+              object={courses}
+              menuOpen={setIsMegaMenuOpenCourse}
+              refEle={dropdownMenuRef}
+            />
+          )}
+          {isMegaMenuOpenCollege && (
+            <MegaDropDown
+              object={colleges}
+              menuOpen={setIsMegaMenuOpenCollege}
+              refEle={dropdownMenuRef}
+            />
+          )}
+          {isMegaMenuOpenExam && (
+            <MegaDropDown
+              object={exams}
+              menuOpen={setIsMegaMenuOpenExam}
+              refEle={dropdownMenuRef}
+            />
+          )}
+          {isNormalMenuOpenMore && (
+            <NormalDropDown
+              object={moreMenuItems}
+              menuOpen={setIsNormalMenuOpenMore}
+              refEle={dropdownMenuRef}
+            />
+          )}
+        </header>
+        {/* <ShareDiv /> */}
       </div>
     </>
   );

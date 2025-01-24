@@ -6,8 +6,7 @@ import { FaArrowLeft, FaArrowRight, FaLongArrowAltRight } from "react-icons/fa";
 import useAppStore from "@/Store/useAppStore";
 const ExamPreParationSlide = () => {
   const { topExams } = useAppStore();
-  
-  const object = topExams;
+
   return (
     <div className=" relative">
       <Swiper
@@ -49,7 +48,7 @@ const ExamPreParationSlide = () => {
                   </button>
                 </div>
                 <img
-                  src={`/exam-prep/${index%2 === 0?'neet':'aieee'}.png`}
+                  src={`/exam-prep/${index % 2 === 0 ? "neet" : "aieee"}.png`}
                   alt="side img"
                   className=" absolute  bottom-0 right-0 object-contain z-[-1] opacity-75 blur-[2px]"
                 />

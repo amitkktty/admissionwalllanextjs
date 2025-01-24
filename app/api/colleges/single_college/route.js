@@ -6,7 +6,8 @@ export async function GET(req) {
   const searchId = req.nextUrl.searchParams.get("id");
 
   try {
-    const response = await fetch(`${server_url}/college-by-id`, {
+    // Define API requests
+    const collegeDetailsRequest = fetch(`${server_url}/college-by-id`, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -17,20 +18,44 @@ export async function GET(req) {
       }),
     });
 
-    const rawResponse = await response.text();
 
-    if (!response.ok) {
-      throw new Error(`Failed to fetch from external API. Status: ${response.status}`);
+    const collegeCourseDetailsRequest = fetch(`${server_url}/college-course-by-id?id=${searchId}&key=12321`);
+
+    // Execute both API calls concurrently
+    const [collegeDetailsResponse, collegeCourseDetailsResponse] = await Promise.all([
+      collegeDetailsRequest,
+      collegeCourseDetailsRequest,
+    ]);
+
+    // Check responses for errors
+    if (!collegeDetailsResponse.ok || !collegeCourseDetailsResponse.ok) {
+      throw new Error(
+        `Failed to fetch from one or both external APIs. Statuses: ${
+          collegeDetailsResponse.status
+        } & ${collegeCourseDetailsResponse.status}`
+      );
     }
 
-    const jsonData = JSON.parse(rawResponse);
-    const data = jsonData?.data || null;
+    // Parse responses
+    const collegeDetailsData = await collegeDetailsResponse.json();
+    console.log('collegeCourseDetailsData111', collegeDetailsData);
+    const collegeCourseDetailsData = await collegeCourseDetailsResponse.json();
+    console.log('collegeCourseDetailsData222', collegeCourseDetailsData);
 
-    return NextResponse.json(data, { status: 200 });
+    // Merge the responses into one
+    const combinedData = {
+      collegeDetails: collegeDetailsData?.data || null,
+      collegeCourseDetails: collegeCourseDetailsData[0] || null,
+    };
+
+    console.log('combinedData', combinedData);
+
+    // Return the combined response
+    return NextResponse.json(combinedData, { status: 200 });
   } catch (error) {
     console.error("Error fetching data:", error);
     return NextResponse.json(
-      { error: "Failed to fetch college details" },
+      { error: "Failed to fetch college details or courses" },
       { status: 500 }
     );
   }

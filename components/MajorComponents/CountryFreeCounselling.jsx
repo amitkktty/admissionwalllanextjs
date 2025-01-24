@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 import { FaLongArrowAltRight } from "react-icons/fa";
 
@@ -49,29 +50,29 @@ const CountryFreeCounselling = async () => {
 
    return (
     <div className="flex flex-col md:flex-row w-full gap-5">
-      <div className=" lg:w-[35%] md:w-[40%] w-full shadow-md bg-transparent relative z-[1] pb-5 p-3">
-        <h2 className="text-lg capitalize font-raleway font-bold">
+      <div className=" lg:w-[35%] md:w-[40%] bg-white w-full rounded-lg relative z-[1] p-3">
+        <h2 className="text-lg capitalize  font-bold">
           Study in{" "}
           <span className="text-[var(--active-color)]">India & Abroad</span>
         </h2>
-        <p className="text-sm font-[500] font-sans">
+        <p className="text-sm font-sans">
           Discover your perfect college in India or abroad with expert guidance.
           From personalized recommendations to scholarships, visa assistance,
           and more, we simplify your journey to studying at top institutions
           worldwide.
         </p>
         <div className="mt-3">
-          {data.map((item, index) => (
-            <div key={index} className="flex mt-2 items-center gap-3">
+          {data.slice(0,9).map((item, index) => (
+            <Link href={`/country_details/${item.id + '-' + item.name}`} key={index} className="flex mt-2 hover:underline items-center gap-3">
               <img
                 src={`${image_url + "/" + removeDoubleQuotes(item.flag)}`}
                 alt={item.name}
                 className="w-6 h-6 object-contain rounded-md"
               />
-              <p className="text-md font-raleway font-semibold capitalize ">
+              <p className="text-md  font-semibold capitalize ">
                 {item.name}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
         <img
@@ -85,8 +86,8 @@ const CountryFreeCounselling = async () => {
           className=" absolute bottom-0 right-0 z-[-1] opacity-70 md:opacity-100"
         />
       </div>
-      <div className="lg:w-[75%] md:w-[60%]  w-full shadow-md relative bg-transparent p-3 pb-0 rounded-md">
-        <h2 className="text-lg capitalize font-raleway font-bold">
+      <div className="lg:w-[75%] md:w-[60%] bg-white  w-full relative p-3 pb-0 rounded-lg">
+        <h2 className="text-lg capitalize  font-bold">
           <span className="text-[var(--active-color)]">
             Personalized College {' '}
           </span>

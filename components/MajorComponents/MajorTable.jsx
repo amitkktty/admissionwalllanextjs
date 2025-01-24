@@ -10,6 +10,15 @@ const MajorTable = ({ tableData, runSpan = true,isDownLoad = false }) => {
   //     return false;
   //   }
   // };
+
+
+  function removeDoubleQuotes(input) {
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
+  }
+
   const isValidUrl = (value) => {
     const urlRegex = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/[\w-./?%&=]*)?$/;
     return urlRegex.test(value);
@@ -99,7 +108,7 @@ const MajorTable = ({ tableData, runSpan = true,isDownLoad = false }) => {
           </thead>
           <tbody>
             {processedRows.map((row, rowIndex) => (
-              <tr
+            <tr
                 key={rowIndex}
                 className="odd:bg-white text-sm text-[var(--active-color)] even:bg-gray-50"
               >
@@ -138,7 +147,7 @@ const MajorTable = ({ tableData, runSpan = true,isDownLoad = false }) => {
                               </button>}
                             </div>
                           ) : (
-                            value
+                            removeDoubleQuotes(value)
                           )
                         ) : (
                           "N/A" // Default text for empty cells

@@ -32,14 +32,18 @@ import { FaSnapchat, FaXTwitter } from "react-icons/fa6";
 import { ShareSocial } from "react-share-social";
 import { MdPadding } from "react-icons/md";
 import { m } from "framer-motion";
+import useAppStore from "@/Store/useAppStore";
 
 const ShareDiv = () => {
+  const {isShareMenuOpen,toggleShareMenu} = useAppStore();
   const [isCopy, setIsCopy] = useState(false);
   const [url, setUrl] = useState("");
   const path = usePathname();
   function transformUrl(input) {
-    const match = input.match(/\/(exam_details|course_details|college_details|university_details|blog_details)\/\d+-(.+)/);
-  
+    const match = input.match(
+      /\/(exam_details|course_details|college_details|university_details|blog_details)\/\d+-(.+)/
+    );
+
     if (match) {
       const typeMap = {
         exam_details: "Exam",
@@ -49,22 +53,22 @@ const ShareDiv = () => {
         blog_details: "Blog",
         news_details: "News",
       };
-  
+
       const type = typeMap[match[1]]; // Map route type
       const decodedName = decodeURIComponent(match[2]); // Decode the name
-  
+
       return `/${type}/${decodedName}`;
     }
-  
+
     // Handle other static routes
     if (/\/(exams|courses|colleges|universities|blogs|news)$/.test(input)) {
       return input.replace("_details", "");
     }
-  
+
     // Return input if no match
     return input;
   }
-  
+
   //  console.log('pathURL', transformUrl(path));
   const handleOpen = () => {
     setUrl(window.location.href);
@@ -76,7 +80,14 @@ const ShareDiv = () => {
       setIsCopy(false);
     }, 1000);
   };
-  const platforms = ["Facebook", "WhatsApp", "Twitter", "LinkedIn", "Telegram", "Reddit"].map(p => p.toLowerCase().replace(/\s+/g, ""));
+  const platforms = [
+    "Facebook",
+    "WhatsApp",
+    "Twitter",
+    "LinkedIn",
+    "Telegram",
+    "Reddit",
+  ].map((p) => p.toLowerCase().replace(/\s+/g, ""));
   const shareStyle = {
     root: {
       padding: "0",
@@ -88,55 +99,34 @@ const ShareDiv = () => {
     },
   };
   return (
-    <div className=" py-2 text-white text-sm border-b border-[var(--muted-color)] bg-[var(--share-bg-color)]">
-      <div className="both-side-padding flex justify-between items-center !container mx-auto">
-        <p className=" whitespace-nowrap">
-          Home
-          <span className={`capitalize ${path === "/" ? "hidden" : ""}`}>
-            {transformUrl(path)}
-          </span>
-        </p>
-        <Dialog>
-          <DialogTrigger asChild>
-            <p
-              className="flex gap-2 items-center cursor-pointer"
-              onClick={handleOpen}
-            >
-              <PiShareFatLight className="text-xl" />
-              Share Page
-            </p>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-md ">
-            <DialogHeader>
-              <DialogTitle>Share link</DialogTitle>
-              <DialogDescription>
-                Anyone who has this link will be able to view this.
-              </DialogDescription>
-            </DialogHeader>
-            <ShareSocial
-              url={url}
-              socialTypes={platforms}
-              style={shareStyle}
-            />
-            <div className="flex items-center space-x-2">
-              <div className="grid flex-1 gap-2">
-                <Label htmlFor="link" className="sr-only">
-                  Link
-                </Label>
-                <Input id="link" defaultValue={url} readOnly />
-              </div>
-              <Button
-                type="submit"
-                size="sm"
-                className="px-3 bg-[var(--active-color)]"
-                onClick={handleCopy}
-              >
-                <span className="sr-only">Copy</span>
-                {isCopy ? <CheckCheck /> : <Copy />}
-              </Button>
-            </div>
+    <Dialog open={isShareMenuOpen} onOpenChange={toggleShareMenu}>
+      <DialogContent className="sm:max-w-md ">
+        <DialogHeader>
+          <DialogTitle>Share link</DialogTitle>
+          <DialogDescription>
+            Anyone who has this link will be able to view this.
+          </DialogDescription>
+        </DialogHeader>
+        <ShareSocial url={url} socialTypes={platforms} style={shareStyle} />
+        <div className="flex items-center space-x-2">
+          <div className="grid flex-1 gap-2">
+            <Label htmlFor="link" className="sr-only">
+              Link
+            </Label>
+            <Input id="link" defaultValue={url} readOnly />
+          </div>
+          <Button
+            type="submit"
+            size="sm"
+            className="px-3 bg-[var(--active-color)]"
+            onClick={handleCopy}
+          >
+            <span className="sr-only">Copy</span>
+            {isCopy ? <CheckCheck /> : <Copy />}
+          </Button>
+        </div>
 
-            {/* <div className="flex items-center gap-2 justify-between">
+        {/* <div className="flex items-center gap-2 justify-between">
                   <span className="h-10 w-10 social-icon before:bg-[#25d366] border-[#25d366] text-[#25d366] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
                     <FaWhatsapp />
                   </span>
@@ -165,17 +155,15 @@ const ShareDiv = () => {
                   
                   
                 </div> */}
-            <DialogFooter className="sm:justify-start">
-              <DialogClose asChild>
-                <Button type="button" variant="secondary">
-                  Close
-                </Button>
-              </DialogClose>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      </div>
-    </div>
+        <DialogFooter className="sm:justify-start">
+          <DialogClose asChild>
+            <Button type="button" variant="secondary">
+              Close
+            </Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

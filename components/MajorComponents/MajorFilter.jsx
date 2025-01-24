@@ -69,8 +69,8 @@ const CollapsibleFilter = ({
                   type="checkbox"
                   id={`${category}-${index}`}
                   className="h-5 w-5 cursor-pointer"
-                  checked={selectedFilters.includes(item.name)}
-                  onChange={() => handleCheckboxChange(category, item.name)}
+                  checked={selectedFilters.includes(item.id)}
+                  onChange={() => handleCheckboxChange(category, item.id)}
                 />
                 <label
                   htmlFor={`${category}-${index}`}

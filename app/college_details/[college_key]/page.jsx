@@ -10,8 +10,11 @@ import { PiRankingLight } from "react-icons/pi";
 import CollegeDetailsBannerStar from "../CollegeDetailsBannerStar";
 import CollegeDetailsTabContent from "../CollegeDetailsTabContent";
 
+import qs from "qs";
+
 const CollegeDetails =  async({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
+  const server_url = process.env.NEXT_PUBLIC_SERVER_URL;
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
 
   function addSpacesBetweenWords(text) {
@@ -31,8 +34,6 @@ const CollegeDetails =  async({ params, searchParams }) => {
   const college_id = parseInt(params.college_key.split('-')[0]); // Extract the dynamic route parameter
   const active = addSpacesBetweenWords(searchParams.active);
    
- 
-
   async function fetchCollegeData(key) {
     if (!key) {
       console.error("Invalid key: key is undefined or null.");
@@ -56,9 +57,7 @@ const CollegeDetails =  async({ params, searchParams }) => {
       return null; 
     }
   }
-  const data = await fetchCollegeData(college_id);
-  
-
+  const collegeData = await fetchCollegeData(college_id);
 
   const trendingNews = [
     {
@@ -218,34 +217,34 @@ const CollegeDetails =  async({ params, searchParams }) => {
     <>
       <div className="h-[250px] md:h-[351px] relative">
         <img
-          src={`${image_url + data.banner}`}
+          src={`${image_url + collegeData.collegeDetails.banner|| 'https://via.placeholder.com/1920x1080.png'}`}
           alt="banner img"
           className="w-full h-full object-cover absolute top-0 left-0  "
         />
         <div className="absolute h-full w-full bg-[var(--banner-bg-color)] flex flex-col text-white justify-center items-center">
           <div className=" both-side-padding !container mx-auto flex md:items-start items-center flex-col  ">
             <h1 className="md:text-5xl text-2xl text-center md:text-start font-bold font-raleway">
-              {removeDoubleQuotes(data.college_name)}
+              {removeDoubleQuotes(collegeData.collegeDetails.college_name || 'coming soon')}
             </h1>
             <p className="flex flex-wrap justify-center mt-2 -mb-3 md:mb-0 md:flex-nowrap gap-1 md:gap-3 text-sm text-[#ffffffbb] md:mt-3">
               <span className="flex gap-1 items-center">
-                <FaLocationDot /> {removeDoubleQuotes(data.city_name)}
+                <FaLocationDot /> {removeDoubleQuotes(collegeData.collegeDetails.city_name || 'coming soon')}
               </span>
               <span className="flex gap-1 items-center">
-                <FaBookmark /> {removeDoubleQuotes(data.approved_by)}
+                <FaBookmark /> {removeDoubleQuotes(collegeData.collegeDetails.approved_by || 'coming soon')}
               </span>
               <span className="flex gap-1 items-center">
-                <BsPinFill /> Estd. {removeDoubleQuotes(data.established_year)}
+                <BsPinFill /> Estd. {removeDoubleQuotes(collegeData.collegeDetails.established_year || 'coming soon' )}
               </span>
               <span className="flex gap-1 items-center">
-                <FaRegStar /> {removeDoubleQuotes(data.type_of_institute)}
+                <FaRegStar /> {removeDoubleQuotes(collegeData.collegeDetails.type_of_institute || 'coming soon')}
               </span>
               <span className="flex gap-1 items-center">
-                <PiRankingLight /> Ranked {removeDoubleQuotes(data.display_rank || 'coming soon')} B. Tech by The Teek 2025
+                <PiRankingLight /> Ranked {removeDoubleQuotes(collegeData.collegeDetails.display_rank || 'coming soon')} B. Tech by The Teek 2025
               </span>
             </p>
 
-            <CollegeDetailsBannerStar object={parseInt((data.rating || 4.5))} />
+            <CollegeDetailsBannerStar object={parseInt((collegeData.collegeDetails.rating || 4.5))} />
 
             <p className=" capitalize font-semibold text-md mt-1">
               1352 reviews
@@ -256,7 +255,7 @@ const CollegeDetails =  async({ params, searchParams }) => {
       <DetailsTabs object={collegeDetailsTabs} active={active} />
       <div className=" both-side-padding !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className=" md:flex-1 md:max-w-[72%] pb-6  rounded-lg bg-white">
-          <CollegeDetailsTabContent />
+          <CollegeDetailsTabContent collegeData={collegeData} />
         </div>
         <div className=" md:w-[28%] ">
           <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
@@ -282,6 +281,7 @@ const CollegeDetails =  async({ params, searchParams }) => {
         </div>
       </div>
     </>
+  
   );
 };
 

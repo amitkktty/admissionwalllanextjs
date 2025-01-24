@@ -11,6 +11,7 @@ import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
 import SmButton from "@/components/SmButton";
+import HeroSlider from "@/components/test/HeroSlider";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
@@ -499,18 +500,15 @@ const page = () => {
   return (
     <>
       <Hero />
+      {/* <HeroSlider/> */}
       <div className="  -mt-10  both-side-padding !container mx-auto">
         <HeroBottomCarsouel object={data} />
       </div>
       <div className="py-5  both-side-padding !container mx-auto">
-        <h2 className="text-xl py-5  font-bold">
-          Top Colleges
-        </h2>
+        <h2 className="text-xl py-5  font-bold">Top Colleges</h2>
         <PopularCollegeCourses />
         <PopularCollegesFilled />
-        <h2 className="text-xl mt-5 pt-5 mb-2  font-bold">
-          Popular City
-        </h2>
+        <h2 className="text-xl mt-5 pt-5 mb-2  font-bold">Popular City</h2>
         <PopularCitySlide />
 
         <div className="grid my-6 lg:grid-cols-2 py-5 pt-8 justify-between">
@@ -518,7 +516,7 @@ const page = () => {
             <div className=" max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
               <TrendingCourses />
             </div>
-            <div className="max-w-[544px] bg-white shadow-lg border p-4 rounded-lg h-full">
+            <div className="max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
               <TrendingExams object={trendingExams} />
             </div>
           </div>
@@ -605,9 +603,12 @@ const page = () => {
         </div>
       </div>
       {/* Country Freecouselling */}
-      <div className=" mt-16 both-side-padding !container mx-auto">
-        <CountryFreeCounselling />
+      <div className=" bg-[var(--lighter-bg-color)]">
+        <div className=" py-10 both-side-padding !container mx-auto">
+          <CountryFreeCounselling />
+        </div>
       </div>
+
       {/* Get In Touch */}
       {/* <div className="bg-[var(--brown-color)] py-3 text-white">
         <div className=" both-side-padding !container mx-auto ">

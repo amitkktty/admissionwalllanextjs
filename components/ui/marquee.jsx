@@ -15,7 +15,7 @@ export default function Marquee({
       className={cn(
         "group flex overflow-hidden p-2 [--duration:40s]  [gap:var(--gap)]",
         {
-          '[--gap:4rem]': !vertical,
+          '[--gap:2rem]': !vertical,
           '[--gap:1rem]': vertical,
 
           "flex-row": !vertical,

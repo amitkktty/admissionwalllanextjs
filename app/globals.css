@@ -128,6 +128,9 @@ header li {
 }
 .both-side-padding {
   max-width: 1220px !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  overflow: hidden;
 }
 
 @media (min-width: 992px) {
@@ -138,12 +141,6 @@ header li {
 }
 
 @media (max-width: 768px) {
-  .both-side-padding {
-    /* overflow-x: hidden; */
-    padding-left: 10px !important ;
-    padding-right: 10px !important ;
-    overflow: hidden;
-  }
   .custom-bg::before {
     width: 20%;
   }
@@ -170,12 +167,8 @@ header li {
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-  height: 6px;
+  height: 0;
 }
-.scrollbar-hide {
-  padding-bottom: 3px;
-}
-
 .hero-bottom-slider {
   box-shadow: 10px 10px 20px #000;
 }

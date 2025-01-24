@@ -21,9 +21,71 @@ import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
 import RenderPagination from "@/components/CombinedDetails/RenderPagination";
 
-const CollegeDetailsTabContent = () => {
+const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab } = useAppStore();
 
+  const { collegeDetails, collegeCourseDetails } = collegeData;
+
+  function removeDoubleQuotes(input) {
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
+  }
+
+  function generateUniversityDetails(universityData) {
+    // Generate the column key dynamically based on the university name
+    const highlightKey = `${universityData.college_name.toLowerCase()} highlights`;
+  
+    /**
+     * Helper function to clean input values:
+     * - Removes double quotes
+     * - Trims whitespace
+     * - Returns an empty string if the input is falsy or empty
+     */
+    function cleanValue(input) {
+      if (!input) return ""; // Return empty string for falsy values
+      return String(input).replace(/"/g, "").trim();
+    }
+  
+    // Define the rows with particulars and dynamic values
+    const rows = [
+      { particulars: "Established Year", [highlightKey]: cleanValue(universityData.established_year) },
+      { particulars: "Type of Institute", [highlightKey]: cleanValue(universityData.type_of_institute) },
+      { particulars: "Popular Courses", [highlightKey]: cleanValue(universityData.popular_courses) },
+      { particulars: "Campus Size", [highlightKey]: cleanValue(universityData.campus_size) },
+      { particulars: "Approved By", [highlightKey]: cleanValue(universityData.approved_by) },
+      { particulars: "Recognized By", [highlightKey]: cleanValue(universityData.recognized_by) },
+      { particulars: "Fee Range", [highlightKey]: cleanValue(universityData.fee_range) },
+      { particulars: "Website", [highlightKey]: cleanValue(universityData.website) },
+      { particulars: "College Locality", [highlightKey]: cleanValue(universityData.college_locality) },
+      { particulars: "Contact Number", [highlightKey]: cleanValue(universityData.contact_number) },
+      // { particulars: "WhatsApp Number", [highlightKey]: "N/A" }, // Placeholder for WhatsApp number
+      { particulars: "NAAC Grade", [highlightKey]: cleanValue(universityData.naac_grade) },
+      { particulars: "Affiliated With", [highlightKey]: cleanValue(universityData.affiliated_with) },
+      { particulars: "Display Rank", [highlightKey]: cleanValue(universityData.display_rank) },
+      { particulars: "Title", [highlightKey]: cleanValue(universityData.title) },
+      { particulars: "Hostel Facilities", [highlightKey]: "Separate hostels for boys and girls with modern amenities." },
+      { particulars: "Campus Facilities", [highlightKey]: "Modern infrastructure with libraries, labs, and sports facilities." },
+      { particulars: "Placement", [highlightKey]: "Top recruiters include Amazon, TCS, and BYJU’s." },
+      { particulars: "Scholarships", [highlightKey]: "Merit-based scholarships for exceptional academic achievements." },
+    ];
+  
+    // Filter out rows with empty values in the highlight column
+    const filteredRows = rows.filter((row) => row[highlightKey]);
+  
+    // Return the structured data with headings and rows
+    return {
+      heading: `${universityData.college_name} Highlights: 2025`,
+      description: `A comprehensive overview of ${universityData.college_name}'s key features and highlights to assist prospective students in making informed decisions.`,
+      columns: ["Particulars", `${universityData.college_name} Highlights`],
+      rows: filteredRows,
+    };
+  }
+  
+  
+  const universityDetails = generateUniversityDetails(collegeDetails);
+  
   const nitPatnaDetails = {
     heading: "NIT Patna Highlight : 2024",
     description:
@@ -149,68 +211,6 @@ const CollegeDetailsTabContent = () => {
     ],
   };
 
-  const collegeDetails = {
-    description:
-      "An overview of the college's key features including courses, infrastructure, and amenities to help prospective students make informed decisions.",
-    columns: ["Category", "Details"],
-    rows: [
-      {
-        category: "Courses Offered",
-        details:
-          "B.Tech, M.Tech, MBA, BBA, Ph.D., Diploma, and Certification programs in various disciplines.",
-      },
-      {
-        category: "Campus Facilities",
-        details:
-          "Library, Sports Complex, Hostel (separate for boys and girls), Cafeteria, Wi-Fi-enabled campus, Medical Center, and Gymnasium.",
-      },
-      {
-        category: "Admission Process",
-        details:
-          "Admissions are based on national/state-level entrance exams such as JEE, GATE, CAT, or the college's own entrance test, followed by an interview or counseling.",
-      },
-      {
-        category: "Scholarships",
-        details:
-          "Merit-based scholarships, Need-based financial aid, Government-funded scholarships, and Special scholarships for sports and differently-abled students.",
-      },
-      {
-        category: "Placement",
-        details:
-          "Top recruiters include TCS, Infosys, Wipro, Google, Amazon, Microsoft, and Deloitte. The highest package offered is 50 LPA, and the average package is 6 LPA.",
-      },
-      {
-        category: "Faculty",
-        details:
-          "Highly qualified faculty members with Ph.D. degrees and industry experience. Regular guest lectures by industry experts and alumni.",
-      },
-      {
-        category: "Hostel & Campus Life",
-        details:
-          "Fully furnished hostels with 24/7 security, mess facilities, recreation rooms, and a vibrant campus life with clubs, cultural events, and fests.",
-      },
-      {
-        category: "Research & Development",
-        details:
-          "State-of-the-art R&D facilities with funding from government and private organizations. Collaboration with international universities for research programs.",
-      },
-      {
-        category: "Cutoff",
-        details:
-          "Cutoffs vary annually based on the entrance exam scores, with higher preferences for top branches like CSE, ECE, and Mechanical.",
-      },
-      {
-        category: "Accreditation",
-        details:
-          "Accredited by NAAC with an A+ grade and approved by AICTE and UGC.",
-      },
-      {
-        category: "Location & Accessibility",
-        details:
-          "Situated in a prime location with excellent connectivity via road, rail, and air. Shuttle services available for students from nearby cities.",
-      },
-    ],
-  };
   const collegeFacilities = [
     "Library with extensive resources",
     "Sports Complex with indoor and outdoor facilities",
@@ -567,48 +567,7 @@ const CollegeDetailsTabContent = () => {
     "Documentation",
     "Payment",
   ];
-  const mediaContents = [
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail1.jpg",
-      video: "https://example.com/videos/video1.mp4",
-    },
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail2.jpg",
-      video: "https://example.com/videos/video2.mp4",
-    },
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail3.jpg",
-      video: "https://example.com/videos/video3.mp4",
-    },
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail4.jpg",
-      video: "https://example.com/videos/video4.mp4",
-    },
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail5.jpg",
-      video: "https://example.com/videos/video5.mp4",
-    },
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail6.jpg",
-      video: "https://example.com/videos/video6.mp4",
-    },
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail7.jpg",
-      video: "https://example.com/videos/video7.mp4",
-    },
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail8.jpg",
-      video: "https://example.com/videos/video8.mp4",
-    },
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail9.jpg",
-      video: "https://example.com/videos/video9.mp4",
-    },
-    {
-      thumbnail: "https://example.com/thumbnails/thumbnail10.jpg",
-      video: "https://example.com/videos/video10.mp4",
-    },
-  ];
+
   const nitPatnaFAQs = [
     {
       title: "What are the courses offered at NIT Patna?",
@@ -951,7 +910,12 @@ const CollegeDetailsTabContent = () => {
     heading: "Placement Comparison: NIT Patna vs Other Top Colleges (2025)",
     description:
       "A detailed comparison of placement statistics between NIT Patna and other leading engineering colleges in India for the 2025 placement season.",
-    columns: ["College", "Highest Package", "Average Package", "Placement Rate"],
+    columns: [
+      "College",
+      "Highest Package",
+      "Average Package",
+      "Placement Rate",
+    ],
     rows: [
       {
         college: "NIT Patna",
@@ -995,17 +959,24 @@ const CollegeDetailsTabContent = () => {
     heading: "NIT Patna Course-wise Placement Details : 2025",
     description:
       "Detailed course-wise placement particulars, including highest and average packages offered during the 2025 placement season at NIT Patna.",
-    columns: ["Course", "Placement Particulars", "Highest Package", "Average Package"],
+    columns: [
+      "Course",
+      "Placement Particulars",
+      "Highest Package",
+      "Average Package",
+    ],
     rows: [
       {
         course: "B.Tech (CSE)",
-        "placement particulars": "Top recruiters: Google, Amazon, Microsoft, TCS.",
+        "placement particulars":
+          "Top recruiters: Google, Amazon, Microsoft, TCS.",
         "highest package": "₹50 LPA",
         "average package": "₹15 LPA",
       },
       {
         course: "B.Tech (ECE)",
-        "placement particulars": "Top recruiters: Qualcomm, Texas Instruments, Bosch.",
+        "placement particulars":
+          "Top recruiters: Qualcomm, Texas Instruments, Bosch.",
         "highest package": "₹30 LPA",
         "average package": "₹10 LPA",
       },
@@ -1023,7 +994,8 @@ const CollegeDetailsTabContent = () => {
       },
       {
         course: "MBA",
-        "placement particulars": "Top recruiters: Deloitte, EY, Cognizant, ICICI Bank.",
+        "placement particulars":
+          "Top recruiters: Deloitte, EY, Cognizant, ICICI Bank.",
         "highest package": "₹20 LPA",
         "average package": "₹10 LPA",
       },
@@ -1041,7 +1013,8 @@ const CollegeDetailsTabContent = () => {
       },
       {
         course: "Ph.D.",
-        "placement particulars": "Research roles in top tech firms and universities.",
+        "placement particulars":
+          "Research roles in top tech firms and universities.",
         "highest package": "₹20 LPA",
         "average package": "₹8 LPA",
       },
@@ -1052,22 +1025,21 @@ const CollegeDetailsTabContent = () => {
       name: "Dr. Jane Doe",
       designation: "Associate Professor",
       department: "Computer Science and Engineering",
-      expertise: ["AI", "Machine Learning", "Data Mining"]
+      expertise: ["AI", "Machine Learning", "Data Mining"],
     },
     {
       name: "Dr. John Smith",
       designation: "Professor",
       department: "Electrical Engineering",
-      expertise: ["Power Systems", "Renewable Energy", "Smart Grids"]
+      expertise: ["Power Systems", "Renewable Energy", "Smart Grids"],
     },
     {
       name: "Dr. Emily Brown",
       designation: "Assistant Professor",
       department: "Mechanical Engineering",
-      expertise: ["Robotics", "Automation", "Control Systems"]
-    }
-    
-  ]
+      expertise: ["Robotics", "Automation", "Control Systems"],
+    },
+  ];
   const nitPatnaScholarships = {
     heading: "NIT Patna Scholarships : 2025",
     description:
@@ -1086,7 +1058,8 @@ const CollegeDetailsTabContent = () => {
       },
       {
         "scholarship type": "Government Scholarships",
-        eligibility: "Students eligible under government schemes (e.g., SC/ST/OBC)",
+        eligibility:
+          "Students eligible under government schemes (e.g., SC/ST/OBC)",
         amount: "Varies as per government norms",
       },
       {
@@ -1111,76 +1084,61 @@ const CollegeDetailsTabContent = () => {
       title: "NIT Patna Annual TechFest 2025: Innovations Unleashed",
       date: "2024-03-15",
       imgUrl: "images/techfest_2025.jpg",
-      description: "Join us for the Annual TechFest 2025, showcasing cutting-edge tech innovations and student projects.",
+      description:
+        "Join us for the Annual TechFest 2025, showcasing cutting-edge tech innovations and student projects.",
     },
     {
       title: "NIT Patna Hosts National Conference on AI",
       date: "2024-01-20",
       imgUrl: "images/ai_conference_2025.jpg",
-      description: "A national conference on Artificial Intelligence, bringing together experts, researchers, and students.",
+      description:
+        "A national conference on Artificial Intelligence, bringing together experts, researchers, and students.",
     },
     {
       title: "NIT Patna Cultural Fest 2024: A Grand Celebration",
       date: "2024-12-13",
       imgUrl: "images/cultural_fest_2024.jpg",
-      description: "A grand event celebrating culture, music, and art, with performances from top artists.",
+      description:
+        "A grand event celebrating culture, music, and art, with performances from top artists.",
     },
     {
       title: "NIT Patna Alumni Meet 2024: Connecting the Past and Future",
       date: "2024-11-25",
       imgUrl: "images/alumni_meet_2024.jpg",
-      description: "Alumni meet to reconnect, share experiences, and inspire current students for future endeavors.",
+      description:
+        "Alumni meet to reconnect, share experiences, and inspire current students for future endeavors.",
     },
     {
       title: "NIT Patna Research Symposium 2025: Future of Engineering",
       date: "2025-01-10",
       imgUrl: "images/research_symposium_2025.jpg",
-      description: "A symposium focused on the latest advancements in engineering research and innovation.",
+      description:
+        "A symposium focused on the latest advancements in engineering research and innovation.",
     },
   ];
-  
 
   return (
     <>
-     
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
         <div>
-          <h3 className="text-lg font-raleway font-bold">
-            About College/University
-          </h3>
-          <p className="text-sm text-[var(--muted-color)] ">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cmagni quia
-            necessitatibus sed incidunt ab cumque velit, libero adipisci
-            quisquam neque, voluptatum quis aliquam ipsa ad earum? Amet quod
-            molestias repudiandae, asperiores cumque optio vel pariatur odio
-            illo. Rerum nulla sed quidem sit expedita. At libero quibusdam
-            pariatur ipsum cupiditate amet officiis repellat odit reiciendis,
-            magni soluta incidunt, earum fugit, harum voluptatibus est eveniet
-            accusamus. Suscipit, voluptas molestiae magni facilis repudiandae,
-            saepe cum esse fuga aut eveniet doloribus vitae cupiditate
-            consequatur autem, fugit possimus!
-          </p>
-          <p className="text-sm mt-3 text-[var(--muted-color)] ">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cmagni quia
-            necessitatibus sed incidunt ab cumque velit, libero adipisci
-            quisquam neque, voluptatum quis aliquam ipsa ad earum? Amet quod
-            molestias repudiandae, asperiores cumque optio vel pariatur odio
-            illo. Rerum nulla sed quidem sit expedita. At libero quibusdam
-            pariatur ipsum cupiditate amet officiis repellat odit reiciendis,
-            magni soluta incidunt, earum fugit, harum voluptatibus est eveniet
-            accusamus. Suscipit, voluptas molestiae magni facilis repudiandae,
-            saepe cum esse fuga aut eveniet doloribus vitae cupiditate
-            consequatur autem, fugit possimus!
-          </p>
+          <h3 className="text-lg  font-bold">About College/University</h3>
+          <div
+            className="prose prose-p:text-sm max-w-none mb-8"
+            dangerouslySetInnerHTML={{
+              __html: removeDoubleQuotes(collegeDetails.about_college).replace(
+                /\n/g,
+                "</br>"
+              ),
+            }}
+          />
 
           {tabActiveTab === "Info" && (
             <>
-              <h3 className="text-lg mt-5 font-raleway font-bold">
-                About College/University Overview
-              </h3>
-              <MajorTable tableData={collegeDetails} />
+              <div  className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+              <MajorTable tableData={universityDetails} />
+              </div>
 
-              <h3 className="text-lg font-raleway font-bold mt-5 mb-3">
+              {/* <h3 className="text-lg  font-bold mt-5 mb-3">
                 <span className=" text-[var(--active-color)] ">Facility</span>{" "}
                 of College
               </h3>
@@ -1198,42 +1156,48 @@ const CollegeDetailsTabContent = () => {
                   alt="ads"
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
+              </div> */}
+
+              {/* {Test} */}
+              <div className="h-[250px] my-5 rounded-lg overflow-hidden">
+                <ReactPlayer
+                  width="100%"
+                  height="100%"
+                  url={collegeDetails.college_video_url}
+                  config={{
+                    youtube: {
+                      playerVars: { showinfo: 1 },
+                    },
+                  }}
+                  controls
+                />
               </div>
             </>
           )}
-          <h3 className="text-lg font-raleway font-bold mt-5 mb-3">
-            NIT Patna{" "}
+          <h3 className="text-lg  font-bold mt-5 mb-3">
+            {collegeDetails.college_name}{" "}
             <span className=" text-[var(--active-color)] ">Popular</span>{" "}
             Courses
           </h3>
           <p className="text-sm text-[var(--muted-color)] ">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cmagni quia
-            necessitatibus sed incidunt ab cumque velit, libero adipisci
-            quisquam neque, voluptatum quis aliquam ipsa ad earum? Amet quod
-            molestias repudiandae, asperiores cumque optio vel pariatur odio
-            illo. Rerribus vitae cupiditate consequatur autem, fugit possimus!
+            {
+              removeDoubleQuotes(collegeDetails.short_description)
+            }
           </p>
 
           <div>
-            {courseCardDetails.map((course, index) => (
+          {collegeCourseDetails.length? collegeCourseDetails.map((course, index) => (
               <CourseCard key={index} object={course} />
-            ))}
-            {tabActiveTab === "Course & Fee" && (
-              <RenderPagination/>
-            )}
+            )):<CourseCard  object={collegeCourseDetails} />}
+            
+            {/* {tabActiveTab === "Course & Fee" && <RenderPagination />} */}
           </div>
           <div className="bg-[var(--college-card-bg-color)] mt-5 border shadow-md rounded-lg pt-3">
-            <h3 className="text-lg font-raleway font-bold  px-2">
+            <h3 className="text-lg  font-bold  px-2">
               Popular{" "}
-              <span className=" text-[var(--active-color)] ">Engineering</span>{" "}
-              Colleges
+              <span className=" text-[var(--active-color)] ">Colleges</span>{" "}
+              
             </h3>
-            <p className="text-sm text-[var(--muted-color)] pb-3 px-2 ">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Cmagni
-              quia necessitatibus sed incidunt ab cumque velit, libero adipisci
-              quisquam neque, voluptatum quis aliquam ipsa ad earum?
-            </p>
-            <hr />
             {popularCollegeCards.map((college, index) => (
               <span key={index}>
                 <PopularCollegeCard object={college} />
@@ -1258,7 +1222,7 @@ const CollegeDetailsTabContent = () => {
                 />
               </div>
               <div className="border px-2 py-3 rounded-lg">
-                <h3 className="text-lg font-raleway font-bold">
+                <h3 className="text-lg  font-bold">
                   Know More About{" "}
                   <span className=" text-[var(--active-color)] ">
                     NIT Patna
@@ -1308,7 +1272,7 @@ const CollegeDetailsTabContent = () => {
 
           <div className="bg-[var(--ask-question-bg-color)] my-5 relative flex justify-between rounded-lg p-3">
             <div>
-              <h4 className="font-bold font-raleway text-lg">
+              <h4 className="font-bold  text-lg">
                 Are you confused into selecting College or Courses ?
               </h4>
               <ul className="list-disc pl-6 mt-2 text-sm">
@@ -1330,7 +1294,7 @@ const CollegeDetailsTabContent = () => {
           {tabActiveTab === "Info" && (
             <>
               <div className="mb-5">
-                <h3 className="text-lg font-raleway font-bold mt-3">
+                <h3 className="text-lg  font-bold mt-3">
                   <span className=" text-[var(--active-color)] ">
                     Eligibility
                   </span>{" "}
@@ -1341,7 +1305,7 @@ const CollegeDetailsTabContent = () => {
                 </ul>
               </div>
               <div className="mb-5">
-                <h3 className="text-lg font-raleway font-bold mt-3">
+                <h3 className="text-lg  font-bold mt-3">
                   <span className=" text-[var(--active-color)] ">
                     Documents
                   </span>{" "}
@@ -1358,7 +1322,7 @@ const CollegeDetailsTabContent = () => {
                 </ul>
               </div>
               <div className="mb-5">
-                <h3 className="text-lg font-raleway font-bold mt-3">
+                <h3 className="text-lg  font-bold mt-3">
                   Hostel & Mess{" "}
                   <span className=" text-[var(--active-color)] ">
                     Facilities
@@ -1391,7 +1355,7 @@ const CollegeDetailsTabContent = () => {
                 </ul>
               </div>
               <div className="mb-5">
-                <h3 className="text-lg font-raleway font-bold mt-3">
+                <h3 className="text-lg  font-bold mt-3">
                   <span className=" text-[var(--active-color)] ">
                     Admission
                   </span>{" "}
@@ -1406,7 +1370,7 @@ const CollegeDetailsTabContent = () => {
                 <MajorTimeLine object={admissionProcess} />
               </div>
               <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
-                <h3 className="text-lg font-raleway font-bold ">
+                <h3 className="text-lg  font-bold ">
                   College/University{" "}
                   <span className=" text-[var(--active-color)] ">
                     Invornment
@@ -1430,7 +1394,7 @@ const CollegeDetailsTabContent = () => {
                 />
               </div>
               <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
-                <h3 className="text-lg font-raleway font-bold ">
+                <h3 className="text-lg  font-bold ">
                   Why This College/University Best ?
                 </h3>
                 <p className="text-[var(--muted-color)] mb-3 text-sm">
@@ -1444,7 +1408,7 @@ const CollegeDetailsTabContent = () => {
                 </ul>
               </div>
               <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
-                <h3 className="text-lg font-raleway font-bold ">
+                <h3 className="text-lg  font-bold ">
                   Why Study in National Institute of Technology,Petna ?
                 </h3>
                 <p className="text-[var(--muted-color)] mb-3 text-sm">
@@ -1458,7 +1422,7 @@ const CollegeDetailsTabContent = () => {
                 </ul>
               </div>
               <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
-                <h3 className="text-lg font-raleway font-bold ">
+                <h3 className="text-lg  font-bold ">
                   Student life : Hostel & Facilities !
                 </h3>
                 <p className="text-[var(--muted-color)] mb-3 text-sm">
@@ -1479,7 +1443,7 @@ const CollegeDetailsTabContent = () => {
       {tabActiveTab === "Admissions" && (
         <>
           <div className="mb-5">
-            <h3 className="text-lg font-raleway font-bold mt-3">
+            <h3 className="text-lg  font-bold mt-3">
               <span className=" text-[var(--active-color)] ">Eligibility</span>{" "}
               Criteria
             </h3>
@@ -1488,7 +1452,7 @@ const CollegeDetailsTabContent = () => {
             </ul>
           </div>
           <div className="mb-5">
-            <h3 className="text-lg font-raleway font-bold mt-3">
+            <h3 className="text-lg  font-bold mt-3">
               <span className=" text-[var(--active-color)] ">Documents</span>{" "}
               Required For Admission
             </h3>
@@ -1503,7 +1467,7 @@ const CollegeDetailsTabContent = () => {
             </ul>
           </div>
           <div>
-            <h3 className="text-lg font-raleway font-bold mt-3">
+            <h3 className="text-lg  font-bold mt-3">
               <span className=" text-[var(--active-color)] ">Admission</span>{" "}
               Process
             </h3>
@@ -1525,7 +1489,7 @@ const CollegeDetailsTabContent = () => {
             <MajorTable tableData={seatIntakeByCourse} />
           </div>
           <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h1 className="text-lg md:text-xl mb-3 font-raleway font-bold">
+            <h1 className="text-lg md:text-xl mb-3  font-bold">
               How can I prepare for admission to NIT Patna
             </h1>
             <p className="text-sm text-[var(--muted-color)] mb-3">
@@ -1543,8 +1507,9 @@ const CollegeDetailsTabContent = () => {
           </div>
         </>
       )}
-      {tabActiveTab === "Placement" && <>
-        <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+      {tabActiveTab === "Placement" && (
+        <>
+          <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
             <MajorTable tableData={placementHighlight} />
           </div>
           <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
@@ -1556,30 +1521,36 @@ const CollegeDetailsTabContent = () => {
           <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
             <MajorTable tableData={courseWisePlacement} />
           </div>
-      </>}
-      {tabActiveTab === "Cutoff" && <div className="mb-5"><Chart/></div>}
-      {tabActiveTab === "Faculty" && <div>
-        <h1 className="text-xl font-bold font-raleway mb-2 ">
-        NIT Patna Faculty
-      </h1>
-      <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-6">
-        {facultyData.map((faculty, index) => (
-          <FacalityCard key={index} {...faculty} />
-        ))}
-      </div>
-        </div>}
+        </>
+      )}
+      {tabActiveTab === "Cutoff" && (
+        <div className="mb-5">
+          <Chart />
+        </div>
+      )}
+      {tabActiveTab === "Faculty" && (
+        <div>
+          <h1 className="text-xl font-bold  mb-2 ">NIT Patna Faculty</h1>
+          <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-6">
+            {facultyData.map((faculty, index) => (
+              <FacalityCard key={index} {...faculty} />
+            ))}
+          </div>
+        </div>
+      )}
       {/* {tabActiveTab === "Hostel & Campus" && <div>Hostel & Campus</div>} */}
-      {tabActiveTab === "Scholarship" && <div className="py-3 px-2 mb-5 rounded-lg bg-[var(--college-card-bg-color)]">
-        <MajorTable tableData ={nitPatnaScholarships}/>
-        </div>}
-      {tabActiveTab === "News" && <div className="grid grid-cols-1 md:grid-cols-2 w-full mb-3 gap-6" >
-        {
-            nitPatnaNews.map((news, index) => (
-              <NewsCard key={index} object={news} />
-            ))
-  
-        }
-        </div>}
+      {tabActiveTab === "Scholarship" && (
+        <div className="py-3 px-2 mb-5 rounded-lg bg-[var(--college-card-bg-color)]">
+          <MajorTable tableData={nitPatnaScholarships} />
+        </div>
+      )}
+      {tabActiveTab === "News" && (
+        <div className="grid grid-cols-1 md:grid-cols-2 w-full mb-3 gap-6">
+          {nitPatnaNews.map((news, index) => (
+            <NewsCard key={index} object={news} />
+          ))}
+        </div>
+      )}
 
       {tabActiveTab !== "Review" && (
         <>
@@ -1587,7 +1558,7 @@ const CollegeDetailsTabContent = () => {
             <ReactPlayer
               width="100%"
               height="100%"
-              url={"https://youtu.be/crNiCs7JXPw?si=4vPJcQC0I2BPRuku"}
+              url={collegeDetails.college_video_url}
               config={{
                 youtube: {
                   playerVars: { showinfo: 1 },
@@ -1602,13 +1573,12 @@ const CollegeDetailsTabContent = () => {
         </>
       )}
 
-      {tabActiveTab === "Placement" && 
-        <RecentPlacedCard />}
+      {tabActiveTab === "Placement" && <RecentPlacedCard />}
 
       <div className="bg-gradient-to-r from-[var(--color1)] to-[var(--color2)] my-5 relative flex justify-between rounded-lg p-3">
         <div className="flex flex-col justify-center md:pl-3">
           <p className="text-sm text-[#ffffffde] uppercase">Mbbs in india</p>
-          <h4 className="font-bold font-raleway text-xl text-white ">
+          <h4 className="font-bold  text-xl text-white ">
             Top Government University in India
           </h4>
           <p className="text-sm text-[#ffffffde]">Admission Open 2024-2025</p>
@@ -1620,51 +1590,50 @@ const CollegeDetailsTabContent = () => {
         <div>
           <img src="/Others/apply-college.png" alt="" className="-mb-3 pt-3" />
         </div>
-        
       </div>
 
-      <h3 className="text-lg my-3 font-raleway font-bold px-2">
+      <h3 className="text-lg my-3  font-bold px-2">
         NIT Patna Review & Rating
       </h3>
       <div className="flex flex-col gap-3 md:flex-row md:gap-5">
         <div className="flex justify-center items-center shadow-md aspect-[16/9] h-[130px] rounded-lg bg-[var(--college-card-bg-color)]">
           <p className="flex items-center gap-2">
             <FaStar className="text-yellow-500 text-4xl" />
-            <span className="text-5xl font-raleway font-bold">4.8/5</span>
+            <span className="text-5xl  font-bold">4.8/5</span>
           </p>
         </div>
         <div className="flex-1 text-right px-3 py-3 shadow-md  h-[130px] rounded-lg bg-[var(--college-card-bg-color)]">
           <div className="flex gap-3 items-center">
             <p className="flex items-center whitespace-nowrap gap-1">
               <FaStar className="text-yellow-500" />
-              <span className=" font-raleway font-bold">1-2</span>
+              <span className="  font-bold">1-2</span>
             </p>
             <Progress value={33} className=" h-3" />
-            <p className="font-raleway font-bold">854</p>
+            <p className=" font-bold">854</p>
           </div>
           <div className="flex gap-3 items-center">
             <p className="flex items-center whitespace-nowrap gap-1">
               <FaStar className="text-yellow-500" />
-              <span className=" font-raleway font-bold">2-3</span>
+              <span className="  font-bold">2-3</span>
             </p>
             <Progress value={43} className=" h-3" />
-            <p className="font-raleway font-bold">1024</p>
+            <p className=" font-bold">1024</p>
           </div>
           <div className="flex gap-3 items-center">
             <p className="flex items-center whitespace-nowrap gap-1">
               <FaStar className="text-yellow-500" />
-              <span className=" font-raleway font-bold">3-4</span>
+              <span className="  font-bold">3-4</span>
             </p>
             <Progress value={23} className=" h-3" />
-            <p className="font-raleway font-bold">754</p>
+            <p className=" font-bold">754</p>
           </div>
           <div className="flex gap-3 items-center">
             <p className="flex items-center whitespace-nowrap gap-1">
               <FaStar className="text-yellow-500" />
-              <span className=" font-raleway font-bold">4-5</span>
+              <span className="  font-bold">4-5</span>
             </p>
             <Progress value={83} className=" h-3" />
-            <p className="font-raleway font-bold">1854</p>
+            <p className=" font-bold">1854</p>
           </div>
         </div>
       </div>
@@ -1679,16 +1648,14 @@ const CollegeDetailsTabContent = () => {
           <CollegeReviews key={index} object={review} />
         ))}
       </div>
-      { (tabActiveTab === 'Review') && <CommentForm />}
-    
-
+      {tabActiveTab === "Review" && <CommentForm />}
 
       <div className="py-3 px-2 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-        <h3 className="text-lg font-raleway mb-3 font-extrabold ">
+        <h3 className="text-lg  mb-3 font-extrabold ">
           FAQ&apos;s About JEE Mains !
         </h3>
         <MajorAccordion object={nitPatnaFAQs} />
-        <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">
+        <p className="text-center  mt-4 text-sm font-semibold text-[var(--muted-color)]">
           Did you get your answer?
           <span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] ">
             Know More

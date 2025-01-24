@@ -51,18 +51,11 @@ function Testimonial() {
         "This product has allowed me to streamline campaigns and deliver results faster. The performance and customer support are top-notch!",
     },
   ];
-
-  const object = [
-    "Admission",
-    "Admission Process",
-    "Admission Fees",
-    "Admission Criteria",
-  ];
   return (
     <>
       <h2 className="text-xl py-5 pt-10   font-bold">Our Testimonials</h2>
-      <div className="flex  flex-col md:flex-row gap-10">
-        <div className="md:w-[30%] w-full flex flex-wrap justify-around gap-5 md:gap-3 md:grid  md:grid-cols-2 ">
+      <div className="flex mb-10  flex-col md:flex-row gap-10">
+        <div className="md:w-[30%] w-full flex flex-wrap justify-around gap-5 md:grid  md:grid-cols-2 ">
           <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg bg-[var(--medium-light-color)] aspect-square">
             <img src="/Testimonial/courses.png" alt="" className="" />
             <p className="mt-2 text-[var(--muted-color)]">Courses</p>
@@ -92,7 +85,7 @@ function Testimonial() {
           <Marquee
             pauseOnHover
             vertical
-            className="rounded-lg  md:h-[350px] h-[200px] "
+            className="rounded-lg  md:h-[250px] h-[200px] "
           >
             {userTestimonials.map((testimonial, index) => (
               <div

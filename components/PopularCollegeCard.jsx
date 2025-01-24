@@ -4,6 +4,7 @@ import { FaLocationDot } from "react-icons/fa6";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 
 const PopularCollegeCard = ({ object }) => {
+  const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
   
   return (
     <div className="w-full py-3 border-b ">

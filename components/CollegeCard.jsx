@@ -22,18 +22,11 @@ const CollegeCard = ({ object }) => {
     return strInput;
   }
 
-  const [open, setOpen] = useState(false);
-  const refUL = useRef(null);
-  const handleClickOutsided = (event) => {
-    if (refUL.current && !refUL.current.contains(event.target) && open) {
-      setOpen(false);
-    }
-  };
+ 
 
   return (
     <div
-      onClick={handleClickOutsided}
-      className=" bg-[var(--lighter-bg-color)] my-3 overflow-hidden  transition-all duration-200 ease-in-out group min-w-[300px]  "
+      className=" bg-[var(--lighter-bg-color)] my-3 hover:shadow-md rounded-lg overflow-hidden  transition-all duration-200 ease-in-out group min-w-[300px]  "
     >
       <div className="top-section h-[200px] w-full overflow-hidden relative">
         <img
@@ -77,7 +70,7 @@ const CollegeCard = ({ object }) => {
         </div>
       </div>
       <div className="bottom-section mt-2 relative ">
-        <span className="text-sm   text-[var(--active-color)] px-4">
+        <span className="text-sm font-semibold   text-[var(--active-color)] px-4">
           Popular Course :-
         </span>
         <div className="  text-sm  flex justify-between px-4">
@@ -88,14 +81,14 @@ const CollegeCard = ({ object }) => {
               removeDoubleQuotes(object.courses[0].course_name)}
             <div className={`inline-block course-num `}>
               <button
-                onClick={() => setOpen(!open)}
+       
                 className={`outline-none pl-1 text-[13px]  border-none font-sans text-[var(--active-color)] underline cursor-pointer`}
               >
                 {" "}
                 +{object.courses && object.courses.length}
               </button>
               <div
-                ref={refUL}
+                
                 className={`max-h-[150px] course-num-dropdown overflow-hidden  px-2 py-2 rounded-md bottom-2 top-9 right-2  left-2 bg-white border shadow-lg absolute`}
               >
                 <ul className="  max-h-[140px] pr-2 overflow-auto">
