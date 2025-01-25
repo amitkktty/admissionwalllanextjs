@@ -88,17 +88,17 @@ const CollapsibleFilter = ({
   );
 };
 
+// i want to create a state dynamically by category name and store itemId in that state if that category state not created else update into it
 
 const MajorFilter = ({ filterArray }) => {
-  const { loadFilterData, filterData, isFilterOpen, setFilterOpen, setCollegeFilter } = useAppStore();
+  const { loadFilterData, filterData, isFilterOpen, setFilterOpen, setCollegeFilter,setCollegeData,colleges } = useAppStore();
 
   const [selectedFilters, setSelectedFilters] = useState({});
   const [searchQueries, setSearchQueries] = useState({});
-  const [openCategory, setOpenCategory] = useState('stream'); // Default to no open category initially
-   
+  const [openCategory, setOpenCategory] = useState(null); // Default to no open category initially
+
   // Fetch data for all tables in a single API call
   useEffect(() => {
-
     if (typeof filterData == 'undefined' || filterData.length == 0) {
       
       const tables = ["tbl_stream", "tbl_state"];
@@ -116,20 +116,64 @@ const MajorFilter = ({ filterArray }) => {
 
 
   useEffect(() => {
-    console.log('selectedFilters', selectedFilters);
-    console.log('searchQueries', searchQueries);
-  }, [selectedFilters, searchQueries]);
+    const fetchFilteredColleges = async () => {
+      try {
+        const params = new URLSearchParams();
+        console.log(selectedFilters)
+        Object.entries(selectedFilters).forEach(([key, value]) => {
+          console.log(key, value)
+          params.append(`filter[${key}]`, value);
+        });
+        
+        // console.log("params")
+        // console.log(params.toString())
+  
+        const response = await fetch(`https://admissioninnepal.in/api/test-college-by-filter?${params.toString()}&start=0&end=5`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "x-www-form-urlencoded", // Optional, since GET doesn't typically have a body
+            Authorization: "Bearer 12321", // Prefer sending the token as a header
+          },
+        });
+  
+        const data = await response.json();
+        console.log('prev',colleges)
+        setCollegeData(data.data);
+        console.log('current',data.data)
 
-  const handleCheckboxChange = (category, itemName) => {
-    setSelectedFilters((prev) => {
-      const isSelected = prev[category]?.includes(itemName);
-      const updatedCategory = isSelected
-        ? prev[category].filter((name) => name !== itemName)
-        : [...(prev[category] || []), itemName];
-
-      return { ...prev, [category]: updatedCategory };
-    });
+      } catch (error) {
+        console.error("Error fetching colleges:",error);
+      }
+    };
+  
+    fetchFilteredColleges();
+  }, [selectedFilters]);
+  
+  const handleCheckboxChange = (category, itemId) => {
+    if (!category || !itemId) return; // Safeguard against invalid inputs
+  
+    setSelectedFilters((prev) => ({
+      ...prev,
+      [category]: itemId, // Update the category with the new itemId
+    }));
   };
+  
+  useEffect(() => {
+    console.log(selectedFilters)
+    
+  },[selectedFilters])
+  
+  // const handleCheckboxChange = (category, itemId) => {
+
+  //   setSelectedFilters((prev) => {
+  //     const isSelected = prev[category]?.includes(itemId);
+  //     const updatedCategory = isSelected
+  //       ? prev[category].filter((name) => name !== itemId)
+  //       : [...(prev[category] || []), itemId];
+
+  //     return { ...prev, [category]: updatedCategory };
+  //   });
+  // };
 
   const handleSearchChange = (category, event) => {
     setSearchQueries((prev) => ({
@@ -181,7 +225,7 @@ const MajorFilter = ({ filterArray }) => {
         </button>
       </div>
 
-      {filterData && Object.entries(filterData).map(([category, items]) => (
+      {Object.entries(filterData).map(([category, items]) => (
         <CollapsibleFilter
           key={category}
           category={category}

@@ -33,7 +33,7 @@ const CollegeListingCard = ({ object }) => {
           />
         </div>
         <div className="flex-1">
-          <Link href={`college_details/${object.id+'-'+object.college_name}`} className="text-lg md:mr-[45px] hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-raleway font-bold ">
+          <Link href={`college_details/${object.id+'-'+object.college_name}`} className="text-lg md:mr-[45px] hover:underline underline-[var(--active-color)] text-[var(--active-color)]  font-bold ">
             {removeDoubleQuotes(object.college_name)}
           </Link>
 
@@ -41,13 +41,13 @@ const CollegeListingCard = ({ object }) => {
             <p className="flex capitalize gap-1 items-center"><CiLocationOn/> {object.city_name || 'Comming Soon'} |</p>
             <p>Estd. - {object.established_year || 'Comming Soon'}</p>
           </div>
-          <div className="flex mt-1 flex-wrap md:gap-3 text-xs font-raleway text-[var(--muted-color)]">
+          <div className="flex mt-1 flex-wrap md:gap-3 text-xs  text-[var(--muted-color)]">
             <p className="">
               Approved - {removeDoubleQuotes(object.approved_by) || 'Comming Soon'} <span className=" px-2">|</span> Recognized by - {removeDoubleQuotes(object.recognized_by) || 'Comming Soon'}
             </p>
             <span className="hidden md:block">|</span> <p>Type of - {object.type_of_institute}</p>
           </div>
-          <div className=" text-sm mt-3 font-raleway font-semibold text-[var(--muted-color)]">
+          <div className=" text-sm mt-3  font-semibold text-[var(--muted-color)]">
             <p className="flex items-center gap-1">
               <StarRatings
                 rating={coloredStars}
@@ -64,17 +64,17 @@ const CollegeListingCard = ({ object }) => {
       </div>
       <div className="flex gap-3">
         <div className="h-[50px] w-[50px] bg-transparent hidden md:block"></div>
-        <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-2">
-            <button className="py-2 px-3 mt-3 whitespace-nowrap text-xs   border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
+        <div className="flex-1 md:-ml-16 lg:ml-0 ml-0 grid grid-cols-2 md:grid-cols-4 gap-2">
+            <button className=" mt-3 py-2 whitespace-nowrap text-xs   border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)]  font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
               Apply now
             </button>
-            <button className="py-2 px-3 mt-3 whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
+            <button className=" mt-3 py-2 whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)]  font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
               Free counselling
             </button>
-            <button className="py-2 px-3 mt-3 whitespace-nowrap text-xs   border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
-              Download brochure
+            <button className=" mt-3 py-2 whitespace-nowrap text-xs   border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)]  font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
+              Brochure
             </button>
-            <button className="py-2 px-3 mt-3 whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
+            <button className=" mt-3 py-2 whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)]  font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
               seat matric
             </button>
           </div>

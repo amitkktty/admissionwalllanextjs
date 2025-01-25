@@ -109,6 +109,7 @@ const useAppStore = create((set) => ({
     }
   },
   toggleEmptyColleges: () => set(() => ({ colleges: [] })),
+  setCollegeData:(data)=> set({ colleges: data, isLoading: false }),
 
   fetchCourses: async (start,end) => {
     try {

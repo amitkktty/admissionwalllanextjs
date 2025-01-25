@@ -116,7 +116,7 @@ const Footer = () => {
               <Link
                 href={`/colleges/${item.id + "-" + topUrl(item.name)}?top=true`}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out  text-sm"
               >
                 <p>{removeDoubleQuotes(item.name)}</p>
               </Link>
@@ -132,7 +132,7 @@ const Footer = () => {
                   item.id + "-" + topUrl(item.course_short_name)
                 }`}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out  text-sm"
               >
                 <p>{removeDoubleQuotes(item.course_short_name)}</p>
               </Link>
@@ -146,7 +146,7 @@ const Footer = () => {
               <Link
                 href={`/exam_details/${item.id + "-" + topUrl(item.exam_name)}`}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold  text-xs"
               >
                 <p>{removeDoubleQuotes(item.exam_name)}</p>
               </Link>
@@ -162,7 +162,7 @@ const Footer = () => {
                   item.id + "-" + topUrl(item.name)
                 }`}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
               >
                 <p>{removeDoubleQuotes(item.name)}</p>
               </Link>
@@ -176,7 +176,7 @@ const Footer = () => {
               <Link
                 href={`/country_details/${item.id + "-" + topUrl(item.name)}`}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
               >
                 <p>{removeDoubleQuotes(item.name)}</p>
               </Link>
@@ -193,7 +193,7 @@ const Footer = () => {
               <Link
                 href={`/news_details/${item.id + "-" + topUrl(item.name)}`}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out  text-sm"
               >
                 <p>{removeDoubleQuotes(item.name)}</p>
               </Link>
@@ -209,7 +209,7 @@ const Footer = () => {
                   item.id + "-" + topUrl(item.popular_name)
                 }`}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
               >
                 <p>{removeDoubleQuotes(item.popular_name)}</p>
               </Link>
@@ -225,7 +225,7 @@ const Footer = () => {
                   item.id + "-" + topUrl(item.name)
                 }`}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
               >
                 <p>{removeDoubleQuotes(item.name)}</p>
               </Link>
@@ -241,7 +241,7 @@ const Footer = () => {
               <Link
                 href={`/college_details/${item.id + "-" + topUrl(item.name)}`}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
               >
                 <p>{removeDoubleQuotes(item.name)}</p>
               </Link>
@@ -258,7 +258,7 @@ const Footer = () => {
               <Link
                 href={item.link}
                 key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold font-raleway text-xs"
+                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
               >
                 <p>{removeDoubleQuotes(item.name)}</p>
               </Link>
@@ -272,7 +272,7 @@ const Footer = () => {
         <div className="flex items-center gap-2">
           <div className="text-[var(--muted-color)] border-[var(--muted-color)] hover:border-white hover:text-white rounded-lg w-fit font-semibold py-2 px-3 border flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out">
             <GrAndroid className="text-2xl" />{" "}
-            <p className="text-xs font-raleway">
+            <p className="text-xs ">
               Download on the
               <br />
               <span>Play Store</span>
@@ -280,7 +280,7 @@ const Footer = () => {
           </div>
           <div className="text-[var(--muted-color)] border-[var(--muted-color)] hover:border-white hover:text-white rounded-lg w-fit font-semibold py-2 px-3 border flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out">
             <FaApple className="text-2xl" />{" "}
-            <p className="text-xs font-raleway">
+            <p className="text-xs ">
               Download on the
               <br />
               <span>Play Store</span>

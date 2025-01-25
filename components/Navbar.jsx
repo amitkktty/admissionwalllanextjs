@@ -14,6 +14,7 @@ import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import ShareDiv from "./MajorComponents/ShareDiv";
 import { GoShare } from "react-icons/go";
+import { Button, buttonVariants } from "./ui/button";
 
 const Navbar = () => {
   const badge = [
@@ -1340,6 +1341,8 @@ const Navbar = () => {
   const [isMegaMenuOpenExam, setIsMegaMenuOpenExam] = useState(false);
   const [isNormalMenuOpenMore, setIsNormalMenuOpenMore] = useState(false);
 
+  const [isLogin,setLogin] = useState(false);
+
   const dropdownMenuRef = useRef(null);
 
   function handleMegaMenu(params) {
@@ -1406,34 +1409,46 @@ const Navbar = () => {
           </li>
         ))}
       </ul>
-      <div className="z-30 sticky top-[-5px] md:top-0">
+      <div className="z-30 sticky border-b border-white top-[-5px] md:top-0">
         <header className="bg-[var(--active-color)]  relative  pb-3 md:py-0    left-0 overflow-x-hidden ">
           <div className="both-side-padding !container mx-auto bg-[var(--active-color)]">
             <div className="md:flex">
               <div
                 className={`flex  ${
                   isMenuOpen ? "border-b pb-3" : ""
-                } pt-3 items-center md:py-5 md:pr-5 justify-between  z-30`}
+                } pt-3 items-center md:py-5  justify-between  z-30`}
               >
-                <Link href={"/"}>
-                  <div className="flex gap-2  items-center   text-white">
-                    <div className="p-2 h-12 w-12 rounded-full flex items-center justify-center bg-[#ffffff36]">
-                      <img
-                        src={"/icons/main-icon.png"}
-                        className="h-9 object-contain"
-                      />
-                    </div>
-                    <p className="text-xl font-bold capitalize  whitespace-nowrap">
-                      admission wala
-                    </p>
-                  </div>
-                </Link>
-                <div className="md:hidden flex items-center gap-2">
-                 
+                <div className="flex items-center gap-2">
+                  <button
+                    title="Menu"
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    className="md:hidden"
+                  >
+                    {isMenuOpen ? (
+                      <MdClose className="text-4xl text-white" />
+                    ) : (
+                      <LuMenu className="text-4xl text-white" />
+                    )}
+                  </button>
 
+                  <Link href={"/"}>
+                    <div className="flex gap-2  items-center   text-white">
+                      <div className="p-2 h-12 w-12 rounded-full flex items-center justify-center bg-[#ffffff36]">
+                        <img
+                          src={"/icons/main-icon.png"}
+                          className="h-9 object-contain"
+                        />
+                      </div>
+                      <p className="text-xl font-bold capitalize  whitespace-nowrap">
+                        admission wala
+                      </p>
+                    </div>
+                  </Link>
+                </div>
+                <div className="md:hidden flex items-center gap-2">
                   <ul className="flex gap-2 text-white">
                     <li
-                    title="Search"
+                      title="Ctrl + K"
                       className=" flex flex-col items-center justify-center text-center"
                       onClick={toggleSearch}
                     >
@@ -1441,22 +1456,22 @@ const Navbar = () => {
                       <span className="text-xs font-normal">Search</span>
                     </li>
                     <li
-                    title="Share"
+                      title="Share"
                       onClick={toggleShareMenu}
                       className=" flex flex-col items-center justify-center text-center"
                     >
                       <GoShare className="text-lg  font-bold" />
                       <span className=" text-xs font-normal">Share</span>
                     </li>
-                  </ul>
 
-                  <button title="Menu" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                    {isMenuOpen ? (
-                      <MdClose className="text-4xl text-white" />
-                    ) : (
-                      <LuMenu className="text-4xl text-white" />
-                    )}
-                  </button>
+
+                    {/* <Avatar className="h-8 w-8 ">
+                      <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                      <AvatarFallback className="bg-transparent border-2">
+                        A
+                      </AvatarFallback>
+                    </Avatar> */}
+                  </ul>
                 </div>
               </div>
               <div
@@ -1529,7 +1544,7 @@ const Navbar = () => {
                     </div>
                   </li>
 
-                  <Avatar className="h-8 w-8 ">
+                  <Avatar className="h-8 w-8 hidden md:block ">
                     <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
                     <AvatarFallback className="bg-transparent border-2">
                       A
@@ -1537,8 +1552,8 @@ const Navbar = () => {
                   </Avatar>
 
                   <li
-                  title="Search"
-                    className=" flex flex-col items-center justify-center text-center"
+                    title="Ctrl + K"
+                    className=" md:flex flex-col hidden items-center justify-center text-center"
                     onClick={toggleSearch}
                   >
                     <IoSearchSharp className="text-lg  font-bold" />
@@ -1547,11 +1562,12 @@ const Navbar = () => {
                   <li
                     title="Share"
                     onClick={toggleShareMenu}
-                    className=" flex flex-col items-center justify-center text-center"
+                    className=" md:flex hidden flex-col items-center justify-center text-center"
                   >
                     <GoShare className="text-lg  font-bold" />
                     <span className=" text-xs font-normal">Share</span>
                   </li>
+
                 </ul>
               </div>
             </div>

@@ -11,9 +11,6 @@ const FetchApiCallClientSide = () => {
     fetchTopCourses,
     topExams,
     fetchTopExams,
-    fetchCourseNameList,
-    courseNameList,
-    colleges, fetchColleges,
     fetchTopCountries,
     topCountries
 

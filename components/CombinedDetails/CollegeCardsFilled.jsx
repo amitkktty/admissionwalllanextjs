@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import CollegeListingCard from "../CollegeListingCard";
 import useAppStore from "@/Store/useAppStore";
 import CustomLoading from "../CustomLoading";
+import NoResultFound from "../NoResultFound";
 
 const CollegeCardsFilled = () => {
   const {
@@ -33,12 +34,14 @@ const CollegeCardsFilled = () => {
   }, [start, end]);
 
   useEffect(() => {
-    if (colleges.length !== 0) {
-      setCollegesData((prevColleges) => [...prevColleges, ...colleges]);
-    }
+    // if (colleges.length !== 0) {
+    //   setCollegesData((prevColleges) => [...prevColleges, ...colleges]);
+    // }
+    setCollegesData(colleges);
   }, [colleges]);
 
-  // if (isLoading) return <CustomLoading />;
+  if (isLoading) return <CustomLoading />;
+  if (!collegesData && !isLoading) return <NoResultFound/>;
 
   return (
     <div>

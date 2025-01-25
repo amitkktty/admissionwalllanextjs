@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FaFacebookF,
   FaInstagram,
@@ -73,6 +73,8 @@ const ShareDiv = () => {
   const handleOpen = () => {
     setUrl(window.location.href);
   };
+
+  
   const handleCopy = () => {
     setIsCopy(true);
     navigator.clipboard.writeText(url);
@@ -88,6 +90,15 @@ const ShareDiv = () => {
     "Telegram",
     "Reddit",
   ].map((p) => p.toLowerCase().replace(/\s+/g, ""));
+
+  useEffect(()=>{
+    if (isShareMenuOpen) {
+      setUrl(window.location.href); 
+    }
+  },[isShareMenuOpen])
+
+
+
   const shareStyle = {
     root: {
       padding: "0",
