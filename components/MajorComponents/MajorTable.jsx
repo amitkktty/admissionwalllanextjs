@@ -1,6 +1,6 @@
 import { FaEye } from "react-icons/fa";
 
-const MajorTable = ({ tableData, runSpan = true,isDownLoad = false }) => {
+const MajorTable = ({ tableData, runSpan = false,isDownLoad = false }) => {
   // Helper function to check if a value is a valid URL
   // const isValidUrl = (value) => {
   //   try {

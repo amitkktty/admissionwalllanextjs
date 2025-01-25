@@ -26,23 +26,12 @@ const CourseDetails = () => {
         "The National Institutional Ranking Framework has released its 2024 rankings with IIT Madras at the top.",
     },
     {
-      title: "B.Tech Students Win International Hackathon",
-      dateTime: "2024-12-15 06:00 PM",
+      title: "NIRF Rankings 2024: Top B.Tech Colleges Announced",
+      dateTime: "2024-12-20 03:45 PM",
       summary:
-        "A team from IIIT Hyderabad has won the 2024 Global Coding Challenge with their blockchain-based project.",
+        "The National Institutional Ranking Framework has released its 2024 rankings with IIT Madras at the top.",
     },
-    {
-      title: "Internship Opportunities for B.Tech Students in 2024",
-      dateTime: "2024-12-10 02:15 PM",
-      summary:
-        "Major tech firms like Google and Microsoft have opened their internship portals for engineering students.",
-    },
-    {
-      title: "Government Introduces Scholarship for Women in B.Tech",
-      dateTime: "2024-12-05 11:00 AM",
-      summary:
-        "A new initiative aims to encourage female students to pursue technical education with fully-funded scholarships.",
-    },
+    
   ];
   const btechSyllabus = {
     heading: "Detailed Syllabus for B.Tech Program (All Branches)",

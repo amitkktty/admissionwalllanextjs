@@ -1047,7 +1047,7 @@ const UnivarsityDetailsTabContent = () => {
       )}
       {tabActiveTab === "Ranking" && (
         <div className="py-3 px-2 mb-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <MajorTable tableData={collegeComparison} runSpan = {false} />
+            <MajorTable tableData={collegeComparison} runSpan = {true} />
         </div>
       )}
 

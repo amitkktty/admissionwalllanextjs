@@ -95,7 +95,7 @@ const MajorFilter = ({ filterArray }) => {
 
   const [selectedFilters, setSelectedFilters] = useState({});
   const [searchQueries, setSearchQueries] = useState({});
-  const [openCategory, setOpenCategory] = useState(null); // Default to no open category initially
+  const [openCategory, setOpenCategory] = useState('stream'); // Default to no open category initially
 
   // Fetch data for all tables in a single API call
   useEffect(() => {
@@ -128,7 +128,7 @@ const MajorFilter = ({ filterArray }) => {
         // console.log("params")
         // console.log(params.toString())
   
-        const response = await fetch(`https://admissioninnepal.in/api/test-college-by-filter?${params.toString()}&start=0&end=5`, {
+        const response = await fetch(`https://admissioninnepal.in/api/test-college-by-filter?${params.toString()}`, {
           method: "GET",
           headers: {
             "Content-Type": "x-www-form-urlencoded", // Optional, since GET doesn't typically have a body

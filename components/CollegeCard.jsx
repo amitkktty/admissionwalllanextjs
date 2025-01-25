@@ -71,7 +71,7 @@ const CollegeCard = ({ object }) => {
       </div>
       <div className="bottom-section mt-2 relative ">
         <span className="text-sm font-semibold   text-[var(--active-color)] px-4">
-          Popular Course :-
+          Popular Course :
         </span>
         <div className="  text-sm  flex justify-between px-4">
           <h4 className=" text-xs  whitespace-nowrap">
@@ -82,7 +82,7 @@ const CollegeCard = ({ object }) => {
             <div className={`inline-block course-num `}>
               <button
        
-                className={`outline-none pl-1 text-[13px]  border-none font-sans text-[var(--active-color)] cursor-pointer`}
+                className={`outline-none pl-1 text-[14px] font-bold  border-none font-sans text-[var(--active-color)] cursor-pointer`}
               >
                 {" "}
                 +{object.courses && object.courses.length + ' more'}
@@ -99,8 +99,9 @@ const CollegeCard = ({ object }) => {
                           item.id + "-" + removeDoubleQuotes(item.course_name)
                         }`}
                         key={index}
+                        className="hover:underline hover:font-semibold text-[var(--active-color)]"
                       >
-                        <li className="text-[var(--active-color)] text-wrap mb-1 text-sm  cursor-pointer ">
+                        <li className=" text-wrap mb-1 text-sm  cursor-pointer ">
                           {removeDoubleQuotes(item.course_name)}
                         </li>
                       </Link>
@@ -116,7 +117,7 @@ const CollegeCard = ({ object }) => {
           </p>
         </div>
         <div className=" mt-2  font-sans pb-2 text-xs flex justify-between px-4">
-          <h4 className="text-[var(--active-color)]">
+          <h4 className="text-[var(--active-color)] font-semibold">
             {removeDoubleQuotes(object.fee || 50000)}{" "}
             <span className=" font-[500] text-xs text-[var(--muted-color)]">
               {removeDoubleQuotes(object.fee_duration || "1st Yr Fees")}

@@ -310,10 +310,10 @@ const ExamDetailsTabContent = () => {
         <MajorTable tableData={examPatternData} />
       </div>}
       {tabActiveTab === "Previous Year Question" && <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-        <MajorTable tableData={previousYearPapersData} runSpan={false} isDownLoad = {true} />
+        <MajorTable tableData={previousYearPapersData} runSpan={true} isDownLoad = {true} />
       </div>}
       {tabActiveTab === "Important Date" && <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-        <MajorTable tableData={importantDatesData} runSpan={false} />
+        <MajorTable tableData={importantDatesData} runSpan={true} />
       </div>}
     </>
   );

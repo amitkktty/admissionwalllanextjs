@@ -8,7 +8,46 @@ import News from "@/components/MajorComponents/News";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
-const Course = () => {
+const Course =  async ({ params, searchParams }) => {
+  const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
+  const server_url = process.env.NEXT_PUBLIC_SERVER_URL;
+  const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
+
+  const course_id = parseInt(params.course_key.split("-")[0]); // Extract the dynamic route parameter
+  // const active = addSpacesBetweenWords(searchParams.active);
+
+  function removeDoubleQuotes(input) {
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
+  }
+  async function fetchCourseData(key) {
+    if (!key) {
+      console.error("Invalid key: key is undefined or null.");
+      return null;
+    }
+    const fullUrl = `https://admissioninnepal.in/api/fetch-data-by-column?key=12321&table_name=tbl_course&columns=&start=0&end=3&condition=id,${key}`;
+
+    try {
+      const response = await fetch(fullUrl, { method: "GET" });
+      if (!response.ok) {
+        console.error(
+          `Failed to fetch college data. Status: ${response.status}`
+        );
+        throw new Error("Failed to fetch college data");
+      }
+
+      const {data} = await response.json();
+      return data[0];
+    } catch (error) {
+      console.error("Error fetching data:", error.message);
+      return null;
+    }
+  }
+  const courseData = await fetchCourseData(course_id);
+
+  console.log('courseData11111111',courseData.course_name)
   
   const recommendedColleges = [
     {
@@ -850,7 +889,7 @@ const Course = () => {
           <div className="flex flex-col md:flex-row md:justify-between h-full items-center text-white gap-3">
             <div className="md:w-[80%]">
               <h1 className="md:text-[27px] text-[20px] font-raleway font-bold">
-                B. Tech (Bachelor of Technology)
+                {removeDoubleQuotes(courseData.course_short_name)|| 'hello'} ({removeDoubleQuotes(courseData.course_name)})
               </h1>
               <p className="text-sm">
                 Lorem, ipsum dolor sit amet consectetur adipisicing elit. Labore

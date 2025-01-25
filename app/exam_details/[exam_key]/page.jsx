@@ -571,7 +571,7 @@ const ExamDetails = ({ params }) => {
           </p>
 
           <MajorVerticalTimeline object={steps} />
-          <MajorTable tableData={jeeMainFeeData} runSpan={false} />
+          <MajorTable tableData={jeeMainFeeData} runSpan={true} />
         </div>
         <div className="py-3 px-2 my-3 rounded-lg bg-[var(--college-card-bg-color)]">
           <h1 className="text-lg font-raleway font-semibold">
