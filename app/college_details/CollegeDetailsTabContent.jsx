@@ -20,11 +20,13 @@ import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
 import RenderPagination from "@/components/CombinedDetails/RenderPagination";
+import Link from "next/link";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab } = useAppStore();
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
+
 
   function removeDoubleQuotes(input) {
     if (!input) return "";
@@ -1186,13 +1188,13 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </p>
 
           <div>
-          {collegeCourseDetails.length? collegeCourseDetails.map((course, index) => (
+          {collegeCourseDetails.map((course, index) => (
               <CourseCard key={index} object={course} />
-            )):<CourseCard  object={collegeCourseDetails} />}
+            ))}
             
             {/* {tabActiveTab === "Course & Fee" && <RenderPagination />} */}
           </div>
-          <div className="bg-[var(--college-card-bg-color)] mt-5 border shadow-md rounded-lg pt-3">
+          <div className="bg-[var(--college-card-bg-color)] mt-5 rounded-lg py-3">
             <h3 className="text-lg  font-bold  px-2">
               Popular{" "}
               <span className=" text-[var(--active-color)] ">Colleges</span>{" "}
@@ -1204,12 +1206,12 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               </span>
             ))}
             <div className="flex justify-center mt-5 my-4">
-              <button className="shadow-md text-[var(--active-color)] border-[var(--active-color)] hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-3 text-xs font-semibold border py-2">
+              <Link href={`/colleges`} className="shadow-md text-[var(--active-color)] border-[var(--active-color)] hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-3 text-xs font-semibold border py-2">
                 View More{" "}
                 <span className="text-sm">
                   <MdKeyboardArrowRight />
                 </span>
-              </button>
+              </Link>
             </div>
           </div>
           {tabActiveTab === "Info" && (
@@ -1554,11 +1556,11 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
       {tabActiveTab !== "Review" && (
         <>
-          <div className="w-full h-[300px] rounded-lg overflow-hidden ">
+          {removeDoubleQuotes(collegeDetails.college_video_url) && <div className="w-full h-[300px] rounded-lg overflow-hidden ">
             <ReactPlayer
               width="100%"
               height="100%"
-              url={collegeDetails.college_video_url}
+              url={removeDoubleQuotes(collegeDetails.college_video_url)}
               config={{
                 youtube: {
                   playerVars: { showinfo: 1 },
@@ -1566,7 +1568,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               }}
               controls
             />
-          </div>
+          </div>}
           <div className=" my-5">
             <ImageGallery />
           </div>

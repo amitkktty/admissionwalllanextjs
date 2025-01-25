@@ -82,10 +82,10 @@ const CollegeCard = ({ object }) => {
             <div className={`inline-block course-num `}>
               <button
        
-                className={`outline-none pl-1 text-[13px]  border-none font-sans text-[var(--active-color)] underline cursor-pointer`}
+                className={`outline-none pl-1 text-[13px]  border-none font-sans text-[var(--active-color)] cursor-pointer`}
               >
                 {" "}
-                +{object.courses && object.courses.length}
+                +{object.courses && object.courses.length + ' more'}
               </button>
               <div
                 
@@ -100,7 +100,7 @@ const CollegeCard = ({ object }) => {
                         }`}
                         key={index}
                       >
-                        <li className="text-[var(--active-color)] text-wrap bg-white border mb-1 p-1 rounded-md text-sm  hover:text-white hover:bg-[var(--active-color)] cursor-pointer ">
+                        <li className="text-[var(--active-color)] text-wrap mb-1 text-sm  cursor-pointer ">
                           {removeDoubleQuotes(item.course_name)}
                         </li>
                       </Link>

@@ -14,6 +14,7 @@ const useAppStore = create((set) => ({
 
 
   colleges: [],
+  courses:[],
   collegeFilter:[],
   news: [],
   region:[],
@@ -109,6 +110,30 @@ const useAppStore = create((set) => ({
   },
   toggleEmptyColleges: () => set(() => ({ colleges: [] })),
 
+  fetchCourses: async (start,end) => {
+    try {
+      set({ isLoading: true });
+      let fullUrl = `/api/courses`;
+      if (start) {
+        fullUrl += `?start=${start}`;
+        if (end) {
+          fullUrl += `&end=${end}`;
+        }
+      }
+      const response = await fetch(fullUrl, { method: "GET" });
+      if (!response.ok) {
+        throw new Error("Failed to fetch colleges");
+      }
+      // const data = await response.json();
+      const {data} = await response.json();
+      
+      set({ courses: data, isLoading: false });
+    } catch (error) {
+      set({ error: error.message, isLoading: false });
+    }
+  },
+  toggleEmptyCourses: () => set(() => ({ courses: [] })),
+
   fetchTopColleges: async () => {
     try {
       set({ isLoading: true });
@@ -132,7 +157,7 @@ const useAppStore = create((set) => ({
   fetchCourseNameList: async () => {
     try {
       set({ isLoading: true });
-      const response = await fetch("/api/courses/course_list");
+      const response = await fetch("/api/courses/course_name_list");
       const data = await response.json();
       set({ courseNameList: data, isLoading: false });
     } catch (error) {

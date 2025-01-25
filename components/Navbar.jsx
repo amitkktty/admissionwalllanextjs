@@ -1413,7 +1413,7 @@ const Navbar = () => {
               <div
                 className={`flex  ${
                   isMenuOpen ? "border-b pb-3" : ""
-                } pt-3 items-center md:py-5 md:pr-5 justify-between bg-[var(--active-color)] z-30`}
+                } pt-3 items-center md:py-5 md:pr-5 justify-between  z-30`}
               >
                 <Link href={"/"}>
                   <div className="flex gap-2  items-center   text-white">
@@ -1429,16 +1429,11 @@ const Navbar = () => {
                   </div>
                 </Link>
                 <div className="md:hidden flex items-center gap-2">
-                  {/* <button
-                  className="flex items-center rounded-full mt-1 px-2 text-sm py-1 bg-white gap-1 group "
-                  onClick={toggleSearch}
-                >
-                  <IoSearchSharp />
-                  <span>Search</span>
-                </button> */}
+                 
 
                   <ul className="flex gap-2 text-white">
                     <li
+                    title="Search"
                       className=" flex flex-col items-center justify-center text-center"
                       onClick={toggleSearch}
                     >
@@ -1446,6 +1441,7 @@ const Navbar = () => {
                       <span className="text-xs font-normal">Search</span>
                     </li>
                     <li
+                    title="Share"
                       onClick={toggleShareMenu}
                       className=" flex flex-col items-center justify-center text-center"
                     >
@@ -1454,7 +1450,7 @@ const Navbar = () => {
                     </li>
                   </ul>
 
-                  <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                  <button title="Menu" onClick={() => setIsMenuOpen(!isMenuOpen)}>
                     {isMenuOpen ? (
                       <MdClose className="text-4xl text-white" />
                     ) : (
@@ -1541,6 +1537,7 @@ const Navbar = () => {
                   </Avatar>
 
                   <li
+                  title="Search"
                     className=" flex flex-col items-center justify-center text-center"
                     onClick={toggleSearch}
                   >
@@ -1548,6 +1545,7 @@ const Navbar = () => {
                     <span className="text-xs font-normal">Search</span>
                   </li>
                   <li
+                    title="Share"
                     onClick={toggleShareMenu}
                     className=" flex flex-col items-center justify-center text-center"
                   >

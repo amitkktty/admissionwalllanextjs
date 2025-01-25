@@ -19,7 +19,16 @@ export async function GET(req) {
     });
 
 
-    const collegeCourseDetailsRequest = fetch(`${server_url}/college-course-by-id?id=${searchId}&key=12321`);
+    const collegeCourseDetailsRequest = fetch(`${server_url}/college-course-by-id`,{
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: qs.stringify({
+        key: "12321", // Replace with your dynamic key
+        id: searchId,
+      }),
+    });
 
     // Execute both API calls concurrently
     const [collegeDetailsResponse, collegeCourseDetailsResponse] = await Promise.all([
@@ -38,17 +47,15 @@ export async function GET(req) {
 
     // Parse responses
     const collegeDetailsData = await collegeDetailsResponse.json();
-    console.log('collegeCourseDetailsData111', collegeDetailsData);
     const collegeCourseDetailsData = await collegeCourseDetailsResponse.json();
-    console.log('collegeCourseDetailsData222', collegeCourseDetailsData);
+
+
 
     // Merge the responses into one
     const combinedData = {
       collegeDetails: collegeDetailsData?.data || null,
-      collegeCourseDetails: collegeCourseDetailsData[0] || null,
+      collegeCourseDetails: collegeCourseDetailsData || null,
     };
-
-    console.log('combinedData', combinedData);
 
     // Return the combined response
     return NextResponse.json(combinedData, { status: 200 });

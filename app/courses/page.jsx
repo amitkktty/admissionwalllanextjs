@@ -1,3 +1,4 @@
+import CourseCardsFilled from "@/components/CombinedDetails/CourseCardsFilled";
 import CourseListingCard from "@/components/CourseListingCard";
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import CommentForm from "@/components/MajorComponents/CommentForm";
@@ -512,18 +513,12 @@ const page = () => {
             <MajorFilter filterArray={"college"} />
           </div>
           <div className="flex-1">
-            <h1 className=" text-lg md:text-xl mb-6 font-bold  font-raleway text-[var(--active-color)]">
+            {/* <h1 className=" text-lg md:text-xl mb-6 font-bold  font-raleway text-[var(--active-color)]">
               We Found Total 893 Courses in India
-            </h1>
+            </h1> */}
 
-            <CourseListingCard />
-            <CourseListingCard />
-            {/* load more button */}
-            <div className="flex justify-center mt-5 my-4">
-              <button className="py-2 px-3  whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
-                Load More Courses
-              </button>
-            </div>
+             <CourseCardsFilled/>
+            
           </div>
         </div>
       </div>

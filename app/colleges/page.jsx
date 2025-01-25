@@ -448,7 +448,7 @@ const CollegeList = ({searchParams}) => {
       </div>
       <div className="both-side-padding mt-3 !container mx-auto">
         <div className="flex md:gap-5">
-          <div className="md:w-[25%]">
+          <div className="md:w-[30%] lg:w-[25%]">
             <MajorFilter filterArray={"college"} />
           </div>
           <div className="flex-1">
