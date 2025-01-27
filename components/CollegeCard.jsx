@@ -28,7 +28,7 @@ const CollegeCard = ({ object }) => {
     <div
       className=" bg-[var(--lighter-bg-color)] my-3 hover:shadow-md rounded-lg overflow-hidden  transition-all duration-200 ease-in-out group min-w-[300px]  "
     >
-      <div className="top-section h-[200px] w-full overflow-hidden relative">
+      <div className="top-section h-[150px] w-full overflow-hidden relative">
         <img
           src={`${image_base_url + object.banner}`}
           alt={object.college_name}
@@ -118,10 +118,11 @@ const CollegeCard = ({ object }) => {
         </div>
         <div className=" mt-2  font-sans pb-2 text-xs flex justify-between px-4">
           <h4 className="text-[var(--active-color)] font-semibold">
-            {removeDoubleQuotes(object.fee || 50000)}{" "}
-            <span className=" font-[500] text-xs text-[var(--muted-color)]">
+          <span className=" text-xs text-black capitalize">
               {removeDoubleQuotes(object.fee_duration || "1st Yr Fees")}
             </span>
+            {" "}{removeDoubleQuotes(object.fee || 50000)}
+            
           </h4>
           <p className="flex gap-1 justify-center items-center font-[500]  text-[var(--muted-color)]">
             <span className="text-[var(--active-color)] ">

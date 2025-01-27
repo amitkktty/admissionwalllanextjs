@@ -105,7 +105,7 @@ const CountryFreeCounselling = async () => {
 
           {
             studyAbroadBenefits.map((item, index) => (
-              <li key={index} className="flex items-center text-md font-sans font-semibold gap-2">
+              <li key={index} className="flex items-center mb-1 cursor-pointer hover:underline text-md font-sans font-semibold gap-2">
                 <span className="text-[var(--active-color)]">
                   <FaLongArrowAltRight />
                 </span>
@@ -123,7 +123,7 @@ const CountryFreeCounselling = async () => {
         <img
           src="/Others/c-counselling-r.png"
           alt="bg-img"
-          className=" absolute bottom-0 hidden lg:block right-0 z-[-1] blur md:blur-0 opacity-70 md:opacity-100"
+          className=" absolute bottom-0 hidden md:block right-0  blur md:blur-0 opacity-70 md:opacity-100"
         />
       </div>
     </div>

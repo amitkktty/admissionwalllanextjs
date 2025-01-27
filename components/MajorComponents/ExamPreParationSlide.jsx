@@ -8,11 +8,11 @@ const ExamPreParationSlide = () => {
   const { topExams } = useAppStore();
 
   return (
-    <div className=" relative">
+    <div className=" relative pb-16 md:pb-0">
       <Swiper
         navigation={{
-          nextEl: ".custom2-next",
-          prevEl: ".custom2-prev",
+          nextEl: ".custom21-next",
+          prevEl: ".custom21-prev",
         }}
         // pagination={{ type: "bullets", clickable: true }}
         speed={1000}
@@ -58,15 +58,15 @@ const ExamPreParationSlide = () => {
         </div>
       </Swiper>
       <div
-        className={`mb-5 w-[106%] h-0 top-[30%] -left-[3%] absolute z-[1] ${
+        className={`mb-5 w-[106%] h-0 md:top-[35%] bottom-10 -left-[3%] absolute z-[1] ${
           topExams.length < 3 ? "" : "md:hidden"
         }${topExams.length < 1 ? "" : "hidden"}`}
       >
         <div className="flex justify-center md:justify-between">
-          <button className="custom2-prev  h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full ml-1 ">
+          <button className="custom21-prev  h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full ml-1 ">
             <FaArrowLeft />
           </button>
-          <button className="custom2-next h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full mr-1 ">
+          <button className="custom21-next h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full mr-1 ">
             <FaArrowRight />
           </button>
         </div>

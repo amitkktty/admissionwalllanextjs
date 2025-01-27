@@ -1341,7 +1341,7 @@ const Navbar = () => {
   const [isMegaMenuOpenExam, setIsMegaMenuOpenExam] = useState(false);
   const [isNormalMenuOpenMore, setIsNormalMenuOpenMore] = useState(false);
 
-  const [isLogin,setLogin] = useState(false);
+  const [isLogin, setLogin] = useState(false);
 
   const dropdownMenuRef = useRef(null);
 
@@ -1410,13 +1410,13 @@ const Navbar = () => {
         ))}
       </ul>
       <div className="z-30 sticky border-b border-white top-[-5px] md:top-0">
-        <header className="bg-[var(--active-color)]  relative  pb-3 md:py-0    left-0 overflow-x-hidden ">
+        <header className="bg-[var(--active-color)]  relative  left-0 overflow-x-hidden ">
           <div className="both-side-padding !container mx-auto bg-[var(--active-color)]">
             <div className="md:flex">
               <div
                 className={`flex  ${
-                  isMenuOpen ? "border-b pb-3" : ""
-                } pt-3 items-center md:py-5  justify-between  z-30`}
+                  isMenuOpen ? "border-b" : ""
+                }  items-center   justify-between  z-30`}
               >
                 <div className="flex items-center gap-2">
                   <button
@@ -1431,18 +1431,12 @@ const Navbar = () => {
                     )}
                   </button>
 
-                  <Link href={"/"}>
-                    <div className="flex gap-2  items-center   text-white">
-                      <div className="p-2 h-12 w-12 rounded-full flex items-center justify-center bg-[#ffffff36]">
-                        <img
-                          src={"/icons/main-icon.png"}
-                          className="h-9 object-contain"
-                        />
-                      </div>
-                      <p className="text-xl font-bold capitalize  whitespace-nowrap">
-                        admission wala
-                      </p>
-                    </div>
+                  <Link href={"/"} className="image-container">
+                    <img
+                      src={"/Logo/logo.png"}
+                      className=" md:h-[5.2rem] h-[3.7rem] py-2 logo-img"
+                      alt="logo"
+                    />
                   </Link>
                 </div>
                 <div className="md:hidden flex items-center gap-2">
@@ -1463,7 +1457,6 @@ const Navbar = () => {
                       <GoShare className="text-lg  font-bold" />
                       <span className=" text-xs font-normal">Share</span>
                     </li>
-
 
                     {/* <Avatar className="h-8 w-8 ">
                       <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
@@ -1567,7 +1560,6 @@ const Navbar = () => {
                     <GoShare className="text-lg  font-bold" />
                     <span className=" text-xs font-normal">Share</span>
                   </li>
-
                 </ul>
               </div>
             </div>

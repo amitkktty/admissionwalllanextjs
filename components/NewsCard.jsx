@@ -59,8 +59,8 @@ const NewsCard = ({ object }) => {
   const formattedDate = days + "days ago";
 
   return (
-    <div className="flex group bg-[var(--medium-light-color)] rounded-lg  p-2 border-b-4 border-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
-      <div className="w-full overflow-hidden rounded-md h-[180px] ">
+    <div className="flex group border rounded-lg  p-2 border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
+      <div className="w-full overflow-hidden rounded-md h-[150px] ">
         <img
           src={
             "https://images.pexels.com/photos/6335/man-coffee-cup-pen.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
@@ -79,18 +79,10 @@ const NewsCard = ({ object }) => {
             <span>{formattedDate}</span>
           </h3>
         </div>
-        <p className="text-sm line-clamp-5 mt-2 text-[var(--muted-color)] font-sans">
+        <p className="text-sm line-clamp-3 mt-2 text-[var(--muted-color)] font-sans">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
           deserunt neque id ab explicabo blanditiis provident voluptatum qui,
           quis harum alias nam rem! Tempore ut sequi vitae dolorem, aperiam
-          dignissimos? Animi facilis doloribus quasi sapiente error quas alias a
-          cumque, nemo est officiis, vitae quis enim numquam? Dolores odit culpa
-          quidem, nostrum earum, cumque natus ex fuga ipsum voluptate, quod
-          fugiat quae? Quae, fugiat optio temporibus obcaecati cum officia
-          accusamus aliquid odio aliquam dolore architecto suscipit ipsum
-          doloribus sapiente autem est iusto repellat, dolorem vero odit.
-          Numquam repudiandae consectetur nam laboriosam, soluta placeat
-          quibusdam, eaque vitae mollitia perspiciatis necessitatibus in?
         </p>
 
         <button className="flex mt-1 items-center justify-center gap-1 text-xs  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out">

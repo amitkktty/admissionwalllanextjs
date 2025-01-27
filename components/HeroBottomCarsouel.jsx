@@ -11,22 +11,23 @@ import { IoTimerOutline } from "react-icons/io5";
 const HeroBottomCarsouel = ({ object }) => {
   function formatDate(date, toReadable = true) {
     const months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
+      "January",
+      "February",
+      "March",
+      "April",
       "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
     ];
+    
     if (toReadable) {
       const d = new Date(date);
-      return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+      return `${d.getDate()} ${months[d.getMonth()]}`;
     } else {
       const [day, month, year] = date.split(" ");
       return `${year}-${(months.indexOf(month) + 1)
@@ -57,6 +58,10 @@ const HeroBottomCarsouel = ({ object }) => {
             spaceBetween: 10,
           },
           1024: {
+            slidesPerView: 3,
+            spaceBetween: 20,
+          },
+          1280: {
             slidesPerView: 4,
             spaceBetween: 20,
           },
@@ -70,12 +75,13 @@ const HeroBottomCarsouel = ({ object }) => {
                 <img
                   src={item.img}
                   alt={"trendingnews" + index}
-                  className="h-[55px] aspect-square rounded-md"
+                  className="h-[67px] w-[55px] rounded-md"
                 />
 
                 <div className="text-xs font-[500]">
                   <p className="line-clamp-2 ">{item.des}</p>
-                  <p className="text-xs text-[var(--active-color)] flex justify-between items-center  mt-2">
+                  <p className="mt-1 font-semibold">Category: <span className="text-[var(--active-color)] underline">{item.category}</span></p>
+                  <p className="text-xs text-[var(--active-color)] flex justify-between items-center  mt-1">
                     <span className="flex items-center gap-1"><IoTimerOutline />{item.time}</span>
                     <span className="flex items-center gap-1"><MdOutlineDateRange />{formatDate(item.date)}</span>
                   </p>

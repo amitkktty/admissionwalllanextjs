@@ -5,6 +5,7 @@ import {
   FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
+  FaPinterest,
   FaYoutube,
 } from "react-icons/fa";
 import { GrAndroid } from "react-icons/gr";
@@ -289,21 +290,21 @@ const Footer = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="h-10 w-10 social-icon before:bg-[#ff0033] border-[#ff0033] text-[#ff0033] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
-            <FaYoutube />
-          </span>
-          <span className="h-10 w-10 social-icon before:bg-[white] border-[white] text-[white] hover:text-black hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+          <Link href={'https://in.pinterest.com/admission_wala/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#ff0033] border-[#ff0033] text-[#ff0033] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+            <FaPinterest />
+          </Link>
+          <Link href={'https://x.com/admission53275'} target="_blank" className="h-10 w-10 social-icon before:bg-[white] border-[white] text-[white] hover:text-black hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
             <FaXTwitter />
-          </span>
-          <span className="h-10 w-10 social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+          </Link>
+          <Link href={'https://www.linkedin.com/in/admission-wala-069b95344/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
             <FaLinkedinIn />
-          </span>
-          <span className="h-10 w-10 social-icon before:bg-[#fc2448] border-[#fc2448] text-[#fc2448] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+          </Link>
+          <Link href={'https://www.instagram.com/admission_wala_/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#fc2448] border-[#fc2448] text-[#fc2448] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
             <FaInstagram />
-          </span>
-          <span className="h-10 w-10 social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+          </Link>
+          <Link href={'https://www.facebook.com/admissionwalaIndia/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
             <FaFacebookF />
-          </span>
+          </Link>
         </div>
       </div>
       <div className="bg-[var(--muted-color)] h-[1px]"></div>

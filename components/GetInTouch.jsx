@@ -11,27 +11,27 @@ const GetInTouch = () => {
           Get in touch with our expert counsellors.
         </h2>
         <div className="flex mt-5 items-center gap-2">
-                  <div className=" bg-[#ffffff21] hover:bg-transparent text-white rounded-lg w-fit font-semibold py-2 px-3 border flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out">
-                    <GrAndroid className="text-2xl" />{" "}
-                    <p className="text-xs font-raleway">
-                      Download on the
-                      <br />
-                      <span>Play Store</span>
-                    </p>
-                  </div>
-                  <div className="bg-[#ffffff21] hover:bg-transparent text-white rounded-lg w-fit font-semibold py-2 px-3 border flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out">
-                    <FaApple className="text-2xl" />{" "}
-                    <p className="text-xs font-raleway">
-                      Download on the
-                      <br />
-                      <span>Play Store</span>
-                    </p>
-                  </div>
-                </div>
+          <div className=" bg-[#ffffff21] hover:bg-transparent text-white rounded-lg w-fit font-semibold py-2 px-3 border flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out">
+            <GrAndroid className="text-2xl" />{" "}
+            <p className="text-xs font-raleway">
+              Download on the
+              <br />
+              <span>Play Store</span>
+            </p>
+          </div>
+          <div className="bg-[#ffffff21] hover:bg-transparent text-white rounded-lg w-fit font-semibold py-2 px-3 border flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out">
+            <FaApple className="text-2xl" />{" "}
+            <p className="text-xs font-raleway">
+              Download on the
+              <br />
+              <span>Play Store</span>
+            </p>
+          </div>
+        </div>
       </div>
       <div>
-        <div className="relative md:-mt-[50px] border-gray-800 bg-gray-800 border-[8px] md:rounded-t-xl rounded-lg ">
-          <div className="rounded-lg overflow-hidden  bg-white ">
+        <div className="relative md:-mt-[100px] border-gray-800 bg-gray-800 border-[8px] md:rounded-t-xl rounded-lg ">
+          <div className="rounded-lg  bg-white ">
             <GetInTouchFrom />
           </div>
         </div>

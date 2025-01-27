@@ -16,8 +16,8 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		fontFamily: {
-  			raleway: [
-  				'Raleway',
+  			Popins: [
+  				'Popins',
   				'sans-serif'
   			]
   		},

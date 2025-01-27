@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AiOutlineClear } from "react-icons/ai";
 import { VscGitStashApply } from "react-icons/vsc";
 import { Input } from "../ui/input";
+import { FiFilter } from "react-icons/fi";
 import ShortFilter from "./ShortFilter";
 
 const CollapsibleFilter = ({
@@ -199,20 +200,18 @@ const MajorFilter = ({ filterArray }) => {
         isFilterOpen ? "max-h-[90dvh] md:h-full mb-8 overflow-y-auto md:overflow-hidden" : "hidden"
       } md:block md:static top-0 z-[11111] md:z-0 bg-white left-0 px-2 md:px-0 md:pt-0 pt-5 w-full h-full`}
     >
-      <div className="flex justify-between fixed md:static w-full left-0 px-2 md:px-0 z-10 bottom-0 gap-2 bg-white md:mb-2">
-        <div className="w-1/2 hidden md:block border rounded-lg">
-          <ShortFilter />
-        </div>
+      <div className="flex justify-between  fixed md:static w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 bg-white md:mb-2">
         <button
           onClick={handleFilterClose}
           className="flex md:hidden py-4 border bg-red-600 hover:bg-red-700 text-white my-2 w-full justify-center rounded-lg items-center gap-2"
         >
           Close
         </button>
+        <p className="font-semibold items-center hidden md:flex gap-1"><FiFilter className=" text-2xl text-[var(--active-color)]" />Filters</p>
         {Object.keys(selectedFilters).length !== 0 && (
           <button
             onClick={() => setSelectedFilters({})}
-            className="flex md:w-1/2 md:hover:underline py-4 md:py-2 border bg-slate-200 my-2 md:my-0 hover:bg-slate-100 w-full justify-center rounded-lg items-center gap-2 text-[var(--active-color)]"
+            className="flex  md:hover:underline py-4 md:py-0 border md:border-none md:text-red-500 md:font-semibold  bg-slate-200 my-2 md:my-0 hover:bg-slate-100 md:bg-transparent md:hover:bg-transparent w-full justify-center md:justify-end rounded-lg items-center gap-2 text-[var(--active-color)]"
           >
             <AiOutlineClear /> Clear all
           </button>

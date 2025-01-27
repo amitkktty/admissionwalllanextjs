@@ -30,7 +30,7 @@ const ShortFilter = () => {
   ]
   const {setFilterOpen} = useAppStore();
   return (
-    <div className="w-full flex items-center  ">
+    <div className="w-full flex md:w-fit md:border md:h-[2.6rem] rounded-md items-center  ">
       <div className="hover:bg-slate-100   w-full">
         <Select
           open={isOpen}

@@ -1,8 +1,9 @@
 import { create } from "zustand";
 import qs from "qs";
+import { University } from "lucide-react";
 const useAppStore = create((set) => ({
   // Initial states
-  
+  universityCount:0,
   collegeCount:0,
   courseCount:0,
   examCount:0,
@@ -68,18 +69,21 @@ const useAppStore = create((set) => ({
   fetchCount: async () => {
     try {
       set({ isLoading: true });
+      const responseUniversity = await fetch("/api/count/university", { method: "GET" });
       const responseCollege = await fetch("/api/count/college", { method: "GET" });
       const responseCourse = await fetch("/api/count/course", { method: "GET" });
       const responseExam = await fetch("/api/count/exam", { method: "GET" });
 
+      if (!responseUniversity.ok) throw new Error("Failed to fetch colleges count");
       if (!responseCollege.ok) throw new Error("Failed to fetch colleges count");
       if (!responseCourse.ok) throw new Error("Failed to fetch colleges count");
       if (!responseExam.ok) throw new Error("Failed to fetch colleges count");
 
+      const dataUniversity = await responseUniversity.json();
       const dataCollege = await responseCollege.json();
       const dataCourse = await responseCourse.json();
       const dataExam = await responseExam.json();
-      set({ collegeCount: dataCollege.data, courseCount: dataCourse.data, examCount: dataExam.data ,isLoading: false });
+      set({universityCount:dataUniversity.data, collegeCount: dataCollege.data, courseCount: dataCourse.data, examCount: dataExam.data ,isLoading: false });
       
     } catch (error) {
       set({ error: error.message, isLoading: false });

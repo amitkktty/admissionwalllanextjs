@@ -1,5 +1,7 @@
 import PopularCollegeCourses from "@/components/CombinedDetails/PopularCollegeCourses";
 import PopularCollegesFilled from "@/components/CombinedDetails/PopularCollegesFilled";
+import DetailsVIdeoIndex from "@/components/DetailsVIdeoIndex";
+import GetInTouch from "@/components/GetInTouch";
 import HeroBottomCarsouel from "@/components/HeroBottomCarsouel";
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import CountryFreeCounselling from "@/components/MajorComponents/CountryFreeCounselling";
@@ -9,11 +11,14 @@ import KnowMoreSection from "@/components/MajorComponents/KnowMoreSection";
 import News from "@/components/MajorComponents/News";
 import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
+import VisualStorySection from "@/components/MajorComponents/VisualStorySection";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
 import SmButton from "@/components/SmButton";
 import HeroSlider from "@/components/test/HeroSlider";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
+import Link from "next/link";
+
 
 const page = () => {
   const CourseName = [
@@ -165,6 +170,7 @@ const page = () => {
       img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
       date: "2025-01-23",
       time: "10:00 AM",
+      category: "Education",
     },
     {
       id: "2",
@@ -172,6 +178,7 @@ const page = () => {
       img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
       date: "2025-01-22",
       time: "03:30 PM",
+      category: "Research",
     },
     {
       id: "3",
@@ -179,6 +186,7 @@ const page = () => {
       img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
       date: "2025-01-21",
       time: "12:45 PM",
+      category: "Admissions",
     },
     {
       id: "4",
@@ -186,6 +194,7 @@ const page = () => {
       img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
       date: "2025-01-20",
       time: "05:15 PM",
+      category: "Achievements",
     },
     {
       id: "5",
@@ -193,6 +202,7 @@ const page = () => {
       img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
       date: "2025-01-19",
       time: "09:30 AM",
+      category: "Scholarship",
     },
     {
       id: "6",
@@ -200,6 +210,7 @@ const page = () => {
       img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
       date: "2025-01-18",
       time: "11:00 AM",
+      category: "Technology",
     },
   ];
 
@@ -497,6 +508,64 @@ const page = () => {
     },
   ];
 
+  const visualStory = {
+    title: "Journey Through College Life", // The main title of the story
+    description:
+      "Experience the milestones and memories of college life through this engaging visual story. From admission to graduation, explore every step of the journey.", // A brief description
+    sections: [
+      {
+        id: 1,
+        title: "Admission Day", // Section title
+        subtitle: "The Beginning of a New Chapter", // Optional subtitle
+        image:
+          "https://example.com/images/admission-day.jpg", // URL for the section's main image
+        video: "https://example.com/videos/admission-day.mp4", // Optional video for this section
+        content:
+          "Starting college is an exciting journey. The first day is filled with emotions—meeting new friends, exploring the campus, and imagining the future ahead.",
+        animation: "fade-in", // Optional animation for how the section appears
+      },
+      {
+        id: 2,
+        title: "Campus Life",
+        subtitle: "Living the Dream",
+        image: "https://example.com/images/campus-life.jpg",
+        video: null, // No video for this section
+        content:
+          "From late-night group studies to cultural festivals, campus life is where memories are made. The friendships and experiences shape your personality forever.",
+        animation: "slide-up",
+      },
+      {
+        id: 3,
+        title: "Exams and Challenges",
+        subtitle: "Overcoming Obstacles",
+        image: "https://example.com/images/exams.jpg",
+        video: "https://example.com/videos/exams.mp4",
+        content:
+          "Every student faces challenges, from tough exams to balancing academics with extracurriculars. These moments test your resilience and determination.",
+        animation: "zoom-in",
+      },
+      {
+        id: 4,
+        title: "Graduation Day",
+        subtitle: "A Proud Moment",
+        image: "https://example.com/images/graduation.jpg",
+        video: null,
+        content:
+          "The culmination of years of hard work and dedication. Graduation is not just the end but a new beginning to a world of opportunities.",
+        animation: "fade-in-up",
+      },
+    ],
+    theme: {
+      primaryColor: "#11235A", // Customizable theme color
+      font: "Raleway, sans-serif", // Font for the story
+    },
+    callToAction: {
+      text: "Start Your Journey Now", // CTA text
+      link: "/apply", // Link to the next step (e.g., application or signup page)
+    },
+  };
+  
+
   return (
     <>
       <Hero />
@@ -529,7 +598,10 @@ const page = () => {
           </div>
         </div>
       </div>
+      {/* <VisualStorySection visualStory={visualStory} /> */}
+      
       <KnowMoreSection />
+      <DetailsVIdeoIndex/>
       <div className="  mt-4 both-side-padding !container mx-auto">
         {/* <Timeline/> */}
         <h2 className="text-xl mb-5  font-bold">
@@ -551,7 +623,7 @@ const page = () => {
       </div>
 
       {/* Study abroad */}
-      <div className="bg-[var(--light-green-color)] mt-15 pt-3">
+      {/* <div className="bg-[var(--light-green-color)] mt-15 pt-3">
         <div className=" both-side-padding !container mx-auto">
           <h2 className="text-xl mb-2  font-bold">
             <span className="border-b-2 border-black">Study</span> Abroad !
@@ -567,7 +639,7 @@ const page = () => {
             Explore All Countries
           </button>
         </div>
-      </div>
+      </div> */}
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 className="text-xl mb-5  font-bold">
           <span className="border-b-2 border-black">Latest</span> News
@@ -608,6 +680,8 @@ const page = () => {
           <CountryFreeCounselling />
         </div>
       </div>
+
+     
 
       {/* Get In Touch */}
       {/* <div className="bg-[var(--brown-color)] py-3 text-white">

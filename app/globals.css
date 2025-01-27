@@ -27,6 +27,13 @@
   --color1: #944747;
   --color2: #c04849;
 }
+* {
+  @apply !font-Popins; 
+}
+.image-container img {
+  filter: drop-shadow(5px 5px 30px white); /* Drop shadow with filter */
+}
+
 header li {
   cursor: pointer;
 }

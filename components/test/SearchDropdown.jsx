@@ -2,7 +2,7 @@
 import { Search } from "lucide-react";
 import React, { useState } from "react";
 
-const SearchDropdown = ({ items }) => {
+const SearchDropdown = ({ items = [] }) => {
   const [query, setQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
