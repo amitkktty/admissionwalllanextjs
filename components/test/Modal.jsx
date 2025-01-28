@@ -51,7 +51,7 @@ const Modal = () => {
                 <li>Upto 50% discount on admission form</li>
                 <li>24x7 Counselling facilities available</li>
                 <li>Ask & received answer to the admission expert</li>
-                <li>You won't get unwnated caoll from third party</li>
+                <li>You won&apos;t get unwnated caoll from third party</li>
               </ul>
             </div>
           </div>
