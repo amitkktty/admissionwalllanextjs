@@ -1,6 +1,8 @@
 import { MdOutlineDateRange } from "react-icons/md";
 import Marquee from "../ui/marquee";
 import { IoTimerOutline } from "react-icons/io5";
+import { FaLongArrowAltRight } from "react-icons/fa";
+import Link from "next/link";
 
 function Testimonial() {
   const userTestimonials = [
@@ -93,41 +95,63 @@ function Testimonial() {
     }
   }
 
+  const testimonialCategories = [
+    {
+      name: "Success",
+      imgSrc: "success",
+    },
+    {
+      name: "Achievements",
+      imgSrc: "achivement",
+    },
+    {
+      name: "Awards",
+      imgSrc: "awads",
+    },
+    {
+      name: "Reviews",
+      imgSrc: "reviews",
+    },
+    {
+      name: "Opportunities",
+      imgSrc: "opportunities",
+    },
+    {
+      name: "Guidance",
+      imgSrc: "guidance",
+    },
+  ];
+
   return (
     <>
       <h2 className="text-xl py-5 pt-10   font-bold">Our Testimonials</h2>
-      <div className="flex mb-10  flex-col md:flex-row gap-10">
-        <div className="md:w-[30%] w-full grid grid-cols-2 gap-5 ">
-          <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg border aspect-square">
-            <img src="/Testimonial/courses.png" alt="" className="" />
-            <p className="mt-2 text-[var(--muted-color)]">Courses</p>
+      <div className="flex mb-10 flex-col md:flex-row gap-10">
+        <div className="md:w-[30%] ">
+          <div className=" w-full grid grid-cols-3 gap-3">
+          {testimonialCategories.map((item, index) => 
+            <div key={index} className="flex p-3  justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg border aspect-square">
+              <img src={`/Testimonial/${item.imgSrc}.png`} alt={item.name} className=" h-10" />
+              <p className="mt-2 text-[var(--muted-color)] text-sm ">{item.name}</p>
+            </div>
+          )}
           </div>
-          <div className="flex p-3 justify-center  hover:shadow-lg cursor-pointer items-center flex-col rounded-lg border aspect-square">
-            <img src="/Testimonial/exams.png" alt="" className="" />
-            <p className="mt-2 text-[var(--muted-color)]">Exams</p>
-          </div>
-          <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer text-center items-center flex-col rounded-lg border aspect-square">
-            <img src="/Testimonial/study-materials.png" alt="" className="" />
-            <p className="mt-2 text-[var(--muted-color)]">Study Materials</p>
-          </div>
-          <div className="flex p-3 justify-center hover:shadow-lg cursor-pointer items-center flex-col rounded-lg border aspect-square">
-            <img src="/Testimonial/quiz.png" alt="" className="" />
-            <p className="mt-2 text-[var(--muted-color)]">Quiz</p>
+          <div className="md:flex hidden justify-center mt-3">
+            <Link
+              href={`/testimonials`}
+              className="flex items-center justify-center gap-1 text-sm  text-[var(--active-color)] hover:underline font-semibold underline-[var(--active-color)] transition-all duration-200 ease-in-out"
+            >
+              View All
+            </Link>
           </div>
         </div>
         <div className="md:w-[70%] w-full">
-          <h3 className=" uppercase font-raleway font-bold text-xl">
+          <h3 className=" uppercase font-raleway mb-3 font-bold text-xl">
             What our student say
           </h3>
-          <p className="text-[var(--muted-color)] mb-4 font-sans ">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil alias
-            quas velit voluptatum minus ab consequatur totam, quod autem
-            adipisci rerum assumenda, facere, culpa suscipit.
-          </p>
           <Marquee
             pauseOnHover
             vertical
-            className="rounded-lg  md:h-[250px] h-[200px] "
+            className="rounded-lg border  md:h-[250px] h-[200px] "
           >
             {userTestimonials.map((testimonial, index) => (
               <div key={index} className="p-4 border rounded-xl">
@@ -159,6 +183,14 @@ function Testimonial() {
               </div>
             ))}
           </Marquee>
+          <div className="flex justify-center md:hidden mt-2">
+            <Link
+              href={`/testimonials`}
+              className="flex mt-1  items-center justify-center gap-1 text-sm  text-[var(--active-color)] hover:underline font-semibold underline-[var(--active-color)] transition-all duration-200 ease-in-out"
+            >
+              View All
+            </Link>
+          </div>
         </div>
       </div>
     </>
