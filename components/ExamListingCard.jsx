@@ -2,85 +2,105 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card";
+import { CardTitle } from "@/components/ui/card";
 import { BookOpen, CalendarDays, FileText, PenTool } from "lucide-react";
+import Link from "next/link";
 
-const ExamListingCard = ({
-  logo,
-  subject,
-  isOnline,
-  examDate,
-  applicationDate,
-  onApplicationProcess,
-  onExamPattern,
-  onPreviousYearPaper,
-  onApplyNow,
-}) => {
+const ExamListingCard = ({ object, gridMode = false }) => {
   return (
-    <Card className="w-full">
+    <div className="w-full border rounded-lg">
       <Badge className="mt-2 bg-[var(--active-color)] hover:bg-[var(--active-color)] mx-2 rounded-full text-[10px] px-2 float-end">
-          {isOnline ? "Online" : "Offline"}
-        </Badge>
+        {object.isOnline ? "Online" : "Offline"}
+      </Badge>
       <div className="p-2 flex gap-3 pb-3">
-        
         <img
           src="/college-section/college logo.png"
           alt=""
           className=" size-10 rounded-lg"
         />
         <div className="mt-1">
-          <CardTitle>{subject}</CardTitle>
-          <p className="text-sm">Lorem ipsum dolor sit amet.</p>
+          <Link
+            href={`/exam_details/${object.id + "-" + object.subject}`}
+            className=" font-semibold hover:underline"
+          >
+            {object.subject}
+          </Link>
+          <p className="text-sm line-clamp-3 mt-2 text-[var(--muted-color)] ">
+            {object.description}
+          </p>
         </div>
       </div>
 
-      <CardContent className="px-2 py-3 text-sm">
-        <div className="space-y-2">
-          <div className="flex items-center space-x-2">
-            <CalendarDays className="h-5 w-5 " />
-            <span>Exam Date: {examDate}</span>
+      <div className="text-sm flex justify-center gap-1 pb-3">
+        {!gridMode && <div className=" hidden md:block  size-16"></div>}
+        <div>
+          <div className="space-y-2 font-semibold">
+            <div className="flex items-center space-x-2">
+              <CalendarDays className="h-5 w-5 " />
+              <span>
+                Exam Date:{" "}
+                <span className="text-[var(--active-color)]">
+                  {object.examDate}
+                </span>
+              </span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <FileText className="h-5 w-5 " />
+              <span>
+                Application Date:{" "}
+                <span className="text-[var(--active-color)]">
+                  {object.applicationDate}
+                </span>
+              </span>
+            </div>
           </div>
-          <div className="flex items-center space-x-2">
-            <FileText className="h-5 w-5 " />
-            <span>Application Date: {applicationDate}</span>
+          <div
+            className={`grid ${
+              gridMode ? "grid-cols-2" : "md:grid-cols-4 lg:grid-cols-5"
+            } gap-2 w-full mt-5`}
+          >
+            <Link href={`/exam_details/${object.id + "-" + object.subject}`}>
+              <Button className="w-full hover:text-white bg-transparent  text-black border  hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs">
+                <FileText className="md:size-4 size-2" />
+                Application Process
+              </Button>
+            </Link>
+            <Link
+              href={`/exam_details/${
+                object.id + "-" + object.subject
+              }?active=ExamPattern`}
+            >
+              <Button
+                variant="outline"
+                className="w-full hover:text-white bg-transparent  text-black border  hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"
+              >
+                <BookOpen className=" md:size-4 size-2" />
+                Exam Pattern
+              </Button>
+            </Link>
+            <Link
+              href={`/exam_details/${
+                object.id + "-" + object.subject
+              }?active=PreviousYearPapers`}
+            >
+              <Button
+                variant="outline"
+                className="w-full hover:text-white bg-transparent  text-black border  hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"
+              >
+                <PenTool className=" md:size-4 size-2" />
+                Previous Year Papers
+              </Button>
+            </Link>
+            <Button
+              variant="default"
+              className="w-full bg-[var(--active-color)] hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"
+            >
+              Apply Now
+            </Button>
           </div>
         </div>
-      </CardContent>
-      <CardFooter className="flex flex-col space-y-2 p-2">
-        <div className="grid grid-cols-2 gap-2 w-full mt-2">
-          <Button
-            className="w-full hover:text-white bg-transparent  text-black border hover:border-none hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"
-            onClick={onApplicationProcess}
-          >
-            <FileText className="md:mr-2 md:size-4 size-2" />
-            Application Process
-          </Button>
-          <Button
-            variant="outline"
-            className="w-full hover:text-white bg-transparent  text-black border hover:border-none hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"
-            onClick={onExamPattern}
-          >
-            <BookOpen className="md:mr-2 md:size-4 size-2" />
-            Exam Pattern
-          </Button>
-          <Button
-            variant="outline"
-            className="w-full hover:text-white bg-transparent  text-black border hover:border-none hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"
-            onClick={onPreviousYearPaper}
-          >
-            <PenTool className="md:mr-2 md:size-4 size-2" />
-            Previous Year Papers
-          </Button>
-          <Button
-            variant="default"
-            className="w-full bg-[var(--active-color)] hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"
-            onClick={onApplyNow}
-          >
-            Apply Now
-          </Button>
-        </div>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 };
 

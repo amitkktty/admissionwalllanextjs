@@ -5,6 +5,7 @@ import useAppStore from "@/Store/useAppStore";
 import React from "react";
 
 const ExamDetailsTabContent = () => {
+  
   const dummyArray = [
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
@@ -309,11 +310,11 @@ const ExamDetailsTabContent = () => {
       {tabActiveTab === "Exam Pattern" && <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
         <MajorTable tableData={examPatternData} />
       </div>}
-      {tabActiveTab === "Previous Year Question" && <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-        <MajorTable tableData={previousYearPapersData} runSpan={true} isDownLoad = {true} />
+      {tabActiveTab === "Previous Year Papers" && <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+        <MajorTable tableData={previousYearPapersData}  isDownLoad = {true} />
       </div>}
       {tabActiveTab === "Important Date" && <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-        <MajorTable tableData={importantDatesData} runSpan={true} />
+        <MajorTable tableData={importantDatesData}  />
       </div>}
     </>
   );

@@ -3,7 +3,6 @@ import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import PreviousExamPaperSlider from "@/components/MajorComponents/PreviousExamPaperSlider";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
 import SmButton from "@/components/SmButton";
-import SearchDropdown from "@/components/test/SearchDropdown";
 
 const page = () => {
   const trendingExams = [
@@ -240,14 +239,6 @@ const page = () => {
             <MajorFilter filterArray={"college"} />
           </div>
           <div className=" w-full md:w-[75%]">
-            <SearchDropdown items={indianColleges} />
-            <div className="flex gap-2 text-xs font-semibold text-[var(--active-color)] mt-1 px-2 ">
-              <button className="hover:underline">JeeMain</button>
-              <button className="hover:underline">NEET</button>
-              <button className="hover:underline">CAT</button>
-              <button className="hover:underline">GATE</button>
-              <button className="hover:underline">JEE Advanced</button>
-            </div>
             <ExamCardsFilled />
 
             {/* load more button */}

@@ -1431,9 +1431,9 @@ const Navbar = () => {
                     )}
                   </button>
 
-                  <Link href={"/"} className="image-container">
+                  <Link href={"/"} className="">
                     <img
-                      src={"/Logo/logo.png"}
+                      src={"/Logo/admission-wala-white-logo.png"}
                       className=" md:h-[5.2rem] h-[3.7rem] py-2 logo-img"
                       alt="logo"
                     />

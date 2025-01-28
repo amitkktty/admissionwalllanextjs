@@ -11,8 +11,84 @@ import TrendingExams from "@/components/TrendingExams";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import News from "@/components/MajorComponents/News";
 
-const ExamDetails = ({ params }) => {
+const ExamDetails = async ({ params, searchParams }) => {
+  const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
+  const server_url = process.env.NEXT_PUBLIC_SERVER_URL;
+  const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
+
+  function addSpacesBetweenWords(text) {
+    if (!text) return "";
+    if (text === "CourseFee" || text === "HostelCampus")
+      return text.replace(/([a-z])([A-Z])/g, "$1 & $2");
+
+    return text.replace(/([a-z])([A-Z])/g, "$1 $2");
+  }
+
+  function removeDoubleQuotes(input) {
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
+  }
+
+  const college_id = parseInt(params.exam_key.split("-")[0]); // Extract the dynamic route parameter
+  const active = addSpacesBetweenWords(searchParams.active);
+
+
+  console.log('text14111111',active)
+
+
+  const examDetailsTabs = [
+    "Overview",
+    "Eligibility",
+    "Syllabus",
+    "Exam Pattern",
+    "Previous Year Papers",
+    "Important Date",
+  ];
+  const steps = [
+    {
+      title: "Registration",
+      description:
+        "Begin by creating an account using your email ID and setting up a secure password. This account will be used to track your application status and communicate important updates.",
+    },
+    {
+      title: "Personal Details",
+      description:
+        "Fill out your personal details, including your full name, date of birth, contact number, and address. Ensure the information is accurate as it will be used for official correspondence.",
+    },
+    {
+      title: "Educational Background",
+      description:
+        "List your academic qualifications, including schools attended, grades achieved, and any relevant certifications. This information will help determine your eligibility for the application.",
+    },
+    {
+      title: "Upload Documents",
+      description:
+        "Upload scanned copies of all required documents, such as identification proof, educational certificates, and passport-sized photographs. Ensure the files meet the specified format and size requirements.",
+    },
+    {
+      title: "Payment",
+      description:
+        "Complete the payment for the application fee using secure online payment methods such as credit card, debit card, or net banking. A receipt will be provided upon successful payment.",
+    },
+    {
+      title: "Review and Submit",
+      description:
+        "Review all the details you have entered to ensure there are no errors. After confirmation, submit your application for processing. Note that edits might not be possible after submission.",
+    },
+    {
+      title: "Confirmation",
+      description:
+        "Once submitted, you will receive a confirmation email with your application number. Use this number to track your application status and any future updates.",
+    },
+  ];
+
+
   console.log(params.exam_key);
+
+
+
 
   const examNews = [
     {
@@ -65,51 +141,7 @@ const ExamDetails = ({ params }) => {
     },
   ];
 
-  const examDetailsTabs = [
-    "Overview",
-    "Eligibility",
-    "Syllabus",
-    "Exam Pattern",
-    "Previous Year Question",
-    "Important Date",
-  ];
-  const steps = [
-    {
-      title: "Registration",
-      description:
-        "Begin by creating an account using your email ID and setting up a secure password. This account will be used to track your application status and communicate important updates.",
-    },
-    {
-      title: "Personal Details",
-      description:
-        "Fill out your personal details, including your full name, date of birth, contact number, and address. Ensure the information is accurate as it will be used for official correspondence.",
-    },
-    {
-      title: "Educational Background",
-      description:
-        "List your academic qualifications, including schools attended, grades achieved, and any relevant certifications. This information will help determine your eligibility for the application.",
-    },
-    {
-      title: "Upload Documents",
-      description:
-        "Upload scanned copies of all required documents, such as identification proof, educational certificates, and passport-sized photographs. Ensure the files meet the specified format and size requirements.",
-    },
-    {
-      title: "Payment",
-      description:
-        "Complete the payment for the application fee using secure online payment methods such as credit card, debit card, or net banking. A receipt will be provided upon successful payment.",
-    },
-    {
-      title: "Review and Submit",
-      description:
-        "Review all the details you have entered to ensure there are no errors. After confirmation, submit your application for processing. Note that edits might not be possible after submission.",
-    },
-    {
-      title: "Confirmation",
-      description:
-        "Once submitted, you will receive a confirmation email with your application number. Use this number to track your application status and any future updates.",
-    },
-  ];
+  
 
   const jeeMainFeeData = {
     heading: "Category Wise JEE Main Fee 2024",
@@ -174,6 +206,8 @@ const ExamDetails = ({ params }) => {
       },
     ],
   };
+
+
   const trendingExams = [
     "GRE",
     "GMAT",
@@ -524,7 +558,7 @@ const ExamDetails = ({ params }) => {
           </div>
         </div>
       </div>
-      <DetailsTabs object={examDetailsTabs} />
+      <DetailsTabs object={examDetailsTabs} active={active} />
       <div className=" both-side-padding !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className=" md:flex-1 md:max-w-[72%] pb-6  rounded-lg bg-white">
           <ExamDetailsTabContent />
@@ -571,7 +605,7 @@ const ExamDetails = ({ params }) => {
           </p>
 
           <MajorVerticalTimeline object={steps} />
-          <MajorTable tableData={jeeMainFeeData} runSpan={true} />
+          <MajorTable tableData={jeeMainFeeData}  />
         </div>
         <div className="py-3 px-2 my-3 rounded-lg bg-[var(--college-card-bg-color)]">
           <h1 className="text-lg font-raleway font-semibold">

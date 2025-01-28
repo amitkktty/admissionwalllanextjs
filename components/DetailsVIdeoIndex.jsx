@@ -5,7 +5,7 @@ import ReactPlayer from "react-player";
 
 const DetailsVIdeoIndex = () => {
   return (
-    <section className=" my-5 ">
+    <section className=" my-5 video-container pb-5 ">
       <div className="both-side-padding !container mx-auto">
         <div className="flex flex-wrap items-center justify-center lg:justify-between">
           {/* Video Section */}

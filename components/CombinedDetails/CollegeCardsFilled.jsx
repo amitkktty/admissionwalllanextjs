@@ -49,7 +49,7 @@ const CollegeCardsFilled = () => {
   if (!collegesData && !isLoading) return <NoResultFound />;
 
   return (
-    <div>
+    <>
       <div className="flex mb-3 gap-2">
         <div className="text-2xl hidden md:flex bg-slate-200 text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
           <div onClick={()=>setIsGridMode(false)} className={`p-2 cursor-pointer ${!isGridMode && 'bg-[var(--active-color)] text-white'} rounded-md`}>
@@ -96,7 +96,7 @@ const CollegeCardsFilled = () => {
           </button>
         )}
       </div>
-    </div>
+    </>
   );
 };
 
