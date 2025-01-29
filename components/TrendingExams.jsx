@@ -35,7 +35,7 @@ const TrendingExams = ({ object }) => {
           </p>
         </div>
       </div>
-      <div className="flex flex-wrap gap-2 mt-3">
+      <div className="flex flex-wrap gap-[1px] mt-3">
         {topExams.map((exam, index) => (
           <SmButton
             key={index}

@@ -27,7 +27,7 @@ const HeroSectionNumberShow = () => {
         <p className="flex flex-col ">
           <NumberTicker
             value={parseInt(collegeCount)}
-            className={"text-2xl font-bold text-white mr-2"}
+            className={"text-2xl font-bold text-white md:mr-2"}
           />
           <span>Colleges</span>
           
@@ -40,12 +40,12 @@ const HeroSectionNumberShow = () => {
         <div className=" hidden md:flex justify-center">
           <LiaUniversitySolid className="text-5xl" />
         </div>
-        <p className="flex flex-col pl-1 ">
+        <p className="flex flex-col pl-1  ">
           <NumberTicker
             value={parseInt(universityCount)}
-            className={"text-2xl font-bold text-white mr-2"}
+            className={"text-2xl font-bold text-white md:mr-2"}
           />
-          <span>Universities</span>
+          <span className="text-[15px] md:text-md">Universities</span>
         </p>
       </Link>
       
@@ -62,7 +62,7 @@ const HeroSectionNumberShow = () => {
         <p className="flex flex-col ">
           <NumberTicker
             value={parseInt(courseCount)}
-            className={"text-2xl font-bold  text-white mr-2"}
+            className={"text-2xl font-bold  text-white md:mr-2"}
           />
           <span>Courses</span>
         </p>
@@ -75,7 +75,7 @@ const HeroSectionNumberShow = () => {
         <p className="flex flex-col ">
           <NumberTicker
             value={parseInt(examCount)}
-            className={"text-2xl font-bold text-white mr-2"}
+            className={"text-2xl font-bold text-white md:mr-2"}
           />
           <span>Exams</span>
         </p>

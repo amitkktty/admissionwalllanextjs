@@ -28,13 +28,13 @@
   --color2: #c04849;
 }
 * {
-  @apply !font-Popins; 
+  @apply !font-Popins;
 }
 .image-container img {
   filter: drop-shadow(5px 5px 30px white); /* Drop shadow with filter */
 }
 
-.video-container{
+.video-container {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' version='1.1' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns:svgjs='http://svgjs.dev/svgjs' width='1440' height='560' preserveAspectRatio='none' viewBox='0 0 1440 560'%3e%3cg mask='url(%26quot%3b%23SvgjsMask1006%26quot%3b)' fill='none'%3e%3cpath d='M 0%2c79 C 57.6%2c113.8 172.8%2c255.2 288%2c253 C 403.2%2c250.8 460.8%2c65.8 576%2c68 C 691.2%2c70.2 748.8%2c271.6 864%2c264 C 979.2%2c256.4 1036.8%2c40 1152%2c30 C 1267.2%2c20 1382.4%2c177.2 1440%2c214L1440 560L0 560z' fill='rgba(210%2c 218%2c 227%2c 0.63)'%3e%3c/path%3e%3cpath d='M 0%2c554 C 96%2c503.2 288%2c324.2 480%2c300 C 672%2c275.8 768%2c432.2 960%2c433 C 1152%2c433.8 1344%2c329.8 1440%2c304L1440 560L0 560z' fill='rgba(195%2c 204%2c 214%2c 0.8)'%3e%3c/path%3e%3c/g%3e%3cdefs%3e%3cmask id='SvgjsMask1006'%3e%3crect width='1440' height='560' fill='white'%3e%3c/rect%3e%3c/mask%3e%3c/defs%3e%3c/svg%3e");
 }
 
@@ -345,6 +345,23 @@ header li {
   flex: none !important;
   margin: 0px !important;
 }
+
+/* [aria-label="twitter"] svg {
+  display: none;
+}
+
+[aria-label="twitter"] {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  background-color: white; 
+  border-radius: 50%; 
+  background-image: url('https://img.icons8.com/ios-filled/50/twitterx--v1.png');
+  border-radius: 50%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+} */
 
 @keyframes bounce05 {
   85%,

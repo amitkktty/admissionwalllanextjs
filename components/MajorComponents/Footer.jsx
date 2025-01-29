@@ -291,6 +291,9 @@ const Footer = () => {
 
         <div className="flex items-center gap-2">
           <Link href={'https://in.pinterest.com/admission_wala/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#ff0033] border-[#ff0033] text-[#ff0033] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
+            <FaYoutube />
+          </Link>
+          <Link href={'https://in.pinterest.com/admission_wala/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#ff0033] border-[#ff0033] text-[#ff0033] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
             <FaPinterest />
           </Link>
           <Link href={'https://x.com/admission53275'} target="_blank" className="h-10 w-10 social-icon before:bg-[white] border-[white] text-[white] hover:text-black hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
@@ -323,7 +326,7 @@ const Footer = () => {
           </span>
         </p>
         <p className="text-center text-[var(--muted-color)] text-sm py-2">
-          © {new Date().getFullYear()} College Directory. All Rights Reserved.
+          © {new Date().getFullYear()} . All Rights Reserved. @ Developed by Shish Technology
         </p>
       </div>
     </div>

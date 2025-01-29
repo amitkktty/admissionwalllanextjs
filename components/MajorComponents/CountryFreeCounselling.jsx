@@ -34,15 +34,11 @@ const CountryFreeCounselling = async () => {
   }
   const data = await fetchCountyData();
   const studyAbroadBenefits = [
-    "Turn study abroad dreams into reality.",
-    "Discover top universities and scholarships.",
-    "Get personalized counseling and guidance.",
-    "Simplify applications, essays, and visas.",
-    "Prepare for interviews with confidence.",
-    "Learn about funding and financial aid.",
-    "Adapt to new cultures with ease.",
-    "Settle into academic life smoothly.",
-    "Enjoy stress-free, end-to-end support."
+   'Personalized university recommendations',
+   'Internship & Job Assistance',
+   'Scholarship & financial aid guidance',
+   'Expert Mentorship & Career Coaching',
+   'Global Opportunities & Networking',
   ];
   
   
@@ -52,14 +48,11 @@ const CountryFreeCounselling = async () => {
     <div className="flex flex-col md:flex-row w-full gap-5">
       <div className=" lg:w-[35%] md:w-[40%] bg-white w-full rounded-lg relative z-[1] p-3">
         <h2 className="text-lg capitalize  font-bold">
-          Study in{" "}
-          <span className="text-[var(--active-color)]">India & Abroad</span>
+        Choose where you want to{" "}
+          <span className="text-[var(--active-color)]">study.</span>
         </h2>
         <p className="text-sm font-sans">
-          Discover your perfect college in India or abroad with expert guidance.
-          From personalized recommendations to scholarships, visa assistance,
-          and more, we simplify your journey to studying at top institutions
-          worldwide.
+        We have enabled top destinations worldwide for a limitless study.
         </p>
         <div className="mt-3">
           {data.slice(0,9).map((item, index) => (
@@ -88,18 +81,13 @@ const CountryFreeCounselling = async () => {
       </div>
       <div className="lg:w-[75%] md:w-[60%] bg-white  w-full relative p-3 pb-0 rounded-lg">
         <h2 className="text-lg capitalize  font-bold">
-          <span className="text-[var(--active-color)]">
-            Personalized College {' '}
+        Earn a{' '}<span className="text-[var(--active-color)]">
+        career-focused {' '}
           </span>
-          Counseling for Your Bright Future Success
+         degree, not just courses.
         </h2>
         <p className="text-sm  font-sans">
-          Turn your dream of studying abroad into reality with our personalized
-          counseling services. We help you discover the best universities,
-          programs, and scholarships worldwide. From shortlisting colleges to
-          navigating applications, visas, and cultural transitions, we provide
-          end-to-end guidance to ensure a smooth and successful journey to your
-          dream destination.
+        Our structured courses with top-tier colleges ensure that you get a job along with your degree.
         </p>
         <ul className="mt-5">
 

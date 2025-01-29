@@ -9,11 +9,12 @@ const Hero = () => {
         <div className="flex flex-col gap-7 w-full md:basis-6/12">
           <div className="lg:text-[48px] pl-5 md:pl-0 text-4xl md:text-left font-bold">
             <p className="md:whitespace-nowrap ">
-              <span className="text-[#a9a3d3]">From</span> College Admissions
+              <span className="text-[#a9a3d3]">Your</span> Dream College,
             </p>
             <p className="md:mt-4">
-              <span className="text-[#a9a3d3]">Being</span> Job Ready
+              <span className="text-[#a9a3d3]">At</span> One Click!
             </p>
+          <p className="text-lg  text-[var(--muted-color)] font-normal mt-3">We've got countless colleges covered to find the best fit for you!</p>
           </div>
 
           <HeroSearchBox />

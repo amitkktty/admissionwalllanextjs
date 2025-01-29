@@ -5,7 +5,7 @@ const HeroSearchBox = () => {
     const { toggleSearch } = useAppStore();
 
   return (
-    <div onClick={toggleSearch} className="bg-white md:mt-5 relative rounded-full py-4 focus:border pl-5  cursor-pointer flex md:w-full mx-3 md:mx-0 text-black">
+    <div onClick={toggleSearch} className="bg-white relative rounded-full py-4 focus:border pl-5  cursor-pointer flex md:w-full mx-3 md:mx-0 text-black">
       <input
         type="text"
         placeholder="Search for, college, course or exam ......"

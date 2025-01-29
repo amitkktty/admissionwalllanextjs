@@ -3,6 +3,7 @@ import StarRatings from "react-star-ratings";
 import { GoStack } from "react-icons/go";
 import { CiLocationOn } from "react-icons/ci";
 import Link from "next/link";
+import { MdVerified } from "react-icons/md";
 
 const CollegeListingCard = ({ object, GridMode = false }) => {
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
@@ -18,13 +19,13 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
   return (
     <div className="relative overflow-hidden mb-3 border rounded-lg p-3">
       {/* Ribbon */}
-      <div className="absolute top-0 -left-4">
+      {/* <div className="absolute top-0 -left-4">
         <div className="relative w-32 h-32 overflow-hidden ">
           <div className="absolute w-48 h-7 bg-[#190e58c5] rotate-[-45deg] top-2 -left-14 flex items-center justify-center text-xs font-bold text-white">
             Verified
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* NAAC Rating */}
       <div className="absolute top-0 right-0">
@@ -39,21 +40,22 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
 
       <div className="flex gap-3">
         {/* College Logo */}
-        <div>
+        <div className=" relative">
           <img
             src={image_url + object.logo}
             alt={object.college_name}
             className="h-[50px] w-[50px] rounded-full object-contain"
           />
+          <span className=" absolute top-10 left-4"><MdVerified className="text-xl text-[var(--active-color)]" /></span>
         </div>
 
         {/* College Details */}
         <div className="flex-1">
           <Link
             href={`college_details/${object.id + "-" + object.college_name}`}
-            className="text-lg md:mr-[45px] hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"
+            className="text-lg md:mr-[45px] flex items-center gap-2 hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"
           >
-            {removeDoubleQuotes(object.college_name)}
+            {removeDoubleQuotes(object.college_name)} <MdVerified className="hidden" />
           </Link>
           <p className="flex items-center text-sm font-semibold mb-3 gap-1">
             <StarRatings
@@ -110,9 +112,9 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
             <button className="mt-1 py-2 whitespace-nowrap text-xs border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize">
               Brochure
             </button>
-            <button className="mt-1 py-2 whitespace-nowrap text-xs border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize">
+            {/* <button className="mt-1 py-2 whitespace-nowrap text-xs border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize">
               Seat matrix
-            </button>
+            </button> */}
           </div>
         </div>
       </div>

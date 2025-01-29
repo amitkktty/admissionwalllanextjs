@@ -38,16 +38,16 @@ const CollapsibleFilter = ({
   return (
     <div className="mb-2 border rounded-lg">
       <div
-        className="flex justify-between items-center px-4 py-2 bg-gray-100 cursor-pointer"
+        className="flex justify-between items-center px-2 pr-4 py-1 bg-gray-100 cursor-pointer"
         onClick={() => onOpen(category)}
       >
-        <h2 className="text-md font-semibold uppercase">{category}</h2>
+        <h2 className="text-md capitalize font-semibold">{category}</h2>
         <button>{isOpen ? "−" : "+"}</button>
       </div>
 
       <div
         ref={contentRef}
-        className={`overflow-hidden transition-[max-height] duration-300 ease-in-out ${isOpen ? " !h-full max-h-[500px]" : "max-h-0"}`}
+        className={`overflow-hidden transition-[max-height] duration-300 ease-in-out ${isOpen ? " !h-full max-h-[400px]" : "max-h-0"}`}
         style={{
           maxHeight: isOpen ? contentRef.current?.scrollHeight : 0,
         }}
@@ -77,7 +77,7 @@ const CollapsibleFilter = ({
                   htmlFor={`${category}-${index}`}
                   className="flex justify-between w-full cursor-pointer"
                 >
-                  <span>{item.name}</span>
+                  <span className="text-sm">{item.name}</span>
                   <span className="text-gray-500">{item.count}</span>
                 </label>
               </div>

@@ -38,7 +38,7 @@ const PopularCollegeCourses = () => {
   }
 
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-1">
       <div className="relative">
         {activeCourseId && (
           <CircleX onClick={()=>setActiveCourseId(null)} className=" absolute cursor-pointer text-red-500 bg-[white] rounded-full -top-3 -right-1 text-sm" />
@@ -49,7 +49,7 @@ const PopularCollegeCourses = () => {
           className={"bg-[var(--active-color)] text-white cursor-not-allowed"}
         />
       </div>
-      <div className="flex mb-3 gap-2 overflow-x-auto scrollbar-hide">
+      <div className="flex mb-3 gap-[1px] overflow-x-auto scrollbar-hide">
         {courseNameList.map(
           (course, index) =>
             course.id !== activeCourseId && (

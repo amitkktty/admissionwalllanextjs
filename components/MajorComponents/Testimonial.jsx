@@ -135,14 +135,7 @@ function Testimonial() {
             </div>
           )}
           </div>
-          <div className="md:flex hidden justify-center mt-3">
-            <Link
-              href={`/testimonials`}
-              className="flex items-center justify-center gap-1 text-sm  text-[var(--active-color)] hover:underline font-semibold underline-[var(--active-color)] transition-all duration-200 ease-in-out"
-            >
-              View All
-            </Link>
-          </div>
+        
         </div>
         <div className="md:w-[70%] w-full">
           <h3 className=" uppercase font-raleway mb-3 font-bold text-xl">
@@ -183,7 +176,7 @@ function Testimonial() {
               </div>
             ))}
           </Marquee>
-          <div className="flex justify-center md:hidden mt-2">
+          <div className="flex justify-end  ">
             <Link
               href={`/testimonials`}
               className="flex mt-1  items-center justify-center gap-1 text-sm  text-[var(--active-color)] hover:underline font-semibold underline-[var(--active-color)] transition-all duration-200 ease-in-out"
