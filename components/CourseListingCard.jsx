@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
 
-const CourseListingCard = ({object}) => {
+const CourseListingCard = ({object,gridMode}) => {
   function removeDoubleQuotes(input) {
     if (!input) return "";
     const strInput = String(input);
@@ -9,8 +9,8 @@ const CourseListingCard = ({object}) => {
     return strInput;
   }
   return (
-    <div className="bg-[var(--college-card-bg-color)] mb-3 p-2 border rounded-lg flex-col md:flex-row flex gap-2">
-      <div className=" flex select-none  items-center justify-center md:w-[135px] w-full rounded-lg h-[150px] md:aspect-square bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[var(--college-card-bg-color)] to-[var(--light-color)]">
+    <div className={`bg-[var(--college-card-bg-color)] mb-3 p-2 border rounded-lg flex-col ${!gridMode && 'md:flex-row'} flex gap-2`}>
+      <div className={`flex select-none  items-center justify-center w-full rounded-lg h-[150px] ${!gridMode && 'md:w-[135px] md:aspect-square'} bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[var(--college-card-bg-color)] to-[var(--light-color)]`}>
         <h3 className={`text-[var(--active-color)] ${object.course_short_name.includes("+")?'text-lg':'text-2xl'} font-semibold`}>
           {removeDoubleQuotes(object.course_short_name)}
           
@@ -20,7 +20,7 @@ const CourseListingCard = ({object}) => {
         <Link href={`/course_details/${object.id + '-' + removeDoubleQuotes(object.course_name)}`} className=" text-lg hover:underline  font-bold">
         {removeDoubleQuotes(object.course_name)}
         </Link>
-        <div className="text-sm pb-2 text-[var(--muted-color)] flex flex-col md:flex-row md:gap-4">
+        <div className={`text-sm pb-2 text-[var(--muted-color)] flex flex-col ${!gridMode && 'md:flex-row md:gap-4'}`}>
           <p>
             <span className="text-black font-semibold">Course Duration :</span>{" "}
             {removeDoubleQuotes(object.duration)}
@@ -35,7 +35,7 @@ const CourseListingCard = ({object}) => {
           {removeDoubleQuotes(object.description) || 'Coming Soon'}
           </p>
           
-          <Link href={`/course_details/${object.id + '-' + removeDoubleQuotes(object.course_name)}`} className="w-full mt-4 border hover:border-[var(--active-color)] rounded-lg md:mt-3 hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in-out  text-[var(--active-color)] py-2  text-sm font-semibold flex items-center gap-2 justify-center">
+          <Link href={`/course_details/${object.id + '-' + removeDoubleQuotes(object.course_name)}`} className={`w-full mt-4 border hover:border-[var(--active-color)] rounded-lg ${!gridMode && 'md:mt-3'} hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in-out  text-[var(--active-color)] py-2  text-sm font-semibold flex items-center gap-2 justify-center`}>
             View Details <FaLongArrowAltRight />
           </Link>
         </div>

@@ -31,11 +31,33 @@ const ExamDetails = async ({ params, searchParams }) => {
     return strInput;
   }
 
-  const college_id = parseInt(params.exam_key.split("-")[0]); // Extract the dynamic route parameter
+  const exam_id = parseInt(params.exam_key.split("-")[0]); // Extract the dynamic route parameter
   const active = addSpacesBetweenWords(searchParams.active);
 
+  async function fetchExamData(key) {
+    if (!key) {
+      console.error("Invalid key: key is undefined or null.");
+      return null;
+    }
+    const fullUrl = `https://admissioninnepal.in/api/fetch-data-by-column?key=12321&table_name=tbl_exam&condition=id,${key}`;
 
-  console.log('text14111111',active)
+    try {
+      const response = await fetch(fullUrl, { method: "GET" });
+      if (!response.ok) {
+        console.error(
+          `Failed to fetch college data. Status: ${response.status}`
+        );
+        throw new Error("Failed to fetch college data");
+      }
+
+      const {data} = await response.json();
+      return data[0];
+    } catch (error) {
+      console.error("Error fetching data:", error.message);
+      return null;
+    }
+  }
+  const examData = await fetchExamData(exam_id);
 
 
   const examDetailsTabs = [
@@ -83,12 +105,6 @@ const ExamDetails = async ({ params, searchParams }) => {
         "Once submitted, you will receive a confirmation email with your application number. Use this number to track your application status and any future updates.",
     },
   ];
-
-
-  console.log(params.exam_key);
-
-
-
 
   const examNews = [
     {
@@ -142,7 +158,6 @@ const ExamDetails = async ({ params, searchParams }) => {
   ];
 
   
-
   const jeeMainFeeData = {
     heading: "Category Wise JEE Main Fee 2024",
     description:
@@ -548,8 +563,7 @@ const ExamDetails = async ({ params, searchParams }) => {
           <div className="flex flex-col py-7 md:flex-row md:justify-between h-full items-center text-white gap-3">
             <div className="md:w-[80%]">
               <h1 className="md:text-xl text-[20px] font-raleway font-bold">
-                JEE Main 2024: Admit Card (March 29), Session 2 Exam Date (April
-                4 to 15), Syllabus, Exam Pattern, Latest Updates
+                {examData.exam_title} {`[${examData.exam_name}]`}
               </h1>
             </div>
             <button className="text-sm font-semibold py-2 px-3 rounded-md bg-white text-[var(--active-color)] transition-all duration-200 ease-in-out mt-3 hover:shadow-md hover:shadow-white ">
@@ -561,7 +575,9 @@ const ExamDetails = async ({ params, searchParams }) => {
       <DetailsTabs object={examDetailsTabs} active={active} />
       <div className=" both-side-padding !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className=" md:flex-1 md:max-w-[72%] pb-6  rounded-lg bg-white">
-          <ExamDetailsTabContent />
+          <ExamDetailsTabContent
+          //  examData={examData} 
+           />
         </div>
         <div className=" md:w-[28%] ">
           <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">

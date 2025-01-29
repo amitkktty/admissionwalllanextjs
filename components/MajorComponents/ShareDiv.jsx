@@ -83,11 +83,12 @@ const ShareDiv = () => {
     }, 1000);
   };
   const platforms = [
-    "Facebook",
     "WhatsApp",
-    "Twitter",
-    "LinkedIn",
+    "Facebook",
     "Telegram",
+    "LinkedIn",
+    "Twitter",
+    'Pinterest',
     "Reddit",
   ].map((p) => p.toLowerCase().replace(/\s+/g, ""));
 

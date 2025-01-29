@@ -528,11 +528,9 @@ const page = () => {
       <div className="bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col py-5 md:py-0 md:flex-row md:justify-between h-full items-center text-white gap-3">
-            <div className="md:w-[80%]">
-              <h1 className="md:text-[27px] text-[20px] font-raleway font-bold">
-                Our Blogs
-              </h1>
-            </div>
+            <h1 className="md:text-[27px] text-[20px] font-raleway font-bold">
+              Our Blogs
+            </h1>
             <div className="hidden md:block">
               <img src="/Others/exam.png" alt="" className="h-[150px]" />
             </div>
@@ -541,8 +539,8 @@ const page = () => {
       </div>
 
       <div className="both-side-padding mt-3 !container mx-auto">
-        <div className="flex md:gap-5">
-          <div className=" w-full md:w-[25%] ">
+        <div className="flex flex-col md:flex-row md:gap-5">
+          <div className=" w-full mb-3 md:mb-0 md:w-[25%] ">
             <div className="bg-[var(--college-card-bg-color)] py-2 rounded-lg">
               <h2 className="font-bold text-xl px-2">Filters</h2>
               <div className=" flex flex-wrap gap-1 mt-3 px-2">

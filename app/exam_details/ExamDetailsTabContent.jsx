@@ -4,7 +4,7 @@ import MajorTable from "@/components/MajorComponents/MajorTable";
 import useAppStore from "@/Store/useAppStore";
 import React from "react";
 
-const ExamDetailsTabContent = () => {
+const ExamDetailsTabContent = ({examData}) => {
   
   const dummyArray = [
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",

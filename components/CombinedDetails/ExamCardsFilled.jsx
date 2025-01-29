@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ExamListingCard from "../ExamListingCard";
 import { FaListUl } from "react-icons/fa6";
 import { IoGridOutline } from "react-icons/io5";
 import SearchDropdown from "../test/SearchDropdown";
 import ShortFilter from "../MajorComponents/ShortFilter";
+import useAppStore from "@/Store/useAppStore";
 
 const ExamCardsFilled = () => {
   const competitiveExams = [
@@ -110,7 +111,15 @@ const ExamCardsFilled = () => {
       applicationDate: "2025-05-05",
     },
   ];
-  
+
+  const { fetchExams, toggleEmptyExams, exams } = useAppStore();
+
+  useEffect(() => {
+    if (exams.length === 0) {
+      fetchExams();
+    }
+  }, []);
+
   const [isGridMode, setIsGridMode] = useState(false);
 
   return (
@@ -152,10 +161,16 @@ const ExamCardsFilled = () => {
         </span>
       </div>
       <div className={`grid ${isGridMode && "grid-cols-2"} gap-3 mt-3`}>
-        {competitiveExams.map((exam, index) => (
+        {exams.map((exam, index) => (
           <ExamListingCard key={index} object={exam} gridMode={isGridMode} />
         ))}
       </div>
+      {/* load more button */}
+      {/* <div className="flex justify-center mt-5 my-4">
+        <button className="py-2 px-3  whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
+          Load More Exmas
+        </button>
+      </div> */}
     </>
   );
 };

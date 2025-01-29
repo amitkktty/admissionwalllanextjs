@@ -9,9 +9,9 @@ import Link from "next/link";
 const ExamListingCard = ({ object, gridMode = false }) => {
   return (
     <div className="w-full border rounded-lg">
-      <Badge className="mt-2 bg-[var(--active-color)] hover:bg-[var(--active-color)] mx-2 rounded-full text-[10px] px-2 float-end">
+      {/* <Badge className="mt-2 bg-[var(--active-color)] hover:bg-[var(--active-color)] mx-2 rounded-full text-[10px] px-2 float-end">
         {object.isOnline ? "Online" : "Offline"}
-      </Badge>
+      </Badge> */}
       <div className="p-2 flex gap-3 pb-3">
         <img
           src="/college-section/college logo.png"
@@ -20,18 +20,18 @@ const ExamListingCard = ({ object, gridMode = false }) => {
         />
         <div className="mt-1">
           <Link
-            href={`/exam_details/${object.id + "-" + object.subject}`}
+            href={`/exam_details/${object.id + "-" + object.exam_name}`}
             className=" font-semibold hover:underline"
           >
-            {object.subject}
+            {object.exam_name}
           </Link>
           <p className="text-sm line-clamp-3 mt-2 text-[var(--muted-color)] ">
-            {object.description}
+            {object.short_description}
           </p>
         </div>
       </div>
 
-      <div className="text-sm flex justify-center gap-1 pb-3">
+      <div className="text-sm px-2 md:px-0 flex justify-center gap-1 pb-3">
         {!gridMode && <div className=" hidden md:block  size-16"></div>}
         <div>
           <div className="space-y-2 font-semibold">
@@ -40,7 +40,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               <span>
                 Exam Date:{" "}
                 <span className="text-[var(--active-color)]">
-                  {object.examDate}
+                  {object.examDate || 'Coming Soon'}
                 </span>
               </span>
             </div>
@@ -49,17 +49,17 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               <span>
                 Application Date:{" "}
                 <span className="text-[var(--active-color)]">
-                  {object.applicationDate}
+                  {object.applicationDate || 'Coming Soon'}
                 </span>
               </span>
             </div>
           </div>
           <div
             className={`grid ${
-              gridMode ? "grid-cols-2" : "md:grid-cols-4 lg:grid-cols-5"
-            } gap-2 w-full mt-5`}
+              gridMode ? "md:grid-cols-2" : "md:grid-cols-4 lg:grid-cols-5"
+            } gap-2 w-full grid-cols-2 mt-5`}
           >
-            <Link href={`/exam_details/${object.id + "-" + object.subject}`}>
+            <Link href={`/exam_details/${object.id + "-" + object.exam_name}`}>
               <Button className="w-full hover:text-white bg-transparent  text-black border  hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs">
                 <FileText className="md:size-4 size-2" />
                 Application Process
@@ -67,7 +67,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
             </Link>
             <Link
               href={`/exam_details/${
-                object.id + "-" + object.subject
+                object.id + "-" + object.exam_name
               }?active=ExamPattern`}
             >
               <Button
@@ -80,7 +80,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
             </Link>
             <Link
               href={`/exam_details/${
-                object.id + "-" + object.subject
+                object.id + "-" + object.exam_name
               }?active=PreviousYearPapers`}
             >
               <Button

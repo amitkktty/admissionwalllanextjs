@@ -443,7 +443,7 @@ const CollegeList = ({searchParams}) => {
           </div>
         </div>
       </div>
-      <div className="sticky md:hidden top-[75px] z-[1005] bg-white shadow-md">
+      <div className="sticky md:hidden top-[55px] z-10 bg-white shadow-md">
         <ShortFilter />
       </div>
       <div className="both-side-padding mt-3 !container mx-auto">

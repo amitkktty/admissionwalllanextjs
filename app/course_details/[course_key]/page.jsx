@@ -47,7 +47,6 @@ const Course =  async ({ params, searchParams }) => {
   }
   const courseData = await fetchCourseData(course_id);
 
-  console.log('courseData11111111',courseData.course_name)
   
   const recommendedColleges = [
     {

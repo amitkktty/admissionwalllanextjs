@@ -230,7 +230,7 @@ const page = () => {
           </div>
         </div>
       </div>
-      <div className="sticky md:hidden top-[75px] z-[1005] bg-white shadow-md">
+      <div className="sticky md:hidden top-[55px] z-10 bg-white shadow-md">
         <ShortFilter />
       </div>
       <div className="both-side-padding mt-3 !container mx-auto">
@@ -241,12 +241,7 @@ const page = () => {
           <div className=" w-full md:w-[75%]">
             <ExamCardsFilled />
 
-            {/* load more button */}
-            <div className="flex justify-center mt-5 my-4">
-              <button className="py-2 px-3  whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
-                Load More Exmas
-              </button>
-            </div>
+            
 
             <div className="px-2 py-3 my-3 border rounded-lg bg-[var(--college-card-bg-color)]">
               <h2 className="text-lg text-[var(--active-color)] font-raleway font-bold capitalize ">
