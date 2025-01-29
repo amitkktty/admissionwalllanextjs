@@ -1,46 +1,70 @@
+import BlogListingCard from "@/components/BlogListingCard";
+import SmButton from "@/components/SmButton";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+
 const blogPosts = [
   {
     id: 1,
     title: "The Impact of Artificial Intelligence on Modern Education",
     content: `
-      <p class="text-lg leading-relaxed text-gray-700">Artificial Intelligence (AI) is revolutionizing the education sector, offering personalized learning experiences and automating administrative tasks. This technological advancement is reshaping how students learn and how educators teach. With the rise of AI-powered tools, education is becoming more interactive, accessible, and efficient than ever before.</p>
-      
-      <h2 class="text-2xl font-bold  md:mt-6 my-1">Personalized Learning</h2>
-      <p class="text-base leading-relaxed text-gray-700">AI-powered systems can adapt to each student's unique learning style and pace. By analyzing a student's performance data, these systems can offer tailored content and recommendations, ensuring that each learner receives the support they need to succeed. As a result, students who may have struggled in traditional settings can thrive through personalized attention.</p>
-      
-      <h2 class="text-2xl font-bold  md:mt-6 my-1">Automated Grading</h2>
-      <p class="text-base leading-relaxed text-gray-700">AI can significantly reduce the time educators spend on grading assignments and tests. Natural Language Processing (NLP) algorithms can evaluate written responses, providing quick and consistent feedback to students. This technology ensures that students receive valuable feedback faster, allowing them to improve continuously.</p>
-      
-      <h2 class="text-2xl font-bold  md:mt-6 my-1">Enhanced Collaboration</h2>
-      <p class="text-base leading-relaxed text-gray-700">AI tools are enabling new ways for students and educators to collaborate. Virtual classrooms powered by AI can host dynamic discussions, track participation, and provide instant language translations, ensuring inclusivity in diverse learning environments. Students from different regions can now work together seamlessly, regardless of their native language or time zone.</p>
+<h1>The Impact of Artificial Intelligence on Modern Education</h1>
+<p style="color: #555;">Artificial Intelligence (AI) is revolutionizing education, offering personalized learning experiences and automating administrative tasks. AI-powered tools make education more interactive, accessible, and efficient.</p>
 
-      <h2 class="text-2xl font-bold  md:mt-6 my-1">Future Outlook</h2>
-      <p class="text-base leading-relaxed text-gray-700">The integration of AI into education continues to grow, with emerging technologies such as virtual reality (VR) and augmented reality (AR) further enhancing the learning experience. As AI becomes more sophisticated, we can anticipate even more innovative applications in the education sector. AI-powered VR environments, for example, could allow students to explore historical events or scientific concepts firsthand in immersive 3D worlds.</p>
+<h2>Personalized Learning</h2>
+<p>AI-powered systems adapt to each student's unique learning style, analyzing performance data to offer tailored content and recommendations. This ensures that students receive the support they need to succeed.</p>
 
-      <h2 class="text-2xl font-bold  md:mt-6 my-1">Challenges and Ethical Considerations</h2>
-      <p class="text-base leading-relaxed text-gray-700">While the benefits of AI in education are transformative, challenges such as data privacy, algorithmic bias, and the potential over-reliance on technology must be addressed. Educators and policymakers need to collaborate to ensure ethical implementations of AI in the classroom. For instance, AI systems must be transparent, fair, and accountable, ensuring that all students are treated equitably.</p>
-      
-      <h3 class="text-xl font-semibold text-gray-800 mt-4 mb-2">Data Privacy Concerns</h3>
-      <p class="text-base leading-relaxed text-gray-700">AI systems in education collect and process vast amounts of data about students, raising concerns about data privacy. To protect students, it is essential to implement strict privacy policies and safeguard personal information. Ensuring that students’ data is secure and used responsibly is a top priority for the future of AI in education.</p>
-      
-      <h3 class="text-xl font-semibold text-gray-800 mt-4 mb-2">Algorithmic Bias</h3>
-      <p class="text-base leading-relaxed text-gray-700">Another critical issue is algorithmic bias. AI systems are only as good as the data they are trained on. If the data contains biases, the AI system may perpetuate those biases, potentially affecting the fairness of decisions made about students. Developers must carefully review and correct any biases in AI models to avoid unintended consequences.</p>
-      
-      <h2 class="text-2xl font-bold  md:mt-6 my-1">Conclusion</h2>
-      <p class="text-base leading-relaxed text-gray-700">The fusion of technology and education is transforming how knowledge is shared and absorbed. While challenges remain, the potential benefits of AI in education are immense, paving the way for a future where learning is accessible, personalized, and effective. As AI continues to evolve, we can expect to see even greater advancements in how it impacts the education sector.</p>
+<h2>Automated Grading</h2>
+<p>AI reduces the time educators spend grading assignments. Natural Language Processing (NLP) algorithms evaluate responses, providing quick and consistent feedback.</p>
 
-      <h2 class="text-2xl font-bold  md:mt-6 my-1">AI in Education: Looking Ahead</h2>
-      <p class="text-base leading-relaxed text-gray-700">The future of education with AI looks incredibly promising. From adaptive learning environments that cater to the needs of every student to more efficient administration and teaching practices, AI will continue to shape the way we learn. By working together, educators, policymakers, and technologists can ensure that AI in education serves the needs of all learners, fostering a more inclusive, effective, and innovative educational landscape.</p>
-    `,
+<h2>Enhanced Collaboration</h2>
+<p>AI tools enable students and educators to collaborate globally. Virtual classrooms, AI-powered discussions, and language translation ensure inclusivity.</p>
+
+<h2>AI Tools in Education</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 0;">
+    <tr style="background-color: #f4f4f4;">
+        <th style="border: 1px solid #ccc; padding: 10px;">AI Tool</th>
+        <th style="border: 1px solid #ccc; padding: 10px;">Function</th>
+    </tr>
+    <tr>
+        <td style="border: 1px solid #ccc; padding: 10px;">ChatGPT</td>
+        <td style="border: 1px solid #ccc; padding: 10px;">Assists students with writing and research.</td>
+    </tr>
+    <tr>
+        <td style="border: 1px solid #ccc; padding: 10px;">Grammarly</td>
+        <td style="border: 1px solid #ccc; padding: 10px;">Enhances grammar and writing skills.</td>
+    </tr>
+    <tr>
+        <td style="border: 1px solid #ccc; padding: 10px;">Khan Academy AI</td>
+        <td style="border: 1px solid #ccc; padding: 10px;">Provides personalized tutoring.</td>
+    </tr>
+</table>
+
+<h2>Challenges and Ethical Considerations</h2>
+<h3>Data Privacy Concerns</h3>
+<p>AI collects vast amounts of student data, raising concerns about security. Implementing strict privacy policies is crucial.</p>
+
+<h3>Algorithmic Bias</h3>
+<p>Bias in AI systems can lead to unfair outcomes. Developers must work to eliminate biases from training data.</p>
+
+<h2>Future Outlook</h2>
+<p>Emerging AI-driven technologies like VR and AR will enhance learning experiences. AI will continue to shape the future of education.</p>
+
+<h2>Conclusion</h2>
+<p>AI is transforming education, making learning personalized and efficient. Ethical considerations must be addressed to ensure fair and secure AI adoption.</p>
+
+      `,
     date: "2023-05-15",
     author: {
       name: "Dr. Emily Chen",
       role: "Professor of Computer Science",
-      avatar: "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=600",
+      avatar:
+        "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=600",
       bio: "Dr. Chen specializes in AI and its applications in education. She has published numerous papers on adaptive learning systems and speaks at international conferences.",
     },
     tags: ["Artificial Intelligence", "Education", "Technology", "Learning"],
-    image:'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600'
+    image:
+      "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
 ];
 
@@ -77,46 +101,217 @@ const page = ({ params }) => {
   //   notFound()
   // }
 
+  const topCollegeBlogs = [
+    {
+      id: 1,
+      title: "How AI is Revolutionizing Higher Education",
+      image:
+        "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2024-02-20",
+      category: "Technology",
+    },
+    {
+      id: 2,
+      title: "Top 10 Scholarships Every College Student Should Apply For",
+      image:
+        "https://images.pexels.com/photos/5711921/pexels-photo-5711921.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2024-01-15",
+      category: "Financial Aid",
+    },
+    {
+      id: 3,
+      title: "The Future of Online Learning: Pros and Cons",
+      image:
+        "https://images.pexels.com/photos/4145355/pexels-photo-4145355.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2024-03-05",
+      category: "Education",
+    },
+    {
+      id: 4,
+      title: "Balancing Academics and Mental Health in College",
+      image:
+        "https://images.pexels.com/photos/5212335/pexels-photo-5212335.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2024-02-10",
+      category: "Wellness",
+    },
+    {
+      id: 5,
+      title: "Best Study Techniques for College Success",
+      image:
+        "https://images.pexels.com/photos/3059745/pexels-photo-3059745.jpeg?auto=compress&cs=tinysrgb&w=600",
+      date: "2024-01-30",
+      category: "Study Tips",
+    },
+  ];
+
+  const blogCategories = [
+    "Technology",
+    "Financial Aid",
+    "Education",
+    "Wellness",
+    "Study Tips",
+    "Mental Health",
+    "Online Learning",
+    "Scholarships",
+    "Career Advice",
+    "College Life",
+  ];
+
+  const latestBlogs = [
+    {
+      id: 1,
+      img: "https://via.placeholder.com/150",
+      tag: "Technology",
+      title: "The Future of Web Development",
+      desc: "In this post, we explore the ever-evolving landscape of web development. Modern technologies like React, Next.js, and GraphQL are reshaping the way we build web applications. We also dive into the rise of AI-driven tools that enhance web development workflows, the importance of serverless architecture, and the shift towards a mobile-first approach. The future promises a more connected, efficient, and automated development environment.",
+      date: "2025-01-15",
+      time: "12:30 PM",
+    },
+    {
+      id: 2,
+      img: "https://via.placeholder.com/150",
+      tag: "Education",
+      title: "AI in the Classroom: Revolutionizing Learning",
+      desc: "AI is transforming education by providing personalized learning experiences. In this article, we examine how AI-powered tools assist both students and educators. From automated grading systems to personalized tutoring, AI is making learning more efficient and accessible. We also discuss the ethical considerations and challenges of using AI in educational settings.",
+      date: "2025-01-18",
+      time: "3:00 PM",
+    },
+    {
+      id: 3,
+      img: "https://via.placeholder.com/150",
+      tag: "Health & Wellness",
+      title: "Mental Health and Technology: A New Era",
+      desc: "Technology is playing an increasingly important role in mental health care. In this post, we explore how teletherapy, mental health apps, and AI-powered tools are helping individuals manage their mental well-being. We also look at the challenges of maintaining a balance between technology and mental health, and the future of mental health care in the digital age.",
+      date: "2025-01-20",
+      time: "9:15 AM",
+    },
+  ];
+
   return (
-    <>
-     <img
+    <div className="both-side-padding !container mx-auto ">
+      <div className="flex flex-col md:flex-row gap-5 mt-3">
+        <div className="flex-1">
+          {/* <img
           src={post.image}
           alt={post.title}
           width={800}
           height={400}
           className="w-full h-60 md:hidden object-cover "
-        />
-    <div className="both-side-padding !container mx-auto bg-white">
-      <div className=" md:border md:p-3 md:rounded-lg">
-        <img
-          src={post.image}
-          alt={post.title}
-          width={800}
-          height={400}
-          className="w-full hidden md:block h-64 object-cover rounded-lg "
-        />
-        <h1 className="text-xl md:text-4xl font-extrabold my-2  md:my-4">{post.title}</h1>
-        <div className="flex flex-col md:flex-row md:items-center gap-2 items-end justify-between text-sm text-gray-600 mb-6">
-          <p>{formatDate(post.date)}</p>
-          <div className="flex whitespace-nowrap flex-wrap gap-2 md:space-x-2">
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="bg-blue-100  text-[var(--active-color)] px-3 py-1 rounded-full text-xs font-semibold"
-              >
-                #{tag}
-              </span>
-            ))}
+        /> */}
+          <div className="mb-5">
+            <img
+              src={post.image}
+              alt={post.title}
+              width={800}
+              height={400}
+              className="w-full h-60 md:h-64 object-cover rounded-lg "
+            />
+            <h1 className="text-xl  font-extrabold my-2 ">{post.title}</h1>
+            <div className="flex flex-col md:flex-row md:items-center gap-2 items-end justify-between text-sm text-gray-600 mb-6">
+              <p>{formatDate(post.date)}</p>
+              <div className="flex whitespace-nowrap flex-wrap gap-2 md:space-x-2">
+                {post.tags.map((tag) => (
+                  <Link
+                    href={`/blogs?category=${tag}`}
+                    key={tag}
+                    className="bg-blue-100 hover:text-white hover:bg-[var(--active-color)]  text-[var(--active-color)] px-3 py-1 rounded-full text-xs font-semibold"
+                  >
+                    #{tag}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div
+              className="prose prose-headings:my-0 prose-headings:p-0 prose-h1:text-xl prose-h2:text-lg prose-headings:text-sm prose-p:py-1 prose-p:m-0 prose-p:text-[15px] prose-th:bg-[var(--active-color)] prose-th:text-white max-w-none"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+            <AuthorBio author={post.author} />
           </div>
         </div>
-        <div
-          className="prose max-w-none mb-8"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
-        <AuthorBio author={post.author} />
+        <div className="md:w-[30%] mb-5 h-full">
+          <div className="bg-[var(--college-card-bg-color)] py-2 rounded-lg">
+            <h2 className="font-bold text-xl px-2">Top Blogs</h2>
+            <div className=" divide-y">
+              {topCollegeBlogs.map((item, index) => (
+                <div
+                  key={index}
+                  className="flex gap-3 py-2 hover:bg-white px-2 items-center"
+                >
+                  <img
+                    className="size-14 rounded-md  object-cover"
+                    src={item.image}
+                    alt={item.title}
+                  />
+                  <div>
+                    <Link
+                      href={`/blog_details/${item.id + "-" + item.title}`}
+                      className="text-sm font-semibold hover:underline"
+                    >
+                      {item.title}
+                    </Link>
+                    <p className="text-xs flex justify-between">
+                      <span className="font-semibold">
+                        Category:{" "}
+                        <Link
+                          href={`/blogs?category=${item.category}`}
+                          className="text-[var(--active-color)] hover:underline "
+                        >
+                          {item.category}
+                        </Link>
+                      </span>
+                      <span className="text-[var(--active-color)]">
+                        {item.date}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex justify-center mt-1">
+              <Link
+                href={"/blogs"}
+                className="text-sm font-semibold hover:underline text-[var(--active-color)]"
+              >
+                View All Blogs
+              </Link>
+            </div>
+          </div>
+          <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
+            <h2 className="font-bold text-xl px-2">Categories</h2>
+            <div className=" flex flex-wrap gap-1 mt-3 px-2">
+              {blogCategories.map((item, index) => (
+                <Link key={index} href={`/blogs?category=${item}`}>
+                  <SmButton object={item} />
+                </Link>
+              ))}
+            </div>
+            <div className="flex justify-center mt-1">
+              <Link
+                href={"/blogs"}
+                className="text-sm font-semibold hover:underline text-[var(--active-color)]"
+              >
+                View All
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 className="text-lg font-semibold my-3">Latest Blogs</h2>
+      <div className="grid gap-3 md:grid-cols-3">
+        {latestBlogs.map((blog, index) => (
+          <BlogListingCard key={index} object={blog} />
+        ))}
+      </div>
+      <div className="flex justify-center my-3">
+        <Link
+          href={"/blogs"}
+          className="text-sm font-semibold hover:underline text-[var(--active-color)]"
+        >
+          View All Blogs
+        </Link>
       </div>
     </div>
-    </>
   );
 };
 

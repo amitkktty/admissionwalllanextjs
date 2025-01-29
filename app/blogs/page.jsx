@@ -5,6 +5,7 @@ import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import News from "@/components/MajorComponents/News";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
+import SmButton from "@/components/SmButton";
 import SearchDropdown from "@/components/test/SearchDropdown";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
@@ -158,7 +159,7 @@ const page = () => {
       time: "8:45 AM",
     },
   ];
-  
+
   const faQ = [
     {
       title: "What is the duration of the B.Tech program?",
@@ -492,6 +493,29 @@ const page = () => {
     "BDS",
     "BAMS",
   ];
+
+  const blogCategories = [
+    "Technology",
+    "Financial Aid",
+    "Education",
+    "Wellness",
+    "Study Tips",
+    "Mental Health",
+    "Online Learning",
+    "Scholarships",
+    "Career Advice",
+    "College Life",
+  ];
+  const filterNames = [
+    "All",
+    "Most Popular",
+    "Trending",
+    "Highly Rated",
+    "Last 7 Days",
+    "This Month",
+    "This Year",
+  ];
+
   const getAllTags = (blogs) => {
     const tags = blogs.map((blog) => blog.tag);
     return [...new Set(tags)];
@@ -515,13 +539,30 @@ const page = () => {
           </div>
         </div>
       </div>
-      <div className="sticky md:hidden top-[75px] z-[1005] bg-white shadow-md">
-        <ShortFilter />
-      </div>
+
       <div className="both-side-padding mt-3 !container mx-auto">
         <div className="flex md:gap-5">
           <div className=" w-full md:w-[25%] ">
-            <MajorFilter filterArray={"college"} />
+            <div className="bg-[var(--college-card-bg-color)] py-2 rounded-lg">
+              <h2 className="font-bold text-xl px-2">Filters</h2>
+              <div className=" flex flex-wrap gap-1 mt-3 px-2">
+                {filterNames.map((item, index) => (
+                  <span key={index}>
+                    <SmButton object={item} />
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
+              <h2 className="font-bold text-xl px-2">Tags</h2>
+              <div className=" flex flex-wrap gap-1 mt-3 px-2">
+                {blogCategories.map((item, index) => (
+                  <span key={index}>
+                    <SmButton object={item} />
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
           <div className=" w-full md:w-[75%]">
             <SearchDropdown items={indianColleges} />
@@ -533,7 +574,7 @@ const page = () => {
               ))}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2  gap-6  mt-3">
-              {blogs.slice(0,4).map((item, index) => (
+              {blogs.slice(0, 4).map((item, index) => (
                 <BlogListingCard key={index} object={item} />
               ))}
             </div>
@@ -603,16 +644,22 @@ const page = () => {
             <TrendingExams object={trendingExams} />
           </div>
         </div>
-      <CommentForm />
+        <CommentForm />
       </div>
       <div className="both-side-padding mb-5 !container mx-auto">
         <div className="py-3 mt-5 px-2 rounded-lg bg-[var(--college-card-bg-color)]">
-        <h2 className="text-lg mb-5 font-raleway font-bold">
-          <span className="border-b-2 border-black">FaQ&apos;S</span> About
-          Blogs
-        </h2>
-        <MajorAccordion object={faQ} />
-        <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">Did you get your answer?<span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] "> Know More</span></p>
+          <h2 className="text-lg mb-5 font-raleway font-bold">
+            <span className="border-b-2 border-black">FaQ&apos;S</span> About
+            Blogs
+          </h2>
+          <MajorAccordion object={faQ} />
+          <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">
+            Did you get your answer?
+            <span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] ">
+              {" "}
+              Know More
+            </span>
+          </p>
         </div>
       </div>
     </>

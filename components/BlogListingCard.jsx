@@ -23,7 +23,7 @@ const BlogListingCard = ({ object }) => {
       <div className="px-3 pt-1 pb-3">
         <h2 className="font-bold text-xl mb-2 text-gray-800">{object.title}</h2>
         <p className="text-gray-600 text-sm mb-4 ">
-          <span className="line-clamp-5">{object.desc}</span>
+          <span className="line-clamp-3">{object.desc}</span>
           <Link href={`/blog_details/${object.id}`} className=" capitalize underline text-sm text-[var(--active-color)] font-semibold">
             read more
           </Link>

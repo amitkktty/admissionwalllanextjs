@@ -39,7 +39,7 @@ const TrendingCourses = ({ object }) => {
           </p>
         </div>
       </div>
-      <div className="flex flex-wrap gap-2 md:gap-3 mt-3">
+      <div className="flex flex-wrap gap-2 mt-3">
         {topCourses.map((course, index) => (
           <SmButton
             key={index}
