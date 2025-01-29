@@ -37,7 +37,7 @@ export default function RootLayout({ children }) {
       >
         <Navbar />
         <ShareDiv/>
-        {/* <ScrollProgress className="top-0" /> */}
+        <ScrollProgress className="top-0" />
         <FetchApiCallClientSide/>
         <div className="both-side-padding !container mx-auto ">
           <MegaSearch />
