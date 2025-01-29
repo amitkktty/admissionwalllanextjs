@@ -69,7 +69,7 @@ const WhatWeProvide = () => {
             developments, and trends relevant to a specific topic, organization,
             or community. This section keeps readers informed about important
             changes, announcements, and upcoming events, ensuring they stay
-            up-to-date with timely and relevant content. Whether it’s about
+            up-to-date with timely and relevant content. Whether it&apos;s about
             industry advancements, academic news, or local happenings, News and
             Updates deliver essential insights to keep everyone in the loop.
           </p>
@@ -88,7 +88,7 @@ const WhatWeProvide = () => {
           </h3>
           <p className="text-[var(--muted-color)] text-sm">
             Tips and Advice offer practical guidance and helpful strategies to
-            navigate various challenges and improve outcomes. Whether it's
+            navigate various challenges and improve outcomes. Whether it&apos;s
             academic success, career growth, or personal development, this
             section provides expert recommendations, actionable steps, and
             useful resources. Designed to empower readers with knowledge, Tips
