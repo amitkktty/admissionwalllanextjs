@@ -672,7 +672,7 @@ const Navbar = () => {
 
   const colleges = [
     {
-      name: "Engineering Colleges",
+      name: "Engineering",
       subCategory: [
         {
           name: "IITs",
@@ -747,7 +747,7 @@ const Navbar = () => {
       ],
     },
     {
-      name: "Medical Colleges",
+      name: "Medical",
       subCategory: [
         {
           name: "AIIMS",
@@ -792,7 +792,7 @@ const Navbar = () => {
       ],
     },
     {
-      name: "Management Colleges",
+      name: "Management",
       subCategory: [
         {
           name: "IIM Ahmedabad",
@@ -847,7 +847,7 @@ const Navbar = () => {
       ],
     },
     {
-      name: "Law Colleges",
+      name: "Law",
       subCategory: [
         {
           name: "National Law School of India University",
@@ -882,7 +882,7 @@ const Navbar = () => {
       ],
     },
     {
-      name: "International Colleges",
+      name: "International",
       subCategory: [
         {
           name: "Harvard University",
@@ -937,7 +937,7 @@ const Navbar = () => {
       ],
     },
     {
-      name: "Fashion and Design Colleges",
+      name: "Fashion and Design",
       subCategory: [
         {
           name: "NIFT Delhi",
@@ -972,7 +972,7 @@ const Navbar = () => {
       ],
     },
     {
-      name: "Science Colleges",
+      name: "Science",
       subCategory: [
         {
           name: "IISc Bangalore",
@@ -1007,6 +1007,7 @@ const Navbar = () => {
       ],
     },
   ];
+  
 
   const courses = [
     {

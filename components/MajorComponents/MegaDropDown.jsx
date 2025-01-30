@@ -48,7 +48,7 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
       <div className="  !container both-side-padding !px-0 md:!px-[5%]  mx-auto  ">
         <div
           ref={refEle}
-          className="dropdown-content-div rounded-b-lg  min-h-screen min-w-screen md:min-h-[400px] md:max-h-[400px] bg-[#f5f7fd]   flex gap-1 md:w-full"
+          className="dropdown-content-div rounded-b-lg  min-h-screen min-w-screen md:min-h-[75dvh] md:max-h-[75dvh] bg-[#f5f7fd]   flex gap-1 md:w-full"
         >
           <div
             className={`md:w-[20%] relative transform ${
