@@ -17,20 +17,7 @@ import { GoShare } from "react-icons/go";
 import { Button, buttonVariants } from "./ui/button";
 
 const Navbar = () => {
-  const badge = [
-    {
-      name: "Study Material",
-      value: 15,
-    },
-    {
-      name: "Study Material",
-      value: 20,
-    },
-    {
-      name: "Study Material",
-      value: 30,
-    },
-  ];
+  const badge = ['counselling','scholorship','online application'];
 
   const exams = [
     {

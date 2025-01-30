@@ -27,6 +27,10 @@ const ExamPreParationSlide = () => {
             slidesPerView: 2,
             spaceBetween: 30,
           },
+          1080: {
+            slidesPerView: 4,
+            spaceBetween: 20,
+          },
         }}
         modules={[Autoplay, Navigation, Pagination]}
       >
