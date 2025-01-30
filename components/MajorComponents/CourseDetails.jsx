@@ -1,10 +1,11 @@
 'use client'
 import React, { useState } from 'react'
 import MajorTable from './MajorTable';
+import useAppStore from '@/Store/useAppStore';
 
 const CourseDetails = () => {
-  const tabs = ["Overview", "Syllabus", "Placement", "Popular Course"];
-  const [activeTab, setActiveTab] = useState(tabs[0]);
+  const tabs = ["Overview", "Syllabus","Fee Structure", "Placement", "Popular Course"];
+  const {tabActiveTab,setTabActiveTab} = useAppStore()
 
   const btechNews = [
     {
@@ -117,6 +118,80 @@ const CourseDetails = () => {
       },
     ],
   };
+
+  const btechFeeStructure = {
+    heading: "B.Tech Fee Structure (All Branches)",
+    description: 
+      "The fee structure for the B.Tech program includes tuition fees, hostel fees, examination fees, and other charges. Below is a detailed breakdown of the annual fees for various categories.",
+    columns: [
+      "Year",
+      "Tuition Fee",
+      "Hostel Fee",
+      "Examination Fee",
+      "Other Charges",
+      "Total Fee",
+    ],
+    rows: [
+      {
+        year: "Year 1",
+        "tuition fee": "₹1,50,000",
+        "hostel fee": "₹60,000",
+        "examination fee": "₹5,000",
+        "other charges": "₹10,000",
+        "total fee": "₹2,25,000",
+      },
+      {
+        year: "Year 2",
+        "tuition fee": "₹1,50,000",
+        "hostel fee": "₹60,000",
+        "examination fee": "₹5,000",
+        "other charges": "₹10,000",
+        "total fee": "₹2,25,000",
+      },
+      {
+        year: "Year 3",
+        "tuition fee": "₹1,50,000",
+        "hostel fee": "₹60,000",
+        "examination fee": "₹5,000",
+        "other charges": "₹10,000",
+        "total fee": "₹2,25,000",
+      },
+      {
+        year: "Year 4",
+        "tuition fee": "₹1,50,000",
+        "hostel fee": "₹60,000",
+        "examination fee": "₹5,000",
+        "other charges": "₹10,000",
+        "total fee": "₹2,25,000",
+      },
+      {
+        year: "Scholarship (Merit-Based)",
+        "tuition fee": "₹75,000",
+        "hostel fee": "₹30,000",
+        "examination fee": "₹5,000",
+        "other charges": "₹5,000",
+        "total fee": "₹1,15,000",
+      },
+      {
+        year: "Scholarship (Need-Based)",
+        "tuition fee": "₹50,000",
+        "hostel fee": "₹30,000",
+        "examination fee": "₹5,000",
+        "other charges": "₹5,000",
+        "total fee": "₹90,000",
+      },
+      {
+        year: "NRI/International Students",
+        "tuition fee": "$5,000",
+        "hostel fee": "$2,000",
+        "examination fee": "$200",
+        "other charges": "$500",
+        "total fee": "$7,700",
+      },
+    ],
+};
+
+
   const placementDetails = {
     heading: "B.Tech Placement Statistics and Insights",
     description:
@@ -275,29 +350,9 @@ const CourseDetails = () => {
   };
   return (
     <>
-      <div className="bg-[var(--college-card-bg-color)] pt-2">
-        <div className=" both-side-padding !container mx-auto ">
-          <ul className="flex gap-2">
-            {tabs.map((tab, index) => (
-              <li
-                onClick={() => setActiveTab(tab)} 
-                key={index}
-                className={`  px-5 cursor-pointer relative before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)]  before:w-0 before:transition-all before:duration-300 before:ease-in-out text-sm ${
-                  activeTab === tab
-                    ? "text--[var(--active-color)] border-b-2 border-[var(--active-color)]"
-                    : "hover:before:w-full"
-                }`}
-              >
-                {tab}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <hr />
-      </div>
       <div className=" both-side-padding !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className=" md:flex-1 p-3 pb-6 rounded-lg bg-[var(--college-card-bg-color)]">
-          {activeTab === "Overview" && (
+          {tabActiveTab === "Overview" && (
             <div>
               <h3 className="text-md font-semibold">B. Tech course overview</h3>
               <p>
@@ -371,11 +426,12 @@ const CourseDetails = () => {
               </ul>
             </div>
           )}
-          {activeTab === "Syllabus" && <MajorTable tableData={btechSyllabus} />}
-          {activeTab === "Placement" && (
+          {tabActiveTab === "Syllabus" && <MajorTable tableData={btechSyllabus} />}
+          {tabActiveTab === "Fee Structure" && <MajorTable tableData={btechFeeStructure} />}
+          {tabActiveTab === "Placement" && (
             <MajorTable tableData={placementDetails} />
           )}
-          {activeTab === "Popular Course" && (
+          {tabActiveTab === "Popular Course" && (
             <MajorTable tableData={popularCourses} />
           )}
         </div>

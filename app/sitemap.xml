@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
+
+
+<url>
+  <loc>https://admission-wala.netlify.app/</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>1.00</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/universities</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/courses</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/exams</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=21</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=24</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=27</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=28</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=29</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=30</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=31</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=33</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=34</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=35</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=36</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=37</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=39</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/colleges?city_id=66</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/1-IIT-Bombay</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/2-IIT-Delhi</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/3-IIT-Madras</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/4-IIM-Ahmedabad</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/5-IIM-Bangalore</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/6-IIT-Kanpur</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/7-IIT-Kharagpur</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/8-IIM-Calcutta</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/9-JNU</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/10-BITS-Pilani</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/1-IIT-Bombay---INR-1.46-CPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/2-IIM-Ahmedabad---INR-70-LPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/3-IIT-Delhi---INR-1.2-CPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/4-IIM-Bangalore---INR-60-LPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/5-BITS-Pilani---INR-52-LPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/6-IIT-Madras---INR-1.1-CPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/7-IIM-Calcutta---INR-60-LPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/8-IIT-Kharagpur---INR-1-CPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/9-IIM-Lucknow---INR-50-LPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/college_details/10-IIT-Roorkee---INR-1-CPA</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/1</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/2</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/3</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/4</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/5</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/6</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/7</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/8</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/9</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/university_details/10</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blog_details/1</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blog_details/2</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blog_details/3</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blog_details/4</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Artificial%20Intelligence</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Education</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Technology</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Learning</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blog_details/1-How%20AI%20is%20Revolutionizing%20Higher%20Education</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blog_details/2-Top%2010%20Scholarships%20Every%20College%20Student%20Should%20Apply%20For</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Financial%20Aid</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blog_details/3-The%20Future%20of%20Online%20Learning:%20Pros%20and%20Cons</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blog_details/4-Balancing%20Academics%20and%20Mental%20Health%20in%20College</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Wellness</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blog_details/5-Best%20Study%20Techniques%20for%20College%20Success</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Study%20Tips</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Mental%20Health</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Online%20Learning</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Scholarships</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=Career%20Advice</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://admission-wala.netlify.app/blogs?category=College%20Life</loc>
+  <lastmod>2025-01-30T05:43:28+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+
+
+</urlset>

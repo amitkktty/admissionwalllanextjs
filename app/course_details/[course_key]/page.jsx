@@ -1,6 +1,7 @@
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import CourseDetails from "@/components/MajorComponents/CourseDetails";
+import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import MajorTable from "@/components/MajorComponents/MajorTable";
 import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
@@ -879,7 +880,7 @@ const Course =  async ({ params, searchParams }) => {
     "BAMS",
   ];
   const timeline = ["Research", "Eligibility", "Application", "Selection", "Counselling", "Payment"]
-  
+  const tabs = ["Overview", "Syllabus","Fee Structure", "Placement", "Popular Course"];
 
   return (
     <>
@@ -905,6 +906,7 @@ const Course =  async ({ params, searchParams }) => {
           </div>
         </div>
       </div>
+      <DetailsTabs object={tabs} />
       <CourseDetails/>
       <div className="bg-[var(--active-color)] relative py-1 mt-4">
         <div className="both-side-padding py-10 md:py-0 !container mx-auto flex justify-between items-center">

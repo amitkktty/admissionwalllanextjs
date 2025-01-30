@@ -14,7 +14,7 @@ const Hero = () => {
             <p className="md:mt-4">
               <span className="text-[#a9a3d3]">At</span> One Click!
             </p>
-          <p className="text-lg  text-[var(--muted-color)] font-normal mt-3">We've got countless colleges covered to find the best fit for you!</p>
+          <p className="text-lg  text-[var(--muted-color)] font-normal mt-3">We&apos;ve got countless colleges covered to find the best fit for you!</p>
           </div>
 
           <HeroSearchBox />

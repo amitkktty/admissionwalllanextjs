@@ -46,7 +46,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
             alt={object.college_name}
             className="h-[50px] w-[50px] rounded-full object-contain"
           />
-          <span className=" absolute top-10 left-4"><MdVerified className="text-xl text-[var(--active-color)]" /></span>
+          <span className=" absolute top-9 left-4"><MdVerified className="text-xl text-[var(--active-color)]" /></span>
         </div>
 
         {/* College Details */}
