@@ -15,7 +15,7 @@ const DetailsTabs = ({object,active}) => {
   },[])
   
   return (
-    <div className="bg-[var(--college-card-bg-color)] sticky top-[93px] z-50 pt-2">
+    <div className="bg-[var(--college-card-bg-color)] sticky top-[55px] md:top-[93px] z-10 pt-2">
       <div className=" both-side-padding !container  mx-auto ">
         <ul className="flex overflow-x-auto hide-scroll gap-2">
           {object.map((tab, index) => (
