@@ -48,7 +48,7 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
       <div className="  !container both-side-padding !px-0 md:!px-[5%]  mx-auto  ">
         <div
           ref={refEle}
-          className="dropdown-content-div rounded-b-lg  min-h-screen max-w-fit md:min-h-[75dvh] md:max-h-[75dvh] bg-[#f5f7fd]   flex gap-1 md:w-full"
+          className="dropdown-content-div rounded-b-lg  min-h-screen min-w-screen md:min-h-[75dvh] md:max-h-[75dvh] bg-[#f5f7fd]   flex gap-1 md:w-full"
         >
           <div
             className={`md:w-[20%] relative transform ${
@@ -66,6 +66,7 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
               <p
                 key={index}
                 onClick={() => handleSetValue(item.name)}
+                onMouseEnter={() => handleSetValue(item.name)}
                 className={`py-1 px-3 flex  items-center justify-between text-[var(--active-color)] hover:underline cursor-pointer  transition-all duration-200 ease-in
                   ${item.name === selectedCourse ? "font-bold underline" : ""}
                   `}
@@ -80,7 +81,7 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
             ))}
           </div>
           {filterCourse && (
-            <div className="flex-1 pt-2 px-4 transition-all duration-300 ease-in-out overflow-y-auto overflow-x-hidden grid  md:grid-cols-3  text-[var(--muted-color)]">
+            <div className="flex-1 pt-2 px-4 transition-all duration-300 ease-in-out overflow-y-auto overflow-x-hidden grid lg:grid-cols-4 md:grid-cols-3  text-[var(--muted-color)]">
               <p
                 onClick={handleBackClick}
                 className="text-lg flex md:hidden justify-center items-center gap-2 mb-3 font-bold bg-[var(--active-color)] text-white rounded-full py-1 h-10 text-center"
