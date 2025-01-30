@@ -48,7 +48,7 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
       <div className="  !container both-side-padding !px-0 md:!px-[5%]  mx-auto  ">
         <div
           ref={refEle}
-          className="dropdown-content-div rounded-b-lg  min-h-screen min-w-screen md:min-h-[75dvh] md:max-h-[75dvh] bg-[#f5f7fd]   flex gap-1 md:w-full"
+          className="dropdown-content-div rounded-b-lg  min-h-screen min-w-screen md:min-h-[400px] md:max-h-[400px] bg-[#f5f7fd]   flex gap-1 md:w-full"
         >
           <div
             className={`md:w-[20%] relative transform ${
@@ -66,7 +66,7 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
               <p
                 key={index}
                 onClick={() => handleSetValue(item.name)}
-                className={`py-2 px-3 flex  items-center justify-between text-[var(--active-color)] hover:underline cursor-pointer  transition-all duration-200 ease-in
+                className={`py-1 px-3 flex  items-center justify-between text-[var(--active-color)] hover:underline cursor-pointer  transition-all duration-200 ease-in
                   ${item.name === selectedCourse ? "font-bold underline" : ""}
                   `}
               >
@@ -98,7 +98,7 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
                     {item.details.map((exam, index) => (
                       <li
                         key={index}
-                        className="text-sm capitalize py-1 cursor-pointer hover:text-[var(--active-color)] transition-all duration-200 ease-in-out "
+                        className="text-sm capitalize cursor-pointer hover:text-[var(--active-color)] transition-all duration-200 ease-in-out "
                       >
                         {exam}
                       </li>
