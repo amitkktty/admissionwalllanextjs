@@ -16,6 +16,45 @@ import ShareDiv from "./MajorComponents/ShareDiv";
 import { GoShare } from "react-icons/go";
 import { Button, buttonVariants } from "./ui/button";
 
+
+
+const popularColleges = [
+  "Popular College in Bangalore",
+  "Popular College in Delhi NCR",
+  "Popular College in Kolkata",
+  "Popular College in Pune",
+  "Popular College in Dehradun",
+  "Popular College in Bhubaneshwar",
+  "Popular College in Chennai",
+  "Popular College in Jaipur",
+  "Popular College in Punjab",
+  "Popular College in Haryana"
+];
+const exams = [
+  "JEE MAIN",
+  "JEE ADVANCE",
+  "WBJEE",
+  "MHTCET",
+  "COMED-K",
+  "OJEE",
+  "BCECE",
+  "CUET",
+  "PERACET",
+  "GATE"
+];
+
+
+
+
+
+
+
+
+
+
+
+
+
 const Navbar = () => {
   const badge = ['counselling','scholorship','online application'];
 

@@ -9,7 +9,7 @@ const PopularCity = ({ object }) => {
     //   <p className="text-md text-[var(active-color)] font-sans font-semibold">{object.name}</p>
     // </div>
     <Link href={`/colleges?city_id=${object.id}`} className="flex cursor-pointer items-center flex-col w-[155px] h-[150px] rounded-lg mix-blend-color-burn  hover:shadow-md hover:shadow-[#9090a86b] border transition-all duration-200 ease-in-out  py-3 ">
-      <img src={`${image_url+'/'+object.city_logo}`} alt={object.city_name} className=" size-[70px] object-contain" />
+      <img src={`${image_url+'/'+object.city_icon}`} alt={object.city_name} className=" size-[70px] object-contain" />
       <h6 className="text-center mt-8 font-semibold  text-sm  capitalize ">{object.city_name}</h6>
     </Link>
   );

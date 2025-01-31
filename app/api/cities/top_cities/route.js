@@ -6,7 +6,7 @@ export async function GET(req) {
 //   const searchId = req.nextUrl.searchParams.get("id");
 
   try {
-    const response = await fetch(`${server_url}/top-city-list?key=12321&columns=id,city_name,city_logo`);
+    const response = await fetch(`${server_url}/top-city-list?key=12321&columns=id,city_name,city_icon`);
 
     const rawResponse = await response.text();
 
