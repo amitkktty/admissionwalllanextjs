@@ -1460,7 +1460,7 @@ const Navbar = () => {
                   isMenuOpen ? "pb-10 py-5" : "ml-[100%]  h-0"
                 } overflow-hidden  transition-all duration-500 ease-in-out md:ml-0  md:py-4 md:flex  flex-col md:h-auto  md:pl-5  justify-between`}
               >
-                <ul className="md:flex hidden justify-end pr-2 gap-8  text-white">
+                <ul className="md:flex hidden justify-end pr-2 gap-3  text-white">
                   {badge.map((item, index) => (
                     <li key={index}>
                       <CustomBadge object={item} />

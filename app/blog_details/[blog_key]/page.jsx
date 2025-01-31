@@ -188,7 +188,7 @@ const page = ({ params }) => {
   ];
 
   return (
-    <div className="both-side-padding !container mx-auto ">
+    <div className="both-side-padding overflow-visible !container mx-auto ">
       <div className="flex flex-col md:flex-row gap-5 mt-3">
         <div className="flex-1">
           {/* <img
@@ -228,7 +228,7 @@ const page = ({ params }) => {
             <AuthorBio author={post.author} />
           </div>
         </div>
-        <div className="md:w-[30%] mb-5 h-full">
+        <div className="md:w-[30%] pb-5 md:h-full md:max-h-[calc(100vh-100px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[100px] md:z-10">
           <div className="bg-[var(--college-card-bg-color)] py-2 rounded-lg">
             <h2 className="font-bold text-xl px-2">Top Blogs</h2>
             <div className=" divide-y">

@@ -21,12 +21,13 @@ import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
 import RenderPagination from "@/components/CombinedDetails/RenderPagination";
 import Link from "next/link";
+import { useState } from "react";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab } = useAppStore();
+  const [viewAll,setViewAll] = useState(false)
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
-
 
   function removeDoubleQuotes(input) {
     if (!input) return "";
@@ -38,7 +39,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name
     const highlightKey = `${universityData.college_name.toLowerCase()} highlights`;
-  
+
     /**
      * Helper function to clean input values:
      * - Removes double quotes
@@ -49,33 +50,90 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       if (!input) return ""; // Return empty string for falsy values
       return String(input).replace(/"/g, "").trim();
     }
-  
+
     // Define the rows with particulars and dynamic values
     const rows = [
-      { particulars: "Established Year", [highlightKey]: cleanValue(universityData.established_year) },
-      { particulars: "Type of Institute", [highlightKey]: cleanValue(universityData.type_of_institute) },
-      { particulars: "Popular Courses", [highlightKey]: cleanValue(universityData.popular_courses) },
-      { particulars: "Campus Size", [highlightKey]: cleanValue(universityData.campus_size) },
-      { particulars: "Approved By", [highlightKey]: cleanValue(universityData.approved_by) },
-      { particulars: "Recognized By", [highlightKey]: cleanValue(universityData.recognized_by) },
-      { particulars: "Fee Range", [highlightKey]: cleanValue(universityData.fee_range) },
-      { particulars: "Website", [highlightKey]: cleanValue(universityData.website) },
-      { particulars: "College Locality", [highlightKey]: cleanValue(universityData.college_locality) },
-      { particulars: "Contact Number", [highlightKey]: cleanValue(universityData.contact_number) },
+      {
+        particulars: "Established Year",
+        [highlightKey]: cleanValue(universityData.established_year),
+      },
+      {
+        particulars: "Type of Institute",
+        [highlightKey]: cleanValue(universityData.type_of_institute),
+      },
+      {
+        particulars: "Popular Courses",
+        [highlightKey]: cleanValue(universityData.popular_courses),
+      },
+      {
+        particulars: "Campus Size",
+        [highlightKey]: cleanValue(universityData.campus_size),
+      },
+      {
+        particulars: "Approved By",
+        [highlightKey]: cleanValue(universityData.approved_by),
+      },
+      {
+        particulars: "Recognized By",
+        [highlightKey]: cleanValue(universityData.recognized_by),
+      },
+      {
+        particulars: "Fee Range",
+        [highlightKey]: cleanValue(universityData.fee_range),
+      },
+      {
+        particulars: "Website",
+        [highlightKey]: cleanValue(universityData.website),
+      },
+      {
+        particulars: "College Locality",
+        [highlightKey]: cleanValue(universityData.college_locality),
+      },
+      {
+        particulars: "Contact Number",
+        [highlightKey]: cleanValue(universityData.contact_number),
+      },
       // { particulars: "WhatsApp Number", [highlightKey]: "N/A" }, // Placeholder for WhatsApp number
-      { particulars: "NAAC Grade", [highlightKey]: cleanValue(universityData.naac_grade) },
-      { particulars: "Affiliated With", [highlightKey]: cleanValue(universityData.affiliated_with) },
-      { particulars: "Display Rank", [highlightKey]: cleanValue(universityData.display_rank) },
-      { particulars: "Title", [highlightKey]: cleanValue(universityData.title) },
-      { particulars: "Hostel Facilities", [highlightKey]: "Separate hostels for boys and girls with modern amenities." },
-      { particulars: "Campus Facilities", [highlightKey]: "Modern infrastructure with libraries, labs, and sports facilities." },
-      { particulars: "Placement", [highlightKey]: "Top recruiters include Amazon, TCS, and BYJU’s." },
-      { particulars: "Scholarships", [highlightKey]: "Merit-based scholarships for exceptional academic achievements." },
+      {
+        particulars: "NAAC Grade",
+        [highlightKey]: cleanValue(universityData.naac_grade),
+      },
+      {
+        particulars: "Affiliated With",
+        [highlightKey]: cleanValue(universityData.affiliated_with),
+      },
+      {
+        particulars: "Display Rank",
+        [highlightKey]: cleanValue(universityData.display_rank),
+      },
+      {
+        particulars: "Title",
+        [highlightKey]: cleanValue(universityData.title),
+      },
+      {
+        particulars: "Hostel Facilities",
+        [highlightKey]:
+          "Separate hostels for boys and girls with modern amenities.",
+      },
+      {
+        particulars: "Campus Facilities",
+        [highlightKey]:
+          "Modern infrastructure with libraries, labs, and sports facilities.",
+      },
+      {
+        particulars: "Placement",
+        [highlightKey]: "Top recruiters include Amazon, TCS, and BYJU’s.",
+      },
+      {
+        particulars: "Scholarships",
+        [highlightKey]:
+          "Merit-based scholarships for exceptional academic achievements.",
+      },
     ];
-  
+
     // Filter out rows with empty values in the highlight column
     const filteredRows = rows.filter((row) => row[highlightKey]);
-  
+
     // Return the structured data with headings and rows
     return {
       heading: `${universityData.college_name} Highlights: 2025`,
@@ -84,10 +142,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       rows: filteredRows,
     };
   }
-  
-  
+
   const universityDetails = generateUniversityDetails(collegeDetails);
-  
+
   const nitPatnaDetails = {
     heading: "NIT Patna Highlight : 2024",
     description:
@@ -1124,20 +1181,26 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
         <div>
           <h3 className="text-lg  font-bold">About College/University</h3>
-          <div
-            className="prose prose-p:text-sm max-w-none mb-8"
-            dangerouslySetInnerHTML={{
-              __html: removeDoubleQuotes(collegeDetails.about_college).replace(
-                /\n/g,
-                "</br>"
-              ),
-            }}
-          />
+          <div className="relative rounded-b-lg overflow-hidden">
+            <div
+              className={`prose prose-p:text-sm text-sm ${!viewAll && 'line-clamp-5'} max-w-none mb-1`}
+              dangerouslySetInnerHTML={{
+                __html: removeDoubleQuotes(
+                  collegeDetails.about_college
+                ).replace(/\n/g, "</br>"),
+              }}
+            />
+
+            {!viewAll && <div className=" absolute right-2 bg-white bottom-[2px]">
+              <span className="text-md font-bold pr-1">...</span>
+              <button onClick={()=>setViewAll(true)} className=" text-sm text-[var(--active-color)] hover:underline font-semibold">Read More</button>
+            </div>}
+          </div>
 
           {tabActiveTab === "Info" && (
             <>
-              <div  className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
-              <MajorTable tableData={universityDetails} />
+              <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+                <MajorTable tableData={universityDetails} />
               </div>
 
               {/* <h3 className="text-lg  font-bold mt-5 mb-3">
@@ -1182,23 +1245,20 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             Courses
           </h3>
           <p className="text-sm text-[var(--muted-color)] ">
-            {
-              removeDoubleQuotes(collegeDetails.short_description)
-            }
+            {removeDoubleQuotes(collegeDetails.short_description)}
           </p>
 
           <div>
-          {collegeCourseDetails.map((course, index) => (
+            {collegeCourseDetails.map((course, index) => (
               <CourseCard key={index} object={course} />
             ))}
-            
+
             {/* {tabActiveTab === "Course & Fee" && <RenderPagination />} */}
           </div>
           <div className="bg-[var(--college-card-bg-color)] mt-5 rounded-lg py-3">
             <h3 className="text-lg  font-bold  px-2">
-              Popular{" "}
+              Similar{" "}
               <span className=" text-[var(--active-color)] ">Colleges</span>{" "}
-              
             </h3>
             {popularCollegeCards.map((college, index) => (
               <span key={index}>
@@ -1206,7 +1266,10 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               </span>
             ))}
             <div className="flex justify-center mt-5 my-4">
-              <Link href={`/colleges`} className="shadow-md text-[var(--active-color)] border-[var(--active-color)] hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-3 text-xs font-semibold border py-2">
+              <Link
+                href={`/colleges`}
+                className="shadow-md text-[var(--active-color)] border-[var(--active-color)] hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-3 text-xs font-semibold border py-2"
+              >
                 View More{" "}
                 <span className="text-sm">
                   <MdKeyboardArrowRight />
@@ -1556,19 +1619,21 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
       {tabActiveTab !== "Review" && (
         <>
-          {removeDoubleQuotes(collegeDetails.college_video_url) && <div className="w-full h-[300px] rounded-lg overflow-hidden ">
-            <ReactPlayer
-              width="100%"
-              height="100%"
-              url={removeDoubleQuotes(collegeDetails.college_video_url)}
-              config={{
-                youtube: {
-                  playerVars: { showinfo: 1 },
-                },
-              }}
-              controls
-            />
-          </div>}
+          {removeDoubleQuotes(collegeDetails.college_video_url) && (
+            <div className="w-full h-[300px] rounded-lg overflow-hidden ">
+              <ReactPlayer
+                width="100%"
+                height="100%"
+                url={removeDoubleQuotes(collegeDetails.college_video_url)}
+                config={{
+                  youtube: {
+                    playerVars: { showinfo: 1 },
+                  },
+                }}
+                controls
+              />
+            </div>
+          )}
           <div className=" my-5">
             <ImageGallery />
           </div>

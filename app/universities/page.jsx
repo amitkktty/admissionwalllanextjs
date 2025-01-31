@@ -267,13 +267,14 @@ const page = () => {
       <div className="sticky md:hidden top-[55px] z-10 bg-white shadow-md">
         <ShortFilter />
       </div>
-      <div className="both-side-padding mt-3 !container mx-auto">
+      <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
-          <div className=" w-full md:w-[25%] ">
+          <div className=" h-full max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
             <MajorFilter filterArray={"college"} />
           </div>
-          <div className=" w-full md:w-[75%]">
-            <div className="flex items-center border rounded-lg px-3">
+          <div className=" w-full pt-1 md:w-[75%]">
+          
+            <div className="flex items-center sticky z-10 top-[93px] bg-white border rounded-lg px-3">
               <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
               <input
                 type="search"

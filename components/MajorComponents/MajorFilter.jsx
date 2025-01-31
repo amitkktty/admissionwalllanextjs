@@ -36,7 +36,7 @@ const CollapsibleFilter = ({
   };
 
   return (
-    <div className="mb-2 border rounded-lg">
+    <div className="mb-2  border rounded-lg">
       <div
         className="flex justify-between items-center px-2 pr-4 py-1 bg-gray-100 cursor-pointer"
         onClick={() => onOpen(category)}
@@ -52,7 +52,7 @@ const CollapsibleFilter = ({
           maxHeight: isOpen ? contentRef.current?.scrollHeight : 0,
         }}
       >
-        <div className="px-4 py-2">
+        <div className="p-2">
           <Input
             type="search"
             placeholder={`Search ${category}...`}
@@ -64,20 +64,20 @@ const CollapsibleFilter = ({
             {filteredItems.map((item, index) => (
               <div
                 key={index}
-                className="flex justify-between items-center gap-2 py-1 px-2 hover:bg-blue-100"
+                className="flex justify-between items-center gap-2 px-1 pb-[2px] hover:bg-blue-100"
               >
                 <input
                   type="checkbox"
                   id={`${category}-${index}`}
-                  className="h-5 w-5 cursor-pointer"
+                  className=" size-4 cursor-pointer"
                   checked={selectedFilters.includes(item.id)}
                   onChange={() => handleCheckboxChange(category, item.id)}
                 />
                 <label
                   htmlFor={`${category}-${index}`}
-                  className="flex justify-between w-full cursor-pointer"
+                  className="flex justify-between text-sm w-full pt-[2px] cursor-pointer"
                 >
-                  <span className="text-sm">{item.name}</span>
+                  <span >{item.name}</span>
                   <span className="text-gray-500">{item.count}</span>
                 </label>
               </div>

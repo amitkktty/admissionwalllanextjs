@@ -45,7 +45,7 @@ const MegaSearch = () => {
       } else {
         setSearchResult([]); // Clear results when query is empty
       }
-    }, 300); // 300ms debounce time
+    }, 200); // 300ms debounce time
     return () => clearTimeout(timer); // Cleanup timer on input change or unmount
   }, [query]);
 

@@ -6,7 +6,7 @@ const CollegeDetailsNews = ({ object }) => {
       {object.map((item, index) => (
         <div
           key={index}
-          className=" hover:bg-[#00000013] transition-all duration-200 ease-in-out cursor-pointer pt-2"
+          className=" hover:bg-white transition-all duration-200 ease-in-out cursor-pointer pt-2"
         >
           <div className="flex gap-2 px-2">
             {item.img && (

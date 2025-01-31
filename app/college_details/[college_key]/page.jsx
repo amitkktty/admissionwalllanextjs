@@ -230,11 +230,11 @@ const CollegeDetails = async ({ params, searchParams }) => {
         </div>
       </div>
       <DetailsTabs object={collegeDetailsTabs} active={active} />
-      <div className=" both-side-padding !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
+      <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className=" md:flex-1 pb-6  rounded-lg bg-white">
           <CollegeDetailsTabContent collegeData={collegeData} />
         </div>
-        <div className=" md:w-[35%] lg:w-[28%] ">
+        <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
           <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
             <h3 className="text-lg  font-bold px-2">
               Trending News

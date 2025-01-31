@@ -1,39 +1,18 @@
-'use client'
-import React, { useState } from 'react'
-import MajorTable from './MajorTable';
-import useAppStore from '@/Store/useAppStore';
+"use client";
+import React, { useState } from "react";
+import MajorTable from "./MajorTable";
+import useAppStore from "@/Store/useAppStore";
 
 const CourseDetails = () => {
-  const tabs = ["Overview", "Syllabus","Fee Structure", "Placement", "Popular Course"];
-  const {tabActiveTab,setTabActiveTab} = useAppStore()
-
-  const btechNews = [
-    {
-      title: "AICTE Updates B.Tech Curriculum for 2024",
-      dateTime: "2024-12-27 10:30 AM",
-      summary:
-        "The AICTE has introduced new subjects focusing on AI and Data Science for B.Tech programs starting next academic year.",
-    },
-    {
-      title: "IIT Bombay Opens Registration for TechFest 2024",
-      dateTime: "2024-12-25 08:00 AM",
-      summary:
-        "IIT Bombay invites students for its annual technical fest, featuring robotics and coding competitions.",
-    },
-    {
-      title: "NIRF Rankings 2024: Top B.Tech Colleges Announced",
-      dateTime: "2024-12-20 03:45 PM",
-      summary:
-        "The National Institutional Ranking Framework has released its 2024 rankings with IIT Madras at the top.",
-    },
-    {
-      title: "NIRF Rankings 2024: Top B.Tech Colleges Announced",
-      dateTime: "2024-12-20 03:45 PM",
-      summary:
-        "The National Institutional Ranking Framework has released its 2024 rankings with IIT Madras at the top.",
-    },
-    
+  const tabs = [
+    "Overview",
+    "Syllabus",
+    "Fee Structure",
+    "Placement",
+    "Popular Course",
   ];
+  const { tabActiveTab, setTabActiveTab } = useAppStore();
+
   const btechSyllabus = {
     heading: "Detailed Syllabus for B.Tech Program (All Branches)",
     description:
@@ -121,7 +100,7 @@ const CourseDetails = () => {
 
   const btechFeeStructure = {
     heading: "B.Tech Fee Structure (All Branches)",
-    description: 
+    description:
       "The fee structure for the B.Tech program includes tuition fees, hostel fees, examination fees, and other charges. Below is a detailed breakdown of the annual fees for various categories.",
     columns: [
       "Year",
@@ -189,8 +168,7 @@ const CourseDetails = () => {
         "total fee": "$7,700",
       },
     ],
-};
-
+  };
 
   const placementDetails = {
     heading: "B.Tech Placement Statistics and Insights",
@@ -349,115 +327,92 @@ const CourseDetails = () => {
     ],
   };
   return (
-    <>
-      <div className=" both-side-padding !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
-        <div className=" md:flex-1 p-3 pb-6 rounded-lg bg-[var(--college-card-bg-color)]">
-          {tabActiveTab === "Overview" && (
-            <div>
-              <h3 className="text-md font-semibold">B. Tech course overview</h3>
-              <p>
-                <span className="text-sm text-[var(--muted-color)] ">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Cmagni quia necessitatibus sed incidunt ab cumque velit,
-                  libero adipisci quisquam neque, voluptatum quis aliquam ipsa
-                  ad earum? Amet quod molestias repudiandae, asperiores cumque
-                  optio vel pariatur odio illo. Rerum nulla sed quidem sit
-                  expedita. At libero quibusdam pariatur ipsum cupiditate amet
-                  officiis repellat odit reiciendis, magni soluta incidunt,
-                  earum fugit, harum voluptatibus est eveniet accusamus.
-                  Suscipit, voluptas molestiae magni facilis repudiandae, saepe
-                  cum esse fuga aut eveniet doloribus vitae cupiditate
-                  consequatur autem, fugit possimus!
-                </span>
-                <span className=" cursor-pointer ml-2  font-semibold gap-2 text-sm  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out">
-                  Read More
-                </span>
-              </p>
-              <h3 className="text-md font-semibold mt-3 ">Content List</h3>
-              <ul className="list-disc pl-8 text-sm text-[var(--muted-color)]">
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-                <li>
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
-                  fuga?
-                </li>
-              </ul>
-            </div>
-          )}
-          {tabActiveTab === "Syllabus" && <MajorTable tableData={btechSyllabus} />}
-          {tabActiveTab === "Fee Structure" && <MajorTable tableData={btechFeeStructure} />}
-          {tabActiveTab === "Placement" && (
-            <MajorTable tableData={placementDetails} />
-          )}
-          {tabActiveTab === "Popular Course" && (
-            <MajorTable tableData={popularCourses} />
-          )}
-        </div>
-        <div className=" md:w-[25%] py-3 pb-3 rounded-lg bg-[var(--college-card-bg-color)]">
-          <h3 className="text-md px-3 mb-3 font-semibold capitalize ">
-            Others Course Related
-          </h3>
-          <hr />
-          {btechNews.map((news, index) => (
-            <span key={index}>
-              <div className="px-3 py-2">
-                <h4 className="text-sm font-semibold">{news.title}</h4>
-                <p className="text-sm text-[var(--muted-color)] leading-4 px-1 ">
-                  {news.summary}
-                </p>
-                <p className="text-xs text-[var(--muted-color)] leading-4 text-right ">
-                  {news.dateTime}
-                </p>
-              </div>
-              <hr />
+    <div className=" p-3 pb-6 rounded-lg bg-[var(--college-card-bg-color)]">
+      {tabActiveTab === "Overview" && (
+        <div>
+          <h3 className="text-md font-semibold">B. Tech course overview</h3>
+          <p>
+            <span className="text-sm text-[var(--muted-color)] ">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Cmagni
+              quia necessitatibus sed incidunt ab cumque velit, libero adipisci
+              quisquam neque, voluptatum quis aliquam ipsa ad earum? Amet quod
+              molestias repudiandae, asperiores cumque optio vel pariatur odio
+              illo. Rerum nulla sed quidem sit expedita. At libero quibusdam
+              pariatur ipsum cupiditate amet officiis repellat odit reiciendis,
+              magni soluta incidunt, earum fugit, harum voluptatibus est eveniet
+              accusamus. Suscipit, voluptas molestiae magni facilis repudiandae,
+              saepe cum esse fuga aut eveniet doloribus vitae cupiditate
+              consequatur autem, fugit possimus!
             </span>
-          ))}
+            <span className=" cursor-pointer ml-2  font-semibold gap-2 text-sm  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out">
+              Read More
+            </span>
+          </p>
+          <h3 className="text-md font-semibold mt-3 ">Content List</h3>
+          <ul className="list-disc pl-8 text-sm text-[var(--muted-color)]">
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+            <li>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aut,
+              fuga?
+            </li>
+          </ul>
         </div>
-      </div>
-    </>
-  )
-}
+      )}
+      {tabActiveTab === "Syllabus" && <MajorTable tableData={btechSyllabus} />}
+      {tabActiveTab === "Fee Structure" && (
+        <MajorTable tableData={btechFeeStructure} />
+      )}
+      {tabActiveTab === "Placement" && (
+        <MajorTable tableData={placementDetails} />
+      )}
+      {tabActiveTab === "Popular Course" && (
+        <MajorTable tableData={popularCourses} />
+      )}
+    </div>
+  );
+};
 
-export default CourseDetails
+export default CourseDetails;

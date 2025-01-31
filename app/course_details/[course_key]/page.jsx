@@ -9,7 +9,7 @@ import News from "@/components/MajorComponents/News";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
-const Course =  async ({ params, searchParams }) => {
+const Course = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
   const server_url = process.env.NEXT_PUBLIC_SERVER_URL;
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
@@ -39,7 +39,7 @@ const Course =  async ({ params, searchParams }) => {
         throw new Error("Failed to fetch college data");
       }
 
-      const {data} = await response.json();
+      const { data } = await response.json();
       return data[0];
     } catch (error) {
       console.error("Error fetching data:", error.message);
@@ -48,7 +48,6 @@ const Course =  async ({ params, searchParams }) => {
   }
   const courseData = await fetchCourseData(course_id);
 
-  
   const recommendedColleges = [
     {
       name: "Indian School of Business (ISB)",
@@ -879,8 +878,48 @@ const Course =  async ({ params, searchParams }) => {
     "BDS",
     "BAMS",
   ];
-  const timeline = ["Research", "Eligibility", "Application", "Selection", "Counselling", "Payment"]
-  const tabs = ["Overview", "Syllabus","Fee Structure", "Placement", "Popular Course"];
+  const btechNews = [
+    {
+      title: "AICTE Updates B.Tech Curriculum for 2024",
+      dateTime: "2024-12-27 10:30 AM",
+      summary:
+        "The AICTE has introduced new subjects focusing on AI and Data Science for B.Tech programs starting next academic year.",
+    },
+    {
+      title: "IIT Bombay Opens Registration for TechFest 2024",
+      dateTime: "2024-12-25 08:00 AM",
+      summary:
+        "IIT Bombay invites students for its annual technical fest, featuring robotics and coding competitions.",
+    },
+    {
+      title: "NIRF Rankings 2024: Top B.Tech Colleges Announced",
+      dateTime: "2024-12-20 03:45 PM",
+      summary:
+        "The National Institutional Ranking Framework has released its 2024 rankings with IIT Madras at the top.",
+    },
+    {
+      title: "NIRF Rankings 2024: Top B.Tech Colleges Announced",
+      dateTime: "2024-12-20 03:45 PM",
+      summary:
+        "The National Institutional Ranking Framework has released its 2024 rankings with IIT Madras at the top.",
+    },
+  ];
+
+  const timeline = [
+    "Research",
+    "Eligibility",
+    "Application",
+    "Selection",
+    "Counselling",
+    "Payment",
+  ];
+  const tabs = [
+    "Overview",
+    "Syllabus",
+    "Fee Structure",
+    "Placement",
+    "Popular Course",
+  ];
 
   return (
     <>
@@ -889,7 +928,8 @@ const Course =  async ({ params, searchParams }) => {
           <div className="flex flex-col md:flex-row md:justify-between h-full items-center text-white gap-3">
             <div className="md:w-[80%]">
               <h1 className="md:text-[27px] text-[20px] font-raleway font-bold">
-                {removeDoubleQuotes(courseData.course_short_name)|| 'hello'} ({removeDoubleQuotes(courseData.course_name)})
+                {removeDoubleQuotes(courseData.course_short_name) || "hello"} (
+                {removeDoubleQuotes(courseData.course_name)})
               </h1>
               <p className="text-sm">
                 Lorem, ipsum dolor sit amet consectetur adipisicing elit. Labore
@@ -907,7 +947,33 @@ const Course =  async ({ params, searchParams }) => {
         </div>
       </div>
       <DetailsTabs object={tabs} />
-      <CourseDetails/>
+      <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
+        <div className=" md:flex-1 pb-6  rounded-lg bg-white">
+          <CourseDetails />
+        </div>
+        <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
+          <div className=" py-3 pb-3 rounded-lg bg-[var(--college-card-bg-color)]">
+            <h3 className="text-md px-3 mb-3 font-semibold capitalize ">
+              Others Course Related
+            </h3>
+            <hr />
+            <div className="divide-y">
+              {btechNews.map((news, index) => (
+                <div key={index} className="px-3 hover:bg-white py-2">
+                  <h4 className="text-sm font-semibold">{news.title}</h4>
+                  <p className="text-sm text-[var(--muted-color)] leading-4 px-1 ">
+                    {news.summary}
+                  </p>
+                  <p className="text-xs text-[var(--muted-color)] leading-4 text-right ">
+                    {news.dateTime}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="bg-[var(--active-color)] relative py-1 mt-4">
         <div className="both-side-padding py-10 md:py-0 !container mx-auto flex justify-between items-center">
           <div>
@@ -1148,7 +1214,6 @@ const Course =  async ({ params, searchParams }) => {
           </ul>
         </div>
       </div>
-      
 
       <div className="bg-[var(--ask-question-bg-color)] relative py-1 mt-4">
         <div className="both-side-padding py-10 md:pt-5 md:py-0 !container mx-auto flex justify-between items-center">
@@ -1199,16 +1264,22 @@ const Course =  async ({ params, searchParams }) => {
             <TrendingExams object={trendingExams} />
           </div>
         </div>
-      <CommentForm />
+        <CommentForm />
       </div>
       <div className="both-side-padding mb-5 !container mx-auto">
         <div className="py-3 mt-5 px-2 rounded-lg bg-[var(--college-card-bg-color)]">
-        <h2 className="text-lg mb-5 font-raleway font-bold">
-          <span className="border-b-2 border-black">FaQ&apos;S</span> About
-          B.Tech !
-        </h2>
-        <MajorAccordion object={faQ} />
-        <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">Did you get your answer?<span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] "> Know More</span></p>
+          <h2 className="text-lg mb-5 font-raleway font-bold">
+            <span className="border-b-2 border-black">FaQ&apos;S</span> About
+            B.Tech !
+          </h2>
+          <MajorAccordion object={faQ} />
+          <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">
+            Did you get your answer?
+            <span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] ">
+              {" "}
+              Know More
+            </span>
+          </p>
         </div>
       </div>
     </>

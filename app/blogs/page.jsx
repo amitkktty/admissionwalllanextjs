@@ -538,9 +538,9 @@ const page = () => {
         </div>
       </div>
 
-      <div className="both-side-padding mt-3 !container mx-auto">
-        <div className="flex flex-col md:flex-row md:gap-5">
-          <div className=" w-full mb-3 md:mb-0 md:w-[25%] ">
+      <div className="both-side-padding overflow-visible !container mx-auto">
+        <div className="flex md:gap-5">
+          <div className=" h-full max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
             <div className="bg-[var(--college-card-bg-color)] py-2 rounded-lg">
               <h2 className="font-bold text-xl px-2">Filters</h2>
               <div className=" flex flex-wrap gap-1 mt-3 px-2">
@@ -562,7 +562,7 @@ const page = () => {
               </div>
             </div>
           </div>
-          <div className=" w-full md:w-[75%]">
+          <div className=" w-full pt-3 md:w-[75%]">
             <SearchDropdown items={indianColleges} />
             <div className="flex gap-2 text-xs font-semibold text-[var(--active-color)] mt-1 px-2 ">
               {tags.map((item, index) => (

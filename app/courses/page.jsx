@@ -507,12 +507,12 @@ const page = () => {
       <div className="sticky md:hidden top-[55px] z-10 bg-white shadow-md">
         <ShortFilter />
       </div>
-      <div className="both-side-padding mt-3 !container mx-auto">
+      <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
-          <div className="md:w-[25%] ">
+          <div className=" h-full max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
             <MajorFilter filterArray={"college"} />
           </div>
-          <div className="flex-1">
+          <div className=" pt-1 flex-1">
             {/* <h1 className=" text-lg md:text-xl mb-6 font-bold  font-raleway text-[var(--active-color)]">
               We Found Total 893 Courses in India
             </h1> */}
