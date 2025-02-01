@@ -62,6 +62,7 @@ const CollegeCardsFilled = () => {
         <div className="flex-1">
           <SearchDropdown
           //  items={indianColleges}
+          page={'college'}
           />
           {/* <div className="flex gap-2  text-xs font-semibold text-[var(--active-color)] mt-1 px-2 ">
             <button className="hover:underline">JeeMain</button>

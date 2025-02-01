@@ -12,7 +12,8 @@ const useAppStore = create((set) => ({
   
   tabActiveTab : '',
   setTabActiveTab: (tab) => set({ tabActiveTab: tab }),
-
+  
+  searchReasult:[1,2,3,4],
 
   colleges: [],
   courses:[],
@@ -115,6 +116,24 @@ const useAppStore = create((set) => ({
   },
   toggleEmptyColleges: () => set(() => ({ colleges: [] })),
   setCollegeData:(data)=> set({ colleges: data, isLoading: false }),
+
+  fetchCollegesByQuery: async (q) => {
+    try {
+      let fullUrl = `/api/colleges/search?query=${q}`;
+      const response = await fetch(fullUrl, { method: "GET" });
+      if (!response.ok) {
+        throw new Error("Failed to fetch colleges");
+      }
+      // const data = await response.json();
+      const {data} = await response.json();
+      
+      set({ searchReasult: data, });
+    } catch (error) {
+      set({ error: error.message });
+    }
+  },
+
+
 
   fetchCourses: async (start,end) => {
     try {

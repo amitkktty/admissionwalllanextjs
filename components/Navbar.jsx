@@ -33,6 +33,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { usePathname } from "next/navigation";
 
 
 
@@ -101,17 +102,10 @@ const MenuAccordion = ({ data }) => {
 
 
 const Navbar = () => {
-  const badge = ["counselling", "scholorship", "online application"];
+  const badge = ["counselling", "scholorship", "online application", "admission guidance"];
+  const pathname = usePathname(); // Get the current URL path
 
-  const [currentPath, setCurrentPath] = useState("");
-
-  // Set current path when the component mounts
-  useEffect(() => {
-    setCurrentPath(window.location.pathname);
-  }, [window.location.pathname]);
-
-  const isActiveRoute = (path) => currentPath === path;
-
+  const isActiveRoute = (path) => pathname === path;
 
   const exams = [
     {
