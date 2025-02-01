@@ -8,9 +8,9 @@ const PopularCity = ({ object }) => {
     //   <img src="./popular-city/pune.png" alt="city" className=" h-[70px] w-[80px]" />
     //   <p className="text-md text-[var(active-color)] font-sans font-semibold">{object.name}</p>
     // </div>
-    <Link href={`/colleges?city_id=${object.id}`} className="flex cursor-pointer items-center flex-col w-[155px] h-[150px] rounded-lg mix-blend-color-burn  hover:shadow-md hover:shadow-[#9090a86b] border transition-all duration-200 ease-in-out  py-3 ">
-      <img src={`${image_url+'/'+object.city_icon}`} alt={object.city_name} className=" size-[70px] object-contain" />
-      <h6 className="text-center mt-8 font-semibold  text-sm  capitalize ">{object.city_name}</h6>
+    <Link href={`/colleges?city_id=${object.id}`} className="flex cursor-pointer w-[130px] items-center flex-col  rounded-lg   hover:shadow-md hover:shadow-[#9090a86b] bg-[var(--college-card-bg-color)] transition-all duration-200 ease-in-out  py-2 ">
+      <img src={`${image_url+'/'+object.city_icon}`} alt={object.city_name} className=" size-[80px] object-contain" />
+      <h6 className="text-center mt-3 font-semibold  text-sm  capitalize ">{object.city_name}</h6>
     </Link>
   );
 };

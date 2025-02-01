@@ -4,6 +4,144 @@ import React, { useEffect, useState } from "react";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { IoIosCloseCircleOutline } from "react-icons/io";
+
+const DropDownContent = ({ object }) => {
+  function checkUrl(params) {
+    if (params.includes('exam')) return 'exams';
+    if (params.includes('course')) return 'courses';
+    return 'colleges'
+  }
+
+  return (
+    <div className="flex-1 gap-3 px-4 grid md:grid-cols-4 md:px-2 text-black md:h-[500px] mx-auto md:max-h-[75dvh] max-h-screen overflow-auto ">
+      <div>
+        <div>
+          <p>{object[0].name}</p>
+          <div className="flex flex-col">
+            {object[0].details.map((item, index) => (
+              <Link
+                href={`${object[0].url + item.id + "-" + item.name}`}
+                key={index}
+                className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
+              >
+                {item.name}
+              </Link>
+            ))}
+            <Link
+                className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
+              href={`/${checkUrl(object[0].url)}`}
+            >
+                    View All
+            </Link>
+          </div>
+        </div>
+        <div className="md:mt-2">
+          <p>{object[1].name}</p>
+          <div className="flex flex-col">
+            {object[1].details.map((item, index) => (
+              <Link
+                href={`${object[1].url + item.id + "-" + item.name}`}
+                key={index}
+                className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
+              >
+                {item.name}
+              </Link>
+            ))}
+            <Link
+                className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
+              href={`/${checkUrl(object[1].url)}`}
+            >
+                    View All
+            </Link>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div>
+          <p>{object[2].name}</p>
+          <div className="flex flex-col">
+            {object[2].details.map((item, index) => (
+              <Link
+                href={`${object[2].url + item.id + "-" + item.name}`}
+                key={index}
+                className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
+              >
+                {item.name}
+              </Link>
+            ))}
+            <Link
+                className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
+              href={`/${checkUrl(object[2].url)}`}
+            >
+                    View All
+            </Link>
+          </div>
+        </div>
+        <div className="md:mt-2">
+          <p>{object[3].name}</p>
+          <div className="flex flex-col">
+            {object[3].details.map((item, index) => (
+              <Link
+                href={`${object[3].url + item.id + "-" + item.name}`}
+                key={index}
+                className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
+              >
+                {item.name}
+              </Link>
+            ))}
+            <Link
+                className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
+              href={`/${checkUrl(object[3].url)}`}
+            >
+                    View All
+            </Link>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p>{object[4].name}</p>
+        <div className="flex flex-col">
+          {object[4].details.map((item, index) => (
+            <Link
+              href={`${object[4].url + item.id + "-" + item.name}`}
+              key={index}
+              className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
+            >
+              {item.name}
+            </Link>
+          ))}
+          <Link
+                className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
+              href={`/${checkUrl(object[4].url)}`}
+            >
+                    View All
+            </Link>
+        </div>
+      </div>
+      <div>
+        <p>{object[5].name}</p>
+        <div className="flex flex-col">
+          {object[5].details.map((item, index) => (
+            <Link
+              href={`${object[5].url + item.id + "-" + item.name}`}
+              key={index}
+              className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
+            >
+              {item.name}
+            </Link>
+          ))}
+          <Link
+                className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
+              href={`/${checkUrl(object[5].url)}`}
+            >
+                    View All
+            </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const MegaDropDown = ({ object, menuOpen, refEle }) => {
   function filterExamsByCategory(categoryName) {
     let filtered = [];
@@ -28,19 +166,20 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
   }
   const handleBackClick = () => {
     setIsDetailsActive(false);
-    setFilterCourse(filterExamsByCategory(""));
-    setSelectedCourse("");
+    // setFilterCourse(filterExamsByCategory(""));
+    // setSelectedCourse("");
   };
-  useEffect(() => {
-    if (window.innerWidth < 768) {
-      setIsDetailsActive(false);
-      setFilterCourse(filterExamsByCategory(""));
-      setSelectedCourse("");
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (window.innerWidth < 768) {
+  //     setIsDetailsActive(false);
+  //     setFilterCourse(filterExamsByCategory(""));
+  //     setSelectedCourse("");
+  //   }
+  // }, []);
 
   useEffect(() => {
     setFilterCourse(filterExamsByCategory(selectedCourse));
+    console.log("filterCourse", filterCourse);
   }, [selectedCourse]);
 
   return (
@@ -81,35 +220,15 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
             ))}
           </div>
           {filterCourse && (
-            <div className="flex-1 pt-2 px-4 transition-all duration-300 ease-in-out overflow-y-auto overflow-x-hidden grid lg:grid-cols-4 md:grid-cols-3  text-[var(--muted-color)]">
+            <div className={`${isDetailsActive?'w-full':'w-0 md:w-full'}`}>
               <p
                 onClick={handleBackClick}
-                className="text-lg flex md:hidden justify-center items-center gap-2 mb-3 font-bold bg-[var(--active-color)] text-white rounded-full py-1 h-10 text-center"
+                className="text-lg flex md:hidden w-full justify-center items-center gap-2 mb-3 font-bold bg-[var(--active-color)] text-white rounded-full py-1 h-10 text-center"
               >
                 <FaArrowLeftLong /> Go Back
               </p>
-              {filterCourse.map((item, index) => (
-                <div key={index}>
-                  <Link href={"/colleges"}>
-                    <p className="text-[var(--active-color)] font-semibold mb-2">
-                      {item.name}
-                    </p>
-                  </Link>
-                  <ul>
-                    {item.details.map((exam, index) => (
-                      <li
-                        key={index}
-                        className="text-sm capitalize cursor-pointer hover:text-[var(--active-color)] transition-all duration-200 ease-in-out "
-                      >
-                        {exam}
-                      </li>
-                    ))}
-                    <li className="text-sm capitalize py-1 hover:underline cursor-pointer text-[var(--active-color)] transition-all duration-200 ease-in-out ">
-                      View All
-                    </li>
-                  </ul>
-                </div>
-              ))}
+
+              <DropDownContent object={filterCourse} />
             </div>
           )}
         </div>

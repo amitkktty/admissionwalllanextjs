@@ -88,8 +88,6 @@ const ShareDiv = () => {
     "Telegram",
     "LinkedIn",
     "Twitter",
-    'Pinterest',
-    "Reddit",
   ].map((p) => p.toLowerCase().replace(/\s+/g, ""));
 
   useEffect(()=>{

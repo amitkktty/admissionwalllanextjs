@@ -13,6 +13,7 @@ import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
 import ShareDiv from "@/components/MajorComponents/ShareDiv";
 
 
+
 export const metadata = {
   title: "Admission Wala - #1 College Admission Portal for Students",
   description:
@@ -114,9 +115,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`antialiased !overflow-x-hidden `}
+        className={`antialiased !overflow-x-hidden relative `}
       >
         <Navbar />
+   
         <ShareDiv />
         {/* <ScrollProgress className="top-0" /> */}
         <FetchApiCallClientSide />

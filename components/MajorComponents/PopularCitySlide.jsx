@@ -28,7 +28,7 @@ const PopularCitySlide = async () => {
   if (!data) return null;
 
   return (
-    <Marquee pauseOnHover className={`[--duration:45s] gap-8`}>
+    <Marquee pauseOnHover className={`[--duration:20s] gap-1`}>
       {data.map((city, index) => (
         <PopularCity key={index} object={city} />
       ))}
