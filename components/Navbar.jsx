@@ -1697,7 +1697,7 @@ const Navbar = () => {
 
           {isMegaMenuOpenCourse && (
             <MegaDropDown
-              object={courses}
+              object={colleges}
               menuOpen={setIsMegaMenuOpenCourse}
               refEle={dropdownMenuRef}
             />
@@ -1711,7 +1711,7 @@ const Navbar = () => {
           )}
           {isMegaMenuOpenExam && (
             <MegaDropDown
-              object={exams}
+              object={colleges}
               menuOpen={setIsMegaMenuOpenExam}
               refEle={dropdownMenuRef}
             />
