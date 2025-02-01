@@ -1730,13 +1730,13 @@ const Navbar = () => {
         <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
           <Link href={'/'}
         
-        className={`inline-flex flex-col ${isActiveRoute('/') && ' bg-[var(--bg-light-color)] rounded-t-lg'} items-center justify-center px-5`}
+        className={`inline-flex flex-col ${isActiveRoute('/') && ' bg-[var(--active-color)] rounded-t-lg'} items-center justify-center px-5`}
           >
             <FiHome className="text-xl" />
             <span className="text-sm pt-1">Home</span>
           </Link>
           <Link href={'/colleges'}
-            className={`inline-flex flex-col ${isActiveRoute('/colleges') && ' bg-[var(--bg-light-color)] rounded-t-lg'} items-center justify-center px-5`}
+            className={`inline-flex flex-col ${isActiveRoute('/colleges') && ' bg-[var(--active-color)] rounded-t-lg'} items-center justify-center px-5`}
           >
             <RiGraduationCapLine className="text-xl" />
             <span className="text-sm pt-1">Colleges</span>
@@ -1750,7 +1750,7 @@ const Navbar = () => {
             <span className="text-sm pt-1">Search</span>
           </button>
           <Link href={'/updates'}
-            className={`inline-flex flex-col ${isActiveRoute('/updates') && ' bg-[var(--bg-light-color)] rounded-t-lg'} items-center justify-center px-5`}
+            className={`inline-flex flex-col ${isActiveRoute('/updates') && ' bg-[var(--active-color)] rounded-t-lg'} items-center justify-center px-5`}
           >
             <RxUpdate className="text-xl" />
             <span className="text-sm pt-1">Updates</span>
