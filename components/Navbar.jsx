@@ -1445,16 +1445,26 @@ const Navbar = () => {
   ];
 
   const moreMenuItems = [
-    "About Us",
-    "Contact Us",
-    "Join Us",
-    "Boards",
-    "Visual Stories",
-    "Scholarships",
-    "Job Ready Courses",
-    "Fill Form",
-    "Write Review",
+    { label: "Blogs", url: "/blogs" },
+    { label: "Write Review", url: "#" },
+    { label: "Fill Form", url: "#" },
+    { label: "Job Ready Courses", url: "#" },
+    { label: "Scholarships", url: "#" },
+    { label: "Visual Stories", url: "#" },
+    { label: "Boards", url: "#" },
+    { label: "Join Us", url: "#" },
+    { label: "Contact Us", url: "#" },
+    { label: "About Us", url: "#" }
   ];
+
+  
+  
+  
+  
+  
+  
+  
+  
 
   const { toggleSearch, toggleShareMenu } = useAppStore();
 
@@ -1730,13 +1740,13 @@ const Navbar = () => {
         <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
           <Link href={'/'}
         
-        className={`inline-flex flex-col ${isActiveRoute('/') && ' bg-[var(--active-color)] rounded-t-lg'} items-center justify-center px-5`}
+        className={`inline-flex flex-col ${isActiveRoute('/') && ' bg-[var(--active-bottom-color)] rounded-t-lg'} items-center justify-center px-5`}
           >
             <FiHome className="text-xl" />
             <span className="text-sm pt-1">Home</span>
           </Link>
           <Link href={'/colleges'}
-            className={`inline-flex flex-col ${isActiveRoute('/colleges') && ' bg-[var(--active-color)] rounded-t-lg'} items-center justify-center px-5`}
+            className={`inline-flex flex-col ${isActiveRoute('/colleges') && ' bg-[var(--active-bottom-color)] rounded-t-lg'} items-center justify-center px-5`}
           >
             <RiGraduationCapLine className="text-xl" />
             <span className="text-sm pt-1">Colleges</span>
@@ -1750,7 +1760,7 @@ const Navbar = () => {
             <span className="text-sm pt-1">Search</span>
           </button>
           <Link href={'/updates'}
-            className={`inline-flex flex-col ${isActiveRoute('/updates') && ' bg-[var(--active-color)] rounded-t-lg'} items-center justify-center px-5`}
+            className={`inline-flex flex-col ${isActiveRoute('/updates') && ' bg-[var(--active-bottom-color)] rounded-t-lg'} items-center justify-center px-5`}
           >
             <RxUpdate className="text-xl" />
             <span className="text-sm pt-1">Updates</span>
@@ -1801,9 +1811,9 @@ const Navbar = () => {
               </Accordion>
               {/* Accordion with "multiple" type - Allows multiple sections to be open */}
               {moreMenuItems.map((item, index) => (
-                <Link key={index} href={"#"} className="hover:underline cursor-pointer">
+                <Link key={index} href={item.url} className="hover:underline cursor-pointer">
                   <DropdownMenuItem  className="cursor-pointer">
-                    {item}
+                    {item.label}
                   </DropdownMenuItem>
                 </Link>
               ))}
