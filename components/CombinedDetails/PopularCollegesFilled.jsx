@@ -17,13 +17,11 @@ const PopularCollegesFilled = () => {
     } else {
       setColleges(topColleges);
     }
-    console.log('topCollegeBasedOnCourse1',topCollegeBasedOnCourse);
 
   }, [activeCourseId]);
 
   useEffect(() => {
     if (activeCourseId) {
-      console.log('topCollegeBasedOnCourse',topCollegeBasedOnCourse);
       setColleges(topCollegeBasedOnCourse);
     }else{
       setColleges(topColleges);

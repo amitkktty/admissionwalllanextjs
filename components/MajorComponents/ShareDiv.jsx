@@ -69,7 +69,6 @@ const ShareDiv = () => {
     return input;
   }
 
-  //  console.log('pathURL', transformUrl(path));
   const handleOpen = () => {
     setUrl(window.location.href);
   };

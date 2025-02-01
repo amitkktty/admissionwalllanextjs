@@ -1,16 +1,17 @@
-'use client';
+"use client";
 import useAppStore from "@/Store/useAppStore";
 import { Search } from "lucide-react";
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
 const SearchDropdown = ({ page }) => {
   const [query, setQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const {fetchCollegesByQuery,searchReasult} = useAppStore()
+  const { fetchCollegesByQuery,fetchExamsByQuery,fetchCoursesByQuery, searchReasult } = useAppStore();
 
   const handleItemClick = (item) => {
-    setQuery(item); 
+    setQuery(item);
     setTimeout(() => setIsDropdownOpen(false), 100);
   };
 
@@ -22,18 +23,18 @@ const SearchDropdown = ({ page }) => {
     setTimeout(() => setIsDropdownOpen(false), 100);
   };
 
+  function removeDoubleQuotes(input) {
+    if (!input) return "";
+    const strInput = String(input);
+    if (strInput.includes('"')) return strInput.replace(/"/g, "");
+    return strInput;
+  }
 
-  
-
-  useEffect(()=>{
-    setTimeout(() => fetchCollegesByQuery(query), 300);
-  },[query])
-
-  useEffect(()=>{
-    // console.log('searchReasult',searchReasult.length);
-    console.log('searchReasult',searchReasult);
-
-  },[searchReasult])
+  useEffect(() => {
+     if (page === 'college') setTimeout(() => fetchCollegesByQuery(query), 300);
+     if (page === 'course') setTimeout(() => fetchCoursesByQuery(query), 300);
+     if (page === 'exam') setTimeout(() => fetchExamsByQuery(query), 300);
+  }, [query]);
 
   return (
     <div className="w-full relative">
@@ -49,32 +50,45 @@ const SearchDropdown = ({ page }) => {
           className="h-10 w-full border-none focus:outline-none rounded-md bg-transparent py-3 text-sm"
         />
       </div>
-{/* {
-  searchReasult.map((item,index)=>
-  <h1 key={index}>123365555</h1>
-  )
-}
-       */}
 
-      {/* {isDropdownOpen && searchReasult.length > 0 && (
-        <div className="absolute w-full border border-gray-200 bg-white shadow-lg rounded-md mt-2 z-10 max-h-48 overflow-y-auto">
+      {isDropdownOpen && searchReasult && (
+        <div className="absolute px-2 pt-1 w-full border border-gray-200 bg-white shadow-lg rounded-md mt-2 z-10 max-h-48 overflow-y-auto">
           {searchReasult.map((item, index) => (
-            <div
+            <Link
+              href={`/${page}_details/${
+                item.id +
+                "-" +
+                removeDoubleQuotes(
+                  (item.college_name && item.college_name) ||
+                    (item.popular_name && item.popular_name) ||
+                    (item.course_name && item.course_name) ||
+                    (item.course_short_name && item.course_short_name) ||
+                    (item.exam_title && item.exam_title) ||
+                    (item.exam_name && item.exam_name)
+                )
+              }`}
               key={index}
-              className="px-4 py-2 hover:bg-indigo-100 cursor-pointer"
-              onClick={() => handleItemClick(item)} 
+              className="flex items-center group  justify-between text-sm mb-1 hover:underline cursor-pointer text-[var(--active-color)]"
+              onClick={() => handleItemClick(item)}
             >
-              {item.college_name}
-            </div>
+              {removeDoubleQuotes(
+                (item.college_name && item.college_name) ||
+                  (item.popular_name && item.popular_name) ||
+                  (item.course_name && item.course_name) ||
+                  (item.course_short_name && item.course_short_name) ||
+                  (item.exam_title && item.exam_title) ||
+                  (item.exam_name && item.exam_name)
+              )}
+            </Link>
           ))}
         </div>
-      )} */}
+      )}
 
-      {/* {isDropdownOpen && filteredItems.length === 0 && (
+      {(isDropdownOpen && !searchReasult && query) && (
         <div className="absolute w-full border border-gray-200 bg-white shadow-lg rounded-md mt-2 z-10 px-4 py-2 text-gray-500">
-          No results found
+          No {page+'s'} found
         </div>
-      )} */}
+      )}
     </div>
   );
 };

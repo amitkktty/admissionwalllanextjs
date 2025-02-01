@@ -13,7 +13,7 @@ const useAppStore = create((set) => ({
   tabActiveTab : '',
   setTabActiveTab: (tab) => set({ tabActiveTab: tab }),
   
-  searchReasult:[1,2,3,4],
+  searchReasult:[],
 
   colleges: [],
   courses:[],
@@ -123,6 +123,36 @@ const useAppStore = create((set) => ({
       const response = await fetch(fullUrl, { method: "GET" });
       if (!response.ok) {
         throw new Error("Failed to fetch colleges");
+      }
+      // const data = await response.json();
+      const {data} = await response.json();
+      
+      set({ searchReasult: data, });
+    } catch (error) {
+      set({ error: error.message });
+    }
+  },
+  fetchCoursesByQuery: async (q) => {
+    try {
+      let fullUrl = `/api/courses/search?query=${q}`;
+      const response = await fetch(fullUrl, { method: "GET" });
+      if (!response.ok) {
+        throw new Error("Failed to fetch courses");
+      }
+      // const data = await response.json();
+      const {data} = await response.json();
+      
+      set({ searchReasult: data, });
+    } catch (error) {
+      set({ error: error.message });
+    }
+  },
+  fetchExamsByQuery: async (q) => {
+    try {
+      let fullUrl = `/api/exams/search?query=${q}`;
+      const response = await fetch(fullUrl, { method: "GET" });
+      if (!response.ok) {
+        throw new Error("Failed to fetch exams");
       }
       // const data = await response.json();
       const {data} = await response.json();
@@ -285,7 +315,6 @@ const useAppStore = create((set) => ({
       const result = await response.json();
       const data = result.data; // Assuming the API returns an object with keys as table names
   
-      console.log("Data fetched:", data);
       set((state) => {
         const updatedFilterData = { ...state.filterData }; // Copy the current state
   

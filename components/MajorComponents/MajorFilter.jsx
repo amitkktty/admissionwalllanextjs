@@ -120,14 +120,11 @@ const MajorFilter = ({ filterArray }) => {
     const fetchFilteredColleges = async () => {
       try {
         const params = new URLSearchParams();
-        console.log(selectedFilters)
         Object.entries(selectedFilters).forEach(([key, value]) => {
-          console.log(key, value)
           params.append(`filter[${key}]`, value);
         });
         
-        // console.log("params")
-        // console.log(params.toString())
+       
   
         const response = await fetch(`https://admissioninnepal.in/api/test-college-by-filter?${params.toString()}`, {
           method: "GET",
@@ -138,9 +135,7 @@ const MajorFilter = ({ filterArray }) => {
         });
   
         const data = await response.json();
-        console.log('prev',colleges)
         setCollegeData(data.data);
-        console.log('current',data.data)
 
       } catch (error) {
         console.error("Error fetching colleges:",error);
@@ -159,10 +154,6 @@ const MajorFilter = ({ filterArray }) => {
     }));
   };
   
-  useEffect(() => {
-    console.log(selectedFilters)
-    
-  },[selectedFilters])
   
   // const handleCheckboxChange = (category, itemId) => {
 

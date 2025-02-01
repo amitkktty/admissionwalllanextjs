@@ -63,7 +63,8 @@ const CourseCardsFilled = () => {
           </div>
         </div>
         <div className="flex-1">
-          <SearchDropdown
+          <SearchDropdown 
+          page={'course'}
           //  items={indianColleges}
           />
           {/* <div className="flex gap-2  text-xs font-semibold text-[var(--active-color)] mt-1 px-2 ">

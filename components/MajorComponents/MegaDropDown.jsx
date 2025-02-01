@@ -179,7 +179,6 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
 
   useEffect(() => {
     setFilterCourse(filterExamsByCategory(selectedCourse));
-    console.log("filterCourse", filterCourse);
   }, [selectedCourse]);
 
   return (
