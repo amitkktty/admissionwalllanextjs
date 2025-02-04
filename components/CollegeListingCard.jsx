@@ -17,18 +17,8 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
   }
 
   return (
-    <div className="relative overflow-hidden mb-3 border rounded-lg p-3">
-      {/* Ribbon */}
-      {/* <div className="absolute top-0 -left-4">
-        <div className="relative w-32 h-32 overflow-hidden ">
-          <div className="absolute w-48 h-7 bg-[#190e58c5] rotate-[-45deg] top-2 -left-14 flex items-center justify-center text-xs font-bold text-white">
-            Verified
-          </div>
-        </div>
-      </div> */}
-
-      {/* NAAC Rating */}
-      <div className="absolute top-0 right-0">
+    <div className={`relative overflow-hidden mb-3 border rounded-lg p-1 ${!GridMode && 'md:p-3'}`}>
+      <div className="absolute  top-8 right-1">
         <p className="pt-1">
           <img
             src={`/naac-rating-image/${object.naac_grade.toUpperCase()}.png`}
@@ -40,23 +30,22 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
 
       <div className="flex gap-3">
         {/* College Logo */}
-        <div className=" relative">
-          <img
+        <img
             src={image_url + object.logo}
             alt={object.college_name}
             className="h-[50px] w-[50px] rounded-full object-contain"
           />
-          <span className=" absolute top-9 left-4"><MdVerified className="text-xl text-[var(--active-color)]" /></span>
-        </div>
 
         {/* College Details */}
         <div className="flex-1">
-          <Link
-            href={`college_details/${object.id + "-" + object.college_name}`}
-            className="text-lg md:mr-[45px] flex items-center gap-2 hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"
-          >
-            {removeDoubleQuotes(object.college_name)} <MdVerified className="hidden" />
-          </Link>
+        <img src={`/Others/verified.png`} alt="" className={`h-7 float-end ${!GridMode && 'md:-mr-2 md:-mt-2'}`} />
+            <Link
+              href={`college_details/${object.id + "-" + object.college_name}`}
+              className="text-lg md:mr-[45px]  flex items-center gap-2 hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"
+            >
+              {removeDoubleQuotes(object.college_name)}{" "}
+            </Link>
+          
           <p className="flex items-center text-sm font-semibold mb-3 gap-1">
             <StarRatings
               rating={coloredStars}

@@ -18,7 +18,7 @@ const WhatWeProvide = () => {
             Counselling Guideline
           </h3>
           <p className="text-[var(--muted-color)] text-sm">
-          Get expert counselling step-by-step to make informed decisions about your college and career.
+          Receive expert counselling step by step to make well-informed decisions about your college and career. Get guidance on course selection, entrance exams, scholarships, and career opportunities to ensure a successful academic journey and a bright professional future.
           </p>
         </div>
         <div className="mt-2">
@@ -34,7 +34,7 @@ const WhatWeProvide = () => {
             College Prediction
           </h3>
           <p className="text-[var(--muted-color)] text-sm">
-          Get a personalized prediction tool to analyse the best colleges based on your preferences, scores, and interests.
+          Access a personalized prediction tool to analyze and discover the best colleges tailored to your preferences, academic scores, and career interests. Make informed decisions with AI-driven insights, ensuring the perfect match for your educational and professional goals.
           </p>
         </div>
         <div className="mt-2">
@@ -50,7 +50,7 @@ const WhatWeProvide = () => {
             News & Updates
           </h3>
           <p className="text-[var(--muted-color)] text-sm">
-          Stay informed with our real-time updates on your exams, admissions, and career trends at your fingertips
+          Stay informed with real-time updates on exams, admissions, and career trends, all at your fingertips. Get instant notifications, expert insights, and the latest news to help you stay ahead in your academic and professional journey.
           </p>
         </div>
         <div className="mt-2">
@@ -66,7 +66,7 @@ const WhatWeProvide = () => {
             Job Ready Courses
           </h3>
           <p className="text-[var(--muted-color)] text-sm">
-          Sharpen your skills with industry-focused courses designed for real-world jobs
+          Enhance your expertise with industry-focused courses tailored to equip you with practical skills, preparing you for real-world jobs. Gain hands-on experience and in-depth knowledge to excel in your career and stand out in competitive job markets.
           </p>
         </div>
         <div className="mt-2">

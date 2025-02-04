@@ -1,4 +1,5 @@
 import BlogListingCard from "@/components/BlogListingCard";
+import CommentForm from "@/components/MajorComponents/CommentForm";
 import SmButton from "@/components/SmButton";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
@@ -185,7 +186,27 @@ const page = ({ params }) => {
       date: "2025-01-20",
       time: "9:15 AM",
     },
+    {
+      id: 4,
+      img: "https://via.placeholder.com/150",
+      tag: "Business",
+      title: "The Rise of Remote Work Culture",
+      desc: "Remote work has become the new normal for many industries. In this article, we analyze the benefits and challenges of remote work, the tools that facilitate collaboration, and the impact on work-life balance. We also discuss how companies are adapting to a remote-first approach and what the future of work might look like in a post-pandemic world.",
+      date: "2025-01-22",
+      time: "5:45 PM",
+    },
+    {
+      id: 5,
+      img: "https://via.placeholder.com/150",
+      tag: "Finance",
+      title: "Cryptocurrency in 2025: Trends and Predictions",
+      desc: "The world of cryptocurrency is constantly evolving. This article dives into the latest trends in blockchain technology, the rise of central bank digital currencies (CBDCs), and the regulatory landscape of crypto in 2025. We also explore how decentralized finance (DeFi) is changing traditional financial systems and what investors should watch out for in the coming years.",
+      date: "2025-01-25",
+      time: "11:00 AM",
+    },
   ];
+  
+  
 
   return (
     <div className="both-side-padding overflow-visible !container mx-auto ">
@@ -298,8 +319,8 @@ const page = ({ params }) => {
       </div>
 
       <h2 className="text-lg font-semibold my-3">Latest Blogs</h2>
-      <div className="grid gap-3 md:grid-cols-3">
-        {latestBlogs.map((blog, index) => (
+      <div className="grid gap-3 md:grid-cols-4">
+        {latestBlogs.slice(0,4).map((blog, index) => (
           <BlogListingCard key={index} object={blog} />
         ))}
       </div>
@@ -310,6 +331,9 @@ const page = ({ params }) => {
         >
           View All Blogs
         </Link>
+      </div>
+      <div className=" mb-5">
+      <CommentForm/>
       </div>
     </div>
   );

@@ -1195,6 +1195,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               <span className="text-md font-bold pr-1">...</span>
               <button onClick={()=>setViewAll(true)} className=" text-sm text-[var(--active-color)] hover:underline font-semibold">Read More</button>
             </div>}
+            {viewAll && <div className=" absolute right-0 bottom-[2px]">
+              <button onClick={()=>setViewAll(false)} className=" text-sm text-[var(--active-color)] hover:underline font-semibold">Read Less</button>
+            </div>}
           </div>
 
           {tabActiveTab === "Info" && (

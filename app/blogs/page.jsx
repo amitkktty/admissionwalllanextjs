@@ -513,6 +513,18 @@ const page = () => {
     "This Month",
     "This Year",
   ];
+  const topExamsIndia = [
+    "JEE Advanced",
+    "NEET",
+    "UPSC CSE",
+    "CAT",
+    "GATE",
+    "CLAT",
+    "NIFT",
+    "NID DAT",
+    "XAT",
+    "AIIMS PG"
+  ];
 
   const getAllTags = (blogs) => {
     const tags = blogs.map((blog) => blog.tag);
@@ -545,6 +557,16 @@ const page = () => {
                 {filterNames.map((item, index) => (
                   <span key={index}>
                     <SmButton object={item} />
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
+              <h2 className="font-bold text-xl px-2">Exams</h2>
+              <div className=" flex flex-wrap gap-1 mt-3 px-2">
+                {topExamsIndia.map((item, index) => (
+                  <span key={index}>
+                    <SmButton object={'#'+item} />
                   </span>
                 ))}
               </div>
