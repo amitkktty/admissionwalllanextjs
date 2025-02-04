@@ -563,7 +563,7 @@ const page = () => {
     {/* <Modal/> */}
       <Hero />
       {/* <HeroSlider/> */}
-      <div className="  -mt-10  both-side-padding !container mx-auto">
+      <div className="  md:-mt-10 -mt-8  both-side-padding !container mx-auto">
         <HeroBottomCarsouel object={data} />
       </div>
       <div className="py-5  both-side-padding !container mx-auto">

@@ -509,7 +509,7 @@ const page = () => {
       </div>
       <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
-          <div className=" h-full max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
+          <div className=" h-full max-h-[calc(100vh-93px)] overflow-hidden pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
             <MajorFilter filterArray={"college"} />
           </div>
           <div className=" pt-1 flex-1">
