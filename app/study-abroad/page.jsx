@@ -1,152 +1,208 @@
-import React from 'react'
+import CountryListAbroad from "@/components/MajorComponents/CountryListAbroad";
+import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
+import HeroAbroad from "@/components/MajorComponents/HeroAbroad";
+import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
+import UniversityAbroadSlide from "@/components/MajorComponents/UniversityAbroadSlide";
+import { MdOutlineArrowForwardIos } from "react-icons/md";
 
 const page = () => {
+  const topUniversities = [
+    {
+      id: 1,
+      name: "Harvard University",
+      country: "USA",
+      ranking: 1,
+      img: "https://example.com/harvard.jpg",
+      description:
+        "World-renowned university known for excellence in research and education.",
+    },
+    {
+      id: 2,
+      name: "University of Oxford",
+      country: "UK",
+      ranking: 2,
+      img: "https://example.com/oxford.jpg",
+      description:
+        "One of the oldest universities, offering top academic programs globally.",
+    },
+    {
+      id: 3,
+      name: "Stanford University",
+      country: "USA",
+      ranking: 3,
+      img: "https://example.com/stanford.jpg",
+      description:
+        "Leading university in technology, business, and research innovation.",
+    },
+    {
+      id: 4,
+      name: "Massachusetts Institute of Technology (MIT)",
+      country: "USA",
+      ranking: 4,
+      img: "https://example.com/mit.jpg",
+      description:
+        "Pioneer in science, engineering, and technological advancements.",
+    },
+    {
+      id: 5,
+      name: "University of Cambridge",
+      country: "UK",
+      ranking: 5,
+      img: "https://example.com/cambridge.jpg",
+      description:
+        "Prestigious institution with a strong legacy in education and research.",
+    },
+    {
+      id: 6,
+      name: "ETH Zurich",
+      country: "Switzerland",
+      ranking: 6,
+      img: "https://example.com/ethzurich.jpg",
+      description:
+        "Top European university excelling in science and engineering.",
+    },
+    {
+      id: 7,
+      name: "National University of Singapore (NUS)",
+      country: "Singapore",
+      ranking: 7,
+      img: "https://example.com/nus.jpg",
+      description:
+        "Asia’s leading university with strong global research collaborations.",
+    },
+    {
+      id: 8,
+      name: "University of Toronto",
+      country: "Canada",
+      ranking: 8,
+      img: "https://example.com/toronto.jpg",
+      description:
+        "Canada’s top university known for innovation and diverse programs.",
+    },
+    {
+      id: 9,
+      name: "Tsinghua University",
+      country: "China",
+      ranking: 9,
+      img: "https://example.com/tsinghua.jpg",
+      description:
+        "China’s premier university, excelling in science and technology.",
+    },
+    {
+      id: 10,
+      name: "Australian National University (ANU)",
+      country: "Australia",
+      ranking: 10,
+      img: "https://example.com/anu.jpg",
+      description:
+        "Australia’s top-ranked university with strong research and academics.",
+    },
+  ];
+
+  const expert = [
+    {
+      id: 1,
+      name: "Amit Kumar",
+      img: "https://images.unsplash.com/photo-1557862921-37829c790f19?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aW5kaWFuJTIwdGVhY2hlcnxlbnwwfHwwfHx8MA%3D%3D",
+      experience: 5,
+      description:
+        "Expert in academic counseling, guiding students toward successful applications.",
+    },
+    {
+      id: 2,
+      name: "Priya Sharma",
+      img: "https://plus.unsplash.com/premium_photo-1682089854123-740310ebad43?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8aW5kaWFuJTIwdGVhY2hlcnxlbnwwfHwwfHx8MA%3D%3D",
+      experience: 8,
+      description:
+        "Specializes in scholarship opportunities and personal statement refinement.",
+    },
+    {
+      id: 3,
+      name: "Rajesh Gupta",
+      img: "https://media.istockphoto.com/id/1330084984/photo/portrait-of-indian-male-teacher-outside-of-library.jpg?s=612x612&w=0&k=20&c=Oe90Wxrwp20lvxempbnf8mvzqtWAcX40oZ4Egbkf61I=",
+      experience: 10,
+      description:
+        "Experienced in graduate school applications, interview coaching, and strategy.",
+    },
+    {
+      id: 4,
+      name: "Sneha Desai",
+      img: "https://media.istockphoto.com/id/1367498582/photo/indian-teacher-stock-photo.jpg?s=612x612&w=0&k=20&c=mVC_e-kpK0DPwrVg0e8ST7w6eBiAs9bMG7uGEGnfN_o=",
+      experience: 6,
+      description:
+        "Guides students applying to medical schools with entrance exam strategies.",
+    },
+  ];
+  const process = [
+    "Register",
+    "Career Counselling",
+    "Entrance Test",
+    "University Shortlist",
+    "Application Submission",
+    "Visa Processing",
+    "Pre-Departure Guidance",
+  ];
+
   return (
     <>
-<div class="bg-gray-100 text-gray-800">
-  <section class="relative bg-blue-600 text-white py-16 px-4 text-center">
-    <h1 class="text-4xl font-bold">Study Abroad</h1>
-    <p class="mt-4 text-xl">Explore new opportunities, cultures, and academic growth worldwide.</p>
-  </section>
-
-  <section class="py-16 px-4">
-    <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-3xl font-semibold">Why Study Abroad?</h2>
-      <p class="mt-4 text-lg max-w-3xl mx-auto">
-        Studying abroad offers unique benefits, including cultural exposure, career development, and expanding your academic horizons. It’s an opportunity to experience new perspectives, network globally, and grow as an individual. By studying abroad, you get to:
-      </p>
-      <ul class="list-disc mt-4 pl-8 text-lg max-w-3xl mx-auto">
-        <li>Develop cross-cultural communication skills.</li>
-        <li>Gain valuable international experience in your field of study.</li>
-        <li>Enhance personal growth and independence.</li>
-        <li>Build lifelong friendships with people from around the world.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="bg-white py-16 px-4">
-    <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-3xl font-semibold">Top Study Abroad Destinations</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-        <div class="p-4 bg-gray-50 rounded-lg shadow-lg">
-          <h3 class="text-xl font-bold">United States</h3>
-          <p>Explore world-renowned universities and diverse cultures in the heart of the U.S. Opportunities for internships and career development are abundant.</p>
-          <ul class="mt-4 text-lg">
-            <li>Top Universities: Harvard, MIT, Stanford</li>
-            <li>Popular Cities: New York, Los Angeles, Boston</li>
-          </ul>
+      <HeroAbroad />
+      <CountryListAbroad />
+      <section className=" bg-[var(--ask-question-bg-color)] py-4 md:py-2">
+        <div className="both-side-padding flex items-center justify-between gap-8 !container mx-auto">
+          <div>
+            <h1 className="text-2xl uppercase text-[var(--active-color)] font-semibold">
+              mbbbs
+            </h1>
+            <h3 className="text-xl font-semibold">
+              Study MBBS Abroad: Your Gateway to a Global Medical Career
+            </h3>
+            <p className="text-sm text-[var(--muted-color)]">
+              Study MBBS abroad at top universities, gain international
+              exposure, advanced training, and unlock global career
+              opportunities in medicine.
+            </p>
+            <button className=" mt-7 flex items-center cursor-pointer hover:shadow-md hover:shadow-[var(--active-color)] gap-2 bg-[var(--active-color)] text-white text-sm py-2 px-4 rounded-sm">
+              Know More About MBBS <MdOutlineArrowForwardIos />
+            </button>
+          </div>
+          <img
+            src="/Others/study-abroad-mbbs-r.png"
+            alt="mbbs"
+            className="hidden md:block object-contain h-[250px]"
+          />
         </div>
-        <div class="p-4 bg-gray-50 rounded-lg shadow-lg">
-          <h3 class="text-xl font-bold">United Kingdom</h3>
-          <p>Experience prestigious universities and rich history while studying in the UK. Ideal for students looking for a deep cultural experience alongside their studies.</p>
-          <ul class="mt-4 text-lg">
-            <li>Top Universities: Oxford, Cambridge, Imperial College</li>
-            <li>Popular Cities: London, Edinburgh, Manchester</li>
-          </ul>
+      </section>
+      <section className="both-side-padding my-5 !container mx-auto">
+        <div className=" text-center mb-3">
+          <h3 className=" font-semibold uppercase text-2xl text-[var(--active-color)]">
+            Out Experts
+          </h3>
+          <h2 className=" text-lg font-semibold">
+            Get personalized guidance to help your application stand out and
+            succeed.
+          </h2>
+          <p className=" text-sm text-[var(--muted-color)]">
+            Receive expert advice and tailored support to enhance your
+            application and increase your chances of success. Let us help you
+            stand out!
+          </p>
         </div>
-        <div class="p-4 bg-gray-50 rounded-lg shadow-lg">
-          <h3 class="text-xl font-bold">Australia</h3>
-          <p>Live and learn in Australia, home to top universities and stunning landscapes. Whether you're studying in bustling cities or coastal towns, Australia has something for everyone.</p>
-          <ul class="mt-4 text-lg">
-            <li>Top Universities: University of Sydney, University of Melbourne</li>
-            <li>Popular Cities: Sydney, Melbourne, Brisbane</li>
-          </ul>
+        <ExpertSlide object={expert} />
+        <h2 className="text-xl my-5  font-bold">
+          Popular{" "}
+          <span className="border-b-2 border-black">Abroad University</span>
+        </h2>
+        <UniversityAbroadSlide object={topUniversities} />
+        <div>
+          <h2 className="text-xl my-5  font-bold">
+            Study Abroad{" "}
+            <span className="border-b-2 border-black">Process</span>
+          </h2>
+          <MajorTimeLine object={process} />
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-16 px-4 bg-gray-50">
-    <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-3xl font-semibold">Program Options</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-        <div class="p-4 bg-white shadow-lg rounded-lg">
-          <h3 class="text-xl font-semibold">Semester/Year-Long Programs</h3>
-          <p>Studying abroad for a semester or a full year allows you to fully immerse yourself in the culture while continuing your degree program.</p>
-        </div>
-        <div class="p-4 bg-white shadow-lg rounded-lg">
-          <h3 class="text-xl font-semibold">Exchange Programs</h3>
-          <p>Participate in university exchange programs where you can study at a partner institution abroad while earning credits toward your degree.</p>
-        </div>
-        <div class="p-4 bg-white shadow-lg rounded-lg">
-          <h3 class="text-xl font-semibold">Internships & Work-Study</h3>
-          <p>Gain valuable work experience in your field of study while living abroad through internship or work-study programs.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-16 px-4">
-    <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-3xl font-semibold">How to Apply</h2>
-      <div class="mt-8 space-y-6 text-left">
-        <h3 class="text-xl font-semibold">Step-by-Step Guide</h3>
-        <ul class="list-decimal pl-6">
-          <li>Research available programs and choose the one that fits your needs.</li>
-          <li>Prepare necessary documents: transcripts, letters of recommendation, statement of purpose, and test scores (if applicable).</li>
-          <li>Complete your online application and submit by the deadline.</li>
-          <li>Schedule an interview with the study abroad advisor (if required).</li>
-          <li>Once accepted, apply for a student visa and make travel arrangements.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-16 px-4 bg-gray-50">
-    <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-3xl font-semibold">Tuition Fees & Scholarships</h2>
-      <p class="mt-4 text-lg max-w-3xl mx-auto">
-        The cost of studying abroad can vary by destination, but there are plenty of scholarships and funding options to make it affordable. Here’s what you need to know:
-      </p>
-      <ul class="list-disc mt-4 pl-8 max-w-3xl mx-auto text-lg">
-        <li>Average tuition fees range from $10,000 to $50,000 per year, depending on the country and university.</li>
-        <li>Look for merit-based scholarships, need-based financial aid, and country-specific scholarships.</li>
-        <li>Check with your home institution for study abroad funding opportunities.</li>
-        <li>Consider external scholarships like the Fulbright Program, Erasmus+ (for Europe), or the DAAD Scholarship (for Germany).</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="py-16 px-4">
-    <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-3xl font-semibold">Accommodation & Living Costs</h2>
-      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
-        <div class="p-4 bg-white shadow-lg rounded-lg">
-          <h3 class="text-xl font-semibold">Accommodation</h3>
-          <p>On-campus housing is typically affordable and convenient, but you can also explore private accommodation options. The cost can vary based on location, university, and the type of housing.</p>
-        </div>
-        <div class="p-4 bg-white shadow-lg rounded-lg">
-          <h3 class="text-xl font-semibold">Living Costs</h3>
-          <p>Monthly living costs can range from $600 to $1,500, depending on the destination. Be sure to factor in housing, food, transportation, and leisure activities.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-16 px-4 bg-gray-50">
-    <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-3xl font-semibold">Cultural Experience</h2>
-      <p class="mt-4 text-lg max-w-3xl mx-auto">
-        Living abroad provides the chance to immerse yourself in a new culture, make lifelong friendships, and experience activities that broaden your perspective:
-      </p>
-      <ul class="list-disc mt-4 pl-8 text-lg max-w-3xl mx-auto">
-        <li>Engage in local festivals and cultural events.</li>
-        <li>Explore regional cuisines and local traditions.</li>
-        <li>Volunteer or participate in community projects.</li>
-        <li>Travel and discover new countries and cities.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="bg-blue-600 text-white py-16 px-4 text-center">
-    <h2 class="text-3xl font-semibold">Contact Us</h2>
-    <p class="mt-4 text-lg">Have questions? Reach out to our Study Abroad Office for more information and guidance.</p>
-    <a href="mailto:studyabroad@university.com" class="mt-4 inline-block bg-yellow-500 text-white py-2 px-6 rounded-full">Contact Us</a>
-  </section>
-</div>
-
+      </section>
     </>
-  )
-}
+  );
+};
 
-export default page
+export default page;
