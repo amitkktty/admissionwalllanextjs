@@ -1302,7 +1302,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   illo. Rerribus vitae cupiditate consequatur autem, fugit
                   possimus!
                 </p>
-                <div className="flex gap-3 text-[var(--active-color)] mt-3 ">
+                <div className="flex gap-2  flex-wrap md:gap-3 text-[var(--active-color)] mt-3 ">
                   <button className="shadow-md hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-3 text-xs font-semibold border py-2">
                     Download Brochure{" "}
                     <span className="text-sm">

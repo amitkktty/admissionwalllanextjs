@@ -1736,7 +1736,7 @@ const Navbar = () => {
 
 
 
-      <div className="fixed md:hidden  bottom-0 left-0 z-50 w-full rounded-t-lg h-14 bg-[var(--footer-bg-color)] border-t border-white text-white">
+      <div className="fixed md:hidden  bottom-0 left-0 z-50 w-full max-w-[100dvw] rounded-t-lg h-14 bg-[var(--footer-bg-color)] border-t border-white text-white">
         <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
           <Link href={'/'}
         
