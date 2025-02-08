@@ -11,6 +11,7 @@ import FetchApiCallClientSide from "@/components/FetchApiCallClientSide";
 import ScrollProgress from "@/components/ui/scroll-progress";
 import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
 import ShareDiv from "@/components/MajorComponents/ShareDiv";
+import Modal from "@/components/test/Modal";
 
 
 
@@ -122,6 +123,7 @@ export default function RootLayout({ children }) {
         <ShareDiv />
         {/* <ScrollProgress className="top-0" /> */}
         <FetchApiCallClientSide />
+        <Modal/>
         <div className="both-side-padding !container mx-auto ">
           <MegaSearch />
         </div>

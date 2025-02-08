@@ -10,7 +10,6 @@ import News from "@/components/MajorComponents/News";
 import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
-import Modal from "@/components/test/Modal";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
@@ -560,7 +559,6 @@ const page = () => {
 
   return (
     <>
-    <Modal/>
       <Hero />
       {/* <HeroSlider/> */}
       <div className="  md:-mt-10 -mt-8  both-side-padding !container mx-auto">
