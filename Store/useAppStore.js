@@ -1,48 +1,54 @@
-import { create } from "zustand";
 import qs from "qs";
-import { University } from "lucide-react";
+import { create } from "zustand";
 const useAppStore = create((set) => ({
   // Initial states
-  universityCount:0,
-  collegeCount:0,
-  courseCount:0,
-  examCount:0,
+  universityCount: 0,
+  collegeCount: 0,
+  courseCount: 0,
+  examCount: 0,
 
-  
-  
-  tabActiveTab : '',
+  tabActiveTab: "",
   setTabActiveTab: (tab) => set({ tabActiveTab: tab }),
-  
-  searchReasult:[],
+
+  searchReasult: [],
 
   colleges: [],
-  courses:[],
-  exams:[],
-  collegeFilter:[],
+  courses: [],
+  exams: [],
+  collegeFilter: [],
   news: [],
-  region:[],
+  region: [],
   collegeNews: [],
   topColleges: [],
-  courseNameList:[],
+  courseNameList: [],
   topCourses: [],
   topExams: [],
-  topCountries:[],
-  topCollegeBasedOnCourse:[],
-  filterData:[],
+  topCountries: [],
+  topCollegeBasedOnCourse: [],
+  filterData: [],
   isLoading: false,
   error: null,
- 
- // Action to toggle the search state
+
+
+  // Action to toggle the search state
   activeCourseId: null, // Default state
   setActiveCourseId: (id) => set({ activeCourseId: id }),
+
+  isUserLoggedIn: false, // Default state
+  setUserLoggedIn: (isOpen) => set({ isUserLoggedIn: isOpen }),
 
   isSearchOpen: false, // Default state
   toggleSearch: () => set((state) => ({ isSearchOpen: !state.isSearchOpen })),
   setSearchOpen: (isOpen) => set({ isSearchOpen: isOpen }),
 
   isShareMenuOpen: false, // Default state
-  toggleShareMenu: () => set((state) => ({ isShareMenuOpen: !state.isShareMenuOpen })),
+  toggleShareMenu: () =>
+    set((state) => ({ isShareMenuOpen: !state.isShareMenuOpen })),
   setShareMenuOpen: (isOpen) => set({ isShareMenuOpen: isOpen }),
+
+  isAuthModalOpen: false, // Default state
+  toggleAuthModal: () =>set((state) => ({ isAuthModalOpen: !state.isShareMenuOpen })),
+  setAuthModalOpen: (isOpen) => set({ isAuthModalOpen: isOpen }),
 
   isFilterOpen: false, // Default state
   toggleFilter: () => set((state) => ({ isFilterOpen: !state.isFilterOpen })),
@@ -56,14 +62,15 @@ const useAppStore = create((set) => ({
   fetchTableCount: async (tableName) => {
     try {
       set({ isLoading: true });
-      const response = await fetch(`/api/count/${tableName}`, { method: "GET" });
+      const response = await fetch(`/api/count/${tableName}`, {
+        method: "GET",
+      });
 
       if (!response.ok) throw new Error(`Failed to fetch ${tableName} count`);
 
-      const {data} = await response.json();
+      const { data } = await response.json();
       set({ isLoading: false });
       return data;
-      
     } catch (error) {
       set({ error: error.message, isLoading: false });
     }
@@ -71,13 +78,21 @@ const useAppStore = create((set) => ({
   fetchCount: async () => {
     try {
       set({ isLoading: true });
-      const responseUniversity = await fetch("/api/count/university", { method: "GET" });
-      const responseCollege = await fetch("/api/count/college", { method: "GET" });
-      const responseCourse = await fetch("/api/count/course", { method: "GET" });
+      const responseUniversity = await fetch("/api/count/university", {
+        method: "GET",
+      });
+      const responseCollege = await fetch("/api/count/college", {
+        method: "GET",
+      });
+      const responseCourse = await fetch("/api/count/course", {
+        method: "GET",
+      });
       const responseExam = await fetch("/api/count/exam", { method: "GET" });
 
-      if (!responseUniversity.ok) throw new Error("Failed to fetch colleges count");
-      if (!responseCollege.ok) throw new Error("Failed to fetch colleges count");
+      if (!responseUniversity.ok)
+        throw new Error("Failed to fetch colleges count");
+      if (!responseCollege.ok)
+        throw new Error("Failed to fetch colleges count");
       if (!responseCourse.ok) throw new Error("Failed to fetch colleges count");
       if (!responseExam.ok) throw new Error("Failed to fetch colleges count");
 
@@ -85,14 +100,19 @@ const useAppStore = create((set) => ({
       const dataCollege = await responseCollege.json();
       const dataCourse = await responseCourse.json();
       const dataExam = await responseExam.json();
-      set({universityCount:dataUniversity.data, collegeCount: dataCollege.data, courseCount: dataCourse.data, examCount: dataExam.data ,isLoading: false });
-      
+      set({
+        universityCount: dataUniversity.data,
+        collegeCount: dataCollege.data,
+        courseCount: dataCourse.data,
+        examCount: dataExam.data,
+        isLoading: false,
+      });
     } catch (error) {
       set({ error: error.message, isLoading: false });
     }
   },
-  
-  fetchColleges: async (start,end) => {
+
+  fetchColleges: async (start, end) => {
     try {
       set({ isLoading: true });
       let fullUrl = `/api/colleges`;
@@ -107,15 +127,15 @@ const useAppStore = create((set) => ({
         throw new Error("Failed to fetch colleges");
       }
       // const data = await response.json();
-      const {data} = await response.json();
-      
+      const { data } = await response.json();
+
       set({ colleges: data, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });
     }
   },
   toggleEmptyColleges: () => set(() => ({ colleges: [] })),
-  setCollegeData:(data)=> set({ colleges: data, isLoading: false }),
+  setCollegeData: (data) => set({ colleges: data, isLoading: false }),
 
   fetchCollegesByQuery: async (q) => {
     try {
@@ -125,9 +145,9 @@ const useAppStore = create((set) => ({
         throw new Error("Failed to fetch colleges");
       }
       // const data = await response.json();
-      const {data} = await response.json();
-      
-      set({ searchReasult: data, });
+      const { data } = await response.json();
+
+      set({ searchReasult: data });
     } catch (error) {
       set({ error: error.message });
     }
@@ -140,9 +160,9 @@ const useAppStore = create((set) => ({
         throw new Error("Failed to fetch courses");
       }
       // const data = await response.json();
-      const {data} = await response.json();
-      
-      set({ searchReasult: data, });
+      const { data } = await response.json();
+
+      set({ searchReasult: data });
     } catch (error) {
       set({ error: error.message });
     }
@@ -155,17 +175,15 @@ const useAppStore = create((set) => ({
         throw new Error("Failed to fetch exams");
       }
       // const data = await response.json();
-      const {data} = await response.json();
-      
-      set({ searchReasult: data, });
+      const { data } = await response.json();
+
+      set({ searchReasult: data });
     } catch (error) {
       set({ error: error.message });
     }
   },
 
-
-
-  fetchCourses: async (start,end) => {
+  fetchCourses: async (start, end) => {
     try {
       set({ isLoading: true });
       let fullUrl = `/api/courses`;
@@ -180,8 +198,8 @@ const useAppStore = create((set) => ({
         throw new Error("Failed to fetch colleges");
       }
       // const data = await response.json();
-      const {data} = await response.json();
-      
+      const { data } = await response.json();
+
       set({ courses: data, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });
@@ -189,7 +207,7 @@ const useAppStore = create((set) => ({
   },
   toggleEmptyCourses: () => set(() => ({ courses: [] })),
 
-  fetchExams: async (start,end) => {
+  fetchExams: async (start, end) => {
     try {
       set({ isLoading: true });
       let fullUrl = `/api/exams`;
@@ -204,8 +222,8 @@ const useAppStore = create((set) => ({
         throw new Error("Failed to fetch colleges");
       }
       // const data = await response.json();
-      const {data} = await response.json();
-      
+      const { data } = await response.json();
+
       set({ exams: data, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });
@@ -217,7 +235,7 @@ const useAppStore = create((set) => ({
     try {
       set({ isLoading: true });
       const response = await fetch("/api/colleges/top_colleges");
-      const {data} = await response.json();
+      const { data } = await response.json();
       set({ topColleges: data, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });
@@ -246,8 +264,10 @@ const useAppStore = create((set) => ({
   fetchTopCollegeBasedOnCourse: async (id) => {
     try {
       set({ isLoading: true });
-      const response = await fetch(`/api/colleges/top_colleges?course_id=${id}`);
-      const {data} = await response.json();
+      const response = await fetch(
+        `/api/colleges/top_colleges?course_id=${id}`
+      );
+      const { data } = await response.json();
       set({ topCollegeBasedOnCourse: data, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });
@@ -268,7 +288,9 @@ const useAppStore = create((set) => ({
   fetchRegions: async () => {
     try {
       set({ isLoading: true });
-      const response = await fetch("https://admissioninnepal.in/api/get-data/region");
+      const response = await fetch(
+        "https://admissioninnepal.in/api/get-data/region"
+      );
       if (!response.ok) {
         throw new Error("Failed to fetch regions");
       }
@@ -292,38 +314,38 @@ const useAppStore = create((set) => ({
     }
   },
 
-
-
-
   loadFilterData: async (table_names) => {
     try {
       set({ isLoading: true }); // Set loading state to true
-  
-      const response = await fetch("https://admissioninnepal.in/api/fetch-filter-data", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: qs.stringify({
-          table_names: table_names.join(','), // Send comma-separated table names
-          key: "12321", // Replace with your dynamic key
-        }),
-      });
-  
+
+      const response = await fetch(
+        "https://admissioninnepal.in/api/fetch-filter-data",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: qs.stringify({
+            table_names: table_names.join(","), // Send comma-separated table names
+            key: "12321", // Replace with your dynamic key
+          }),
+        }
+      );
+
       if (!response.ok) throw new Error("Failed to fetch filter data");
-  
+
       const result = await response.json();
       const data = result.data; // Assuming the API returns an object with keys as table names
-  
+
       set((state) => {
         const updatedFilterData = { ...state.filterData }; // Copy the current state
-  
+
         // Merge fetched data into filterData
         Object.keys(data).forEach((table_name) => {
           let final_table_name = table_name.replace("tbl_", "");
           updatedFilterData[final_table_name] = data[table_name];
         });
-  
+
         return {
           filterData: updatedFilterData,
           isLoading: false,
@@ -335,7 +357,6 @@ const useAppStore = create((set) => ({
       set({ error: error.message, isLoading: false }); // Set error if fetching fails
     }
   },
-  
 }));
 
 export default useAppStore;

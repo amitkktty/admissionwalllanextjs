@@ -560,7 +560,7 @@ const page = () => {
 
   return (
     <>
-    {/* <Modal/> */}
+    <Modal/>
       <Hero />
       {/* <HeroSlider/> */}
       <div className="  md:-mt-10 -mt-8  both-side-padding !container mx-auto">

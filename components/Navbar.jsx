@@ -14,7 +14,6 @@ import NormalDropDown from "./MajorComponents/NormalDropDown";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { GoShare } from "react-icons/go";
 
-
 import { CgMoreO } from "react-icons/cg";
 import { FiHome, FiSearch } from "react-icons/fi";
 import { RiGraduationCapLine } from "react-icons/ri";
@@ -35,15 +34,11 @@ import {
 } from "@/components/ui/accordion";
 import { usePathname } from "next/navigation";
 
-
-
-
-
 const MenuAccordion = ({ data }) => {
   function checkUrl(params) {
-    if (params.includes('exam')) return 'exams';
-    if (params.includes('course')) return 'courses';
-    return 'colleges'
+    if (params.includes("exam")) return "exams";
+    if (params.includes("course")) return "courses";
+    return "colleges";
   }
   return (
     <Accordion type="multiple" className="w-full">
@@ -80,14 +75,13 @@ const MenuAccordion = ({ data }) => {
                       </Link>
                     ))}
                     <Link
-                  
-                        href={`/${checkUrl(sub.url)}`}
-                        className="hover:underline cursor-pointer "
-                      >
-                        <DropdownMenuItem className="cursor-pointer text-center py-1 my-1 bg-slate-300 capitalize">
+                      href={`/${checkUrl(sub.url)}`}
+                      className="hover:underline cursor-pointer "
+                    >
+                      <DropdownMenuItem className="cursor-pointer text-center py-1 my-1 bg-slate-300 capitalize">
                         View All
-                        </DropdownMenuItem>
-                      </Link>
+                      </DropdownMenuItem>
+                    </Link>
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -99,10 +93,13 @@ const MenuAccordion = ({ data }) => {
   );
 };
 
-
-
 const Navbar = () => {
-  const badge = ["counselling", "scholorship", "online application", "admission guidance"];
+  const badge = [
+    "counselling",
+    "scholorship",
+    "online application",
+    "admission guidance",
+  ];
   const pathname = usePathname(); // Get the current URL path
 
   const isActiveRoute = (path) => pathname === path;
@@ -870,85 +867,113 @@ const Navbar = () => {
           name: "Popular Exams",
           url: "exam_details/",
           details: [
-            { id: 36, name: "NEET UG" },
-            { id: 37, name: "AIIMS MBBS" },
-            { id: 38, name: "JIPMER" },
-            { id: 39, name: "PGIMER" },
-            { id: 40, name: "AFMC" },
+            { id: 1, name: "NEET-UG" },
+            { id: 2, name: "NEET-PG" },
+            { id: 3, name: "AIAPGET" },
+            { id: 4, name: "AIIMS PG" },
+            { id: 5, name: "NExT" },
+            { id: 6, name: "FMGE" },
+            { id: 7, name: "INI CET" },
+            { id: 8, name: "AIIMS (Paramedical)" },
+            { id: 9, name: "CUET (Paramedical)" },
           ],
         },
         {
           name: "University Exams",
           url: "exam_details/",
           details: [
-            { id: 41, name: "AIIMS" },
-            { id: 42, name: "CMC Vellore" },
-            { id: 43, name: "JIPMER" },
-            { id: 44, name: "AFMC Pune" },
-            { id: 45, name: "KMC Manipal" },
+            { id: 1, name: "KEAM" },
+            { id: 2, name: "BCECE" },
+            { id: 3, name: "DCECE" },
+            { id: 4, name: "JK-CET" },
           ],
         },
         {
           name: "Popular Location",
           url: "colleges?city_id=",
           details: [
-            { id: 46, name: "Delhi" },
-            { id: 47, name: "Mumbai" },
-            { id: 48, name: "Bangalore" },
-            { id: 49, name: "Chennai" },
-            { id: 50, name: "Hyderabad" },
+            { id: 1, name: "Popular College in Bihar" },
+            { id: 2, name: "Popular College in Uttar Pradesh" },
+            { id: 3, name: "Popular College in Uttarakhand" },
+            { id: 4, name: "Popular College in Karnataka" },
+            { id: 5, name: "Popular College in Chhattisgarh" },
+            { id: 6, name: "Popular College in Telangana" },
+            { id: 7, name: "Popular College in Rajasthan" },
+            { id: 8, name: "Popular College in Punjab" },
+            { id: 9, name: "Popular College in Haryana" },
           ],
         },
         {
           name: "Popular Courses",
           url: "course_details/",
           details: [
-            { id: 51, name: "MBBS" },
-            { id: 52, name: "BDS" },
-            { id: 53, name: "MD" },
-            { id: 54, name: "MS" },
-            { id: 55, name: "Nursing" },
+            { id: 1, name: "MBBS- Bachelor of Medicine and Bachelor of Surgery" },
+            { id: 2, name: "BDS- Bachelor of Dental Surgery" },
+            { id: 3, name: "BAMS- Bachelor of Ayurvedic Medicine and Surgery" },
+            { id: 4, name: "BHMS- Bachelor of Homeopathic Medicine and Surgery" },
+            { id: 5, name: "BUMS- Bachelor of Unani Medicine and Surgery" },
+            { id: 6, name: "BSMS- Bachelor of Siddha Medicine and Surgery" },
+            { id: 7, name: "BVSc & AH- Bachelor of Veterinary Science & Animal Husbandry" },
+            { id: 8, name: "Paramedical Courses" },
+            { id: 9, name: "MD- Doctor of Medicine" },
+            { id: 10, name: "MS- Master of Surgery" },
+            { id: 11, name: "MDS- Master of Dental Surgery" }
           ],
         },
         {
           name: "Popular Colleges",
           url: "college_details/",
           details: [
-            { id: 56, name: "AIIMS Delhi" },
-            { id: 57, name: "CMC Vellore" },
-            { id: 58, name: "JIPMER" },
-            { id: 59, name: "AFMC Pune" },
-            { id: 60, name: "King George Medical University" },
-            { id: 234, name: "Maulana Azad Medical College" },
-            { id: 235, name: "Grant Medical College" },
-            { id: 236, name: "Bangalore Medical College" },
-            { id: 237, name: "GMC Nagpur" },
-            { id: 238, name: "Madras Medical College" },
-            { id: 239, name: "Kasturba Medical College" },
-            { id: 240, name: "Lady Hardinge Medical College" },
-            { id: 241, name: "SMS Medical College" },
-            { id: 242, name: "MGM Medical College" },
+            { id: 1, name: "AIIMS" },
+            { id: 2, name: "JIPMER" },
+            { id: 3, name: "B.J. Medical College- Ahmedabad" },
+            { id: 4, name: "S.M.S. Medical College- Jaipur" },
+            { id: 5, name: "Institute of Medical Sciences, BHU- Varanasi" },
+            { id: 6, name: "King George's Medical College- Lucknow" },
+            { id: 7, name: "Medical College- Kolkata" },
+            { id: 8, name: "SETH G.S. Medical College- Mumbai" },
+            { id: 9, name: "Dr. B.S.A. Medical College- Delhi" },
+            { id: 10, name: "Kasturba Medical College- Manipal" },
+            { id: 11, name: "JSS Medical College- Mysuru" },
+            { id: 12, name: "Jawahar Lal Nehru Medical College- Belagavi" },
+            { id: 13, name: "Institute of Med. Sc. and SUM Hospital- Bhubaneswar" },
+            { id: 14, name: "Kalinga Inst. of Medical Science- Bhubaneswar" },
+            { id: 15, name: "Bharati Vidyapeeth DU Medical College- Pune" },
+            { id: 16, name: "Dr. DY Patil Medical College- Navi Mumbai" },
+            { id: 17, name: "School of Medical Sc, Research & Sharda Hosp.- Gr. Noida" },
+            { id: 18, name: "Manipal Tata Medical College- Jamshedpur" },
+            { id: 19, name: "MS Ramaiah Medical College- Bengaluru" },
+            { id: 20, name: "Hamdard Inst. of Med Sciences and Research- New Delhi" },
+            { id: 21, name: "Symbiosis Medical College for Women- Pune" },
+            { id: 22, name: "GITAM Institute of Med. Sc. and Res.- Visakhapatnam" }
           ],
         },
         {
           name: "Our Recommended Colleges",
           url: "college_details/",
           details: [
-            { id: 61, name: "AIIMS Bhopal" },
-            { id: 62, name: "AIIMS Bhubaneswar" },
-            { id: 63, name: "AIIMS Jodhpur" },
-            { id: 64, name: "CMC Ludhiana" },
-            { id: 65, name: "KMC Manipal" },
-            { id: 243, name: "AIIMS Rishikesh" },
-            { id: 244, name: "KLE University" },
-            { id: 245, name: "BGS Global Institute of Medical Sciences" },
-            { id: 246, name: "JSS Medical College" },
-            { id: 247, name: "Dr. D.Y. Patil Medical College" },
-            { id: 248, name: "MGM Institute of Health Sciences" },
-            { id: 249, name: "Gandhi Medical College" },
-            { id: 250, name: "VMMC and Safdarjung Hospital" },
-            { id: 251, name: "Andhra Medical College" },
-            { id: 252, name: "Indira Gandhi Medical College" },
+            { id: 1, name: "Katihar Medical College- Katihar" },
+            { id: 2, name: "Mata Gujri Memorial Medical College, Kishanganj" },
+            { id: 3, name: "ICARE Inst. of Medical Science & Research- Midanpore" },
+            { id: 4, name: "IQ City Medical College Hospital- Burdwan" },
+            { id: 5, name: "Rajshree Medical Research Institute- Bareilly" },
+            { id: 6, name: "Rohilkhand Medical College and Hospital- Bareilly" },
+            { id: 7, name: "RIMS: Rajendra Institute of Medical Sciences- Ranchi" },
+            { id: 8, name: "Heritage Medical College, Varanasi" },
+            { id: 9, name: "Hind Institute of Medical Science, Barabanki" },
+            { id: 10, name: "Shri Shankaracharya Institute of Medical Science- Bhilai" },
+            { id: 11, name: "Raipur Institute of Medical Sciences- Raipur" },
+            { id: 12, name: "Dr. B.R. Ambedkar Medical College- Bangalore" },
+            { id: 13, name: "BGS Medical College & Hospital- Bangalore" },
+            { id: 14, name: "East Point College of Med. Sci. & Research Center, Bangalore" },
+            { id: 15, name: "Lord Buddha Koshi Medical College & Hospital- Saharsa" },
+            { id: 16, name: "Himalayan Institute of Medical Sciences- Dehradun" },
+            { id: 17, name: "Shri Guru Ram Rai Inst. of Medical & Health Sci.- Dehradun" },
+            { id: 18, name: "Shri Balaji Institute of Medical Sciences- Raipur" },
+            { id: 19, name: "Narayan Medical College & Hospital- Sasaram" },
+            { id: 20, name: "Madhubani Medical College- Madhubani" },
+            { id: 21, name: "Apollo Inst. Of Medical Sciences & Research- Hyderabad" },
+            { id: 22, name: "MediCiti Institute of Medical Sciences- Ghanpur" }
           ],
         },
       ],
@@ -1454,17 +1479,8 @@ const Navbar = () => {
     { label: "Boards", url: "#" },
     { label: "Join Us", url: "#" },
     { label: "Contact Us", url: "#" },
-    { label: "About Us", url: "#" }
+    { label: "About Us", url: "#" },
   ];
-
-  
-  
-  
-  
-  
-  
-  
-  
 
   const { toggleSearch, toggleShareMenu } = useAppStore();
 
@@ -1731,22 +1747,24 @@ const Navbar = () => {
         {/* <ShareDiv /> */}
       </div>
 
-
-
-
-
-
       <div className="fixed md:hidden  bottom-0 left-0 z-50 w-full max-w-[100dvw] rounded-t-lg h-14 bg-[var(--footer-bg-color)] border-t border-white text-white">
         <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
-          <Link href={'/'}
-        
-        className={`inline-flex flex-col ${isActiveRoute('/') && ' bg-[var(--active-bottom-color)] rounded-t-lg'} items-center justify-center px-5`}
+          <Link
+            href={"/"}
+            className={`inline-flex flex-col ${
+              isActiveRoute("/") &&
+              " bg-[var(--active-bottom-color)] rounded-t-lg"
+            } items-center justify-center px-5`}
           >
             <FiHome className="text-xl" />
             <span className="text-sm pt-1">Home</span>
           </Link>
-          <Link href={'/colleges'}
-            className={`inline-flex flex-col ${isActiveRoute('/colleges') && ' bg-[var(--active-bottom-color)] rounded-t-lg'} items-center justify-center px-5`}
+          <Link
+            href={"/colleges"}
+            className={`inline-flex flex-col ${
+              isActiveRoute("/colleges") &&
+              " bg-[var(--active-bottom-color)] rounded-t-lg"
+            } items-center justify-center px-5`}
           >
             <RiGraduationCapLine className="text-xl" />
             <span className="text-sm pt-1">Colleges</span>
@@ -1759,8 +1777,12 @@ const Navbar = () => {
             <FiSearch className="text-xl" />
             <span className="text-sm pt-1">Search</span>
           </button>
-          <Link href={'/updates'}
-            className={`inline-flex flex-col ${isActiveRoute('/updates') && ' bg-[var(--active-bottom-color)] rounded-t-lg'} items-center justify-center px-5`}
+          <Link
+            href={"/updates"}
+            className={`inline-flex flex-col ${
+              isActiveRoute("/updates") &&
+              " bg-[var(--active-bottom-color)] rounded-t-lg"
+            } items-center justify-center px-5`}
           >
             <RxUpdate className="text-xl" />
             <span className="text-sm pt-1">Updates</span>
@@ -1811,8 +1833,12 @@ const Navbar = () => {
               </Accordion>
               {/* Accordion with "multiple" type - Allows multiple sections to be open */}
               {moreMenuItems.map((item, index) => (
-                <Link key={index} href={item.url} className="hover:underline cursor-pointer">
-                  <DropdownMenuItem  className="cursor-pointer">
+                <Link
+                  key={index}
+                  href={item.url}
+                  className="hover:underline cursor-pointer"
+                >
+                  <DropdownMenuItem className="cursor-pointer">
                     {item.label}
                   </DropdownMenuItem>
                 </Link>

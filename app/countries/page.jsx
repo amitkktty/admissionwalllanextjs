@@ -2,8 +2,19 @@ import CountryListAbroad from "@/components/MajorComponents/CountryListAbroad";
 import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
 import HeroAbroad from "@/components/MajorComponents/HeroAbroad";
 import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
+import SuccessStorySlide from "@/components/MajorComponents/SuccessStorySlide";
 import UniversityAbroadSlide from "@/components/MajorComponents/UniversityAbroadSlide";
 import { MdOutlineArrowForwardIos } from "react-icons/md";
+
+const process = [
+  "Register",
+  "Career Counselling",
+  "Entrance Test",
+  "University Shortlist",
+  "Application Submission",
+  "Visa Processing",
+  "Pre-Departure Guidance",
+];
 
 const page = () => {
   const topUniversities = [
@@ -133,14 +144,106 @@ const page = () => {
         "Guides students applying to medical schools with entrance exam strategies.",
     },
   ];
-  const process = [
-    "Register",
-    "Career Counselling",
-    "Entrance Test",
-    "University Shortlist",
-    "Application Submission",
-    "Visa Processing",
-    "Pre-Departure Guidance",
+
+  const successStories = [
+    {
+      id: 1,
+      name: "Anjali Verma",
+      img: "https://example.com/images/anjali-verma.jpg",
+      description:
+        "Anjali transformed her passion for technology into a thriving career in AI, making impactful innovations in the industry.",
+    },
+    {
+      id: 2,
+      name: "Ravi Kumar",
+      img: "https://example.com/images/ravi-kumar.jpg",
+      description:
+        "Ravi turned his startup idea into a leading e-commerce platform, empowering small businesses across the nation.",
+    },
+    {
+      id: 3,
+      name: "Priya Singh",
+      img: "https://example.com/images/priya-singh.jpg",
+      description:
+        "Priya’s innovative approach to sustainable fashion led her brand to success, reducing waste in the fashion industry.",
+    },
+    {
+      id: 4,
+      name: "Rahul Desai",
+      img: "https://example.com/images/rahul-desai.jpg",
+      description:
+        "Rahul built a revolutionary fintech app, helping millions manage their finances and investments more efficiently.",
+    },
+    {
+      id: 5,
+      name: "Simran Kaur",
+      img: "https://example.com/images/simran-kaur.jpg",
+      description:
+        "Simran’s research in renewable energy earned her accolades, pushing the boundaries of green technology solutions.",
+    },
+    {
+      id: 6,
+      name: "Amit Shah",
+      img: "https://example.com/images/amit-shah.jpg",
+      description:
+        "Amit’s software company became a leader in AI-driven analytics, providing critical insights to large enterprises.",
+    },
+    {
+      id: 7,
+      name: "Neha Gupta",
+      img: "https://example.com/images/neha-gupta.jpg",
+      description:
+        "Neha's efforts in women’s empowerment led her to create a successful NGO helping underprivileged women start businesses.",
+    },
+    {
+      id: 8,
+      name: "Vikram Patel",
+      img: "https://example.com/images/vikram-patel.jpg",
+      description:
+        "Vikram’s tech solutions for education transformed learning in rural areas, providing resources to thousands of students.",
+    },
+    {
+      id: 9,
+      name: "Sanya Mehta",
+      img: "https://example.com/images/sanya-mehta.jpg",
+      description:
+        "Sanya pioneered a digital marketing strategy that helped local businesses reach global customers and expand their reach.",
+    },
+    {
+      id: 10,
+      name: "Karan Joshi",
+      img: "https://example.com/images/karan-joshi.jpg",
+      description:
+        "Karan’s leadership in the blockchain space revolutionized digital transactions, making them more secure and accessible.",
+    },
+    {
+      id: 11,
+      name: "Maya Sharma",
+      img: "https://example.com/images/maya-sharma.jpg",
+      description:
+        "Maya launched an online mental health platform, providing counseling and support to people across the world.",
+    },
+    {
+      id: 12,
+      name: "Arjun Reddy",
+      img: "https://example.com/images/arjun-reddy.jpg",
+      description:
+        "Arjun’s breakthrough in AI research has led to significant improvements in autonomous vehicle safety and technology.",
+    },
+    {
+      id: 13,
+      name: "Kavya Sharma",
+      img: "https://example.com/images/kavya-sharma.jpg",
+      description:
+        "Kavya’s efforts in agricultural tech improved crop yields, helping farmers increase production sustainably.",
+    },
+    {
+      id: 14,
+      name: "Manish Patel",
+      img: "https://example.com/images/manish-patel.jpg",
+      description:
+        "Manish’s leadership in building eco-friendly smart cities earned him recognition in global sustainability forums.",
+    },
   ];
 
   return (
@@ -200,6 +303,46 @@ const page = () => {
           </h2>
           <MajorTimeLine object={process} />
         </div>
+      </section>
+      <section className=" bg-[#f4f5eb] py-4 md:py-2">
+        <div className="both-side-padding flex items-center justify-between gap-8 !container mx-auto">
+          <div>
+            <h1 className="text-2xl uppercase text-[var(--active-color)] font-semibold">
+              abroad exams
+            </h1>
+            <h3 className="text-xl font-semibold">
+              Study Abroad Exams: Your Key to Global Education
+            </h3>
+            <p className="text-sm text-[var(--muted-color)]">
+              Prepare for exams like GRE, TOEFL, IELTS, SAT, and more to study
+              at top universities abroad and open doors to worldwide career
+              opportunities
+            </p>
+            <button className=" mt-7 flex items-center cursor-pointer hover:shadow-md hover:shadow-[var(--active-color)] gap-2 bg-[var(--active-color)] text-white text-sm py-2 px-4 rounded-sm">
+              Know More <MdOutlineArrowForwardIos />
+            </button>
+          </div>
+          <img
+            src="/Others/study-abroad-exams-r.png"
+            alt="exams"
+            className="hidden md:block object-contain h-[250px]"
+          />
+        </div>
+      </section>
+      <section className="both-side-padding my-5 !container mx-auto">
+        <div className=" text-center my-3">
+          <h3 className=" font-semibold uppercase text-2xl text-[var(--active-color)]">
+            Success Stories
+          </h3>
+          <h2 className=" text-lg font-semibold">
+            Inspiring Success Stories: Turning Dreams into Reality
+          </h2>
+          <p className=" text-sm text-[var(--muted-color)]">
+            Hear from students who turned their dreams into reality with our
+            expert guidance and support. Your success starts here! 🚀
+          </p>
+        </div>
+        <SuccessStorySlide object={successStories} />
       </section>
     </>
   );
