@@ -269,7 +269,7 @@ const page = () => {
             </button>
           </div>
           <img
-            src="/Others/study-abroad-mbbs-r.png"
+            src="/study-abroad/study-abroad-mbbs-r.png"
             alt="mbbs"
             className="hidden md:block object-contain h-[250px]"
           />
@@ -323,7 +323,7 @@ const page = () => {
             </button>
           </div>
           <img
-            src="/Others/study-abroad-exams-r.png"
+            src="/study-abroad/study-abroad-exams-r.png"
             alt="exams"
             className="hidden md:block object-contain h-[250px]"
           />

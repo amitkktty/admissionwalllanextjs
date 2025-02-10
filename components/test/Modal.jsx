@@ -1,5 +1,5 @@
 "use client";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/custom-dialog";
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
 import {
@@ -75,8 +75,8 @@ const Modal = () => {
 
   return (
     <Dialog open={isAuthModalOpen} onOpenChange={setAuthModalOpen}>
-      <DialogContent className=" flex flex-col md:flex-row border-none outline-none rounded-lg w-[95dvw] overflow-hidden overflow-y-auto min-h-[80dvh] md:h-[80dvh]  max-h-[450px] max-w-[1002px] p-0">
-        <div className="md:w-[28%] bg-[var(--h-bg-color)] text-white p-2">
+      <DialogContent className="flex flex-col md:flex-row border-none outline-none rounded-lg w-[95dvw] overflow-hidden min-h-[80dvh] md:h-[80dvh]  max-h-[450px] max-w-[1002px] p-0">
+        <div className="md:w-[28%] bg-[var(--h-bg-color)] text-white md:p-2">
           <img
             src="/Logo/admission-wala-white-logo.png"
             className="h-[4rem]"
@@ -114,7 +114,7 @@ const Modal = () => {
             Get details & latest updates
           </p>
 
-          <form className="px-3 mt-3 md:mt-10" onSubmit={handleSubmit}>
+          <form className="px-3 overflow-y-auto max-h-[calc(80dvh-9rem)] mt-3 md:mt-10" onSubmit={handleSubmit}>
             {!isLoginPage && (
               <>
                 <div className="w-full grid md:grid-cols-2 gap-4">
@@ -313,7 +313,7 @@ const Modal = () => {
               </p>
             </div>
 
-            <div className="flex my-3 md:my-0 md:mt-10 justify-between md:pr-20 gap-5 items-center">
+            <div className="flex flex-col md:flex-row my-4 md:my-0 md:mt-10 justify-between md:pr-20 gap-3 md:gap-5 items-center">
               <button
                 type="submit"
                 className="bg-[var(--h-bg-color)] text-white uppercase py-2 px-10 hover:shadow-md hover:shadow-[var(--h-bg-color)] rounded-sm active:scale-95"
@@ -326,7 +326,7 @@ const Modal = () => {
                 <span
                   onClick={() => setIsLoginPage(!isLoginPage)}
                   title={!isLoginPage ? "Login" : "Register"}
-                  className="text-[var(--h-bg-color)] cursor-pointer font-semibold underline"
+                  className="text-[var(--h-bg-color)] whitespace-nowrap cursor-pointer font-semibold underline"
                 >
                   {!isLoginPage ? "Login here" : "Register here"}
                 </span>
