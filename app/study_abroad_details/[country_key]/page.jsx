@@ -366,7 +366,7 @@ const page = () => {
        
       </div>
       <div className="both-side-padding my-5 !container mx-auto">
-        <h2 className="text-lg font-semibold mb-3">FAQ's About MBBS in Rissia !</h2>
+        <h2 className="text-lg font-semibold mb-3">FAQ&apos;s About MBBS in Rissia !</h2>
         <MajorAccordion object={faq} />
       </div>
     </>
