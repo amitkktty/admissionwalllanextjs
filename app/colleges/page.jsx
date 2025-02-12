@@ -5,124 +5,11 @@ import News from "@/components/MajorComponents/News";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
+
+import dummyColleges from '@/app/constant'
 const CollegeList = ({ searchParams }) => {
   console.log("searchParams", searchParams);
 
-  const collegeUnderDistance = [
-    {
-      name: "Indian School of Business (ISB)",
-      logoUrl:
-        "https://static.collegedekho.com/static-up/images/college_listing/naac.bfc286a815cf.svg",
-      rating: 9.7,
-      popularCourse: "Executive MBA",
-      courseFee: 3200000,
-      reviewCount: 7000,
-      location: "Hyderabad, Telangana",
-      approvedBy: "AACSB, EQUIS, AMBA",
-      establishedIn: 2001,
-      collegeImg: "https://example.com/isb-campus-updated.jpg",
-      description:
-        "A globally recognized business school offering innovative and transformative management education.",
-    },
-    {
-      name: "National Law School of India University (NLSIU)",
-      logoUrl: "https://example.com/nlsiu-logo.jpg",
-      rating: 9.5,
-      popularCourse: "BA LLB (Hons.)",
-      courseFee: 210000,
-      reviewCount: 9500,
-      location: "Bengaluru, Karnataka",
-      approvedBy: "UGC, BCI",
-      establishedIn: 1987,
-      collegeImg: "https://example.com/nlsiu-campus-updated.jpg",
-      description:
-        "The premier institution for legal education in India, known for its excellent research and placements.",
-    },
-    {
-      name: "Loyola College",
-      logoUrl: "https://example.com/loyola-logo.jpg",
-      rating: 9.3,
-      popularCourse: "B.Com.",
-      courseFee: 45000,
-      reviewCount: 8000,
-      location: "Chennai, Tamil Nadu",
-      approvedBy: "UGC, NAAC (A++)",
-      establishedIn: 1925,
-      collegeImg: "https://example.com/loyola-campus-updated.jpg",
-      description:
-        "A top arts and science college in India with state-of-the-art facilities and a legacy of excellence.",
-    },
-    {
-      name: "Indian Institute of Technology (IIT) Bombay",
-      logoUrl: "https://example.com/iitb-logo.jpg",
-      rating: 9.8,
-      popularCourse: "B.Tech in Computer Science",
-      courseFee: 250000,
-      reviewCount: 12000,
-      location: "Mumbai, Maharashtra",
-      approvedBy: "UGC, AICTE",
-      establishedIn: 1958,
-      collegeImg: "https://example.com/iitb-campus.jpg",
-      description:
-        "One of India's top engineering institutions, known for world-class education and research.",
-    },
-    {
-      name: "University of Delhi (DU)",
-      logoUrl: "https://example.com/du-logo.jpg",
-      rating: 9.1,
-      popularCourse: "BA Economics (Hons.)",
-      courseFee: 20000,
-      reviewCount: 15000,
-      location: "Delhi, Delhi",
-      approvedBy: "UGC",
-      establishedIn: 1922,
-      collegeImg: "https://example.com/du-campus.jpg",
-      description:
-        "A prestigious university offering diverse programs and exceptional academic opportunities.",
-    },
-    {
-      name: "Manipal Academy of Higher Education (MAHE)",
-      logoUrl: "https://example.com/mahe-logo.jpg",
-      rating: 9.4,
-      popularCourse: "MBBS",
-      courseFee: 1000000,
-      reviewCount: 8900,
-      location: "Manipal, Karnataka",
-      approvedBy: "UGC, NAAC",
-      establishedIn: 1953,
-      collegeImg: "https://example.com/mahe-campus.jpg",
-      description:
-        "A renowned private university with global recognition in medical and engineering education.",
-    },
-    {
-      name: "St. Stephen's College",
-      logoUrl: "https://example.com/stephens-logo.jpg",
-      rating: 9.2,
-      popularCourse: "BA History (Hons.)",
-      courseFee: 15000,
-      reviewCount: 7500,
-      location: "Delhi, Delhi",
-      approvedBy: "UGC, NAAC",
-      establishedIn: 1881,
-      collegeImg: "https://example.com/stephens-campus.jpg",
-      description:
-        "A premier institution in liberal arts and sciences with a rich tradition of academic excellence.",
-    },
-    {
-      name: "Christ University",
-      logoUrl: "https://example.com/christ-logo.jpg",
-      rating: 9.0,
-      popularCourse: "BBA",
-      courseFee: 300000,
-      reviewCount: 8600,
-      location: "Bengaluru, Karnataka",
-      approvedBy: "UGC, NAAC (A+)",
-      establishedIn: 1969,
-      collegeImg: "https://example.com/christ-campus.jpg",
-      description:
-        "A multidisciplinary university known for its vibrant campus life and quality education.",
-    },
-  ];
 
   const collegeNews = [
     {
@@ -454,11 +341,11 @@ const CollegeList = ({ searchParams }) => {
           </div>
         </div>
 
-        {/* <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
+        <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
           <span className=" border-b-2 border-black">College Under 100</span> km
           around your search
         </h2>
-        <CollegeCardSlide object={collegeUnderDistance} /> */}
+        <CollegeCardSlide object={dummyColleges} />
       </div>
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 className="text-lg mb-5 font-raleway font-bold">

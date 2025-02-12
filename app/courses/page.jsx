@@ -9,150 +9,10 @@ import ShortFilter from "@/components/MajorComponents/ShortFilter";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
+import dummyColleges from '@/app/constant'
+
 const page = () => {
-  const recommendedColleges = [
-    {
-      name: "Indian School of Business (ISB)",
-      logoUrl:
-        "https://static.collegedekho.com/static-up/images/college_listing/naac.bfc286a815cf.svg",
-      rating: 9.7,
-      popularCourse: "Executive MBA",
-      courseFee: 3200000,
-      reviewCount: 7000,
-      location: "Hyderabad, Telangana",
-      approvedBy: "AACSB, EQUIS, AMBA",
-      establishedIn: 2001,
-      collegeImg: "https://example.com/isb-campus-updated.jpg",
-      description:
-        "A globally recognized business school offering innovative and transformative management education.",
-    },
-    {
-      name: "Indian Institute of Technology (IIT) Delhi",
-      logoUrl: "https://example.com/iit-delhi-logo.svg",
-      rating: 9.6,
-      popularCourse: "B.Tech in Computer Science",
-      courseFee: 200000,
-      reviewCount: 12000,
-      location: "New Delhi, Delhi",
-      approvedBy: "UGC, AICTE",
-      establishedIn: 1961,
-      collegeImg: "https://example.com/iit-delhi-campus.jpg",
-      description:
-        "A premier institute known for its academic excellence in engineering and technology.",
-    },
-    {
-      name: "XLRI - Xavier School of Management",
-      logoUrl: "https://example.com/xlri-logo.svg",
-      rating: 9.5,
-      popularCourse: "PGDM in Business Management",
-      courseFee: 2500000,
-      reviewCount: 8000,
-      location: "Jamshedpur, Jharkhand",
-      approvedBy: "AICTE",
-      establishedIn: 1949,
-      collegeImg: "https://example.com/xlri-campus.jpg",
-      description:
-        "One of India's oldest and most prestigious business schools focused on leadership and management.",
-    },
-    {
-      name: "National Institute of Technology (NIT) Trichy",
-      logoUrl: "https://example.com/nit-trichy-logo.svg",
-      rating: 9.3,
-      popularCourse: "B.Tech in Mechanical Engineering",
-      courseFee: 150000,
-      reviewCount: 10000,
-      location: "Tiruchirappalli, Tamil Nadu",
-      approvedBy: "UGC, AICTE",
-      establishedIn: 1964,
-      collegeImg: "https://example.com/nit-trichy-campus.jpg",
-      description:
-        "A leading institute offering a range of engineering programs with a focus on innovation and research.",
-    },
-    {
-      name: "Symbiosis Institute of Business Management (SIBM)",
-      logoUrl: "https://example.com/sibm-logo.svg",
-      rating: 9.2,
-      popularCourse: "MBA in Marketing",
-      courseFee: 1800000,
-      reviewCount: 6000,
-      location: "Pune, Maharashtra",
-      approvedBy: "UGC, AICTE",
-      establishedIn: 1978,
-      collegeImg: "https://example.com/sibm-campus.jpg",
-      description:
-        "A top-ranked business school known for its industry-focused management programs.",
-    },
-    {
-      name: "Christ University",
-      logoUrl: "https://example.com/christ-university-logo.svg",
-      rating: 9.1,
-      popularCourse: "BBA",
-      courseFee: 150000,
-      reviewCount: 8500,
-      location: "Bangalore, Karnataka",
-      approvedBy: "UGC",
-      establishedIn: 1969,
-      collegeImg: "https://example.com/christ-campus.jpg",
-      description:
-        "A renowned university offering diverse programs with a focus on holistic education.",
-    },
-    {
-      name: "Amity University",
-      logoUrl: "https://example.com/amity-logo.svg",
-      rating: 8.9,
-      popularCourse: "MBA in HR",
-      courseFee: 1700000,
-      reviewCount: 7000,
-      location: "Noida, Uttar Pradesh",
-      approvedBy: "UGC, NAAC",
-      establishedIn: 2005,
-      collegeImg: "https://example.com/amity-campus.jpg",
-      description:
-        "A modern university providing a global perspective with strong academic frameworks.",
-    },
-    {
-      name: "Vellore Institute of Technology (VIT)",
-      logoUrl: "https://example.com/vit-logo.svg",
-      rating: 9.0,
-      popularCourse: "B.Tech in Biotechnology",
-      courseFee: 180000,
-      reviewCount: 11000,
-      location: "Vellore, Tamil Nadu",
-      approvedBy: "UGC, AICTE",
-      establishedIn: 1984,
-      collegeImg: "https://example.com/vit-campus.jpg",
-      description:
-        "A top engineering institute fostering innovation and technical skills.",
-    },
-    {
-      name: "Narsee Monjee Institute of Management Studies (NMIMS)",
-      logoUrl: "https://example.com/nmims-logo.svg",
-      rating: 9.2,
-      popularCourse: "MBA in Finance",
-      courseFee: 2000000,
-      reviewCount: 8000,
-      location: "Mumbai, Maharashtra",
-      approvedBy: "UGC",
-      establishedIn: 1981,
-      collegeImg: "https://example.com/nmims-campus.jpg",
-      description:
-        "A leading institute for management and technology education in India.",
-    },
-    {
-      name: "Manipal Academy of Higher Education (MAHE)",
-      logoUrl: "https://example.com/manipal-logo.svg",
-      rating: 9.0,
-      popularCourse: "B.Pharm",
-      courseFee: 250000,
-      reviewCount: 9500,
-      location: "Manipal, Karnataka",
-      approvedBy: "UGC",
-      establishedIn: 1953,
-      collegeImg: "https://example.com/manipal-campus.jpg",
-      description:
-        "A prestigious university offering a variety of courses in health sciences and engineering.",
-    },
-  ];
+  
   const faQ = [
     {
       title: "What is the duration of the B.Tech program?",
@@ -554,12 +414,12 @@ const page = () => {
           className=" absolute top-3 h-[250px]"
         />
       </div>
-      {/* <div className="both-side-padding !container mx-auto">
+      <div className="both-side-padding !container mx-auto">
         <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
           <span className=" border-b-2 border-black">Recomended</span> Colleges
         </h2>
-        <CollegeCardSlide object={recommendedColleges} />
-      </div> */}
+        <CollegeCardSlide object={dummyColleges} />
+      </div>
 
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 className="text-lg mb-5 font-raleway font-bold">

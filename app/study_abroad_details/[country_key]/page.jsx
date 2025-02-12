@@ -1,6 +1,11 @@
+import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import MajorTable from "@/components/MajorComponents/MajorTable";
 import { FaLongArrowAltRight } from "react-icons/fa";
+
+import dummyColleges from "@/app/constant";
+import TrendingExams from "@/components/TrendingExams";
+import TrendingCourses from "@/components/TrendingCourses";
 
 const mbbsRussiaFacts = {
   heading: "MBBS in Russia: Key Facts",
@@ -225,46 +230,81 @@ const whyStudyMBBSinRussia = [
 const faq = [
   {
     title: "What is the cost of studying MBBS in Russia?",
-    description: "The cost of studying MBBS in Russia is significantly lower compared to Western countries. The tuition fees typically range between ₹2.5 lakhs to ₹7 lakhs per year, depending on the university. Additionally, the cost of living is affordable, making it an economical choice for students."
+    description:
+      "The cost of studying MBBS in Russia is significantly lower compared to Western countries. The tuition fees typically range between ₹2.5 lakhs to ₹7 lakhs per year, depending on the university. Additionally, the cost of living is affordable, making it an economical choice for students.",
   },
   {
     title: "Is NEET required for admission to MBBS in Russia?",
-    description: "Yes, Indian students are required to clear the NEET (National Eligibility cum Entrance Test) for admission to MBBS programs in Russia. However, no entrance exams are required for admission to Russian universities, except NEET for Indian students."
+    description:
+      "Yes, Indian students are required to clear the NEET (National Eligibility cum Entrance Test) for admission to MBBS programs in Russia. However, no entrance exams are required for admission to Russian universities, except NEET for Indian students.",
   },
   {
     title: "Are Russian medical degrees recognized globally?",
-    description: "Yes, Russian medical degrees are recognized globally by prestigious organizations such as the World Health Organization (WHO) and Medical Council of India (MCI/NMC). Graduates can practice medicine in many countries after clearing necessary licensing exams."
+    description:
+      "Yes, Russian medical degrees are recognized globally by prestigious organizations such as the World Health Organization (WHO) and Medical Council of India (MCI/NMC). Graduates can practice medicine in many countries after clearing necessary licensing exams.",
   },
   {
     title: "Can international students study in English in Russia?",
-    description: "Yes, many Russian universities offer MBBS programs in English for international students. These programs are designed to cater to students from non-Russian-speaking countries, making it easier to follow the curriculum."
+    description:
+      "Yes, many Russian universities offer MBBS programs in English for international students. These programs are designed to cater to students from non-Russian-speaking countries, making it easier to follow the curriculum.",
   },
   {
     title: "What is the duration of the MBBS course in Russia?",
-    description: "The duration of the MBBS course in Russia is typically 6 years. This includes 5 years of academic study followed by 1 year of internship, providing students with hands-on clinical experience."
+    description:
+      "The duration of the MBBS course in Russia is typically 6 years. This includes 5 years of academic study followed by 1 year of internship, providing students with hands-on clinical experience.",
   },
   {
     title: "Are there any scholarships available for MBBS in Russia?",
-    description: "Yes, some Russian universities offer scholarships to international students based on academic merit or financial need. Students can check with their respective universities for available scholarship opportunities."
+    description:
+      "Yes, some Russian universities offer scholarships to international students based on academic merit or financial need. Students can check with their respective universities for available scholarship opportunities.",
   },
   {
     title: "Is the cost of living high in Russia?",
-    description: "No, the cost of living in Russia is relatively low compared to other countries. Accommodation, food, transportation, and other living expenses are affordable, making it a budget-friendly destination for international students."
+    description:
+      "No, the cost of living in Russia is relatively low compared to other countries. Accommodation, food, transportation, and other living expenses are affordable, making it a budget-friendly destination for international students.",
   },
   {
     title: "What is the eligibility for MBBS in Russia?",
-    description: "To be eligible for MBBS in Russia, students must have completed their higher secondary education (12th grade) with a minimum of 50% marks in subjects like Physics, Chemistry, and Biology. For Indian students, NEET qualification is also necessary."
+    description:
+      "To be eligible for MBBS in Russia, students must have completed their higher secondary education (12th grade) with a minimum of 50% marks in subjects like Physics, Chemistry, and Biology. For Indian students, NEET qualification is also necessary.",
   },
   {
     title: "How is the clinical training in Russian medical universities?",
-    description: "Russian medical universities provide extensive clinical training in well-equipped hospitals, where students gain practical experience in diagnosing and treating patients. Clinical rotations are an essential part of the MBBS program."
+    description:
+      "Russian medical universities provide extensive clinical training in well-equipped hospitals, where students gain practical experience in diagnosing and treating patients. Clinical rotations are an essential part of the MBBS program.",
   },
   {
     title: "What is the process for applying to MBBS programs in Russia?",
-    description: "The application process for MBBS programs in Russia generally involves submitting academic documents, proof of NEET qualification (for Indian students), a passport, and other required documents. Students may need to apply directly through the university or through a recognized agent."
-  }
+    description:
+      "The application process for MBBS programs in Russia generally involves submitting academic documents, proof of NEET qualification (for Indian students), a passport, and other required documents. Students may need to apply directly through the university or through a recognized agent.",
+  },
 ];
-
+const trendingExams = [
+  "GRE",
+  "GMAT",
+  "SAT",
+  "ACT",
+  "IELTS",
+  "TOEFL",
+  "JEE",
+  "NEET",
+  "CAT",
+  "GATE",
+  "CLAT",
+  "UPSC",
+  "SSC",
+  "IBPS",
+  "RRB",
+  "AWS",
+  "CCNA",
+  "CEH",
+  "CISSP",
+  "PMP",
+  "CPA",
+  "CFA",
+  "LSAT",
+  "MCAT",
+];
 
 const page = () => {
   return (
@@ -363,10 +403,34 @@ const page = () => {
       </div>
       <div className="both-side-padding my-5 !container mx-auto">
         <MajorTable tableData={mbbsRussiaCost} />
-       
+
+        <div className="grid my-6 lg:grid-cols-2 py-5 pt-8 justify-between">
+          <div className="flex gap-8 flex-col">
+            <div className=" max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
+              <TrendingCourses />
+            </div>
+            <div className="max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
+              <TrendingExams object={trendingExams} />
+            </div>
+          </div>
+          <div className="hidden lg:flex justify-center items-center">
+            <img
+              src="/tranding-course-and-exam/r-side-img.png"
+              alt=""
+              className=" object-contain"
+            />
+          </div>
+        </div>
+
+        <div className="mt-5">
+          <h2 className="text-lg font-semibold mb-3">Recommended College</h2>
+          <CollegeCardSlide object={dummyColleges} />
+        </div>
       </div>
       <div className="both-side-padding my-5 !container mx-auto">
-        <h2 className="text-lg font-semibold mb-3">FAQ&apos;s About MBBS in Rissia !</h2>
+        <h2 className="text-lg font-semibold mb-3">
+          FAQ&apos;s About MBBS in Rissia !
+        </h2>
         <MajorAccordion object={faq} />
       </div>
     </>

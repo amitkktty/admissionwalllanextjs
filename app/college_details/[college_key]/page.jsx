@@ -11,6 +11,7 @@ import CollegeDetailsBannerStar from "../CollegeDetailsBannerStar";
 import CollegeDetailsTabContent from "../CollegeDetailsTabContent";
 
 import qs from "qs";
+import { notFound } from "next/navigation";
 
 const CollegeDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -61,6 +62,11 @@ const CollegeDetails = async ({ params, searchParams }) => {
     }
   }
   const collegeData = await fetchCollegeData(college_id);
+
+
+  if (!collegeData.collegeCourseDetails.length) {
+    notFound();
+  }
 
   const trendingNews = [
     {
