@@ -467,7 +467,7 @@ const page = () => {
           Join us and get exclusive education updates!{" "}
           <Link
             href={"#newsLetter"}
-            className=" text-[var(--active-color)] font-semibold"
+            className=" text-[var(--active-color)] hover:underline font-semibold"
           >
             Subscribe Now !
           </Link>

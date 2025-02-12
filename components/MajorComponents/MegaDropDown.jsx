@@ -13,7 +13,7 @@ const DropDownContent = ({ object }) => {
   }
 
   return (
-    <div className="flex-1 gap-3 px-4 grid md:grid-cols-4 md:px-2 text-black md:h-[500px] mx-auto md:max-h-[75dvh] max-h-screen overflow-auto ">
+    <div className="flex-1 gap-3 px-4 grid md:grid-cols-4 md:px-2 text-black md:h-[500px] mx-auto md:max-h-[78dvh] max-h-screen overflow-auto ">
       <div>
         <div>
           <p>{object[0].name}</p>
@@ -186,7 +186,7 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
       <div className="  !container both-side-padding !px-0 md:!px-[5%]  mx-auto  ">
         <div
           ref={refEle}
-          className="dropdown-content-div rounded-b-lg relative  min-h-screen min-w-screen md:min-h-[75dvh] md:max-h-[75dvh] bg-[#f5f7fdfb]   flex gap-1 md:w-full"
+          className="dropdown-content-div rounded-b-lg relative  min-h-screen min-w-screen md:min-h-[78dvh] md:max-h-[78dvh] bg-[#f5f7fdfb]   flex gap-1 md:w-full"
         >
           <div className=" absolute bottom-0 opacity-10 right-0 bg-[var(--active-color)] size-48 z-[1] rounded-tl-[200%]"></div>
           {/* <div className=" absolute bottom-0 opacity-30 left-0 bg-[var(--active-color)] size-28 z-[1] rounded-tr-[200%]"></div> */}
