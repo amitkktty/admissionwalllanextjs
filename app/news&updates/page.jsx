@@ -488,7 +488,7 @@ const page = () => {
             <TrendingExams object={trendingExams} />
           </div>
         </div>
-        <h2 className="text-lg font-semibold mb-3">FAQ's</h2>
+        <h2 className="text-lg font-semibold mb-3">FAQ&apos;s</h2>
         <MajorAccordion object={faqData} />
       </div>
     </>

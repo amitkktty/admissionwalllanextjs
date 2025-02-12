@@ -5,11 +5,11 @@ const CollegeDetailsNews = ({ object }) => {
   return (
     <>
       {object.map((item, index) => (
-        <Link href={`/news&updates_details/${item.id + "-" + item.title}`}>
-          <div
-            key={index}
-            className=" hover:bg-white transition-all duration-200 ease-in-out cursor-pointer pt-2"
-          >
+        <Link
+          key={index}
+          href={`/news&updates_details/${item.id + "-" + item.title}`}
+        >
+          <div className=" hover:bg-white transition-all duration-200 ease-in-out cursor-pointer pt-2">
             <div className="flex gap-2 px-2">
               {item.img && (
                 <img
