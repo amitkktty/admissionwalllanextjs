@@ -24,7 +24,7 @@ const DetailsTabs = ({object,active}) => {
               key={index}
               className={`  px-3 cursor-pointer whitespace-nowrap relative before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)]  before:w-0 before:transition-all before:duration-300 before:ease-in-out text-sm ${
                 tabActiveTab === tab
-                  ? "text--[var(--active-color)] border-b-2 border-[var(--active-color)]"
+                  ? "text-[var(--active-color)] border-b-2 border-[var(--active-color)]"
                   : "hover:before:w-full"
               }`}
             >

@@ -209,6 +209,7 @@ const page = () => {
 
   const news = [
     {
+      id: 1,
       title: "College Fest 2024: A Grand Celebration",
       date: "2024-12-13",
       imgUrl: "images/news_2.jpg",
@@ -216,6 +217,7 @@ const page = () => {
       category: "college",
     },
     {
+      id: 2,
       title: "New Sports Facility Opens in Town",
       date: "2024-12-11",
       imgUrl: "images/news_9.jpg",
@@ -223,6 +225,7 @@ const page = () => {
       category: "college",
     },
     {
+      id: 3,
       title: "Art Exhibition Highlights Local Talent",
       date: "2024-11-23",
       imgUrl: "images/news_7.jpg",
@@ -230,6 +233,7 @@ const page = () => {
       category: "college",
     },
     {
+      id: 4,
       title: "Government Launches Digital Initiative",
       date: "2024-11-28",
       imgUrl: "images/news_6.jpg",
@@ -237,6 +241,7 @@ const page = () => {
       category: "counselling",
     },
     {
+      id: 5,
       title: "Startup Wins Prestigious Award",
       date: "2024-11-30",
       imgUrl: "images/news_2.jpg",
@@ -244,6 +249,7 @@ const page = () => {
       category: "counselling",
     },
     {
+      id: 6,
       title: "Art Exhibition Highlights Local Talent",
       date: "2024-12-09",
       imgUrl: "images/news_4.jpg",
@@ -251,6 +257,7 @@ const page = () => {
       category: "counselling",
     },
     {
+      id: 7,
       title: "Tech Giants Announce Collaboration",
       date: "2024-12-05",
       imgUrl: "images/news_4.jpg",
@@ -258,6 +265,7 @@ const page = () => {
       category: "counselling",
     },
     {
+      id: 8,
       title: "Major Breakthrough in AI Technology",
       date: "2024-11-30",
       imgUrl: "images/news_2.jpg",
@@ -265,6 +273,7 @@ const page = () => {
       category: "counselling",
     },
     {
+      id: 9,
       title: "Counseling Sessions: Tips for Students",
       date: "2024-12-14",
       imgUrl: "images/news_7.jpg",
@@ -272,6 +281,7 @@ const page = () => {
       category: "college",
     },
     {
+      id: 10,
       title: "Counseling Sessions: Tips for Students",
       date: "2024-11-28",
       imgUrl: "images/news_6.jpg",
@@ -279,6 +289,7 @@ const page = () => {
       category: "counselling",
     },
     {
+      id: 11,
       title: "Expert Advice for Students",
       date: "2024-12-11",
       imgUrl: "images/news_9.jpg",
@@ -286,6 +297,7 @@ const page = () => {
       category: "counselling",
     },
     {
+      id: 12,
       title: "Counseling Sessions: Tips for Students",
       date: "2024-11-30",
       imgUrl: "images/news_2.jpg",
@@ -293,6 +305,7 @@ const page = () => {
       category: "counselling",
     },
     {
+      id: 13,
       title: "Expert Advice for Students",
       date: "2024-12-14",
       imgUrl: "images/news_7.jpg",
@@ -300,83 +313,7 @@ const page = () => {
       category: "counselling",
     },
     {
-      title: "Expert Advice for Students",
-      date: "2024-12-11",
-      imgUrl: "images/news_9.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Counseling Sessions: Tips for Students",
-      date: "2024-11-30",
-      imgUrl: "images/news_2.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Expert Advice for Students",
-      date: "2024-12-14",
-      imgUrl: "images/news_7.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Counseling Sessions: Tips for Students",
-      date: "2024-12-11",
-      imgUrl: "images/news_9.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Expert Advice for Students",
-      date: "2024-11-30",
-      imgUrl: "images/news_2.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Expert Advice for Students",
-      date: "2024-12-14",
-      imgUrl: "images/news_7.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Counseling Sessions: Tips for Students",
-      date: "2024-12-11",
-      imgUrl: "images/news_9.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Expert Advice for Students",
-      date: "2024-11-30",
-      imgUrl: "images/news_2.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Expert Advice for Students",
-      date: "2024-12-14",
-      imgUrl: "images/news_7.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Counseling Sessions: Tips for Students",
-      date: "2024-12-11",
-      imgUrl: "images/news_9.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      title: "Expert Advice for Students",
-      date: "2024-11-30",
-      imgUrl: "images/news_2.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
+      id: 14,
       title: "Breaking News: Innovations in Technology",
       date: "2024-12-19",
       imgUrl: "images/today_1.jpg",
@@ -384,6 +321,7 @@ const page = () => {
       category: "today",
     },
     {
+      id: 15,
       title: "Economic Growth Forecast Released",
       date: "2024-12-19",
       imgUrl: "images/today_2.jpg",
@@ -391,6 +329,7 @@ const page = () => {
       category: "today",
     },
     {
+      id: 16,
       title: "New Art Museum Opens in Downtown",
       date: "2024-12-19",
       imgUrl: "images/today_3.jpg",
@@ -399,6 +338,7 @@ const page = () => {
       category: "today",
     },
     {
+      id: 17,
       title: "Health Tips for the Winter Season",
       date: "2024-12-19",
       imgUrl: "images/today_4.jpg",
@@ -406,6 +346,7 @@ const page = () => {
       category: "today",
     },
     {
+      id: 18,
       title: "Major Sports Event Draws Crowds",
       date: "2024-12-19",
       imgUrl: "images/today_5.jpg",
@@ -413,6 +354,7 @@ const page = () => {
       category: "today",
     },
     {
+      id: 19,
       title: "Local Startup Raises Millions in Funding",
       date: "2024-12-19",
       imgUrl: "images/today_6.jpg",
@@ -420,6 +362,7 @@ const page = () => {
       category: "today",
     },
     {
+      id: 20,
       title: "Environmental Awareness Campaign Launches",
       date: "2024-12-19",
       imgUrl: "images/today_7.jpg",
@@ -427,6 +370,7 @@ const page = () => {
       category: "today",
     },
     {
+      id: 21,
       title: "Education Reforms Announced",
       date: "2024-12-19",
       imgUrl: "images/today_8.jpg",
@@ -434,6 +378,7 @@ const page = () => {
       category: "today",
     },
     {
+      id: 22,
       title: "Tech Giants Reveal Latest Gadgets",
       date: "2024-12-19",
       imgUrl: "images/today_9.jpg",
@@ -441,6 +386,7 @@ const page = () => {
       category: "today",
     },
     {
+      id: 23,
       title: "Community Celebrates Cultural Festival",
       date: "2024-12-19",
       imgUrl: "images/today_10.jpg",
@@ -448,6 +394,8 @@ const page = () => {
       category: "today",
     },
   ];
+  
+  
   const indiaPopularCities = [
     {
       name: "Mumbai",

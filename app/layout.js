@@ -129,8 +129,9 @@ export default function RootLayout({ children }) {
         </div>
         {children}
         {/* <CompareDrawer/> */}
-        <div className="bg-[var(--active-color)]">
-          <div className=" py-5 pb-8 both-side-padding !container mx-auto">
+        <div id="newsLetter"></div>
+        <div  className="bg-[var(--active-color)]">
+          <div  className=" py-5 pb-8 both-side-padding !container mx-auto">
             <NewsLetter />
           </div>
         </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { MdOutlineAccessTime } from "react-icons/md";
 const NewsCard = ({ object }) => {
@@ -80,14 +81,16 @@ const NewsCard = ({ object }) => {
           </h3>
         </div>
         <p className="text-sm line-clamp-3 mt-2 text-[var(--muted-color)] font-sans">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
-          deserunt neque id ab explicabo blanditiis provident voluptatum qui,
-          quis harum alias nam rem! Tempore ut sequi vitae dolorem, aperiam
+          {object.description}
         </p>
 
-        <button className="flex mt-1 items-center justify-center gap-1 text-xs  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out">
-          Read More <FaLongArrowAltRight />
-        </button>
+
+          <Link
+            href={`/news&updates_details/${object.id + "-" + object.title}`}
+            className="flex mt-1 items-center  gap-1 text-xs  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
+          >
+            Read More <FaLongArrowAltRight />
+          </Link>
       </div>
     </div>
   );

@@ -13,6 +13,7 @@ const CollegeList = ({ searchParams }) => {
 
   const collegeNews = [
     {
+      id: 1,
       title: "College Fest 2024: A Grand Celebration",
       date: "2024-12-13",
       imgUrl: "https://example.com/images/news_1.jpg",
@@ -21,6 +22,7 @@ const CollegeList = ({ searchParams }) => {
       category: "college",
     },
     {
+      id: 2,
       title: "IIT Bombay Hosts Tech Meet 2024",
       date: "2024-11-22",
       imgUrl: "https://example.com/images/news_2.jpg",
@@ -29,6 +31,7 @@ const CollegeList = ({ searchParams }) => {
       category: "college",
     },
     {
+      id: 3,
       title: "Christ University Celebrates Annual Day",
       date: "2024-10-05",
       imgUrl: "https://example.com/images/news_3.jpg",
@@ -37,6 +40,7 @@ const CollegeList = ({ searchParams }) => {
       category: "college",
     },
     {
+      id: 4,
       title: "DU Introduces New Undergraduate Programs",
       date: "2024-09-15",
       imgUrl: "https://example.com/images/news_4.jpg",
@@ -45,6 +49,7 @@ const CollegeList = ({ searchParams }) => {
       category: "education",
     },
     {
+      id: 5,
       title: "St. Stephen's Organizes Alumni Reunion",
       date: "2024-08-25",
       imgUrl: "https://example.com/images/news_5.jpg",
@@ -53,6 +58,7 @@ const CollegeList = ({ searchParams }) => {
       category: "college",
     },
     {
+      id: 6,
       title: "National Law School Tops NIRF Rankings 2024",
       date: "2024-07-18",
       imgUrl: "https://example.com/images/news_6.jpg",
@@ -61,6 +67,7 @@ const CollegeList = ({ searchParams }) => {
       category: "rankings",
     },
     {
+      id: 7,
       title: "Loyola College Launches Research Initiative",
       date: "2024-06-10",
       imgUrl: "https://example.com/images/news_7.jpg",
@@ -69,6 +76,7 @@ const CollegeList = ({ searchParams }) => {
       category: "research",
     },
     {
+      id: 8,
       title: "ISB Hyderabad Opens Admissions for 2025 Batch",
       date: "2024-05-20",
       imgUrl: "https://example.com/images/news_8.jpg",
@@ -77,6 +85,7 @@ const CollegeList = ({ searchParams }) => {
       category: "admissions",
     },
     {
+      id: 9,
       title: "Anna University Hosts National Science Fair",
       date: "2024-04-15",
       imgUrl: "https://example.com/images/news_9.jpg",
@@ -85,6 +94,7 @@ const CollegeList = ({ searchParams }) => {
       category: "science",
     },
     {
+      id: 10,
       title: "IIM Ahmedabad Introduces New Leadership Program",
       date: "2024-03-12",
       imgUrl: "https://example.com/images/news_10.jpg",
@@ -93,6 +103,7 @@ const CollegeList = ({ searchParams }) => {
       category: "education",
     },
     {
+      id: 11,
       title: "JNU Organizes International Literature Festival",
       date: "2024-02-28",
       imgUrl: "https://example.com/images/news_11.jpg",
@@ -101,6 +112,7 @@ const CollegeList = ({ searchParams }) => {
       category: "college",
     },
     {
+      id: 12,
       title: "SRM University Expands Engineering Facilities",
       date: "2024-02-10",
       imgUrl: "https://example.com/images/news_12.jpg",
@@ -109,6 +121,7 @@ const CollegeList = ({ searchParams }) => {
       category: "infrastructure",
     },
     {
+      id: 13,
       title: "BITS Pilani Offers Scholarships for Women in STEM",
       date: "2024-01-25",
       imgUrl: "https://example.com/images/news_13.jpg",
@@ -117,6 +130,7 @@ const CollegeList = ({ searchParams }) => {
       category: "scholarships",
     },
     {
+      id: 14,
       title: "Aligarh Muslim University Hosts Cultural Fest",
       date: "2023-12-10",
       imgUrl: "https://example.com/images/news_14.jpg",
@@ -124,6 +138,7 @@ const CollegeList = ({ searchParams }) => {
       category: "college",
     },
     {
+      id: 15,
       title: "IIT Delhi Ranked Best Engineering College in India",
       date: "2023-11-30",
       imgUrl: "https://example.com/images/news_15.jpg",
@@ -132,6 +147,7 @@ const CollegeList = ({ searchParams }) => {
       category: "rankings",
     },
     {
+      id: 16,
       title: "Jadavpur University Achieves NAAC A++ Accreditation",
       date: "2023-10-20",
       imgUrl: "https://example.com/images/news_16.jpg",
@@ -140,6 +156,7 @@ const CollegeList = ({ searchParams }) => {
       category: "recognition",
     },
     {
+      id: 17,
       title: "IIM Bangalore Hosts Global Startup Summit",
       date: "2023-09-15",
       imgUrl: "https://example.com/images/news_17.jpg",
@@ -148,6 +165,7 @@ const CollegeList = ({ searchParams }) => {
       category: "entrepreneurship",
     },
     {
+      id: 18,
       title: "Osmania University Celebrates Centenary Year",
       date: "2023-08-05",
       imgUrl: "https://example.com/images/news_18.jpg",
@@ -156,6 +174,7 @@ const CollegeList = ({ searchParams }) => {
       category: "college",
     },
     {
+      id: 19,
       title: "Amity University Introduces AI and Data Science Program",
       date: "2023-07-10",
       imgUrl: "https://example.com/images/news_19.jpg",
@@ -164,6 +183,7 @@ const CollegeList = ({ searchParams }) => {
       category: "education",
     },
     {
+      id: 20,
       title: "Banaras Hindu University Hosts Yoga Retreat",
       date: "2023-06-15",
       imgUrl: "https://example.com/images/news_20.jpg",
@@ -172,6 +192,7 @@ const CollegeList = ({ searchParams }) => {
       category: "wellness",
     },
     {
+      id: 21,
       title: "VIT Vellore Conducts Hackathon 2024",
       date: "2023-05-25",
       imgUrl: "https://example.com/images/news_21.jpg",
@@ -180,6 +201,7 @@ const CollegeList = ({ searchParams }) => {
       category: "technology",
     },
     {
+      id: 22,
       title: "NIT Trichy Launches Green Campus Initiative",
       date: "2023-04-18",
       imgUrl: "https://example.com/images/news_22.jpg",
@@ -188,6 +210,7 @@ const CollegeList = ({ searchParams }) => {
       category: "environment",
     },
     {
+      id: 23,
       title: "JMI Conducts Career Guidance Workshop",
       date: "2023-03-12",
       imgUrl: "https://example.com/images/news_23.jpg",
@@ -195,6 +218,7 @@ const CollegeList = ({ searchParams }) => {
       category: "guidance",
     },
     {
+      id: 24,
       title: "Shiv Nadar University Wins International Research Grant",
       date: "2023-02-05",
       imgUrl: "https://example.com/images/news_24.jpg",
@@ -203,6 +227,7 @@ const CollegeList = ({ searchParams }) => {
       category: "research",
     },
     {
+      id: 25,
       title: "Presidency University Introduces Online MBA Program",
       date: "2023-01-10",
       imgUrl: "https://example.com/images/news_25.jpg",
@@ -211,6 +236,7 @@ const CollegeList = ({ searchParams }) => {
       category: "education",
     },
     {
+      id: 26,
       title: "Sastra University Hosts Robotics Championship",
       date: "2022-12-15",
       imgUrl: "https://example.com/images/news_26.jpg",
@@ -219,6 +245,7 @@ const CollegeList = ({ searchParams }) => {
       category: "technology",
     },
     {
+      id: 27,
       title: "Panjab University Collaborates with International Universities",
       date: "2022-11-22",
       imgUrl: "https://example.com/images/news_27.jpg",
@@ -227,6 +254,7 @@ const CollegeList = ({ searchParams }) => {
       category: "collaboration",
     },
     {
+      id: 28,
       title: "IGNOU Expands Distance Learning Programs",
       date: "2022-10-05",
       imgUrl: "https://example.com/images/news_28.jpg",
@@ -235,6 +263,7 @@ const CollegeList = ({ searchParams }) => {
       category: "education",
     },
     {
+      id: 29,
       title: "University of Hyderabad Develops COVID-19 Vaccine",
       date: "2022-09-15",
       imgUrl: "https://example.com/images/news_29.jpg",
@@ -242,14 +271,16 @@ const CollegeList = ({ searchParams }) => {
       category: "research",
     },
     {
+      id: 30,
       title: "KIIT Bhubaneswar Hosts National Sports Meet",
-      date: "2022-08-25",
+      date: "2022-08-20",
       imgUrl: "https://example.com/images/news_30.jpg",
       description:
-        "Athletes from across the country gather to compete in various events.",
+        "An exciting display of athletic prowess with students from across the country.",
       category: "sports",
     },
   ];
+  
   const trendingExams = [
     "GRE",
     "GMAT",

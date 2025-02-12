@@ -306,6 +306,29 @@ const trendingExams = [
   "MCAT",
 ];
 
+const trendingCollegeDegrees = [
+  "BTech",
+  "MTech",
+  "BEE",
+  "MEE",
+  "BCE",
+  "MCE",
+  "BME",
+  "MME",
+  "BCA",
+  "MCA",
+  "BTech-CS",
+  "MTech-CS",
+  "BSE",
+  "BBA",
+  "MBA",
+  "BCom",
+  "MCom",
+  "MBBS",
+  "BDS",
+  "BAMS",
+];
+
 const page = () => {
   return (
     <>
@@ -404,21 +427,12 @@ const page = () => {
       <div className="both-side-padding my-5 !container mx-auto">
         <MajorTable tableData={mbbsRussiaCost} />
 
-        <div className="grid my-6 lg:grid-cols-2 py-5 pt-8 justify-between">
-          <div className="flex gap-8 flex-col">
-            <div className=" max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
-              <TrendingCourses />
-            </div>
-            <div className="max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
-              <TrendingExams object={trendingExams} />
-            </div>
+        <div className="flex mt-5 flex-col md:flex-row gap-8 justify-between">
+          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
+            <TrendingCourses object={trendingCollegeDegrees} />
           </div>
-          <div className="hidden lg:flex justify-center items-center">
-            <img
-              src="/tranding-course-and-exam/r-side-img.png"
-              alt=""
-              className=" object-contain"
-            />
+          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
+            <TrendingExams object={trendingExams} />
           </div>
         </div>
 
