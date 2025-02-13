@@ -1,5 +1,4 @@
 import CourseCardsFilled from "@/components/CombinedDetails/CourseCardsFilled";
-import CourseListingCard from "@/components/CourseListingCard";
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
@@ -9,10 +8,9 @@ import ShortFilter from "@/components/MajorComponents/ShortFilter";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
-import dummyColleges from '@/app/constant'
+import dummyColleges from "@/app/constant";
 
 const page = () => {
-  
   const faQ = [
     {
       title: "What is the duration of the B.Tech program?",
@@ -329,53 +327,6 @@ const page = () => {
       category: "sports",
     },
   ];
-  
-  const trendingExams = [
-    "GRE",
-    "GMAT",
-    "SAT",
-    "ACT",
-    "IELTS",
-    "TOEFL",
-    "JEE",
-    "NEET",
-    "CAT",
-    "GATE",
-    "CLAT",
-    "UPSC",
-    "SSC",
-    "IBPS",
-    "RRB",
-    "AWS",
-    "CCNA",
-    "CEH",
-    "CISSP",
-    "PMP",
-    "CPA",
-    "CFA",
-  ];
-  const trendingCollegeDegrees = [
-    "BTech",
-    "MTech",
-    "BEE",
-    "MEE",
-    "BCE",
-    "MCE",
-    "BME",
-    "MME",
-    "BCA",
-    "MCA",
-    "BTech-CS",
-    "MTech-CS",
-    "BSE",
-    "BBA",
-    "MBA",
-    "BCom",
-    "MCom",
-    "MBBS",
-    "BDS",
-    "BAMS",
-  ];
 
   return (
     <>
@@ -408,8 +359,7 @@ const page = () => {
               We Found Total 893 Courses in India
             </h1> */}
 
-             <CourseCardsFilled/>
-            
+            <CourseCardsFilled />
           </div>
         </div>
       </div>
@@ -476,10 +426,10 @@ const page = () => {
         </div>
         <div className="flex mb-5 flex-col md:flex-row gap-8 justify-between">
           <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingCourses object={trendingCollegeDegrees} />
+            <TrendingCourses />
           </div>
           <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingExams object={trendingExams} />
+            <TrendingExams />
           </div>
         </div>
         <CommentForm />

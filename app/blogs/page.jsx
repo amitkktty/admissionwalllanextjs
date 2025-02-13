@@ -419,55 +419,7 @@ const page = () => {
       description:
         "The grant supports innovative research in renewable energy.",
       category: "research",
-    }
-  ];
-  
-
-  const trendingExams = [
-    "GRE",
-    "GMAT",
-    "SAT",
-    "ACT",
-    "IELTS",
-    "TOEFL",
-    "JEE",
-    "NEET",
-    "CAT",
-    "GATE",
-    "CLAT",
-    "UPSC",
-    "SSC",
-    "IBPS",
-    "RRB",
-    "AWS",
-    "CCNA",
-    "CEH",
-    "CISSP",
-    "PMP",
-    "CPA",
-    "CFA",
-  ];
-  const trendingCollegeDegrees = [
-    "BTech",
-    "MTech",
-    "BEE",
-    "MEE",
-    "BCE",
-    "MCE",
-    "BME",
-    "MME",
-    "BCA",
-    "MCA",
-    "BTech-CS",
-    "MTech-CS",
-    "BSE",
-    "BBA",
-    "MBA",
-    "BCom",
-    "MCom",
-    "MBBS",
-    "BDS",
-    "BAMS",
+    },
   ];
 
   const blogCategories = [
@@ -501,7 +453,7 @@ const page = () => {
     "NIFT",
     "NID DAT",
     "XAT",
-    "AIIMS PG"
+    "AIIMS PG",
   ];
 
   const getAllTags = (blogs) => {
@@ -544,7 +496,7 @@ const page = () => {
               <div className=" flex flex-wrap gap-1 mt-3 px-2">
                 {topExamsIndia.map((item, index) => (
                   <span key={index}>
-                    <SmButton object={'#'+item} />
+                    <SmButton object={"#" + item} />
                   </span>
                 ))}
               </div>
@@ -634,10 +586,10 @@ const page = () => {
       <div className="both-side-padding mt-3 mb-5 !container mx-auto">
         <div className="flex mb-5 flex-col md:flex-row gap-8 justify-between">
           <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingCourses object={trendingCollegeDegrees} />
+            <TrendingCourses />
           </div>
           <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingExams object={trendingExams} />
+            <TrendingExams />
           </div>
         </div>
         <CommentForm />

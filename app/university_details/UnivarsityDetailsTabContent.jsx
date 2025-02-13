@@ -468,7 +468,8 @@ const UnivarsityDetailsTabContent = () => {
         "highest package": "₹1.2 Cr",
       },
       {
-        "college name": "Birla Institute of Technology and Science, Pilani (BITS Pilani)",
+        "college name":
+          "Birla Institute of Technology and Science, Pilani (BITS Pilani)",
         company: "Amazon, Adobe, Uber",
         "average package": "₹15 LPA",
         "highest package": "₹2.1 Cr",
@@ -498,7 +499,8 @@ const UnivarsityDetailsTabContent = () => {
         "highest package": "₹35 LPA",
       },
       {
-        "college name": "Indian Institute of Science, Bangalore (IISc Bangalore)",
+        "college name":
+          "Indian Institute of Science, Bangalore (IISc Bangalore)",
         company: "Intel, Qualcomm, NVIDIA",
         "average package": "₹20 LPA",
         "highest package": "₹1.8 Cr",
@@ -557,7 +559,7 @@ const UnivarsityDetailsTabContent = () => {
         "JNU boasts an illustrious alumni network with graduates excelling in academia, civil services, politics, and international organizations. Alumni actively engage with the university to mentor students and support initiatives.",
     },
   ];
-   
+
   const popularCollegeCards = [
     {
       logo: "https://example.com/logos/college1.png",
@@ -870,8 +872,6 @@ const UnivarsityDetailsTabContent = () => {
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
   ];
 
-
-
   return (
     <>
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
@@ -962,7 +962,6 @@ const UnivarsityDetailsTabContent = () => {
               </button>
             </div>
           </div>
-         
 
           <div className="bg-[var(--ask-question-bg-color)] my-5 relative flex justify-between rounded-lg p-3">
             <div>
@@ -987,7 +986,6 @@ const UnivarsityDetailsTabContent = () => {
           </div>
           {tabActiveTab === "Info" && (
             <>
-          
               <div className="mb-5">
                 <h3 className="text-lg font-raleway font-bold mt-3">
                   <span className=" text-[var(--active-color)] ">
@@ -1047,7 +1045,7 @@ const UnivarsityDetailsTabContent = () => {
       )}
       {tabActiveTab === "Ranking" && (
         <div className="py-3 px-2 mb-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <MajorTable tableData={collegeComparison} runSpan = {true} />
+          <MajorTable tableData={collegeComparison} runSpan={true} />
         </div>
       )}
 
@@ -1056,7 +1054,6 @@ const UnivarsityDetailsTabContent = () => {
           <div className="py-3 px-2 mb-5 rounded-lg bg-[var(--college-card-bg-color)]">
             <MajorTable tableData={placementTable} />
           </div>
-          
         </>
       )}
 

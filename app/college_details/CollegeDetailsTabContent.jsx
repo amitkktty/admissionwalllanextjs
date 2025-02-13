@@ -5,23 +5,21 @@ import CourseCard from "@/components/CourseCard";
 import FacalityCard from "@/components/FacalityCard";
 import ImageGallery from "@/components/ImageGallery";
 import ListMap from "@/components/ListMap";
+import Chart from "@/components/MajorComponents/Chart";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import MajorTable from "@/components/MajorComponents/MajorTable";
 import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
-import MajorPagination from "@/components/MajorPagination";
 import NewsCard from "@/components/NewsCard";
 import PopularCollegeCard from "@/components/PopularCollegeCard";
 import RecentPlacedCard from "@/components/RecentPlacedCard";
-import Chart from "@/components/MajorComponents/Chart";
 import { Progress } from "@/components/ui/progress";
 import useAppStore from "@/Store/useAppStore";
+import Link from "next/link";
+import { useState } from "react";
 import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
-import RenderPagination from "@/components/CombinedDetails/RenderPagination";
-import Link from "next/link";
-import { useState } from "react";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab } = useAppStore();
@@ -270,262 +268,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
     ],
   };
 
-  const collegeFacilities = [
-    "Library with extensive resources",
-    "Sports Complex with indoor and outdoor facilities",
-    "Separate hostels for boys and girls with 24/7 security",
-    "Cafeteria offering hygienic and affordable meals",
-    "Wi-Fi enabled campus with high-speed internet",
-    "Medical Center with on-campus doctor and emergency services",
-    "Gymnasium with modern equipment",
-    "Auditorium for seminars, cultural events, and guest lectures",
-    "Recreation rooms with indoor games and TV",
-    "Smart classrooms with audio-visual learning tools",
-    "State-of-the-art laboratories for practical learning",
-    "Incubation center for startups and innovation",
-    "Shuttle service for nearby cities and towns",
-    "Banking and ATM facilities within the campus",
-    "Eco-friendly campus with rainwater harvesting and solar power",
-    "Career development and placement cell for job assistance",
-    "24/7 power backup and clean drinking water facilities",
-    "Amphitheater for open-air events",
-    "Student activity centers for clubs and organizations",
-    "On-campus convenience store for daily essentials",
-  ];
-  const courseCardDetails = [
-    {
-      name: "B.Tech",
-      noOfCourse: 10,
-      placementPercentage: 85,
-      rank: 1,
-      entranceExam: "JEE Main / JEE Advanced",
-      specialization: [
-        "Computer Science Engineering",
-        "Mechanical Engineering",
-        "Electrical Engineering",
-        "Civil Engineering",
-        "Electronics and Communication",
-      ],
-      fee: 150000,
-      seats: 300,
-      rating: 5,
-      review: 950,
-    },
-    {
-      name: "BCA",
-      noOfCourse: 5,
-      placementPercentage: 75,
-      rank: 2,
-      entranceExam: "College Entrance Exam / Direct Admission",
-      specialization: [
-        "Software Development",
-        "Web Development",
-        "Network Administration",
-      ],
-      fee: 60000,
-      seats: 120,
-      rating: 4,
-      review: 800,
-    },
-    {
-      name: "MBA",
-      noOfCourse: 8,
-      placementPercentage: 90,
-      rank: 1,
-      entranceExam: "CAT / MAT / GMAT",
-      specialization: [
-        "Marketing",
-        "Finance",
-        "Human Resources",
-        "Operations",
-        "Entrepreneurship",
-      ],
-      fee: 200000,
-      seats: 180,
-      rating: 5,
-      review: 1000,
-    },
-    {
-      name: "BBA",
-      noOfCourse: 3,
-      placementPercentage: 70,
-      rank: 3,
-      entranceExam: "College Entrance Exam",
-      specialization: ["Marketing", "Finance", "Entrepreneurship"],
-      fee: 80000,
-      seats: 150,
-      rating: 4,
-      review: 700,
-    },
-    {
-      name: "M.Tech",
-      noOfCourse: 6,
-      placementPercentage: 88,
-      rank: 2,
-      entranceExam: "GATE",
-      specialization: [
-        "Software Engineering",
-        "Structural Engineering",
-        "Data Science",
-      ],
-      fee: 180000,
-      seats: 100,
-      rating: 5,
-      review: 950,
-    },
-    {
-      name: "B.Des",
-      noOfCourse: 4,
-      placementPercentage: 80,
-      rank: 5,
-      entranceExam: "NID / UCEED",
-      specialization: ["Industrial Design", "Graphic Design", "Fashion Design"],
-      fee: 100000,
-      seats: 100,
-      rating: 4,
-      review: 600,
-    },
-    {
-      name: "B.Pharm",
-      noOfCourse: 3,
-      placementPercentage: 78,
-      rank: 4,
-      entranceExam: "GPAT / State Pharmacy Entrance",
-      specialization: [
-        "Pharmacology",
-        "Pharmaceutical Chemistry",
-        "Pharmacognosy",
-      ],
-      fee: 75000,
-      seats: 150,
-      rating: 4,
-      review: 550,
-    },
-    {
-      name: "BA (Hons.) English",
-      noOfCourse: 2,
-      placementPercentage: 60,
-      rank: 6,
-      entranceExam: "College Entrance Exam",
-      specialization: ["Literature", "Linguistics"],
-      fee: 40000,
-      seats: 200,
-      rating: 3,
-      review: 300,
-    },
-    {
-      name: "B.Sc. Computer Science",
-      noOfCourse: 3,
-      placementPercentage: 77,
-      rank: 7,
-      entranceExam: "College Entrance Exam",
-      specialization: ["Software Development", "Networking", "Data Analytics"],
-      fee: 50000,
-      seats: 120,
-      rating: 4,
-      review: 600,
-    },
-    {
-      name: "B.Com",
-      noOfCourse: 4,
-      placementPercentage: 65,
-      rank: 8,
-      entranceExam: "College Entrance Exam",
-      specialization: ["General", "Accounting", "Taxation"],
-      fee: 30000,
-      seats: 250,
-      rating: 3,
-      review: 350,
-    },
-    {
-      name: "BHM (Bachelor of Hotel Management)",
-      noOfCourse: 2,
-      placementPercentage: 82,
-      rank: 9,
-      entranceExam: "NCHM JEE",
-      specialization: ["Hospitality Management", "Culinary Arts"],
-      fee: 120000,
-      seats: 100,
-      rating: 4,
-      review: 700,
-    },
-    {
-      name: "B.Sc. Agriculture",
-      noOfCourse: 5,
-      placementPercentage: 70,
-      rank: 10,
-      entranceExam: "ICAR / State Entrance Exam",
-      specialization: ["Agronomy", "Horticulture", "Plant Pathology"],
-      fee: 50000,
-      seats: 150,
-      rating: 4,
-      review: 500,
-    },
-    {
-      name: "B.Arch",
-      noOfCourse: 4,
-      placementPercentage: 80,
-      rank: 11,
-      entranceExam: "NATA / JEE Main Paper 2",
-      specialization: ["Architecture", "Urban Planning"],
-      fee: 150000,
-      seats: 80,
-      rating: 5,
-      review: 850,
-    },
-    {
-      name: "B.El.Ed (Bachelor of Elementary Education)",
-      noOfCourse: 3,
-      placementPercentage: 75,
-      rank: 12,
-      entranceExam: "College Entrance Exam",
-      specialization: ["Elementary Education", "Child Development"],
-      fee: 60000,
-      seats: 100,
-      rating: 4,
-      review: 450,
-    },
-    {
-      name: "LLB",
-      noOfCourse: 3,
-      placementPercentage: 85,
-      rank: 13,
-      entranceExam: "CLAT / LSAT",
-      specialization: ["Corporate Law", "Criminal Law", "Civil Law"],
-      fee: 70000,
-      seats: 120,
-      rating: 4,
-      review: 550,
-    },
-    {
-      name: "B.Sc. Nursing",
-      noOfCourse: 4,
-      placementPercentage: 90,
-      rank: 14,
-      entranceExam: "AIIMS Nursing Entrance Exam",
-      specialization: [
-        "General Nursing",
-        "Pediatric Nursing",
-        "Mental Health Nursing",
-      ],
-      fee: 80000,
-      seats: 150,
-      rating: 5,
-      review: 900,
-    },
-    {
-      name: "B.Ed (Bachelor of Education)",
-      noOfCourse: 2,
-      placementPercentage: 85,
-      rank: 15,
-      entranceExam: "State Education Entrance Exam",
-      specialization: ["General Education", "Special Education"],
-      fee: 50000,
-      seats: 100,
-      rating: 4,
-      review: 650,
-    },
-  ];
   const popularCollegeCards = [
     {
       logo: "https://example.com/logos/college1.png",

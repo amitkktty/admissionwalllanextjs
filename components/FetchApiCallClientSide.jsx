@@ -12,11 +12,18 @@ const FetchApiCallClientSide = () => {
     topExams,
     fetchTopExams,
     fetchTopCountries,
-    topCountries
-
+    topCountries,
+    fetchCount,
+    universityCount,
+    collegeCount,
+    courseCount,
+    examCount,
   } = useAppStore();
 
   useEffect(() => {
+    if (!universityCount || !collegeCount || !courseCount || !examCount) {
+      fetchCount();
+    }
     if (topColleges.length === 0) {
       fetchTopColleges();
     }
@@ -29,7 +36,6 @@ const FetchApiCallClientSide = () => {
     if (topCountries.length === 0) {
       fetchTopCountries();
     }
-  
   }, []);
 };
 

@@ -4,51 +4,59 @@ import NumberTicker from "../ui/number-ticker";
 import Link from "next/link";
 import { useEffect } from "react";
 import { RiGraduationCapLine } from "react-icons/ri";
+import ReactPlayer from "react-player";
+import { FiBookOpen } from "react-icons/fi";
+import { TfiWrite } from "react-icons/tfi";
+import { HiMiniUserGroup } from "react-icons/hi2";
 
 const AboutCounterAndVideoSection = () => {
-  const { fetchCount, universityCount, collegeCount, courseCount, examCount } =
-    useAppStore();
-  useEffect(() => {
-    if (!universityCount || !collegeCount || !courseCount || !examCount) {
-      fetchCount();
-    }
-  }, []);
+  const { universityCount, collegeCount, courseCount, examCount } = useAppStore();
+  const visitCount = 586955;
+  
   return (
     <>
-      <div className="grid grid-cols-2 md:grid-cols-4 border divide-y divide-x">
-        <div className="flex justify-center items-center flex-col p-5 ">
+      <div className="grid grid-cols-2 rounded-md md:grid-cols-4 border divide-y divide-x">
+      <Link href={'/colleges'} className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 ">
           <RiGraduationCapLine className="text-5xl" />
           <NumberTicker
             value={parseInt(collegeCount)}
             className={"text-2xl font-bold"}
           />
-          <p>Colleges</p>
-        </div>
-        <div className="flex justify-center items-center flex-col p-5 ">
-          <RiGraduationCapLine className="text-5xl" />
+          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">Colleges</p>
+        </Link>
+        <Link href={'/courses'} className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 ">
+          <FiBookOpen className="text-5xl" />
           <NumberTicker
-            value={parseInt(collegeCount)}
+            value={parseInt(courseCount)}
             className={"text-2xl font-bold"}
           />
-          <p>Colleges</p>
-        </div>
-        <div className="flex justify-center items-center flex-col p-5 ">
-          <RiGraduationCapLine className="text-5xl" />
+          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">courses</p>
+        </Link>
+        <Link href={'/exams'} className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 ">
+          <TfiWrite className="text-5xl" />
           <NumberTicker
-            value={parseInt('2252555')}
+            value={parseInt(examCount)}
             className={"text-2xl font-bold"}
           />
-          <p>Colleges</p>
-        </div>
-        <div className="flex justify-center items-center flex-col p-5 ">
-          <RiGraduationCapLine className="text-5xl" />
+          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">exams</p>
+        </Link>
+        <Link href={'/'} className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 ">
+          <HiMiniUserGroup className="text-5xl" />
           <NumberTicker
-            value={parseInt(collegeCount)}
+            value={parseInt(visitCount)}
             className={"text-2xl font-bold"}
           />
-          <p>Colleges</p>
-        </div>
+          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">monthly visitors</p>
+        </Link>
         
+        
+      </div>
+      <div className="h-[350px] rounded-md overflow-hidden mt-5">
+      <ReactPlayer
+        width={"100%"}
+        height={"100%"}
+        url={"https://www.youtube.com/live/y7XMDKwTQxY?si=gD73Qwf-FLclsBia"}
+      />
       </div>
     </>
   );

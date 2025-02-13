@@ -6,13 +6,8 @@ import { useEffect } from "react";
 import Link from "next/link";
 
 const HeroSectionNumberShow = () => {
-  const { fetchCount,universityCount, collegeCount, courseCount, examCount } = useAppStore();
+  const { universityCount, collegeCount, courseCount, examCount } = useAppStore();
 
-  useEffect(() => {
-    if (!universityCount || !collegeCount || !courseCount || !examCount) {
-      fetchCount();
-    }
-  }, []);
   return (
     <div className="grid divide-x-2 md:divide-none bg-[#babbfc34] md:bg-transparent md:py-0 py-1 rounded-lg grid-cols-4 md:w-full  md:gap-3">
       <Link

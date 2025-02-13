@@ -1,15 +1,15 @@
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 
-import MajorVerticalTimeline from "@/components/MajorComponents/MajorVerticalTimeline";
-import ExamDetailsTabContent from "../ExamDetailsTabContent";
-import MajorTable from "@/components/MajorComponents/MajorTable";
-import { FaCheck } from "react-icons/fa";
 import CommentForm from "@/components/MajorComponents/CommentForm";
+import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
+import MajorTable from "@/components/MajorComponents/MajorTable";
+import MajorVerticalTimeline from "@/components/MajorComponents/MajorVerticalTimeline";
+import News from "@/components/MajorComponents/News";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import News from "@/components/MajorComponents/News";
+import { FaCheck } from "react-icons/fa";
+import ExamDetailsTabContent from "../ExamDetailsTabContent";
 
 const ExamDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -50,7 +50,7 @@ const ExamDetails = async ({ params, searchParams }) => {
         throw new Error("Failed to fetch college data");
       }
 
-      const {data} = await response.json();
+      const { data } = await response.json();
       return data[0];
     } catch (error) {
       console.error("Error fetching data:", error.message);
@@ -58,7 +58,6 @@ const ExamDetails = async ({ params, searchParams }) => {
     }
   }
   const examData = await fetchExamData(exam_id);
-
 
   const examDetailsTabs = [
     "Overview",
@@ -157,7 +156,6 @@ const ExamDetails = async ({ params, searchParams }) => {
     },
   ];
 
-  
   const jeeMainFeeData = {
     heading: "Category Wise JEE Main Fee 2024",
     description:
@@ -222,53 +220,6 @@ const ExamDetails = async ({ params, searchParams }) => {
     ],
   };
 
-
-  const trendingExams = [
-    "GRE",
-    "GMAT",
-    "SAT",
-    "ACT",
-    "IELTS",
-    "TOEFL",
-    "JEE",
-    "NEET",
-    "CAT",
-    "GATE",
-    "CLAT",
-    "UPSC",
-    "SSC",
-    "IBPS",
-    "RRB",
-    "AWS",
-    "CCNA",
-    "CEH",
-    "CISSP",
-    "PMP",
-    "CPA",
-    "CFA",
-  ];
-  const trendingCollegeDegrees = [
-    "BTech",
-    "MTech",
-    "BEE",
-    "MEE",
-    "BCE",
-    "MCE",
-    "BME",
-    "MME",
-    "BCA",
-    "MCA",
-    "BTech-CS",
-    "MTech-CS",
-    "BSE",
-    "BBA",
-    "MBA",
-    "BCom",
-    "MCom",
-    "MBBS",
-    "BDS",
-    "BAMS",
-  ];
   const faQ = [
     {
       title: "What is the duration of the B.Tech program?",
@@ -316,7 +267,7 @@ const ExamDetails = async ({ params, searchParams }) => {
         "Graduates of the B.Tech program are highly sought after by employers across a variety of industries. Common job roles include software developer, systems engineer, civil engineer, mechanical engineer, electrical engineer, data analyst, and project manager. Many students find employment in tech companies, manufacturing firms, research labs, construction companies, and telecom sectors. Additionally, B.Tech graduates have the option to work in emerging fields like Artificial Intelligence, Machine Learning, Cybersecurity, and Robotics. The growing demand for skilled engineers in both traditional and cutting-edge industries ensures a steady supply of job opportunities for B.Tech graduates.",
     },
   ];
-  
+
   const collegeNews = [
     {
       id: 1,
@@ -586,7 +537,6 @@ const ExamDetails = async ({ params, searchParams }) => {
       category: "sports",
     },
   ];
-  
 
   return (
     <>
@@ -608,8 +558,8 @@ const ExamDetails = async ({ params, searchParams }) => {
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className=" md:flex-1 md:max-w-[72%] pb-6  rounded-lg bg-white">
           <ExamDetailsTabContent
-          //  examData={examData} 
-           />
+          //  examData={examData}
+          />
         </div>
         <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
           <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
@@ -653,7 +603,7 @@ const ExamDetails = async ({ params, searchParams }) => {
           </p>
 
           <MajorVerticalTimeline object={steps} />
-          <MajorTable tableData={jeeMainFeeData}  />
+          <MajorTable tableData={jeeMainFeeData} />
         </div>
         <div className="py-3 px-2 my-3 rounded-lg bg-[var(--college-card-bg-color)]">
           <h1 className="text-lg font-raleway font-semibold">
@@ -765,15 +715,15 @@ const ExamDetails = async ({ params, searchParams }) => {
           className=" absolute top-3 h-[250px]"
         />
       </div>
-     
+
       <div className="both-side-padding mt-3 mb-5 !container mx-auto">
-      <CommentForm />
+        <CommentForm />
         <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
           <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingCourses object={trendingCollegeDegrees} />
+            <TrendingCourses />
           </div>
           <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingExams object={trendingExams} />
+            <TrendingExams />
           </div>
         </div>
         <h2 className="text-lg mb-5 font-raleway font-bold">
@@ -794,7 +744,6 @@ const ExamDetails = async ({ params, searchParams }) => {
           </p>
         </div>
       </div>
-    
     </>
   );
 };

@@ -9,7 +9,7 @@ import News from "@/components/MajorComponents/News";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
-import dummyColleges from '@/app/constant'
+import dummyColleges from "@/app/constant";
 
 const Course = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -720,54 +720,7 @@ const Course = async ({ params, searchParams }) => {
       category: "sports",
     },
   ];
-  
 
-  const trendingExams = [
-    "GRE",
-    "GMAT",
-    "SAT",
-    "ACT",
-    "IELTS",
-    "TOEFL",
-    "JEE",
-    "NEET",
-    "CAT",
-    "GATE",
-    "CLAT",
-    "UPSC",
-    "SSC",
-    "IBPS",
-    "RRB",
-    "AWS",
-    "CCNA",
-    "CEH",
-    "CISSP",
-    "PMP",
-    "CPA",
-    "CFA",
-  ];
-  const trendingCollegeDegrees = [
-    "BTech",
-    "MTech",
-    "BEE",
-    "MEE",
-    "BCE",
-    "MCE",
-    "BME",
-    "MME",
-    "BCA",
-    "MCA",
-    "BTech-CS",
-    "MTech-CS",
-    "BSE",
-    "BBA",
-    "MBA",
-    "BCom",
-    "MCom",
-    "MBBS",
-    "BDS",
-    "BAMS",
-  ];
   const btechNews = [
     {
       title: "AICTE Updates B.Tech Curriculum for 2024",
@@ -1148,10 +1101,10 @@ const Course = async ({ params, searchParams }) => {
       <div className="both-side-padding mt-3 mb-5 !container mx-auto">
         <div className="flex mb-5 flex-col md:flex-row gap-8 justify-between">
           <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingCourses object={trendingCollegeDegrees} />
+            <TrendingCourses />
           </div>
           <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingExams object={trendingExams} />
+            <TrendingExams />
           </div>
         </div>
         <CommentForm />

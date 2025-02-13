@@ -2,7 +2,6 @@
 import ListMap from "@/components/ListMap";
 import MajorTable from "@/components/MajorComponents/MajorTable";
 import useAppStore from "@/Store/useAppStore";
-import React from "react";
 
 const ExamDetailsTabContent = ({examData}) => {
   

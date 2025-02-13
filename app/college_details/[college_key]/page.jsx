@@ -10,7 +10,6 @@ import { PiRankingLight } from "react-icons/pi";
 import CollegeDetailsBannerStar from "../CollegeDetailsBannerStar";
 import CollegeDetailsTabContent from "../CollegeDetailsTabContent";
 
-import qs from "qs";
 import { notFound } from "next/navigation";
 
 const CollegeDetails = async ({ params, searchParams }) => {

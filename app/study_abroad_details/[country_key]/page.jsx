@@ -4,8 +4,8 @@ import MajorTable from "@/components/MajorComponents/MajorTable";
 import { FaLongArrowAltRight } from "react-icons/fa";
 
 import dummyColleges from "@/app/constant";
-import TrendingExams from "@/components/TrendingExams";
 import TrendingCourses from "@/components/TrendingCourses";
+import TrendingExams from "@/components/TrendingExams";
 
 const mbbsRussiaFacts = {
   heading: "MBBS in Russia: Key Facts",
@@ -279,55 +279,6 @@ const faq = [
       "The application process for MBBS programs in Russia generally involves submitting academic documents, proof of NEET qualification (for Indian students), a passport, and other required documents. Students may need to apply directly through the university or through a recognized agent.",
   },
 ];
-const trendingExams = [
-  "GRE",
-  "GMAT",
-  "SAT",
-  "ACT",
-  "IELTS",
-  "TOEFL",
-  "JEE",
-  "NEET",
-  "CAT",
-  "GATE",
-  "CLAT",
-  "UPSC",
-  "SSC",
-  "IBPS",
-  "RRB",
-  "AWS",
-  "CCNA",
-  "CEH",
-  "CISSP",
-  "PMP",
-  "CPA",
-  "CFA",
-  "LSAT",
-  "MCAT",
-];
-
-const trendingCollegeDegrees = [
-  "BTech",
-  "MTech",
-  "BEE",
-  "MEE",
-  "BCE",
-  "MCE",
-  "BME",
-  "MME",
-  "BCA",
-  "MCA",
-  "BTech-CS",
-  "MTech-CS",
-  "BSE",
-  "BBA",
-  "MBA",
-  "BCom",
-  "MCom",
-  "MBBS",
-  "BDS",
-  "BAMS",
-];
 
 const page = () => {
   return (
@@ -429,10 +380,10 @@ const page = () => {
 
         <div className="flex mt-5 flex-col md:flex-row gap-8 justify-between">
           <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingCourses object={trendingCollegeDegrees} />
+            <TrendingCourses />
           </div>
           <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingExams object={trendingExams} />
+            <TrendingExams />
           </div>
         </div>
 

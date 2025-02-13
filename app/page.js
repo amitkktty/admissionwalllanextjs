@@ -525,7 +525,7 @@ const page = () => {
               <TrendingCourses />
             </div>
             <div className="max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
-              <TrendingExams object={trendingExams} />
+              <TrendingExams />
             </div>
           </div>
           <div className="hidden lg:flex justify-center items-center">

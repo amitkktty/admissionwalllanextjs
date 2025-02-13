@@ -1,7 +1,6 @@
 import BlogListingCard from "@/components/BlogListingCard";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import SmButton from "@/components/SmButton";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 
 const blogPosts = [

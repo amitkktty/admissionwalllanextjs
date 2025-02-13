@@ -246,7 +246,6 @@ const page = () => {
       ],
     },
   ];
-  
 
   return (
     <>
@@ -273,7 +272,6 @@ const page = () => {
             <MajorFilter filterArray={"college"} />
           </div>
           <div className=" w-full pt-1 md:w-[75%]">
-          
             <div className="flex items-center sticky z-10 top-[93px] bg-white border rounded-lg px-3">
               <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
               <input

@@ -1,6 +1,79 @@
 import AboutCounterAndVideoSection from "@/components/MajorComponents/AboutCounterAndVideoSection";
+import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
+import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
+import TrendingCourses from "@/components/TrendingCourses";
+import TrendingExams from "@/components/TrendingExams";
 import Link from "next/link";
-import React from "react";
+
+
+const expert = [
+  {
+    id: 1,
+    name: "Amit Kumar",
+    img: "https://images.unsplash.com/photo-1557862921-37829c790f19?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aW5kaWFuJTIwdGVhY2hlcnxlbnwwfHwwfHx8MA%3D%3D",
+    experience: 5,
+    description:
+      "Expert in academic counseling, guiding students toward successful applications.",
+  },
+  {
+    id: 2,
+    name: "Priya Sharma",
+    img: "https://plus.unsplash.com/premium_photo-1682089854123-740310ebad43?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8aW5kaWFuJTIwdGVhY2hlcnxlbnwwfHwwfHx8MA%3D%3D",
+    experience: 8,
+    description:
+      "Specializes in scholarship opportunities and personal statement refinement.",
+  },
+  {
+    id: 3,
+    name: "Rajesh Gupta",
+    img: "https://media.istockphoto.com/id/1330084984/photo/portrait-of-indian-male-teacher-outside-of-library.jpg?s=612x612&w=0&k=20&c=Oe90Wxrwp20lvxempbnf8mvzqtWAcX40oZ4Egbkf61I=",
+    experience: 10,
+    description:
+      "Experienced in graduate school applications, interview coaching, and strategy.",
+  },
+  {
+    id: 4,
+    name: "Sneha Desai",
+    img: "https://media.istockphoto.com/id/1367498582/photo/indian-teacher-stock-photo.jpg?s=612x612&w=0&k=20&c=mVC_e-kpK0DPwrVg0e8ST7w6eBiAs9bMG7uGEGnfN_o=",
+    experience: 6,
+    description:
+      "Guides students applying to medical schools with entrance exam strategies.",
+  },
+];
+const faq = [
+  {
+    "title": "What services does your college counseling website offer?",
+    "description": "Our platform provides a comprehensive range of services to help students navigate their higher education journey. We offer personalized college guidance, entrance exam preparation strategies, admission assistance, career counseling, and scholarship advice. Whether you are looking for the best colleges in India or abroad, understanding eligibility criteria, or need help with application forms, our expert team is here to support you at every step."
+  },
+  {
+    "title": "How can I find the right college for my course?",
+    "description": "We understand that choosing the right college is a crucial decision. Our platform allows students to filter colleges based on their preferred location, course specialization, rankings, accreditation, and entrance exam requirements. We also provide detailed insights into each institution, including faculty, infrastructure, placement records, and student reviews. Additionally, our expert counselors are available for personalized guidance to help you make an informed choice."
+  },
+  {
+    "title": "Do you assist with entrance exam preparation?",
+    "description": "Yes! We provide in-depth information on various entrance exams, including syllabus, eligibility criteria, important dates, and preparation strategies. Our platform also recommends the best books, online courses, coaching institutes, and mock tests to help you prepare effectively. Whether you're appearing for engineering, medical, management, law, or other entrance exams, we ensure you have all the necessary resources at your disposal."
+  },
+  {
+    "title": "Is your counseling service free?",
+    "description": "We offer both free and premium counseling services. Basic features such as browsing colleges, checking entrance exam details, and reading expert articles are completely free. However, for students who need personalized guidance, in-depth career counseling, or end-to-end admission assistance, we provide premium plans that include direct interaction with expert counselors, profile evaluation, and application strategy sessions."
+  },
+  {
+    "title": "How do I apply for a college through your platform?",
+    "description": "Applying to colleges has never been easier! Our platform allows you to search for colleges based on your preferences and directly access their admission portals. We also provide detailed information on application deadlines, required documents, and step-by-step guidance for filling out forms. Additionally, if you need further assistance, our counselors are available to help you complete your applications successfully."
+  },
+  {
+    "title": "Do you provide information on scholarships and financial aid?",
+    "description": "Absolutely! We understand that financing higher education can be challenging, which is why we provide a dedicated section for scholarships and financial aid opportunities. Our platform includes information on merit-based, need-based, and government-funded scholarships, along with their eligibility criteria and application process. We also guide students on applying for student loans and education grants to ensure they can pursue their dream education without financial stress."
+  },
+  {
+    "title": "Can I book a counseling session with an expert?",
+    "description": "Yes, we offer one-on-one counseling sessions with industry experts who can provide personalized guidance based on your academic profile, career aspirations, and financial situation. These sessions cover various aspects, including course selection, college shortlisting, entrance exam strategies, application process, and interview preparation. Our goal is to help students make informed decisions about their future with confidence."
+  },
+  {
+    "title": "Do you offer guidance for international admissions?",
+    "description": "Yes! If you're planning to study abroad, we provide specialized guidance on international college applications, visa procedures, and entrance exams like IELTS, TOEFL, GRE, GMAT, and SAT. We also assist with drafting SOPs (Statements of Purpose), LORs (Letters of Recommendation), and building a strong application profile to increase your chances of admission to top universities worldwide."
+  }
+]
 
 const page = () => {
   return (
@@ -19,11 +92,11 @@ const page = () => {
               application processes, and career planning.
             </p>
             <p>
-              We understand that every student's journey is unique, which is why
-              we tailor our services to meet individual needs. Whether you're
-              looking for guidance on entrance exams, college recommendations,
-              or scholarship opportunities, we're here to assist you every step
-              of the way.
+              We understand that every student&apos;s journey is unique, which
+              is why we tailor our services to meet individual needs. Whether
+              you&apos;re looking for guidance on entrance exams, college
+              recommendations, or scholarship opportunities, we&apos;re here to
+              assist you every step of the way.
             </p>
             <p>
               Our platform also offers in-depth information on various colleges,
@@ -37,7 +110,11 @@ const page = () => {
               today and take the first step toward a successful college journey!
             </p>
           </div>
-          <img src="/about/hero-r.png" className="hidden md:block" alt="about-hero" />
+          <img
+            src="/about/hero-r.png"
+            className="hidden md:block"
+            alt="about-hero"
+          />
         </div>
       </div>
       <div className="about-bg-1">
@@ -54,7 +131,7 @@ const page = () => {
               knowledge, guidance, and support they need to achieve their
               educational and career aspirations. We are committed to providing
               personalized college counseling services that cater to each
-              student's unique needs and goals.
+              student&apos;s unique needs and goals.
             </p>
             <p>
               We aim to bridge the gap between students and their dream colleges
@@ -72,7 +149,11 @@ const page = () => {
               professional future.
             </p>
           </div>
-          <img src="/about/mission.png"  className="hidden md:block" alt="about-mission" />
+          <img
+            src="/about/mission.png"
+            className="hidden md:block"
+            alt="about-mission"
+          />
         </div>
       </div>
       <div className=" text-center py-5 bg-[var(--college-card-bg-color)]">
@@ -86,7 +167,7 @@ const page = () => {
           </Link>
         </p>
       </div>
-      <div  className="about-bg-2">
+      <div className="about-bg-2">
         <div className="both-side-padding my-5 py-5 !container mx-auto flex gap-10 justify-between items-center ">
           <div className="text-sm relative text-[var(--muted-color)] space-y-2">
             <p className=" absolute text-[var(--college-card-bg-color)] -top-3 z-[-1]  text-7xl font-bold uppercase">
@@ -120,11 +201,47 @@ const page = () => {
               and beyond.
             </p>
           </div>
-          <img src="/about/vision.png"  className="hidden md:block" alt="about-vision" />
+          <img
+            src="/about/vision.png"
+            className="hidden md:block"
+            alt="about-vision"
+          />
         </div>
       </div>
-      <div className="both-side-padding !container mx-auto">
-        <AboutCounterAndVideoSection/>
+      <div className="both-side-padding my-5 !container mx-auto">
+        <AboutCounterAndVideoSection />
+      </div>
+      <div className="both-side-padding my-5 !container mx-auto">
+        <div className="flex my-5 justify-center  items-center">
+          <div className=" relative">
+            <h2 className="text-2xl font-semibold text-center">
+              Let&apos;s Meet Our Team
+            </h2>
+            <p className="tracking-[1.5rem] absolute text-[var(--college-card-bg-color)] -top-5 -left-7 z-[-1]  text-7xl font-bold uppercase">
+              Team
+            </p>
+          </div>
+        </div>
+        <p className="text-sm mb-5 text-center md:w-[80%] mx-auto text-[var(--muted-color)]">
+          Meet the passionate team behind our mission! Our experts are dedicated
+          to guiding students toward the best academic opportunities with
+          personalized counseling and expert insights.
+        </p>
+        <ExpertSlide object={expert} />
+        <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
+          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
+            <TrendingCourses />
+          </div>
+          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
+            <TrendingExams />
+          </div>
+        </div>
+       <div className="my-5">
+       <h2 className="text-lg font-semibold mb-3">
+          FAQ&apos;s !
+        </h2>
+        <MajorAccordion object={faq} />
+       </div>
       </div>
     </>
   );

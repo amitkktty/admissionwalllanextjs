@@ -1,4 +1,3 @@
-import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import News from "@/components/MajorComponents/News";
 import NewsUpdatesSlide from "@/components/MajorComponents/NewsUpdatesSlide";
 import NewsCard from "@/components/NewsCard";
@@ -6,9 +5,9 @@ import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import Link from "next/link";
 
-import dummyColleges from "../constant";
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
+import dummyColleges from "../constant";
 
 const newsUpdatesTabs = [
   "All News",
@@ -35,7 +34,8 @@ const newsUpdatesTabs = [
 const newsCards = [
   {
     id: 1,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Education",
     title: "New Guidelines Released for University Admissions in 2025",
     date: "2025-02-11",
@@ -45,7 +45,8 @@ const newsCards = [
   },
   {
     id: 2,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Medical",
     title: "NEET 2025 Exam Date Announced – Key Changes This Year",
     date: "2025-02-10",
@@ -55,7 +56,8 @@ const newsCards = [
   },
   {
     id: 3,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Engineering",
     title: "IIT Placements 2025: Highest Packages Break Previous Records",
     date: "2025-02-09",
@@ -65,7 +67,8 @@ const newsCards = [
   },
   {
     id: 4,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Business",
     title: "CAT 2025 Preparation Strategy: Expert Tips for MBA Aspirants",
     date: "2025-02-08",
@@ -75,7 +78,8 @@ const newsCards = [
   },
   {
     id: 5,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Finance",
     title: "Government Announces New Education Loan Schemes for Students",
     date: "2025-02-07",
@@ -85,7 +89,8 @@ const newsCards = [
   },
   {
     id: 6,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Technology",
     title: "AI in Education: How Machine Learning is Transforming Learning",
     date: "2025-02-06",
@@ -95,7 +100,8 @@ const newsCards = [
   },
   {
     id: 7,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Scholarships",
     title: "Top 10 Scholarships Available for Indian Students in 2025",
     date: "2025-02-05",
@@ -105,7 +111,8 @@ const newsCards = [
   },
   {
     id: 8,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Campus Life",
     title: "Student Life at Top Universities: A Day in the Life of a Student",
     date: "2025-02-04",
@@ -115,7 +122,8 @@ const newsCards = [
   },
   {
     id: 9,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Law",
     title: "CLAT 2025 Registration Opens: Important Dates and Exam Details",
     date: "2025-02-03",
@@ -125,7 +133,8 @@ const newsCards = [
   },
   {
     id: 10,
-    imgUrl: "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
+    imgUrl:
+      "https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=600",
     category: "Career",
     title: "Top High-Paying Careers in 2025: Skills You Need to Succeed",
     date: "2025-02-02",
@@ -350,52 +359,6 @@ const trendingNews = [
     category: "wellness",
   },
 ];
-const trendingExams = [
-  "GRE",
-  "GMAT",
-  "SAT",
-  "ACT",
-  "IELTS",
-  "TOEFL",
-  "JEE",
-  "NEET",
-  "CAT",
-  "GATE",
-  "CLAT",
-  "UPSC",
-  "SSC",
-  "IBPS",
-  "RRB",
-  "AWS",
-  "CCNA",
-  "CEH",
-  "CISSP",
-  "PMP",
-  "CPA",
-  "CFA",
-];
-const trendingCollegeDegrees = [
-  "BTech",
-  "MTech",
-  "BEE",
-  "MEE",
-  "BCE",
-  "MCE",
-  "BME",
-  "MME",
-  "BCA",
-  "MCA",
-  "BTech-CS",
-  "MTech-CS",
-  "BSE",
-  "BBA",
-  "MBA",
-  "BCom",
-  "MCom",
-  "MBBS",
-  "BDS",
-  "BAMS",
-];
 
 const faqData = [
   {
@@ -482,10 +445,10 @@ const page = () => {
         </div>
         <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
           <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingCourses object={trendingCollegeDegrees} />
+            <TrendingCourses />
           </div>
           <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingExams object={trendingExams} />
+            <TrendingExams />
           </div>
         </div>
         <h2 className="text-lg font-semibold mb-3">FAQ&apos;s</h2>

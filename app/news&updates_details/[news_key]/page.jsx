@@ -314,9 +314,8 @@ const page = () => {
           </div>
         </div>
       </div>
-    
+
       <div className="both-side-padding  my-5 !container mx-auto">
-        
         <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
           <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
             <TrendingCourses />
@@ -326,11 +325,15 @@ const page = () => {
           </div>
         </div>
         <div className="my-5">
-        <CommentForm />
-
+          <CommentForm />
         </div>
         <div className="bg-[var(--college-card-bg-color)] rounded-md">
-          <h2 className="text-lg font-semibold px-2 py-2">Comments <span className="text-[var(--active-color)]">{commentsAndReply.length}</span></h2>
+          <h2 className="text-lg font-semibold px-2 py-2">
+            Comments{" "}
+            <span className="text-[var(--active-color)]">
+              {commentsAndReply.length}
+            </span>
+          </h2>
           <hr />
           <CommentAndReply object={commentsAndReply} />
         </div>
