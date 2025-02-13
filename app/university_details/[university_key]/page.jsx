@@ -11,7 +11,6 @@ import CollegeDetailsBannerStar from "@/app/college_details/CollegeDetailsBanner
 import CollegeDetailsTabContent from "@/app/college_details/CollegeDetailsTabContent";
 import UnivarsityDetailsTabContent from "../UnivarsityDetailsTabContent";
 
-
 const CollegeDetails = ({ params }) => {
   console.log(params.university_key);
 
@@ -77,7 +76,7 @@ const CollegeDetails = ({ params }) => {
       time: "6:00 PM",
     },
   ];
-  
+
   const popularNews = [
     {
       img: "https://example.com/popular1.jpg",
@@ -140,12 +139,12 @@ const CollegeDetails = ({ params }) => {
       time: "8:00 PM",
     },
   ];
-  
+
   const universityDetailsTabs = [
     "Info",
     "Course & Fee",
     "Placement",
-    'Ranking',
+    "Ranking",
     "Review",
   ];
   return (
@@ -181,6 +180,56 @@ const CollegeDetails = ({ params }) => {
           </div>
         </div>
       </div>
+      {/* <div className="relative h-[280px] md:h-[380px] bg-gradient-to-l from-blue-100 via-[var(--h-bg-color)] to-[var(--active-color)]">
+        <div className="absolute inset-0 bg-black/20 rounded-lg"></div>
+
+        <div className="relative z-10 h-full w-full flex flex-col text-white justify-center items-center">
+          <div className="both-side-padding container mx-auto flex flex-col md:flex-row items-center gap-10">
+            <div className="text-center md:text-left">
+              <h1 className="md:text-5xl text-2xl font-bold font-raleway">
+                Jawaharlal Nehru University (JNU)
+              </h1>
+
+              <p className="flex flex-wrap justify-center md:justify-start mt-3 gap-2 text-sm text-[#ffffffbb]">
+                <span className="flex gap-1 items-center">
+                  <FaLocationDot className="text-red-400" /> Delhi
+                </span>
+                <span className="flex gap-1 items-center">
+                  <BsPinFill className="text-yellow-400" /> Estd. 1802
+                </span>
+                <span className="flex gap-1 items-center">
+                  <PiRankingLight className="text-green-400" /> Ranked 38 B.
+                  Tech by The Teek 2019
+                </span>
+              </p>
+
+              <CollegeDetailsBannerStar object={3.9} />
+
+              <p className="capitalize font-semibold text-md mt-1">
+                5,552 reviews
+              </p>
+            </div>
+
+            <div className="relative">
+              <div className="relative w-[250px] md:w-[320px] h-[250px] md:h-[320px] overflow-hidden group perspective-[0px]">
+                <div className="absolute inset-0 rounded-[30px] bg-gradient-to-r from-purple-400 to-blue-500 p-[5px]">
+                  <div className="h-full w-full rounded-[30px] bg-white/10 backdrop-blur-md"></div>
+                </div>
+
+                <img
+                  src="/test/1.png"
+                  alt="JNU Campus"
+                  className="w-full h-full object-contain absolute bottom-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110 group-hover:translate-y-4 group-hover:translate-x-4"
+                />
+              </div>
+
+              <div className="absolute -top-4 -right-4 w-12 h-12 bg-pink-500 rounded-full blur-xl opacity-50 animate-pulse"></div>
+              <div className="absolute bottom-2 -left-4 w-10 h-10 bg-cyan-500 rounded-full blur-lg opacity-60 animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+      </div> */}
+
       <DetailsTabs object={universityDetailsTabs} />
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className=" md:flex-1 md:max-w-[72%] pb-6  rounded-lg bg-white">
@@ -199,7 +248,6 @@ const CollegeDetails = ({ params }) => {
             </h3>
             <CollegeDetailsNews object={popularNews} />
           </div>
-         
         </div>
       </div>
     </>
