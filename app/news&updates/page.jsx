@@ -456,7 +456,7 @@ const page = () => {
       {/* <DetailsTabs object={newsUpdatesTabs} /> */}
       <div className=" both-side-padding !container mx-auto">
         <NewsUpdatesSlide object={newsCards} />
-        <div className="grid grid-cols-4 gap-5 my-5">
+        <div className="grid  md:grid-cols-3 lg:grid-cols-4  gap-5 my-5">
           {latestNews.map((news, index) => (
             <NewsCard key={index} object={news} />
           ))}
