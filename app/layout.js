@@ -116,7 +116,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`antialiased !overflow-x-hidden relative `}
+        className={`antialiased !overflow-x-hidden relative select-none `}
       >
         <Navbar />
    
