@@ -751,16 +751,13 @@ const Navbar = () => {
           url: "exam_details/",
 
           details: [
-            { id: 1, name: "JEE MAIN" },
-            { id: 2, name: "JEE ADVANCE" },
-            { id: 3, name: "WBJEE" },
-            { id: 4, name: "MHTCET" },
-            { id: 5, name: "COMED-K" },
-            { id: 6, name: "OJEE" },
-            { id: 7, name: "BCECE" },
-            { id: 8, name: "CUET" },
-            { id: 9, name: "PERACET" },
-            { id: 10, name: "GATE" },
+            { id: 1, name: "JEE Main/Advance" },
+            { id: 2, name: "WBJEE" },
+            { id: 3, name: "MHTCET" },
+            { id: 4, name: "COMED-K" },
+            { id: 5, name: "BCECE" },
+            { id: 6, name: "CUET" },
+            { id: 7, name: "GATE" }
           ],
         },
         {
@@ -775,7 +772,7 @@ const Navbar = () => {
             { id: 5, name: "AEEE 2025" },
             { id: 6, name: "BVP CET 2025" },
             { id: 7, name: "KIITEE 2025" },
-            // { id: 8, name: "SAAT 2025" },
+            { id: 8, name: "SAAT 2025" }
           ],
         },
         {
@@ -786,12 +783,10 @@ const Navbar = () => {
             { id: 2, name: "Popular College in Delhi NCR" },
             { id: 3, name: "Popular College in Kolkata" },
             { id: 4, name: "Popular College in Pune" },
-            { id: 5, name: "Popular College in Dehradun" },
-            { id: 6, name: "Popular College in Bhubaneshwar" },
-            { id: 7, name: "Popular College in Chennai" },
-            { id: 8, name: "Popular College in Jaipur" },
-            { id: 9, name: "Popular College in Punjab" },
-            { id: 10, name: "Popular College in Haryana" },
+            { id: 5, name: "Popular College in Bhubaneshwar" },
+            { id: 6, name: "Popular College in Chennai" },
+            { id: 7, name: "Popular College in Punjab" },
+            { id: 8, name: "Popular College in Haryana" }
           ],
         },
         {
@@ -803,59 +798,51 @@ const Navbar = () => {
             { id: 3, name: "Diploma Engineering" },
             { id: 4, name: "B.Tech/ B.E. + M.Tech/ M.E." },
             { id: 5, name: "B.Tech/ B.E. + MBA" },
-            { id: 6, name: "B.Tech Lateral Entry" },
+            { id: 6, name: "B.Tech Lateral Entry" }
           ],
         },
         {
           name: "Popular Colleges",
           url: "college_details/",
           details: [
-            { id: 1, name: "BIT's- Pilani" },
-            { id: 2, name: "VIT University- Vellore" },
-            { id: 3, name: "MAHE- Manipal" },
-            { id: 4, name: "SRM University- Chennai" },
-            { id: 5, name: "Bharati Vidyapeeth- Pune" },
-            { id: 6, name: "Amrita Vishwa Vidyapeetham- Coimbatore" },
-            { id: 7, name: "KIIT- Bhubaneshwar" },
-            { id: 8, name: "PES University- Bangalore" },
-            { id: 9, name: "Narsee Monjee- Mumbai" },
-            { id: 10, name: "LNMIIT- Jaipur" },
-            { id: 11, name: "Ramaiah Institute- Bangalore" },
-            { id: 12, name: "BIT- Mesra, Patna, Jaipur" },
-            { id: 13, name: "ITER(SOA)- Bhubanershwar" },
-            // { id: 14, name: "Jaypee- Noida" },
-            { id: 15, name: "IEM- Kolkata" },
-            { id: 16, name: "MAIT- Delhi" },
-            { id: 17, name: "MSIT- Delhi" },
-            { id: 18, name: "RV College- Bangalore" },
-            { id: 19, name: "DTU- Delhi" },
-            // { id: 20, name: "NSUT- Delhi" },
+            { id: 1, name: "BITS Pilani" },
+            { id: 2, name: "VIT Vellore" },
+            { id: 3, name: "Manipal University" },
+            { id: 4, name: "SRM Chennai" },
+            { id: 5, name: "BVP Pune" },
+            { id: 6, name: "Amrita Coimbatore" },
+            { id: 7, name: "KIIT Bhubaneshwar" },
+            { id: 8, name: "PES University" },
+            { id: 9, name: "Narsee Monjee Mumbai" },
+            { id: 10, name: "LNMIIT Jaipur" },
+            { id: 11, name: "Ramaiah Bangalore" },
+            { id: 12, name: "ITER Bhubaneshwar" },
+            { id: 13, name: "MAIT Delhi" },
+            { id: 14, name: "MSIT Delhi" },
+            { id: 15, name: "RVCE Bangalore" },
+            { id: 16, name: "DTU Delhi" }
           ],
         },
         {
           name: "Our Recommended Colleges",
           url: "college_details/",
           details: [
-            { id: 1, name: "BIT's- Pilani" },
-            { id: 2, name: "VIT University- Vellore" },
-            { id: 3, name: "MAHE- Manipal" },
-            { id: 4, name: "SRM University- Chennai" },
-            { id: 5, name: "Bharati Vidyapeeth- Pune" },
-            { id: 6, name: "Amrita Vishwa Vidyapeetham- Coimbatore" },
-            { id: 7, name: "GL Bajaj- Gr Noida" },
-            { id: 8, name: "Haldia Institute- Haldia" },
-            { id: 9, name: "Techno India Main- Salt Lake" },
-            { id: 10, name: "Shiv Nadar University, Gr. Noida" },
-            // { id: 11, name: "Thapar Institute- Punjab" },
-            // { id: 12, name: "JSS- Noida" },
-            { id: 13, name: "BMS College- Bangalore" },
-            // { id: 14, name: "PICT- Pune" },
-            { id: 15, name: "Galgotias College- Gr Noida" },
-            { id: 16, name: "Heritage Institute- Kolkata" },
-            { id: 17, name: "A.K. Garg- Ghaziabad" },
-            { id: 18, name: "SMVIT- Bangalore" },
-            { id: 19, name: "GNIOT- Gr Noida" },
-            { id: 20, name: "MIT- Pune" },
+            { id: 1, name: "GL Bajaj - Gr Noida" },
+            { id: 2, name: "IEM Kolkata" },
+            { id: 3, name: "HIT Haldia" },
+            { id: 4, name: "Techno India - Salt Lake" },
+            { id: 5, name: "Shiv Nadar - Gr Noida" },
+            { id: 6, name: "Thapar - Punjab" },
+            { id: 7, name: "JSSATE Noida" },
+            { id: 8, name: "BMSCE - Bangalore" },
+            { id: 9, name: "PICT Pune" },
+            { id: 10, name: "Galgotias - Gr Noida" },
+            { id: 11, name: "Heritage Kolkata" },
+            { id: 12, name: "AKGEC - Ghaziabad" },
+            { id: 13, name: "SMVIT - Bangalore" },
+            { id: 14, name: "GNIOT - Gr Noida" },
+            { id: 15, name: "MIT Pune" },
+            { id: 16, name: "JIIT Noida" }
           ],
         },
       ],
@@ -866,16 +853,15 @@ const Navbar = () => {
         {
           name: "Popular Exams",
           url: "exam_details/",
-          details: [
-            { id: 1, name: "NEET-UG" },
-            { id: 2, name: "NEET-PG" },
+          details:[
+            { id: 1, name: "NEET- UG" },
+            { id: 2, name: "NEET- PG" },
             { id: 3, name: "AIAPGET" },
-            { id: 4, name: "AIIMS PG" },
-            { id: 5, name: "NExT" },
-            { id: 6, name: "FMGE" },
-            { id: 7, name: "INI CET" },
-            { id: 8, name: "AIIMS (Paramedical)" },
-            { id: 9, name: "CUET (Paramedical)" },
+            { id: 4, name: "NExT" },
+            { id: 5, name: "FMGE" },
+            { id: 6, name: "INI CET" },
+            { id: 7, name: "AIIMS" },
+            { id: 8, name: "CUET" }
           ],
         },
         {
@@ -885,7 +871,7 @@ const Navbar = () => {
             { id: 1, name: "KEAM" },
             { id: 2, name: "BCECE" },
             { id: 3, name: "DCECE" },
-            { id: 4, name: "JK-CET" },
+            { id: 4, name: "JK-CET" }
           ],
         },
         {
@@ -894,137 +880,73 @@ const Navbar = () => {
           details: [
             { id: 1, name: "Popular College in Bihar" },
             { id: 2, name: "Popular College in Uttar Pradesh" },
-            { id: 3, name: "Popular College in Uttarakhand" },
+            { id: 3, name: "Popular College in Uttrakhand" },
             { id: 4, name: "Popular College in Karnataka" },
-            { id: 5, name: "Popular College in Chhattisgarh" },
+            { id: 5, name: "Popular College in Chattishgarh" },
             { id: 6, name: "Popular College in Telangana" },
-            { id: 7, name: "Popular College in Rajasthan" },
-            { id: 8, name: "Popular College in Punjab" },
-            { id: 9, name: "Popular College in Haryana" },
+            { id: 7, name: "Popular College in Punjab" },
+            { id: 8, name: "Popular College in Haryana" }
           ],
         },
         {
           name: "Popular Courses",
           url: "course_details/",
           details: [
-            {
-              id: 1,
-              name: "MBBS- Bachelor of Medicine and Bachelor of Surgery",
-            },
-            { id: 2, name: "BDS- Bachelor of Dental Surgery" },
-            { id: 3, name: "BAMS- Bachelor of Ayurvedic Medicine and Surgery" },
-            {
-              id: 4,
-              name: "BHMS- Bachelor of Homeopathic Medicine and Surgery",
-            },
-            { id: 5, name: "BUMS- Bachelor of Unani Medicine and Surgery" },
-            { id: 6, name: "BSMS- Bachelor of Siddha Medicine and Surgery" },
-            {
-              id: 7,
-              name: "BVSc & AH- Bachelor of Veterinary Science & Animal Husbandry",
-            },
+            { id: 1, name: "MBBS - Bachelor of Medicine and Bachelor of Surgery" },
+            { id: 2, name: "BDS - Bachelor of Dental Surgery" },
+            { id: 3, name: "BAMS - Bachelor of Ayurvedic Medicine and Surgery" },
+            { id: 4, name: "BHMS - Bachelor of Homeopathic Medicine and Surgery" },
+            { id: 5, name: "BUMS - Bachelor of Unani Medicine and Surgery" },
+            { id: 6, name: "BSMS - Bachelor of Siddha Medicine and Surgery" },
+            { id: 7, name: "BVSc & AH - Bachelor of Veterinary Science & Animal Husbandry" },
             { id: 8, name: "Paramedical Courses" },
-            { id: 9, name: "MD- Doctor of Medicine" },
-            { id: 10, name: "MS- Master of Surgery" },
-            { id: 11, name: "MDS- Master of Dental Surgery" },
-          ],
+            { id: 9, name: "MD - Doctor of Medicine" },
+            { id: 10, name: "MS - Master of Surgery" },
+            { id: 11, name: "MDS - Master of Dental Surgery" }
+          ]
         },
         {
           name: "Popular Colleges",
           url: "college_details/",
-          details: [
+          details:[
             { id: 1, name: "AIIMS" },
             { id: 2, name: "JIPMER" },
-            { id: 3, name: "B.J. Medical College- Ahmedabad" },
-            { id: 4, name: "S.M.S. Medical College- Jaipur" },
-            { id: 5, name: "Institute of Medical Sciences, BHU- Varanasi" },
-            { id: 6, name: "King George's Medical College- Lucknow" },
-            { id: 7, name: "Medical College- Kolkata" },
-            { id: 8, name: "SETH G.S. Medical College- Mumbai" },
-            { id: 9, name: "Dr. B.S.A. Medical College- Delhi" },
-            { id: 10, name: "Kasturba Medical College- Manipal" },
-            { id: 11, name: "JSS Medical College- Mysuru" },
-            { id: 12, name: "Jawahar Lal Nehru Medical College- Belagavi" },
-            {
-              id: 13,
-              name: "Institute of Med. Sc. and SUM Hospital- Bhubaneswar",
-            },
-            { id: 14, name: "Kalinga Inst. of Medical Science- Bhubaneswar" },
-            { id: 15, name: "Bharati Vidyapeeth DU Medical College- Pune" },
-            { id: 16, name: "Dr. DY Patil Medical College- Navi Mumbai" },
-            {
-              id: 17,
-              name: "School of Medical Sc, Research & Sharda Hosp.- Gr. Noida",
-            },
-            { id: 18, name: "Manipal Tata Medical College- Jamshedpur" },
-            { id: 19, name: "MS Ramaiah Medical College- Bengaluru" },
-            {
-              id: 20,
-              name: "Hamdard Inst. of Med Sciences and Research- New Delhi",
-            },
-            { id: 21, name: "Symbiosis Medical College for Women- Pune" },
-            {
-              id: 22,
-              name: "GITAM Institute of Med. Sc. and Res.- Visakhapatnam",
-            },
-          ],
+            { id: 3, name: "B.J. Medical College - Ahmedabad" },
+            { id: 4, name: "S.M.S. Medical College - Jaipur" },
+            { id: 5, name: "IMS BHU - Varanasi" },
+            { id: 6, name: "KGMU - Lucknow" },
+            { id: 7, name: "Medical College - Kolkata" },
+            { id: 8, name: "SETH G.S. Medical College - Mumbai" },
+            { id: 9, name: "Dr. B.S.A. Medical College - Delhi" },
+            { id: 10, name: "Kasturba Medical College - Manipal" },
+            { id: 11, name: "JSS Medical College - Mysuru" },
+            { id: 12, name: "IMS SUM Bhubaneswar" },
+            { id: 13, name: "KIMS Bhubaneswar" },
+            { id: 14, name: "Bharati Vidyapeeth DU Medical College - Pune" },
+            { id: 15, name: "DY Patil Medical College - Navi Mumbai" },
+            { id: 16, name: "SMS Sharda Hospital - Gr Noida" }
+          ]
         },
         {
           name: "Our Recommended Colleges",
           url: "college_details/",
           details: [
-            { id: 1, name: "Katihar Medical College- Katihar" },
+            { id: 1, name: "Katihar Medical College - Katihar" },
             { id: 2, name: "Mata Gujri Memorial Medical College, Kishanganj" },
-            {
-              id: 3,
-              name: "ICARE Inst. of Medical Science & Research- Midanpore",
-            },
-            { id: 4, name: "IQ City Medical College Hospital- Burdwan" },
-            { id: 5, name: "Rajshree Medical Research Institute- Bareilly" },
-            {
-              id: 6,
-              name: "Rohilkhand Medical College and Hospital- Bareilly",
-            },
-            {
-              id: 7,
-              name: "RIMS: Rajendra Institute of Medical Sciences- Ranchi",
-            },
-            { id: 8, name: "Heritage Medical College, Varanasi" },
-            { id: 9, name: "Hind Institute of Medical Science, Barabanki" },
-            {
-              id: 10,
-              name: "Shri Shankaracharya Institute of Medical Science- Bhilai",
-            },
-            { id: 11, name: "Raipur Institute of Medical Sciences- Raipur" },
-            { id: 12, name: "Dr. B.R. Ambedkar Medical College- Bangalore" },
-            { id: 13, name: "BGS Medical College & Hospital- Bangalore" },
-            {
-              id: 14,
-              name: "East Point College of Med. Sci. & Research Center, Bangalore",
-            },
-            {
-              id: 15,
-              name: "Lord Buddha Koshi Medical College & Hospital- Saharsa",
-            },
-            {
-              id: 16,
-              name: "Himalayan Institute of Medical Sciences- Dehradun",
-            },
-            {
-              id: 17,
-              name: "Shri Guru Ram Rai Inst. of Medical & Health Sci.- Dehradun",
-            },
-            {
-              id: 18,
-              name: "Shri Balaji Institute of Medical Sciences- Raipur",
-            },
-            { id: 19, name: "Narayan Medical College & Hospital- Sasaram" },
-            { id: 20, name: "Madhubani Medical College- Madhubani" },
-            {
-              id: 21,
-              name: "Apollo Inst. Of Medical Sciences & Research- Hyderabad",
-            },
-            { id: 22, name: "MediCiti Institute of Medical Sciences- Ghanpur" },
+            { id: 3, name: "ICARE Institute of Medical Science - Midanpore" },
+            { id: 4, name: "IQ City Medical College - Burdwan" },
+            { id: 5, name: "Rajshree Medical Research Institute - Bareilly" },
+            { id: 6, name: "Rohilkhand Medical College and Hospital - Bareilly" },
+            { id: 7, name: "Heritage Medical College - Varanasi" },
+            { id: 8, name: "Hind Institute of Medical Science - Barabanki" },
+            { id: 9, name: "MS Ramaiah Medical College - Bengaluru" },
+            { id: 10, name: "Raipur Institute of Medical Sciences - Raipur" },
+            { id: 11, name: "Dr. B.R. Ambedkar Medical College - Bangalore" },
+            { id: 12, name: "BGS Medical College & Hospital - Bangalore" },
+            { id: 13, name: "East Point College of Medical Science - Bangalore" },
+            { id: 14, name: "Lord Buddha Koshi Medical College - Saharsa" },
+            { id: 15, name: "Himalayan Institute of Medical Sciences - Dehradun" },
+            { id: 16, name: "Narayan Medical College & Hospital - Sasaram" }
           ],
         },
       ],
@@ -1042,77 +964,67 @@ const Navbar = () => {
             { id: 4, name: "MAT" },
             { id: 5, name: "GMAT" },
             { id: 6, name: "ATMA" },
-            { id: 7, name: "IBSAT" },
-            { id: 8, name: "NMAT" },
-            { id: 9, name: "NPAT" },
-            { id: 10, name: "UGAT" },
-          ],
+            { id: 7, name: "IBSAT" }
+          ]
         },
         {
           name: "Other Exams",
           url: "exam_details/",
-          details: [
-            { id: 11, name: "SRMJEEM" },
-            { id: 12, name: "KITEEE" },
-            { id: 13, name: "BUMAT" },
-            { id: 14, name: "B-MAT" },
-            { id: 15, name: "SNAP" },
-            { id: 16, name: "MAH-BBA-CET" },
-            { id: 17, name: "MAH-MBA-CET" },
+          details:[
+            { id: 1, name: "SRMJEEM" },
+            { id: 2, name: "KITEEE" },
+            { id: 3, name: "BUMAT/B-MAT" },
+            { id: 4, name: "SNAP" },
+            { id: 5, name: "MAH-BBA/MBA-CET" },
+            { id: 6, name: "NMAT/NPAT" }
           ],
         },
         {
           name: "Popular Location",
           url: "colleges?city_id=",
-          details: [
+          details:[
             { id: 1, name: "Popular College in Bangalore" },
             { id: 2, name: "Popular College in Delhi NCR" },
             { id: 3, name: "Popular College in Kolkata" },
             { id: 4, name: "Popular College in Pune" },
-            { id: 5, name: "Popular College in Dehradun" },
-            { id: 6, name: "Popular College in Bhubaneshwar" },
-            { id: 7, name: "Popular College in Chennai" },
-            { id: 8, name: "Popular College in Jaipur" },
-            { id: 9, name: "Popular College in Punjab" },
-            { id: 10, name: "Popular College in Haryana" },
+            { id: 5, name: "Popular College in Bhubaneshwar" },
+            { id: 6, name: "Popular College in Chennai" },
+            { id: 7, name: "Popular College in Jaipur" }
           ],
         },
         {
           name: "Popular Courses",
           url: "course_details/",
-          details: [
+          details:[
             { id: 1, name: "BBA - Bachelor of Business Administration" },
             { id: 2, name: "BBM - Bachelor of Business Management" },
             { id: 3, name: "MBA - Master of Business Administration" },
             { id: 4, name: "PGDM - Post Graduate Diploma in Management" },
             { id: 5, name: "Executive MBA" },
             { id: 6, name: "MMS - Master of Management Studies" },
-            { id: 7, name: "BBA + MBA" },
+            { id: 7, name: "BBA + MBA" }
           ],
         },
         {
           name: "Popular Colleges",
           url: "college_details/",
-          details:  [
-            { id: 1, name: "IIM - Ahmedabad, Bangalore, Kolkata, Lucknow, etc." },
-            { id: 2, name: "Jamia Millia Islamia - New Delhi" },
-            { id: 3, name: "Birla Inst. of Management Technology - Greater Noida" },
-            { id: 4, name: "Narsee Monjee Inst. of Management Studies - Mumbai" },
-            { id: 5, name: "Symbiosis Inst. of Business Management - Pune" },
-            { id: 6, name: "Amrita Vishwa Vidyapeetham - Coimbatore" },
-            { id: 7, name: "Institute of Management Technology - Ghaziabad" },
-            { id: 8, name: "Banaras Hindu University - Varanasi" },
-            { id: 9, name: "Siksha 'O' Anusandhan - Bhubaneswar" },
-            { id: 10, name: "Guru Gobind Singh Indraprastha University - Delhi" },
-            { id: 11, name: "KIIT School of Management - Bhubaneswar" },
-            { id: 12, name: "Aligarh Muslim University - Aligarh" },
-            { id: 13, name: "MIT School of Management - Pune" },
-            { id: 14, name: "Institute of Management Studies - Ghaziabad" },
-            { id: 15, name: "Shiv Nadar University - Greater Noida" },
-            { id: 16, name: "XLRI: Xavier School of Management - Jamshedpur" },
-            { id: 17, name: "MICA: Mudra Institute of Communications - Ahmedabad" },
-            { id: 18, name: "Anna University - Chennai" },
-            { id: 19, name: "K.J. Somaiya Inst. of Mgmt. Studies and Research - Mumbai" },
+          details: [
+            { id: 1, name: "IIM Ahmedabad, Bangalore, Kolkata, Lucknow" },
+            { id: 2, name: "NMIMS - Mumbai" },
+            { id: 3, name: "SIBM - Pune" },
+            { id: 4, name: "Amrita Vishwa Vidyapeetham - Coimbatore" },
+            { id: 5, name: "IMT Ghaziabad" },
+            { id: 6, name: "BHU Varanasi" },
+            { id: 7, name: "GGSIPU - Delhi" },
+            { id: 8, name: "KIIT School of Management - Bhubaneswar" },
+            { id: 9, name: "AMU - Aligarh" },
+            { id: 10, name: "MIT School of Management - Pune" },
+            { id: 11, name: "IMS Ghaziabad" },
+            { id: 12, name: "Shiv Nadar University - Greater Noida" },
+            { id: 13, name: "XLRI - Jamshedpur" },
+            { id: 14, name: "MICA - Ahmedabad" },
+            { id: 15, name: "BIMTECH - Greater Noida" },
+            { id: 16, name: "K.J. Somaiya Institute - Mumbai" }
           ],
         },
         {
@@ -1120,24 +1032,21 @@ const Navbar = () => {
           url: "college_details/",
           details: [
             { id: 1, name: "I Business Institute - Greater Noida" },
-            { id: 2, name: "Pune Institute of Business Management - Pune" },
-            { id: 3, name: "International School of Management Studies - Pune" },
-            { id: 4, name: "Ramachandran International Institute of Management - Pune" },
-            { id: 5, name: "New Delhi Institute of Management - Delhi" },
+            { id: 2, name: "PIBM - Pune" },
+            { id: 3, name: "ISM - Pune" },
+            { id: 4, name: "Ramachandran International Institute - Pune" },
+            { id: 5, name: "NDIM - Delhi" },
             { id: 6, name: "Fortune Institute of International Business - Delhi" },
             { id: 7, name: "Doon Business School - Delhi" },
             { id: 8, name: "IILM University - Gurugram, Greater Noida" },
-            { id: 9, name: "GIMS: GNIOT Institute of Management Studies - Greater Noida" },
-            { id: 10, name: "SGBS: Sparsh Global Business School - Greater Noida" },
-            { id: 11, name: "IBMR Business School - Gurgaon" },
+            { id: 9, name: "GIMS - Greater Noida" },
+            { id: 10, name: "SGBS - Greater Noida" },
+            { id: 11, name: "Siksha 'O' Anusandhan - Bhubaneswar" },
             { id: 12, name: "ITM Business School - Navi Mumbai" },
             { id: 13, name: "Alliance School of Business - Bangalore" },
             { id: 14, name: "Kirloskar Institute of Management - Pune" },
-            { id: 15, name: "IIEBM - Pune" },
-            { id: 16, name: "GIBS Business School - Bangalore" },
-            { id: 17, name: "ISME School of Management and Entrepreneurship - Mumbai" },
-            { id: 18, name: "ISBR Business School - Bangalore" },
-            { id: 19, name: "Universal Business School - Mumbai" },
+            { id: 15, name: "GIBS Business School - Bangalore" },
+            { id: 16, name: "ISME - Mumbai" }
           ],
         },
       ],
@@ -1149,84 +1058,510 @@ const Navbar = () => {
           name: "Popular Exams",
           url: "exam_details/",
           details: [
-            { id: 303, name: "CLAT" },
-            { id: 304, name: "LSAT" },
-            { id: 305, name: "AILET" },
-            { id: 306, name: "SLAT" },
-            { id: 307, name: "DU LLB" },
+            { id: 1, name: "CLAT" },
+            { id: 2, name: "CUET LLB" },
+            { id: 3, name: "CUSAT CAT" },
+            { id: 4, name: "LSAT-India" },
+            { id: 5, name: "AILET PG" },
+            { id: 6, name: "AIBE" },
+            { id: 7, name: "NMIMS-LAT" }
           ],
         },
         {
           name: "University Exams",
           url: "exam_details/",
           details: [
-            { id: 308, name: "National Law School of India University" },
-            { id: 309, name: "NALSAR University of Law" },
-            { id: 310, name: "National Law University, Delhi" },
+            { id: 1, name: "MHCET Law" },
+            { id: 2, name: "BV-LAWUG" },
+            { id: 3, name: "KIITEE" },
+            { id: 4, name: "SLAT" },
+            { id: 5, name: "SRMHCAT" },
+            { id: 6, name: "CUCET" },
+            { id: 7, name: "BV-LLM/LLB" }
           ],
         },
         {
           name: "Popular Location",
           url: "colleges?city_id=",
-          details: [
-            { id: 311, name: "Delhi" },
-            { id: 312, name: "Bangalore" },
-            { id: 313, name: "Hyderabad" },
-            { id: 314, name: "Mumbai" },
-            { id: 315, name: "Chennai" },
+          details:[
+            { id: 1, name: "Popular College in Bangalore" },
+            { id: 2, name: "Popular College in Delhi NCR" },
+            { id: 3, name: "Popular College in Kolkata" },
+            { id: 4, name: "Popular College in Pune" },
+            { id: 5, name: "Popular College in Dehradun" },
+            { id: 6, name: "Popular College in Bhubaneshwar" },
+            { id: 7, name: "Popular College in Chennai" },
+            { id: 8, name: "Popular College in Jaipur" }
           ],
         },
         {
           name: "Popular Courses",
           url: "course_details/",
           details: [
-            { id: 316, name: "BA LLB" },
-            { id: 317, name: "LLB" },
-            { id: 318, name: "LLM" },
-            { id: 319, name: "Corporate Law" },
-            { id: 320, name: "Criminal Law" },
+            { id: 1, name: "L.L.B." },
+            { id: 2, name: "L.L.M." },
+            { id: 3, name: "B.A. + L.L.B." },
+            { id: 4, name: "B.Sc. + L.L.B." },
+            { id: 5, name: "B.B.A. + L.L.B." },
+            { id: 6, name: "B.B.M. + L.L.B." },
+            { id: 7, name: "B.COM. + L.L.B." },
+            { id: 8, name: "Diploma in Law" },
+            { id: 9, name: "PG in Law" }
           ],
         },
         {
           name: "Popular Colleges",
           url: "college_details/",
           details: [
-            { id: 321, name: "NLU Delhi" },
-            { id: 322, name: "NALSAR University of Law" },
-            { id: 323, name: "National Law School of India University" },
-            { id: 324, name: "GNLU Gandhinagar" },
-            { id: 325, name: "National Law University, Jodhpur" },
-            { id: 326, name: "WBNUJS Kolkata" },
-            { id: 327, name: "Symbiosis Law School" },
-            { id: 328, name: "ILS Law College" },
-            { id: 329, name: "Jindal Global Law School" },
-            { id: 330, name: "Amity Law School" },
-            { id: 331, name: "Faculty of Law, DU" },
-            { id: 332, name: "Indian Institute of Law" },
+            { id: 1, name: "Jamia Millia Islamia - New Delhi" },
+            { id: 2, name: "Symbiosis Law School - Pune" },
+            { id: 3, name: "RMLNLU - Lucknow" },
+            { id: 4, name: "GGSIPU - New Delhi" },
+            { id: 5, name: "AMU - Aligarh" },
+            { id: 6, name: "NLIU - Bhopal" },
+            { id: 7, name: "Christ University - Bengaluru" },
+            { id: 8, name: "BHU - Varanasi" },
+            { id: 9, name: "NLU Cuttack" },
+            { id: 10, name: "NUSRL - Ranchi" },
+            { id: 11, name: "UPES Law College - Dehradun" },
+            { id: 12, name: "BR Ambedkar College of Law - Vishakhapatnam" },
+            { id: 13, name: "GNLU - Gandhinagar" },
+            { id: 14, name: "BBAU - Lucknow" },
+            { id: 15, name: "RGNUL - Patiala" },
+            { id: 16, name: "MNLU - Mumbai" }
           ],
         },
         {
           name: "Our Recommended Colleges",
           url: "college_details/",
-          details: [
-            { id: 333, name: "NLU Delhi" },
-            { id: 334, name: "NALSAR University of Law" },
-            { id: 335, name: "National Law School of India University" },
-            { id: 336, name: "GNLU Gandhinagar" },
-            { id: 337, name: "National Law University, Jodhpur" },
-            { id: 338, name: "WBNUJS Kolkata" },
-            { id: 339, name: "Symbiosis Law School" },
-            { id: 340, name: "ILS Law College" },
-            { id: 341, name: "Jindal Global Law School" },
-            { id: 342, name: "Amity Law School" },
-            { id: 343, name: "Faculty of Law, DU" },
-            { id: 344, name: "Indian Institute of Law" },
-            { id: 345, name: "Rajiv Gandhi National University of Law" },
-            { id: 346, name: "Dr. Ram Manohar Lohiya National Law University" },
+          details:[
+            { id: 1, name: "Symbiosis Law School - Pune" },
+            { id: 2, name: "Siksha 'O' Anusandhan - Bhubaneswar" },
+            { id: 3, name: "KIIT School of Law - Bhubaneswar" },
+            { id: 4, name: "Ramaiah College of Law - Bangalore" },
+            { id: 5, name: "JSS Law College - Mysore" },
+            { id: 6, name: "Bennet University - Gr. Noida" },
+            { id: 7, name: "Delhi Metropolitan Education - Noida" },
+            { id: 8, name: "Amity University - Gurgaon" },
+            { id: 9, name: "GD Goenka University - Gurgaon" },
+            { id: 10, name: "IILM University - Gurgaon" },
+            { id: 11, name: "JECRC University - Jaipur" },
+            { id: 12, name: "Dr. D. Y. Patil Law College - Pune" },
+            { id: 13, name: "Pimpri Chinchwad University - Pune" },
+            { id: 14, name: "UBS Law College - Lucknow" },
+            { id: 15, name: "PES University - Bangalore" },
+            { id: 16, name: "Alliance School of Law - Bengaluru" }
           ],
         },
       ],
     },
+    {
+      name: "Nursing",
+      subCategory: [
+        {
+          name: "Popular Exams",
+          url: "exam_details/",
+          details: [
+            { id: 1, name: "NEET-UG" },
+            { id: 2, name: "AIIMS Nursing" },
+            { id: 3, name: "JIPMER Nursing" },
+            { id: 4, name: "UP NHM Nursing Exam" },
+            { id: 5, name: "MNS" },
+            { id: 6, name: "PGIMER Nursing" },
+            { id: 7, name: "Nursing Entrance Test" }
+          ]
+        },
+        {
+          name: "University Exams",
+          url: "exam_details/",
+          details: [
+            { id: 1, name: "AIIMS Nursing Exam" },
+            { id: 2, name: "JIPMER Nursing Exam" },
+            { id: 3, name: "DU Nursing Entrance" },
+            { id: 4, name: "Madhya Pradesh Nursing Exam" },
+            { id: 5, name: "BHU Nursing Entrance" }
+          ]
+        },
+        {
+          name: "Popular Location",
+          url: "colleges?city_id=",
+          details: [
+            { id: 1, name: "Popular College in Bangalore" },
+            { id: 2, name: "Popular College in Delhi NCR" },
+            { id: 3, name: "Popular College in Kolkata" },
+            { id: 4, name: "Popular College in Pune" },
+            { id: 5, name: "Popular College in Chennai" },
+            { id: 6, name: "Popular College in Jaipur" },
+            { id: 7, name: "Popular College in Ahmedabad" },
+            { id: 8, name: "Popular College in Mumbai" }
+          ]
+        },
+        {
+          name: "Popular Courses",
+          url: "course_details/",
+          details: [
+            { id: 1, name: "B.Sc. Nursing" },
+            { id: 2, name: "M.Sc. Nursing" },
+            { id: 3, name: "Diploma in Nursing" },
+            { id: 4, name: "GNM" },
+            { id: 5, name: "ANM" },
+            { id: 6, name: "BPT" },
+            { id: 7, name: "Nursing Assistant" },
+            { id: 8, name: "Post Basic B.Sc. Nursing" },
+            { id: 9, name: "MPT" }
+          ]
+        },
+        {
+          name: "Popular Colleges",
+          url: "college_details/",
+          details: [
+            { id: 1, name: "AIIMS College of Nursing - New Delhi" },
+            { id: 2, name: "JIPMER Nursing College - Puducherry" },
+            { id: 3, name: "College of Nursing - KEM Hospital, Mumbai" },
+            { id: 4, name: "Christian Medical College - Vellore" },
+            { id: 5, name: "Manipal College of Nursing - Manipal" },
+            { id: 6, name: "Bangalore City College of Nursing - Bangalore" },
+            { id: 7, name: "Jamia Millia Islamia - New Delhi" },
+            { id: 8, name: "Amrita College of Nursing - Kochi" },
+            { id: 9, name: "Sree Chitra Tirunal Institute of Medical Sciences - Trivandrum" },
+            { id: 10, name: "PGIMER Nursing College - Chandigarh" }
+          ]
+        },
+        {
+          name: "Our Recommended Colleges",
+          url: "college_details/",
+          details: [
+            { id: 1, name: "AIIMS College of Nursing - New Delhi" },
+            { id: 2, name: "KEM College of Nursing - Mumbai" },
+            { id: 3, name: "Manipal College of Nursing - Manipal" },
+            { id: 4, name: "Jamia Millia Islamia - New Delhi" },
+            { id: 5, name: "Sree Chitra Tirunal Institute - Trivandrum" },
+            { id: 6, name: "Amrita College of Nursing - Kochi" },
+            { id: 7, name: "Christian Medical College - Vellore" },
+            { id: 8, name: "Bangalore City College of Nursing - Bangalore" },
+            { id: 9, name: "MGM College of Nursing - Navi Mumbai" },
+            { id: 10, name: "Siksha O Anusandhan College of Nursing - Bhubaneswar" },
+            { id: 11, name: "BHU College of Nursing - Varanasi" },
+            { id: 12, name: "JIPMER College of Nursing - Puducherry" },
+            { id: 13, name: "Narayana Nursing College - Nellore" },
+            { id: 14, name: "Sri Ramachandra Medical College - Chennai" },
+            { id: 15, name: "Madurai Medical College - Madurai" },
+            { id: 16, name: "UPUMS College of Nursing - Saifai" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Agriculture",
+      subCategory: [
+        {
+          name: "Popular Exams",
+          url: "exam_details/",
+          details: [
+            { id: 1, name: "ICAR AIEEA" },
+            { id: 2, name: "JEE Agriculture" },
+            { id: 3, name: "CUCET Agriculture" },
+            { id: 4, name: "BHU Agriculture Entrance" },
+            { id: 5, name: "UPCATET" },
+            { id: 6, name: "MHT CET Agriculture" },
+            { id: 7, name: "AP EAMCET Agriculture" }
+          ]
+        },
+        {
+          name: "University Exams",
+          url: "exam_details/",
+          details: [
+            { id: 1, name: "ICAR AIEEA UG" },
+            { id: 2, name: "BHU Agriculture Exam" },
+            { id: 3, name: "CUCET Agriculture UG" },
+            { id: 4, name: "MHT CET Agriculture Exam" },
+            { id: 5, name: "UPCATET Exam" },
+            { id: 6, name: "AP EAMCET Agriculture Exam" }
+          ]
+        },
+        {
+          name: "Popular Location",
+          url: "colleges?city_id=",
+          details: [
+            { id: 1, name: "Popular College in Bangalore" },
+            { id: 2, name: "Popular College in Delhi NCR" },
+            { id: 3, name: "Popular College in Pune" },
+            { id: 4, name: "Popular College in Chennai" },
+            { id: 5, name: "Popular College in Hyderabad" },
+            { id: 6, name: "Popular College in Jaipur" },
+            { id: 7, name: "Popular College in Varanasi" },
+            { id: 8, name: "Popular College in Lucknow" }
+          ]
+        },
+        {
+          name: "Popular Courses",
+          url: "course_details/",
+          details: [
+            { id: 1, name: "B.Sc. Agriculture" },
+            { id: 2, name: "M.Sc. Agriculture" },
+            { id: 3, name: "B.Tech in Agriculture Engineering" },
+            { id: 4, name: "M.Tech in Agriculture Engineering" },
+            { id: 5, name: "Diploma in Agriculture" },
+            { id: 6, name: "Ph.D. in Agriculture" },
+            { id: 7, name: "Agribusiness Management" },
+            { id: 8, name: "Horticulture" },
+            { id: 9, name: "Agri-Food Marketing" }
+          ]
+        },
+        {
+          name: "Popular Colleges",
+          url: "college_details/",
+          details: [
+            { id: 1, name: "Indian Agricultural Research Institute - New Delhi" },
+            { id: 2, name: "Agricultural University - Pune" },
+            { id: 3, name: "Tamil Nadu Agricultural University - Coimbatore" },
+            { id: 4, name: "Punjab Agricultural University - Ludhiana" },
+            { id: 5, name: "Uttar Pradesh Agricultural University - Kanpur" },
+            { id: 6, name: "Bihar Agricultural University - Sabour" },
+            { id: 7, name: "Dr. Y. S. Parmar University of Horticulture and Forestry - Solan" },
+            { id: 8, name: "University of Agricultural Sciences - Bangalore" },
+            { id: 9, name: "G.B. Pant University of Agriculture and Technology - Pantnagar" },
+            { id: 10, name: "National Dairy Research Institute - Karnal" }
+          ]
+        },
+        {
+          name: "Our Recommended Colleges",
+          url: "college_details/",
+          details: [
+            { id: 1, name: "Indian Agricultural Research Institute - New Delhi" },
+            { id: 2, name: "Tamil Nadu Agricultural University - Coimbatore" },
+            { id: 3, name: "Punjab Agricultural University - Ludhiana" },
+            { id: 4, name: "Uttar Pradesh Agricultural University - Kanpur" },
+            { id: 5, name: "G.B. Pant University of Agriculture and Technology - Pantnagar" },
+            { id: 6, name: "University of Agricultural Sciences - Bangalore" },
+            { id: 7, name: "Bihar Agricultural University - Sabour" },
+            { id: 8, name: "Dr. Y.S. Parmar University of Horticulture and Forestry - Solan" },
+            { id: 9, name: "University of Mumbai - Mumbai" },
+            { id: 10, name: "National Dairy Research Institute - Karnal" },
+            { id: 11, name: "Indian Institute of Horticultural Research - Bangalore" },
+            { id: 12, name: "North Eastern Hill University - Shillong" },
+            { id: 13, name: "Assam Agricultural University - Jorhat" },
+            { id: 14, name: "Kerala Agricultural University - Vellanikkara" },
+            { id: 15, name: "College of Agriculture - Pune" },
+            { id: 16, name: "Sardar Vallabhbhai Patel University of Agriculture & Technology - Meerut" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Design",
+      subCategory: [
+        {
+          name: "Popular Exams",
+          url: "exam_details/",
+          details: [
+            { id: 1, name: "NID Entrance Exam" },
+            { id: 2, name: "NIFT Entrance Exam" },
+            { id: 3, name: "CEED" },
+            { id: 4, name: "UCEED" },
+            { id: 5, name: "AIEED" },
+            { id: 6, name: "PEARL Academy Entrance Exam" },
+            { id: 7, name: "MIT Institute of Design Entrance Exam" }
+          ]
+        },
+        {
+          name: "University Exams",
+          url: "exam_details/",
+          details: [
+            { id: 1, name: "NID Entrance Exam" },
+            { id: 2, name: "NIFT Entrance Exam" },
+            { id: 3, name: "CEED Exam" },
+            { id: 4, name: "UCEED Exam" },
+            { id: 5, name: "AIEED Exam" },
+            { id: 6, name: "Pearl Academy Entrance Exam" },
+            { id: 7, name: "MIT Institute of Design Entrance Exam" }
+          ]
+        },
+        {
+          name: "Popular Location",
+          url: "colleges?city_id=",
+          details: [
+            { id: 1, name: "Popular Design Colleges in Bangalore" },
+            { id: 2, name: "Popular Design Colleges in Delhi NCR" },
+            { id: 3, name: "Popular Design Colleges in Pune" },
+            { id: 4, name: "Popular Design Colleges in Mumbai" },
+            { id: 5, name: "Popular Design Colleges in Ahmedabad" },
+            { id: 6, name: "Popular Design Colleges in Chennai" },
+            { id: 7, name: "Popular Design Colleges in Jaipur" },
+            { id: 8, name: "Popular Design Colleges in Kolkata" }
+          ]
+        },
+        {
+          name: "Popular Courses",
+          url: "course_details/",
+          details: [
+            { id: 1, name: "B.Des. (Bachelor of Design)" },
+            { id: 2, name: "M.Des. (Master of Design)" },
+            { id: 3, name: "BFA (Bachelor of Fine Arts)" },
+            { id: 4, name: "MFA (Master of Fine Arts)" },
+            { id: 5, name: "B.Voc in Design" },
+            { id: 6, name: "M.Voc in Design" },
+            { id: 7, name: "Interior Design" },
+            { id: 8, name: "Fashion Design" },
+            { id: 9, name: "Product Design" },
+            { id: 10, name: "Graphic Design" },
+            { id: 11, name: "Communication Design" },
+            { id: 12, name: "Animation and Multimedia" }
+          ]
+        },
+        {
+          name: "Popular Colleges",
+          url: "college_details/",
+          details: [
+            { id: 1, name: "National Institute of Design - Ahmedabad" },
+            { id: 2, name: "National Institute of Fashion Technology - New Delhi" },
+            { id: 3, name: "Pearl Academy - Delhi" },
+            { id: 4, name: "MIT Institute of Design - Pune" },
+            { id: 5, name: "Srishti Institute of Art, Design, and Technology - Bangalore" },
+            { id: 6, name: "UCEED (IIT Bombay)" },
+            { id: 7, name: "NIFT Mumbai" },
+            { id: 8, name: "Symbiosis Institute of Design - Pune" },
+            { id: 9, name: "Banasthali Vidyapith - Jaipur" },
+            { id: 10, name: "UPES School of Design - Dehradun" },
+            { id: 11, name: "ISDI School of Design and Innovation - Mumbai" },
+            { id: 12, name: "Arch College of Design and Business - Jaipur" },
+            { id: 13, name: "The Design Village - Noida" },
+            { id: 14, name: "Amity University School of Design - Noida" },
+            { id: 15, name: "GD Goenka School of Fashion and Design - Gurgaon" }
+          ]
+        },
+        {
+          name: "Our Recommended Colleges",
+          url: "college_details/",
+          details: [
+            { id: 1, name: "National Institute of Design - Ahmedabad" },
+            { id: 2, name: "National Institute of Fashion Technology - New Delhi" },
+            { id: 3, name: "Pearl Academy - Delhi" },
+            { id: 4, name: "MIT Institute of Design - Pune" },
+            { id: 5, name: "Srishti Institute of Art, Design, and Technology - Bangalore" },
+            { id: 6, name: "UCEED (IIT Bombay)" },
+            { id: 7, name: "NIFT Mumbai" },
+            { id: 8, name: "Symbiosis Institute of Design - Pune" },
+            { id: 9, name: "Banasthali Vidyapith - Jaipur" },
+            { id: 10, name: "UPES School of Design - Dehradun" },
+            { id: 11, name: "ISDI School of Design and Innovation - Mumbai" },
+            { id: 12, name: "Arch College of Design and Business - Jaipur" },
+            { id: 13, name: "The Design Village - Noida" },
+            { id: 14, name: "Amity University School of Design - Noida" },
+            { id: 15, name: "GD Goenka School of Fashion and Design - Gurgaon" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Art, Science, Commerce, and Humanities",
+      subCategory: [
+        {
+          name: "Popular Exams",
+          url: "exam_details/",
+          details: [
+            { id: 1, name: "JEE Main" },
+            { id: 2, name: "NEET" },
+            { id: 3, name: "CLAT" },
+            { id: 4, name: "CUET" },
+            { id: 5, name: "XAT" },
+            { id: 6, name: "CAT" },
+            { id: 7, name: "MAT" },
+            { id: 8, name: "CMA" },
+            { id: 9, name: "GATE" },
+            { id: 10, name: "UGC NET" }
+          ]
+        },
+        {
+          name: "University Exams",
+          url: "exam_details/",
+          details: [
+            { id: 1, name: "JEE Main Exam" },
+            { id: 2, name: "NEET UG" },
+            { id: 3, name: "CLAT Exam" },
+            { id: 4, name: "DUET Exam" },
+            { id: 5, name: "CUCET Exam" },
+            { id: 6, name: "IPU CET" },
+            { id: 7, name: "GATE Exam" }
+          ]
+        },
+        {
+          name: "Popular Locations",
+          url: "colleges?city_id=",
+          details: [
+            { id: 1, name: "Popular Colleges in Delhi" },
+            { id: 2, name: "Popular Colleges in Mumbai" },
+            { id: 3, name: "Popular Colleges in Bangalore" },
+            { id: 4, name: "Popular Colleges in Pune" },
+            { id: 5, name: "Popular Colleges in Chennai" },
+            { id: 6, name: "Popular Colleges in Kolkata" },
+            { id: 7, name: "Popular Colleges in Hyderabad" },
+            { id: 8, name: "Popular Colleges in Jaipur" }
+          ]
+        },
+        {
+          name: "Popular Courses",
+          url: "course_details/",
+          details: [
+            { id: 1, name: "B.A. - Bachelor of Arts" },
+            { id: 2, name: "B.Sc. - Bachelor of Science" },
+            { id: 3, name: "B.Com - Bachelor of Commerce" },
+            { id: 4, name: "BBA - Bachelor of Business Administration" },
+            { id: 5, name: "M.A. - Master of Arts" },
+            { id: 6, name: "M.Sc. - Master of Science" },
+            { id: 7, name: "M.Com - Master of Commerce" },
+            { id: 8, name: "BCA - Bachelor of Computer Applications" },
+            { id: 9, name: "B.Tech - Bachelor of Technology" },
+            { id: 10, name: "MBA - Master of Business Administration" },
+            { id: 11, name: "Ph.D. - Doctor of Philosophy" }
+          ]
+        },
+        {
+          name: "Popular Colleges",
+          url: "college_details/",
+          details: [
+            { id: 1, name: "Delhi University - Delhi" },
+            { id: 2, name: "St. Xavier's College - Mumbai" },
+            { id: 3, name: "Jadavpur University - Kolkata" },
+            { id: 4, name: "MIT - Pune" },
+            { id: 5, name: "IIT Bombay - Mumbai" },
+            { id: 6, name: "IIM Ahmedabad" },
+            { id: 7, name: "Bangalore University - Bangalore" },
+            { id: 8, name: "University of Calcutta - Kolkata" },
+            { id: 9, name: "Banaras Hindu University - Varanasi" },
+            { id: 10, name: "Symbiosis College - Pune" },
+            { id: 11, name: "Jamia Millia Islamia - New Delhi" },
+            { id: 12, name: "University of Hyderabad" },
+            { id: 13, name: "Christ University - Bangalore" },
+            { id: 14, name: "Amity University - Noida" },
+            { id: 15, name: "Loyola College - Chennai" }
+          ]
+        },
+        {
+          name: "Our Recommended Colleges",
+          url: "college_details/",
+          details: [
+            { id: 1, name: "Delhi University - Delhi" },
+            { id: 2, name: "St. Xavier's College - Mumbai" },
+            { id: 3, name: "Jadavpur University - Kolkata" },
+            { id: 4, name: "MIT - Pune" },
+            { id: 5, name: "IIT Bombay - Mumbai" },
+            { id: 6, name: "IIM Ahmedabad" },
+            { id: 7, name: "Bangalore University - Bangalore" },
+            { id: 8, name: "University of Calcutta - Kolkata" },
+            { id: 9, name: "Banaras Hindu University - Varanasi" },
+            { id: 10, name: "Symbiosis College - Pune" },
+            { id: 11, name: "Jamia Millia Islamia - New Delhi" },
+            { id: 12, name: "University of Hyderabad" },
+            { id: 13, name: "Christ University - Bangalore" },
+            { id: 14, name: "Amity University - Noida" },
+            { id: 15, name: "Loyola College - Chennai" }
+          ]
+        }
+      ]
+    },
+            
+    
   ];
 
   const courses = [
@@ -1552,7 +1887,7 @@ const Navbar = () => {
     { label: "Boards", url: "#" },
     { label: "Join Us", url: "#" },
     { label: "Contact Us", url: "#" },
-    { label: "About Us", url: "#" },
+    { label: "About Us", url: "/about" },
   ];
 
   const { toggleSearch, toggleShareMenu } = useAppStore();
@@ -1742,7 +2077,10 @@ const Navbar = () => {
                     {}
                   </li>
 
-                  <li className="flex items-center gap-1 group "> <Link href={'/news&updates'}>Updates</Link></li>
+                  <li className="flex items-center gap-1 group ">
+                    {" "}
+                    <Link href={"/news&updates"}>Updates</Link>
+                  </li>
 
                   <li
                     className=" group "
@@ -1880,7 +2218,7 @@ const Navbar = () => {
                     Colleges
                   </AccordionTrigger>
                   <AccordionContent className="border-b-0 bg-slate-100">
-                    <MenuAccordion data={colleges} />;
+                    <MenuAccordion data={colleges} />
                   </AccordionContent>
                 </AccordionItem>
 
@@ -1890,7 +2228,7 @@ const Navbar = () => {
                     Courses
                   </AccordionTrigger>
                   <AccordionContent className="border-b-0 bg-slate-100">
-                    <MenuAccordion data={colleges} />;
+                    <MenuAccordion data={colleges} />
                   </AccordionContent>
                 </AccordionItem>
 
@@ -1900,7 +2238,7 @@ const Navbar = () => {
                     Exams
                   </AccordionTrigger>
                   <AccordionContent className="border-b-0  bg-slate-100">
-                    <MenuAccordion data={colleges} />;
+                    <MenuAccordion data={colleges} />
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
