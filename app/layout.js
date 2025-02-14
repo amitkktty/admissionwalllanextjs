@@ -14,6 +14,7 @@ import ShareDiv from "@/components/MajorComponents/ShareDiv";
 import Modal from "@/components/test/Modal";
 
 import 'aos/dist/aos.css';
+import TypeWritterLoader from "@/components/TypeWritterLoader";
 
 
 
@@ -122,6 +123,7 @@ export default function RootLayout({ children }) {
       <body
         className={`antialiased !overflow-x-hidden relative select-none `}
       >
+        <TypeWritterLoader/>
         <Navbar />
    
         <ShareDiv />
