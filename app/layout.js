@@ -96,15 +96,15 @@ export const metadata = {
   viewport: "width=device-width, initial-scale=1.0",
   // manifest: "/site.webmanifest", // Optional: for PWA setup
   category: "Education",
-  generator: "Next.js",
+  
   referrer: "origin-when-cross-origin",
   applicationName: "Admission Wala",
-  themeColor: "#ffffff",
+ 
   alternates: {
     canonical: "https://admission-wala.netlify.app", // Main URL for SEO ranking
     languages: {
       "en-US": "https://admission-wala.netlify.app",
-      "hi-IN": "https://admission-wala.netlify.app/hi", // If you support Hindi
+      // "hi-IN": "https://admission-wala.netlify.app/hi", 
     },
   },
   // verification: {

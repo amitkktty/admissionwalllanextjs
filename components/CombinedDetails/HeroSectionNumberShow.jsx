@@ -9,24 +9,20 @@ const HeroSectionNumberShow = () => {
   const { universityCount, collegeCount, courseCount, examCount } = useAppStore();
 
   return (
-    <div className="grid divide-x-2 md:divide-none bg-[#babbfc34] md:bg-transparent md:py-0 py-1 rounded-lg grid-cols-4 md:w-full  md:gap-3">
+    <div className="flex justify-between md:justify-normal px-2 md:px-0 md:gap-2 divide-x-2 bg-[#babbfc34] md:bg-transparent  py-1 rounded-lg">
       <Link
       data-aos="fade-right"
       data-aos-delay="100"
         href={"/colleges"}
-        className="md:bg-[var(--bg-light-color)]  cursor-pointer md:hover:scale-95 transition-all duration-200 ease-in-out md:hover:opacity-80 text-center md:p-3 md:rounded-xl"
+        className=" md:hover:underline  cursor-pointer transition-all duration-200 ease-in-out  text-center"
       >
-        <img
-          src="/hero-section/College.png"
-          alt="colleges"
-          className="mx-auto mb-2 hidden md:block"
-        />
-        <p className="flex flex-col ">
+        
+        <p className="flex flex-col md:flex-row md:gap-1 md:items-center ">
           <NumberTicker
             value={parseInt(collegeCount)}
-            className={"text-2xl font-bold text-white md:mr-2"}
+            className={"text-xl  font-bold text-white"}
           />
-          <span>Colleges</span>
+          <span><span className="text-xl hidden md:inline font-bold">+</span> Colleges</span>
           
         </p>
       </Link>
@@ -34,53 +30,48 @@ const HeroSectionNumberShow = () => {
       data-aos="fade-right"
       data-aos-delay="200"
         href={"/universities"}
-        className="md:bg-[var(--bg-light-color)] cursor-pointer md:hover:scale-95 transition-all duration-200 ease-in-out md:hover:opacity-80 text-center md:p-3 md:rounded-xl"
+        className="pl-2 md:hover:underline   cursor-pointer transition-all duration-200 ease-in-out  text-center"
       >
-        <div className=" hidden md:flex justify-center">
-          <LiaUniversitySolid className="text-5xl" />
-        </div>
-        <p className="flex flex-col pl-1  ">
+        
+        <p className="flex pr-2 flex-col md:flex-row md:gap-1 md:items-center ">
           <NumberTicker
             value={parseInt(universityCount)}
-            className={"text-2xl font-bold text-white md:mr-2"}
+            className={"text-xl  font-bold text-white"}
           />
-          <span className="text-[15px] md:text-md">Universities</span>
+          <span><span className="text-xl hidden md:inline font-bold">+</span> Universities</span>
+          
         </p>
       </Link>
-      
       <Link
       data-aos="fade-right"
       data-aos-delay="300"
         href={"/courses"}
-        
-        className="md:bg-[var(--bg-light-color)]  cursor-pointer md:hover:scale-95 transition-all duration-200 ease-in-out md:hover:opacity-80 text-center md:p-3 md:rounded-xl"
+        className="pl-2 md:hover:underline   cursor-pointer transition-all duration-200 ease-in-out  text-center"
       >
-        <img
-          src="/hero-section/courses.png"
-          alt="courses"
-          className="mx-auto hidden md:block mb-2"
-        />
-        <p className="flex flex-col ">
+        
+        <p className="flex flex-col md:flex-row md:gap-1 md:items-center ">
           <NumberTicker
             value={parseInt(courseCount)}
-            className={"text-2xl font-bold  text-white md:mr-2"}
+            className={"text-xl  font-bold text-white"}
           />
-          <span>Courses</span>
+          <span><span className="text-xl hidden md:inline font-bold">+</span> Courses</span>
+          
         </p>
       </Link>
       <Link
       data-aos="fade-right"
       data-aos-delay="400"
         href={"/exams"}
-        className="md:bg-[var(--bg-light-color)]  cursor-pointer md:hover:scale-95 transition-all duration-200 ease-in-out md:hover:opacity-80 text-center md:p-3 md:rounded-xl"
+        className="pl-2 md:hover:underline  cursor-pointer transition-all duration-200 ease-in-out  text-center"
       >
-        <img src="/hero-section/exam.png" alt="exam" className="mx-auto hidden md:block mb-2" />
-        <p className="flex flex-col ">
+        
+        <p className="flex flex-col md:flex-row md:gap-1 md:items-center ">
           <NumberTicker
             value={parseInt(examCount)}
-            className={"text-2xl font-bold text-white md:mr-2"}
+            className={"text-xl  font-bold text-white"}
           />
-          <span>Exams</span>
+          <span><span className="text-xl hidden md:inline font-bold">+</span> Exams</span>
+          
         </p>
       </Link>
       

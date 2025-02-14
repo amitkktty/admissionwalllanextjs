@@ -1,11 +1,13 @@
 'use client'
 import useAppStore from "@/Store/useAppStore";
+import { FaSearch } from "react-icons/fa";
 
 const HeroSearchBox = () => {
     const { toggleSearch } = useAppStore();
 
   return (
     <div data-aos='fade-down' onClick={toggleSearch} className="bg-white relative rounded-full py-4 focus:border pl-5  cursor-pointer flex md:w-full mx-3 md:mx-0 text-black">
+      <FaSearch />
       <input
         type="text"
         placeholder="Search for, college, course or exam ......"

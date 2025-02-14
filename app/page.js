@@ -509,11 +509,11 @@ const page = () => {
     <>
       <Hero />
       {/* <HeroSlider/> */}
-      <div data-aos='fade-up' className="  md:-mt-10 -mt-8  both-side-padding !container mx-auto">
+      <div data-aos='fade-up' className="  md:-mt-10 z-10 -mt-8  both-side-padding !container mx-auto">
         <HeroBottomCarsouel object={data} />
       </div>
       <div className="py-5  both-side-padding !container mx-auto">
-        <h2 data-aos='fade-right' className="text-xl pb-5  font-bold">Top Colleges</h2>
+        <h2 className="text-xl pb-5  font-bold">Top Colleges</h2>
         <PopularCollegeCourses />
         <PopularCollegesFilled />
         <h2 data-aos='fade-right' className="text-xl mt-5 pt-5 mb-2  font-bold">Popular City</h2>

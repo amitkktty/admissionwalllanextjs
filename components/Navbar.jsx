@@ -2077,7 +2077,7 @@ const Navbar = () => {
                     </li> */}
                     <li
                       title="Ask a Question"
-                      onClick={toggleShareMenu}
+                      // onClick={toggleShareMenu}
                       className=" flex-col items-center justify-center text-center"
                     >
                       <TbMessage2Question className="text-lg  font-bold" />
@@ -2183,7 +2183,7 @@ const Navbar = () => {
                   
                   <li
                     title="Ask a Question"
-                    onClick={toggleShareMenu}
+                    // onClick={toggleShareMenu}
                     className=" md:flex hidden flex-col items-center justify-center text-center"
                   >
                     <TbMessage2Question className="text-lg  font-bold" />
