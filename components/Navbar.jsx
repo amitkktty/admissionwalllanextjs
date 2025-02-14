@@ -1879,7 +1879,7 @@ const Navbar = () => {
 
   const moreMenuItems = [
     { label: "Blogs", url: "/blogs" },
-    { label: "Write Review", url: "#" },
+    { label: "Write Review", url: "/review" },
     { label: "Fill Form", url: "#" },
     { label: "Job Ready Courses", url: "#" },
     { label: "Scholarships", url: "#" },

@@ -18,7 +18,7 @@ const NormalDropDown = ({ object, menuOpen, refEle }) => {
       </div>
       <span className="mt-10">
         {object.map((item, index) => (
-          <Link href={item.url} key={index}>
+          <Link href={item.url} key={index} onClick={() => menuOpen(false)}>
             <p
               className={`py-1 px-3 mb-1 whitespace-nowrap rounded-md   hover:bg-[white] bg-[#ffffff1c] hover:text-[var(--active-color)] cursor-pointer  transition-all duration-200 ease-in `}
             >
