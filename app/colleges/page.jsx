@@ -339,14 +339,7 @@ const CollegeList = ({ searchParams }) => {
         <News object={collegeNews} />
       </div>
       <div className="both-side-padding mt-3 mb-5 !container mx-auto">
-        <div className="flex flex-col md:flex-row gap-8 justify-between">
-          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingCourses />
-          </div>
-          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
-            <TrendingExams />
-          </div>
-        </div>
+        
       </div>
     </>
   );

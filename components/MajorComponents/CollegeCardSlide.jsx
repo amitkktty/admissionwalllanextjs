@@ -32,7 +32,7 @@ const CollegeCardSlide = ({ object }) => {
         }}
         modules={[Autoplay, Navigation, Pagination]}
       >
-        <div className="px-5 mx-5">
+        <div data-aos='fade-up' className="px-5 mx-5">
           {object.map((college, index) => (
             <SwiperSlide key={index}>
               <CollegeCard object={college} />
