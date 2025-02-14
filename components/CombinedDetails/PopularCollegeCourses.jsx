@@ -38,7 +38,7 @@ const PopularCollegeCourses = () => {
   }
 
   return (
-    <div className="flex gap-1">
+    <div data-aos='fade-up' className="flex gap-1">
       <div className="relative">
         {activeCourseId && (
           <CircleX onClick={()=>setActiveCourseId(null)} className=" absolute cursor-pointer text-red-500 bg-[white] rounded-full -top-3 -right-1 text-sm" />

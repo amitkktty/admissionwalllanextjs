@@ -5,7 +5,7 @@ import { FaLongArrowAltRight } from "react-icons/fa";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 
-const DropDownContent = ({ object }) => {
+const DropDownContent = ({ object ,menuOpen }) => {
   function checkUrl(params) {
     if (params.includes('exam')) return 'exams';
     if (params.includes('course')) return 'courses';
@@ -20,6 +20,7 @@ const DropDownContent = ({ object }) => {
           <div className="flex flex-col">
             {object[0].details.map((item, index) => (
               <Link
+              onClick={() => menuOpen(false)}
                 href={`${object[0].url + item.id + "-" + item.name}`}
                 key={index}
                 className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
@@ -28,6 +29,7 @@ const DropDownContent = ({ object }) => {
               </Link>
             ))}
             <Link
+            onClick={() => menuOpen(false)}
                 className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
               href={`/${checkUrl(object[0].url)}`}
             >
@@ -40,6 +42,7 @@ const DropDownContent = ({ object }) => {
           <div className="flex flex-col">
             {object[1].details.map((item, index) => (
               <Link
+              onClick={() => menuOpen(false)}
                 href={`${object[1].url + item.id + "-" + item.name}`}
                 key={index}
                 className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
@@ -48,6 +51,7 @@ const DropDownContent = ({ object }) => {
               </Link>
             ))}
             <Link
+            onClick={() => menuOpen(false)}
                 className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
               href={`/${checkUrl(object[1].url)}`}
             >
@@ -62,6 +66,7 @@ const DropDownContent = ({ object }) => {
           <div className="flex flex-col">
             {object[2].details.map((item, index) => (
               <Link
+              onClick={() => menuOpen(false)}
                 href={`${object[2].url + item.id + "-" + item.name}`}
                 key={index}
                 className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
@@ -70,6 +75,7 @@ const DropDownContent = ({ object }) => {
               </Link>
             ))}
             <Link
+            onClick={() => menuOpen(false)}
                 className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
               href={`/${checkUrl(object[2].url)}`}
             >
@@ -82,6 +88,7 @@ const DropDownContent = ({ object }) => {
           <div className="flex flex-col">
             {object[3].details.map((item, index) => (
               <Link
+              onClick={() => menuOpen(false)}
                 href={`${object[3].url + item.id + "-" + item.name}`}
                 key={index}
                 className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
@@ -90,6 +97,7 @@ const DropDownContent = ({ object }) => {
               </Link>
             ))}
             <Link
+            onClick={() => menuOpen(false)}
                 className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
               href={`/${checkUrl(object[3].url)}`}
             >
@@ -103,6 +111,7 @@ const DropDownContent = ({ object }) => {
         <div className="flex flex-col">
           {object[4].details.map((item, index) => (
             <Link
+            onClick={() => menuOpen(false)}
               href={`${object[4].url + item.id + "-" + item.name}`}
               key={index}
               className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
@@ -111,6 +120,7 @@ const DropDownContent = ({ object }) => {
             </Link>
           ))}
           <Link
+          onClick={() => menuOpen(false)}
                 className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
               href={`/${checkUrl(object[4].url)}`}
             >
@@ -123,6 +133,7 @@ const DropDownContent = ({ object }) => {
         <div className="flex flex-col">
           {object[5].details.map((item, index) => (
             <Link
+            onClick={() => menuOpen(false)}
               href={`${object[5].url + item.id + "-" + item.name}`}
               key={index}
               className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
@@ -131,6 +142,7 @@ const DropDownContent = ({ object }) => {
             </Link>
           ))}
           <Link
+          onClick={() => menuOpen(false)}
                 className="py-1 text-xs text-[var(--active-color)] font-semibold hover:underline  cursor-pointer"
               href={`/${checkUrl(object[5].url)}`}
             >
@@ -231,7 +243,7 @@ const MegaDropDown = ({ object, menuOpen, refEle }) => {
                 <FaArrowLeftLong /> Go Back
               </p>
 
-              <DropDownContent object={filterCourse} />
+              <DropDownContent menuOpen={menuOpen} object={filterCourse} />
             </div>
           )}
         </div>

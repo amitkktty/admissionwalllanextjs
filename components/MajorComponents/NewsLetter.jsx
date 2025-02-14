@@ -20,16 +20,16 @@ const NewsLetter = () => {
   return (
     <>
       <div className="flex flex-col items-center justify-center">
-        <h2 className="text-2xl font-raleway text-white font-bold mb-2">
+        <h2 data-aos='fade-up' className="text-2xl font-raleway text-white font-bold mb-2">
           Subscribe to our Newsletter
         </h2>
-        <p className="text-center text-[white] font-raleway font-semibold text-sm mb-5">
+        <p data-aos='fade-up' className="text-center text-[white] font-raleway font-semibold text-sm mb-5">
           Subscribe to our newsletter to get the latest updates on our courses
           and events
         </p>
       </div>
-      <div className="flex justify-between items-center flex-col md:flex-row gap-4">
-        <div className="px-2 !w-full grid items-center gap-1.5">
+      <div  className="flex justify-between items-center flex-col md:flex-row gap-4">
+        <div data-aos='fade-up' className="px-2 !w-full grid items-center gap-1.5">
           <Input
             type="email"
             id="email"
@@ -37,7 +37,7 @@ const NewsLetter = () => {
             className="py-5  focus:bg-white valid:bg-white "
           />
         </div>
-        <div className="px-2 !w-full grid items-center gap-1.5">
+        <div data-aos='fade-up' className="px-2 !w-full grid items-center gap-1.5">
           <Input
             type="number"
             id="number"
@@ -45,7 +45,7 @@ const NewsLetter = () => {
             className="py-5 focus:bg-white valid:bg-white"
           />
         </div>
-        <div className="px-2 !w-full grid items-center gap-1.5">
+        <div data-aos='fade-up' className="px-2 !w-full grid items-center gap-1.5">
           
           <select name="course"
           className="py-[10px] px-2 rounded-lg "
@@ -74,7 +74,7 @@ const NewsLetter = () => {
             </SelectContent>
           </Select> */}
         </div>
-        <button className=" uppercase h-9 bg-white  px-7 text-[var(--active-color)] rounded-lg font-raleway font-semibold text-sm  border-[1px] shadow-lg hover:shadow-white border-white hover:border-[var(--active-color)] outline-white transition-all duration-200 ease-in" style={{outline:'2px solid white'}} >
+        <button data-aos='fade-up' className=" uppercase h-9 bg-white  px-7 text-[var(--active-color)] rounded-lg font-raleway font-semibold text-sm  border-[1px] shadow-lg hover:shadow-white border-white hover:border-[var(--active-color)] outline-white transition-all duration-200 ease-in" style={{outline:'2px solid white'}} >
           subscribe
         </button>
       </div>

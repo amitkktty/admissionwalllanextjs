@@ -46,7 +46,7 @@ const CountryFreeCounselling = async () => {
 
    return (
     <div className="flex flex-col md:flex-row w-full gap-5">
-      <div className=" lg:w-[35%] md:w-[40%] bg-white w-full rounded-lg relative z-[1] p-3">
+      <div data-aos='fade-right' className=" lg:w-[35%] md:w-[40%] bg-white w-full rounded-lg relative z-[1] p-3">
         <h2 className="text-lg capitalize  font-bold">
         Choose where you want to{" "}
           <span className="text-[var(--active-color)]">study.</span>
@@ -56,7 +56,7 @@ const CountryFreeCounselling = async () => {
         </p>
         <div className="mt-3">
           {data.slice(0,9).map((item, index) => (
-            <Link href={`/country_details/${item.id + '-' + item.name}`} key={index} className="flex mt-2 hover:underline items-center gap-3">
+            <Link data-aos ='fade-up' href={`/country_details/${item.id + '-' + item.name}`} key={index} className="flex mt-2 hover:underline items-center gap-3">
               <img
                 src={`${image_url + "/" + removeDoubleQuotes(item.flag)}`}
                 alt={item.name}
@@ -79,7 +79,7 @@ const CountryFreeCounselling = async () => {
           className=" absolute bottom-0 right-0 z-[-1] opacity-70 md:opacity-100"
         />
       </div>
-      <div className="lg:w-[75%] md:w-[60%] bg-white  w-full relative p-3 pb-0 rounded-lg">
+      <div data-aos='fade-left' className="lg:w-[75%] md:w-[60%] bg-white  w-full relative p-3 pb-0 rounded-lg">
         <h2 className="text-lg capitalize  font-bold">
         Earn a{' '}<span className="text-[var(--active-color)]">
         career-focused {' '}
@@ -105,10 +105,11 @@ const CountryFreeCounselling = async () => {
           }
          
         </ul>
-        <button className=" mt-5 mb-3   hover:bg-[var(--active-color)] rounded-lg hover:scale-95  bg-[var(--h-bg-color)] py-2 px-3 text-sm font-semibold text-white transition-all duration-200 ease-linear ">
+        <button data-aos ='fade-up' data-aos-delay='100' className=" mt-5 mb-3   hover:bg-[var(--active-color)] rounded-lg hover:scale-95  bg-[var(--h-bg-color)] py-2 px-3 text-sm font-semibold text-white transition-all duration-200 ease-linear ">
           Free Counselling
         </button>
         <img
+        data-aos ='fade-up'
           src="/Others/c-counselling-r.png"
           alt="bg-img"
           className=" absolute bottom-0 hidden md:block right-0  blur md:blur-0 opacity-70 md:opacity-100"

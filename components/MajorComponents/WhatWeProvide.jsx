@@ -11,7 +11,7 @@ import { LuPartyPopper } from "react-icons/lu";
 const WhatWeProvide = () => {
   return (
     <div className="grid mt-3 md:grid-cols-2 gap-5 ">
-      <div className="  bg-[var(--lighter-bg-color)] flex flex-col justify-around p-3 rounded-xl ">
+      <div data-aos='fade-right' className="  bg-[var(--lighter-bg-color)] flex flex-col justify-around p-3 rounded-xl ">
         <div>
           <h3 className="flex gap-2 items-center text-lg font-sans font-semibold text-[var(--active-color)]">
             <TbArrowGuideFilled />
@@ -27,7 +27,7 @@ const WhatWeProvide = () => {
           </button>
         </div>
       </div>
-      <div className="  bg-[var(--lighter-bg-color)] flex flex-col justify-around p-3 rounded-xl ">
+      <div data-aos='fade-left' className="  bg-[var(--lighter-bg-color)] flex flex-col justify-around p-3 rounded-xl ">
         <div>
           <h3 className="flex gap-2 items-center text-lg font-sans font-semibold text-[var(--active-color)]">
             <GiTeacher />
@@ -43,7 +43,7 @@ const WhatWeProvide = () => {
           </button>
         </div>
       </div>
-      <div className="  bg-[var(--lighter-bg-color)] flex flex-col justify-around p-3 rounded-xl ">
+      <div data-aos='fade-right' className="  bg-[var(--lighter-bg-color)] flex flex-col justify-around p-3 rounded-xl ">
         <div>
           <h3 className="flex gap-2 items-center text-lg font-sans font-semibold text-[var(--active-color)]">
             <IoNewspaperOutline />
@@ -59,7 +59,7 @@ const WhatWeProvide = () => {
           </button>
         </div>
       </div>
-      <div className="  bg-[var(--lighter-bg-color)] flex flex-col justify-around p-3 rounded-xl ">
+      <div data-aos='fade-left' className="  bg-[var(--lighter-bg-color)] flex flex-col justify-around p-3 rounded-xl ">
         <div>
           <h3 className="flex gap-2 items-center text-lg font-sans font-semibold text-[var(--active-color)]">
             <LuPartyPopper />

@@ -124,9 +124,9 @@ function Testimonial() {
 
   return (
     <>
-      <h2 className="text-xl py-5 pt-10   font-bold">Our Testimonials</h2>
+      <h2 data-aos='fade-right' className="text-xl py-5 pt-10   font-bold">Our Testimonials</h2>
       <div className="flex mb-10 flex-col md:flex-row gap-10">
-        <div className="md:w-[30%] ">
+        <div data-aos ='fade-right' data-aos-delay='100' className="md:w-[30%] ">
           <div className=" w-full grid grid-cols-3 gap-3">
           {testimonialCategories.map((item, index) => 
             <div key={index} className="flex p-3  justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg border aspect-square">
@@ -137,14 +137,15 @@ function Testimonial() {
           </div>
         
         </div>
-        <div className="md:w-[70%] w-full">
-          <h3 className=" uppercase font-raleway mb-3 font-bold text-xl">
+        <div data-aos='fade-left' className="md:w-[70%] w-full">
+          <h3 data-aos ='fade-up' className=" uppercase font-raleway mb-3 font-bold text-xl">
             What our student say
           </h3>
           <Marquee
             pauseOnHover
             vertical
             className="rounded-lg border  md:h-[250px] h-[200px] "
+            data-aos ='fade-up' data-aos-delay='100'
           >
             {userTestimonials.map((testimonial, index) => (
               <div key={index} className="p-4 border rounded-xl">

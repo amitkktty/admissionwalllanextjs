@@ -1,6 +1,7 @@
 "use client";
 
 import useAppStore from "@/Store/useAppStore";
+import Aos from "aos";
 import { useEffect } from "react";
 
 const FetchApiCallClientSide = () => {
@@ -60,6 +61,10 @@ const FetchApiCallClientSide = () => {
     if (topCountries.length === 0) {
       fetchTopCountries();
     }
+  }, []);
+
+  useEffect(() => {
+    Aos.init({duration: 1000,});
   }, []);
 };
 

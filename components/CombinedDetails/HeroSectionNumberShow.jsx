@@ -11,6 +11,8 @@ const HeroSectionNumberShow = () => {
   return (
     <div className="grid divide-x-2 md:divide-none bg-[#babbfc34] md:bg-transparent md:py-0 py-1 rounded-lg grid-cols-4 md:w-full  md:gap-3">
       <Link
+      data-aos="fade-right"
+      data-aos-delay="100"
         href={"/colleges"}
         className="md:bg-[var(--bg-light-color)]  cursor-pointer md:hover:scale-95 transition-all duration-200 ease-in-out md:hover:opacity-80 text-center md:p-3 md:rounded-xl"
       >
@@ -29,6 +31,8 @@ const HeroSectionNumberShow = () => {
         </p>
       </Link>
       <Link
+      data-aos="fade-right"
+      data-aos-delay="200"
         href={"/universities"}
         className="md:bg-[var(--bg-light-color)] cursor-pointer md:hover:scale-95 transition-all duration-200 ease-in-out md:hover:opacity-80 text-center md:p-3 md:rounded-xl"
       >
@@ -45,6 +49,8 @@ const HeroSectionNumberShow = () => {
       </Link>
       
       <Link
+      data-aos="fade-right"
+      data-aos-delay="300"
         href={"/courses"}
         
         className="md:bg-[var(--bg-light-color)]  cursor-pointer md:hover:scale-95 transition-all duration-200 ease-in-out md:hover:opacity-80 text-center md:p-3 md:rounded-xl"
@@ -63,6 +69,8 @@ const HeroSectionNumberShow = () => {
         </p>
       </Link>
       <Link
+      data-aos="fade-right"
+      data-aos-delay="400"
         href={"/exams"}
         className="md:bg-[var(--bg-light-color)]  cursor-pointer md:hover:scale-95 transition-all duration-200 ease-in-out md:hover:opacity-80 text-center md:p-3 md:rounded-xl"
       >

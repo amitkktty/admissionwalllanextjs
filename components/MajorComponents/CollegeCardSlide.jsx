@@ -6,7 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 const CollegeCardSlide = ({ object }) => {
   return (
-    <div className="relative">
+    <div data-aos='fade-up' className="relative">
       <Swiper
         navigation={{
           nextEl: ".custom1-next",

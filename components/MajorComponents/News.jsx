@@ -37,7 +37,7 @@ const News = ({ object }) => {
 
   return (
     <>
-      <div className="flex items-center gap-3">
+      <div data-aos='fade-up' className="flex items-center gap-3">
         <button
           className={`text-[var(--active-color)] cursor-auto font-semibold capitalize whitespace-nowrap relative text-sm md:text-md hover:text-[var(--active-color)] before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)]  before:w-0 before:transition-all before:duration-300 before:ease-in-out`}
         >
@@ -66,7 +66,7 @@ const News = ({ object }) => {
         )}
       </div>
 
-      <div className="relative mt-5">
+      <div data-aos='fade-up' data-aos-delay='100' className="relative mt-5">
         <Swiper
           navigation={{
             nextEl: ".custom3-next",

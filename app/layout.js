@@ -13,6 +13,10 @@ import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
 import ShareDiv from "@/components/MajorComponents/ShareDiv";
 import Modal from "@/components/test/Modal";
 
+import 'aos/dist/aos.css';
+
+
+
 
 
 export const metadata = {

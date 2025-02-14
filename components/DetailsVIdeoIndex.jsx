@@ -9,7 +9,7 @@ const DetailsVIdeoIndex = () => {
       <div className="both-side-padding !container mx-auto">
         <div className="flex flex-wrap items-center justify-center lg:justify-between">
           {/* Video Section */}
-          <div className="w-full h-[200px] md:h-[300px] rounded-lg overflow-hidden lg:w-1/2">
+          <div data-aos='fade-right' className="w-full bg-[var(--college-card-bg-color)] h-[200px] md:h-[300px] rounded-lg overflow-hidden lg:w-1/2">
             <ReactPlayer
               width="100%"
              height='100%'
@@ -24,7 +24,7 @@ const DetailsVIdeoIndex = () => {
           </div>
 
           {/* Details Section */}
-          <div className="w-full lg:w-1/2 mt-2 lg:mt-0 lg:pl-12">
+          <div data-aos='fade-left' className="w-full lg:w-1/2 mt-2 lg:mt-0 lg:pl-12">
             <h2 className="text-2xl lg:text-3xl font-bold text-[var(--active-color)]">
               Discover Your Perfect College
             </h2>
@@ -39,6 +39,8 @@ const DetailsVIdeoIndex = () => {
               <li>✅ Get personalized recommendations</li>
             </ul>
             <Link
+            data-aos='fade-up'
+            data-aos-delay='200'
               href="/get-started"
               className="md:mt-8 mt-3 inline-block bg-[var(--active-color)] text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition duration-200"
             >
