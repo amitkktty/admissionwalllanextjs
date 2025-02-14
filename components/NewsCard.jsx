@@ -60,7 +60,7 @@ const NewsCard = ({ object }) => {
   const formattedDate = days + "days ago";
 
   return (
-    <div className="flex group border rounded-lg  p-2 border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
+    <div className="flex group border rounded-lg h-[275px]  p-2 border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
       <div className="w-full overflow-hidden rounded-md h-[150px] ">
         <img
           src={
@@ -69,25 +69,24 @@ const NewsCard = ({ object }) => {
           alt="news"
           className="h-full w-full group-hover:scale-110 transition-all duration-200 ease-in-out"
         />
-      </div>
-      <div>
-        <div className="flex justify-between gap-1 text-sm font-semibold">
-          <h3 className=" line-clamp-1 text-[var(--active-color)]">
-            {object.title}
-          </h3>
-          <h3 className=" whitespace-nowrap text-xs text-[var(--muted-color)] flex items-center justify-center">
+        <h3 className=" text-end max-w-fit absolute -mt-5 gap-1 whitespace-nowrap text-xs text-[var(--active-color)] font-semibold  bg-[#ffffffbe] rounded-tr-md py-[2px] px-1 flex items-center justify-end">
             <MdOutlineAccessTime />
             <span>{formattedDate}</span>
           </h3>
-        </div>
-        <p className="text-sm line-clamp-3 mt-2 text-[var(--muted-color)] font-sans">
-          {object.description}
+      </div>
+      <div>      
+          <h3 className="-mt-3 mb-1 text-sm font-semibold line-clamp-2 text-[var(--active-color)]">
+            {object.title}
+          </h3>
+ 
+        <p className="text-sm line-clamp-2  text-[var(--muted-color)] font-sans">
+          {/* {object.description} */} Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam incidunt, illum molestiae dolore in dolorum eum esse asperiores et quos. Voluptatem, doloribus eaque, architecto nobis non reprehenderit voluptas delectus accusantium illum illo iure. Perferendis eveniet natus rerum ut, sunt maiores est in velit ipsa! Nesciunt possimus deleniti ex placeat ipsam.
         </p>
 
 
           <Link
             href={`/news&updates_details/${object.id + "-" + object.title}`}
-            className="flex mt-1 items-center  gap-1 text-xs  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
+            className="flex absolute bottom-5 right-2 max-w-fit items-center  gap-1 text-xs  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Read More <FaLongArrowAltRight />
           </Link>

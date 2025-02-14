@@ -339,8 +339,10 @@ header li {
 .makeStyles-iconContainer-3 {
   padding: 0px !important;
   padding-inline: 5px !important;
-  display: flex;
-  justify-content: space-between;
+  display: flex !important;
+  gap: 20px !important;
+  min-width: 100% !important;
+  justify-content: space-between !important;
 }
 .react-share__ShareButton {
   flex: none !important;
