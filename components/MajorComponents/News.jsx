@@ -1,10 +1,10 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { FaArrowLeft, FaArrowRight, FaLongArrowAltRight } from "react-icons/fa";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import NewsCard from "../NewsCard";
 const News = ({ object }) => {
   const [newsCategory, setNewsCategory] = useState("today");
@@ -35,38 +35,81 @@ const News = ({ object }) => {
     setNewsList(news);
   }, []);
 
+  const scrollRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  // Check if scrolling is needed
+  useEffect(() => {
+    const checkScroll = () => {
+      if (scrollRef.current) {
+        const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+        setCanScrollLeft(scrollLeft > 0);
+        setCanScrollRight(scrollLeft < scrollWidth - clientWidth);
+      }
+    };
+    checkScroll();
+    scrollRef.current?.addEventListener("scroll", checkScroll);
+    return () => scrollRef.current?.removeEventListener("scroll", checkScroll);
+  }, [uniqueCategories]);
+
+  // Scroll handler
+  const scroll = (direction) => {
+    if (scrollRef.current) {
+      const scrollAmount = 150; // Adjust scroll speed
+      scrollRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <>
-      <div data-aos='fade-up' className="flex items-center gap-3">
-        <button
-          className={`text-[var(--active-color)] cursor-auto font-semibold capitalize whitespace-nowrap relative text-sm md:text-md hover:text-[var(--active-color)] before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)]  before:w-0 before:transition-all before:duration-300 before:ease-in-out`}
+      <div data-aos="fade-up" className="relative flex items-center gap-3">
+        {/* Left Scroll Button */}
+        {canScrollLeft && (
+          <button
+            onClick={() => scroll("left")}
+            className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 active:scale-90"
+          >
+            <ChevronLeft className="w-5 h-5 text-gray-700" />
+          </button>
+        )}
+
+        {/* Scrollable Categories */}
+        <div
+          ref={scrollRef}
+          className="flex gap-3 overflow-auto scrollbar-hide items-center scroll-smooth"
         >
-          {newsCategory} News
-        </button>
-        {uniqueCategories.length > 1 && (
-          <div className="flex gap-3 scrollbar-hide overflow-auto items-center">
-            {uniqueCategories.map(
-              (category, index) =>
-                newsCategory !== category && (
-                  <button
-                    key={index}
-                    onClick={() => setNewsCategory(category)}
-                    className={`${
-                      newsCategory === category
-                        ? " text-[var(--active-color)] font-semibold"
-                        : "text-[var(--muted-color)] hover:before:w-full"
-                    } capitalize whitespace-nowrap relative text-sm md:text-md hover:text-[var(--active-color)] before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)]  before:w-0 before:transition-all before:duration-300 before:ease-in-out cursor-pointer `}
-                    disabled={newsCategory === category}
-                  >
-                    {category} News
-                  </button>
-                )
-            )}
-          </div>
+          {uniqueCategories.map((category, index) => (
+            <button
+              key={index}
+              onClick={() => setNewsCategory(category)}
+              className={`${
+                newsCategory === category
+                  ? "text-[var(--active-color)] font-semibold"
+                  : "text-[var(--muted-color)] hover:before:w-full"
+              } capitalize whitespace-nowrap relative text-sm md:text-md hover:text-[var(--active-color)] cursor-pointer before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)] before:w-0 before:transition-all before:duration-300 before:ease-in-out`}
+              disabled={newsCategory === category}
+            >
+              {category} News
+            </button>
+          ))}
+        </div>
+
+        {/* Right Scroll Button */}
+        {canScrollRight && (
+          <button
+            onClick={() => scroll("right")}
+            className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 active:scale-90"
+          >
+            <ChevronRight className="w-5 h-5 text-gray-700" />
+          </button>
         )}
       </div>
 
-      <div data-aos='fade-up' data-aos-delay='100' className="relative mt-5">
+      <div data-aos="fade-up" data-aos-delay="100" className="relative mt-5">
         <Swiper
           navigation={{
             nextEl: ".custom3-next",
@@ -83,15 +126,15 @@ const News = ({ object }) => {
           breakpoints={{
             768: {
               slidesPerView: 2,
-              spaceBetween:10,
+              spaceBetween: 10,
             },
             1024: {
               slidesPerView: 3,
-              spaceBetween:20,
+              spaceBetween: 20,
             },
             1280: {
               slidesPerView: 4,
-              spaceBetween:25,
+              spaceBetween: 25,
             },
           }}
           modules={[Autoplay, Navigation, Pagination]}
@@ -112,10 +155,10 @@ const News = ({ object }) => {
           >
             <div className="flex justify-center md:justify-between">
               <button className="custom3-prev  h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full ml-1 ">
-                <FaArrowLeft />
+                <ChevronLeft />
               </button>
               <button className="custom3-next h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full mr-1 ">
-                <FaArrowRight />
+                <ChevronRight />
               </button>
             </div>
           </div>

@@ -394,8 +394,7 @@ const page = () => {
       category: "today",
     },
   ];
-  
-  
+
   const indiaPopularCities = [
     {
       name: "Mumbai",
@@ -509,26 +508,38 @@ const page = () => {
     <>
       <Hero />
       {/* <HeroSlider/> */}
-      <div data-aos='fade-up' className="  md:-mt-10 z-10 -mt-8  both-side-padding !container mx-auto">
+      <div
+        data-aos="fade-up"
+        className="  md:-mt-10 z-10 -mt-8  both-side-padding !container mx-auto"
+      >
         <HeroBottomCarsouel object={data} />
       </div>
       <div className="py-5  both-side-padding !container mx-auto">
         <h2 className="text-xl pb-5  font-bold">Top Colleges</h2>
         <PopularCollegeCourses />
         <PopularCollegesFilled />
-        <h2 data-aos='fade-right' className="text-xl mt-5 pt-5 mb-2  font-bold">Popular City</h2>
+        <h2 data-aos="fade-right" className="text-xl mt-5 pt-5 mb-2  font-bold">
+          Popular City
+        </h2>
         <PopularCitySlide />
 
         <div className="grid my-6 lg:grid-cols-2 py-5 pt-8 justify-between">
-          <div data-aos='fade-right' className="flex gap-8 flex-col">
+          <div data-aos="fade-right" className="flex gap-8 flex-col">
             <div className=" max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
               <TrendingCourses />
             </div>
-            <div data-aos='fade-up' data-aos-delay='150' className="max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="150"
+              className="max-w-[544px] bg-[var(--lighter-bg-color)] p-4 rounded-lg h-full"
+            >
               <TrendingExams />
             </div>
           </div>
-          <div data-aos='fade-left' className="hidden lg:flex justify-center items-center">
+          <div
+            data-aos="fade-left"
+            className="hidden lg:flex justify-center items-center"
+          >
             <img
               src="/tranding-course-and-exam/r-side-img.png"
               alt=""
@@ -543,15 +554,22 @@ const page = () => {
       <DetailsVIdeoIndex />
       <div className="  mt-4 both-side-padding !container mx-auto">
         {/* <Timeline/> */}
-        <h2 data-aos='fade-right' className="text-xl mb-5  font-bold">
+        <h2 data-aos="fade-right" className="text-xl mb-5  font-bold">
           <span className="border-b-2 border-black">What</span> We Provide
         </h2>
         <WhatWeProvide />
       </div>
 
       <div className="bg-[url('/Others/wave-effect.png')] w-full object-cover  pt-12 pb-5 ">
-        <div data-aos='fade-up' className="!container both-side-padding mx-auto">
-          <h2 data-aos='fade-right' data-aos-delay='100' className="text-xl mb-5  font-bold">
+        <div
+          data-aos="fade-up"
+          className="!container both-side-padding mx-auto"
+        >
+          <h2
+            data-aos="fade-right"
+            data-aos-delay="100"
+            className="text-xl mb-5  font-bold"
+          >
             <span className="border-b-2 border-black">Exam</span> Preparation
           </h2>
           <ExamPreParationSlide />
@@ -580,20 +598,20 @@ const page = () => {
         </div>
       </div> */}
       <div className=" mt-5 both-side-padding !container mx-auto">
-        <h2 data-aos='fade-up' className="text-xl mb-5  font-bold">
+        <h2 data-aos="fade-up" className="text-xl mb-5  font-bold">
           <span className="border-b-2 border-black">Latest</span> News
         </h2>
         <News object={news} />
       </div>
-      <div data-aos='fade-up' className="custom-bg mt-16  ">
+      <div data-aos="fade-up" className="custom-bg mt-16  ">
         <div className=" flex justify-between !container both-side-padding mx-auto">
           <img
-          data-aos ='fade-right'
+            data-aos="fade-right"
             src="/Others/free-counselling-left-area.png"
             alt=""
             className="lg:h-[220px] md:h-[200px] h-0"
           />
-          <div data-aos ='fade-left' className="lg:w-[47%] md:w-[35%] py-6">
+          <div data-aos="fade-left" className="lg:w-[47%] md:w-[35%] py-6">
             <h3 className=" font-bold text-lg uppercase text-white">
               <span className=" border-b-2 border-white">
                 Personalized College
@@ -608,7 +626,11 @@ const page = () => {
               scholarships, application strategies, and more to make your
               college journey stress-free and successful!
             </p>
-            <button data-aos ='fade-up' data-aos-delay='100' className=" text-sm font-semibold   text-white hover:font-semibold mt-3 shadow-xl rounded-lg border hover:scale-95  py-2 px-3 transition-all duration-300 ease-in-out ">
+            <button
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className=" text-sm font-semibold   text-white hover:font-semibold mt-3 shadow-xl rounded-lg border hover:scale-95  py-2 px-3 transition-all duration-300 ease-in-out "
+            >
               Free Counselling
             </button>
           </div>

@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import { FaArrowLeft, FaArrowRight, FaLongArrowAltRight } from "react-icons/fa";
 import useAppStore from "@/Store/useAppStore";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 const ExamPreParationSlide = () => {
   const { topExams } = useAppStore();
 
@@ -31,7 +32,7 @@ const ExamPreParationSlide = () => {
             slidesPerView: 3,
             spaceBetween: 20,
           },
-          1280: {
+          1536: {
             slidesPerView: 4,
             spaceBetween: 30,
           },
@@ -72,10 +73,10 @@ const ExamPreParationSlide = () => {
       >
         <div className="flex justify-center md:justify-between">
           <button className="custom21-prev  h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full ml-1 ">
-            <FaArrowLeft />
+            <ChevronLeft />
           </button>
           <button className="custom21-next h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full mr-1 ">
-            <FaArrowRight />
+            <ChevronRight />
           </button>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import OurExpertCard from "../OurExpertCard";
 import SuccessStoryCard from "../SuccessStoryCard";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 const SuccessStorySlide = ({ object }) => {
   return (
     <div className="relative">
@@ -50,10 +51,10 @@ const SuccessStorySlide = ({ object }) => {
       >
         <div className="flex justify-center md:justify-between">
           <button className="custom1s-prev  h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full ml-1 ">
-            <FaArrowLeft />
+            <ChevronLeft />
           </button>
           <button className="custom1s-next h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full mr-1 ">
-            <FaArrowRight />
+            <ChevronRight />
           </button>
         </div>
       </div>

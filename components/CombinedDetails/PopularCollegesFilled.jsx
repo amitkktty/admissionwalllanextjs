@@ -1,8 +1,8 @@
 "use client";
 import useAppStore from "@/Store/useAppStore";
-import CollegeCardSlide from "../MajorComponents/CollegeCardSlide";
 import { useEffect, useState } from "react";
 import CustomLoading from "../CustomLoading";
+import CollegeCardSlide from "../MajorComponents/CollegeCardSlide";
 import NoResultFound from "../NoResultFound";
 
 const PopularCollegesFilled = () => {
@@ -20,17 +20,16 @@ const PopularCollegesFilled = () => {
     } else {
       setColleges(topColleges);
     }
-
   }, [activeCourseId]);
 
   useEffect(() => {
     if (activeCourseId) {
       setColleges(topCollegeBasedOnCourse);
-    }else{
-      console.log('topColleges',topColleges)
+    } else {
+      console.log("topColleges", topColleges);
       setColleges(topColleges);
     }
-  }, [topCollegeBasedOnCourse,topColleges]);
+  }, [topCollegeBasedOnCourse, topColleges]);
 
   // if (!colleges.length) return <p>Loading.....</p>;
   if (isLoading && !colleges.length) return <CustomLoading />;
