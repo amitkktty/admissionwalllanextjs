@@ -62,7 +62,7 @@ const HeroBottomCarsouel = ({ object }) => {
               slidesPerView: 3,
               spaceBetween: 20,
             },
-            1280: {
+            1530: {
               slidesPerView: 4,
               spaceBetween: 30,
             },
@@ -83,12 +83,20 @@ const HeroBottomCarsouel = ({ object }) => {
 
                 <div className="text-xs font-[500]">
                   <p className="line-clamp-2 ">{item.des}</p>
-                  <p className="mt-1 font-semibold">
+                  <div className=" mt-1 flex justify-between items-center font-semibold">
+                  <p >
+                    By:-{" "}
+                    <Link href={`/news&updates?author=${item.author}`} className="text-[var(--active-color)] hover:underline">
+                      {item.author}
+                    </Link>
+                  </p>
+                  <p >
                     Category:{" "}
-                    <Link href={`/news&updates?category=${item.category}`} className="text-[var(--active-color)] underline">
+                    <Link href={`/news&updates?category=${item.category}`} className="text-[var(--active-color)] hover:underline">
                       {item.category}
                     </Link>
                   </p>
+                  </div>
                   <p className="text-xs text-[var(--active-color)] flex justify-between items-center  mt-1">
                     <span className="flex items-center gap-1">
                       <IoTimerOutline />

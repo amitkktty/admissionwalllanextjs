@@ -164,6 +164,7 @@ const page = () => {
       date: "2025-01-23",
       time: "10:00 AM",
       category: "Education",
+      author: "Dr. Ramesh Kumar",
     },
     {
       id: "2",
@@ -172,6 +173,7 @@ const page = () => {
       date: "2025-01-22",
       time: "03:30 PM",
       category: "Research",
+      author: "Prof. Anita Sharma",
     },
     {
       id: "3",
@@ -180,6 +182,7 @@ const page = () => {
       date: "2025-01-21",
       time: "12:45 PM",
       category: "Admissions",
+      author: "Dr. Sanjay Mehta",
     },
     {
       id: "4",
@@ -188,6 +191,7 @@ const page = () => {
       date: "2025-01-20",
       time: "05:15 PM",
       category: "Achievements",
+      author: "Ms. Priya Verma",
     },
     {
       id: "5",
@@ -196,6 +200,7 @@ const page = () => {
       date: "2025-01-19",
       time: "09:30 AM",
       category: "Scholarship",
+      author: "Dr. Vishal Pandey",
     },
     {
       id: "6",
@@ -204,8 +209,12 @@ const page = () => {
       date: "2025-01-18",
       time: "11:00 AM",
       category: "Technology",
+      author: "Prof. Neha Kapoor",
     },
   ];
+  
+
+  
 
   const news = [
     {

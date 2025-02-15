@@ -2112,7 +2112,7 @@ const Navbar = () => {
                     </li>
                   ))}
                 </ul>
-                <ul className="md:flex hidden flex-col md:flex-row py-3  justify-between md:items-center md:justify-end mx-2 md:mx-0 gap-3 text-lg  md:text-sm font-semibold  -mb-3 -mt-3 md:mt-0 text-white">
+                <ul className="md:flex hidden flex-col md:flex-row py-3  justify-between md:items-center md:justify-end mx-2 md:mx-0 gap-4 text-lg  md:text-sm font-semibold  -mb-3 -mt-3 md:mt-0 text-white">
                   <li
                     onClick={() => handleMegaMenu("college")}
                     onMouseEnter={() => handleMegaMenu("college")}

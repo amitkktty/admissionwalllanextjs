@@ -1,37 +1,104 @@
 "use client";
 
 import useAppStore from "@/Store/useAppStore";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const DetailsTabs = ({object,active}) => {
-  
-  const {tabActiveTab,setTabActiveTab}  = useAppStore();
-  useEffect(()=>{
+const DetailsTabs = ({ object, active }) => {
+  const { tabActiveTab, setTabActiveTab } = useAppStore();
+  const scrollContainerRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  useEffect(() => {
     if (!active) {
       setTabActiveTab(object[0]);
-    }else{
+    } else {
       setTabActiveTab(active);
     }
-  },[])
-  
+  }, []);
+
+  useEffect(() => {
+    const checkScrollability = () => {
+      if (!scrollContainerRef.current) return;
+      const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
+      setCanScrollLeft(scrollLeft > 0);
+      setCanScrollRight(scrollLeft + clientWidth < scrollWidth);
+    };
+
+    checkScrollability();
+
+    if (scrollContainerRef.current) {
+      const observer = new ResizeObserver(checkScrollability);
+      observer.observe(scrollContainerRef.current);
+
+      scrollContainerRef.current.addEventListener("scroll", checkScrollability);
+      window.addEventListener("resize", checkScrollability);
+
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("resize", checkScrollability);
+        scrollContainerRef.current?.removeEventListener("scroll", checkScrollability);
+      };
+    }
+  }, [object]);
+
+  const scrollLeft = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: -150, behavior: "smooth" });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: 150, behavior: "smooth" });
+    }
+  };
+
   return (
     <div className="bg-[var(--college-card-bg-color)] sticky top-[55px] md:top-[93px] z-[11] pt-2">
-      <div className=" both-side-padding !container  mx-auto ">
-        <ul className="flex overflow-x-auto hide-scroll gap-2">
-          {object.map((tab, index) => (
-            <li
-              onClick={() => setTabActiveTab(tab)}
-              key={index}
-              className={`  px-3 cursor-pointer whitespace-nowrap relative before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)]  before:w-0 before:transition-all before:duration-300 before:ease-in-out text-sm ${
-                tabActiveTab === tab
-                  ? "text-[var(--active-color)] border-b-2 border-[var(--active-color)]"
-                  : "hover:before:w-full"
-              }`}
-            >
-              {tab}
-            </li>
-          ))}
-        </ul>
+      <div className="both-side-padding !container mx-auto flex items-center gap-2">
+        {/* Left Scroll Button */}
+        {canScrollLeft && (
+          <button
+            onClick={scrollLeft}
+            className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 active:scale-90"
+          >
+            <ChevronLeft className="w-5 h-5 text-gray-700" />
+          </button>
+        )}
+
+        {/* Scrollable Tabs */}
+        <div className="flex-1 overflow-hidden">
+          <ul
+            ref={scrollContainerRef}
+            className="flex overflow-x-auto hide-scroll gap-2 scroll-smooth"
+          >
+            {object.map((tab, index) => (
+              <li
+                onClick={() => setTabActiveTab(tab)}
+                key={index}
+                className={`px-3 cursor-pointer whitespace-nowrap relative before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)] before:w-0 before:transition-all before:duration-300 before:ease-in-out text-sm ${
+                  tabActiveTab === tab
+                    ? "text-[var(--active-color)] border-b-2 border-[var(--active-color)]"
+                    : "hover:before:w-full"
+                }`}
+              >
+                {tab}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Right Scroll Button */}
+        {canScrollRight && (
+          <button
+            onClick={scrollRight}
+            className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 active:scale-90"
+          >
+            <ChevronRight className="w-5 h-5 text-gray-700" />
+          </button>
+        )}
       </div>
       <hr />
     </div>
