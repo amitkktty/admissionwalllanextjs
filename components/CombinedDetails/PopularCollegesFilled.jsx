@@ -2,6 +2,8 @@
 import useAppStore from "@/Store/useAppStore";
 import CollegeCardSlide from "../MajorComponents/CollegeCardSlide";
 import { useEffect, useState } from "react";
+import CustomLoading from "../CustomLoading";
+import NoResultFound from "../NoResultFound";
 
 const PopularCollegesFilled = () => {
   const {
@@ -9,6 +11,7 @@ const PopularCollegesFilled = () => {
     activeCourseId,
     topCollegeBasedOnCourse,
     fetchTopCollegeBasedOnCourse,
+    isLoading,
   } = useAppStore();
   const [colleges, setColleges] = useState([]);
   useEffect(() => {
@@ -24,12 +27,14 @@ const PopularCollegesFilled = () => {
     if (activeCourseId) {
       setColleges(topCollegeBasedOnCourse);
     }else{
+      console.log('topColleges',topColleges)
       setColleges(topColleges);
     }
   }, [topCollegeBasedOnCourse,topColleges]);
 
-  if (!colleges.length) return <p>Loading.....</p>;
-  
+  // if (!colleges.length) return <p>Loading.....</p>;
+  if (isLoading && !colleges.length) return <CustomLoading />;
+  if (!colleges.length && !isLoading) return <NoResultFound />;
   return <CollegeCardSlide object={colleges} />;
 };
 

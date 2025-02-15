@@ -3,7 +3,7 @@ import HeroSearchBox from "@/components/HeroSearchBox";
 
 const Hero = () => {
   return (
-    <div className="bg-[var(--h-bg-color)]  md:py-10 py-1 pb-12 flex flex-col justify-between relative  h-fit  text-white">
+    <div className="bg-[var(--h-bg-color)]  md:py-10 py-1 pb-12 flex flex-col justify-between relative  h-fit lg:h-[75dvh]  text-white">
       <div className="flex both-side-padding !container mx-auto h-full items-center justify-between">
         {/* Left Container */}
         <div className="flex flex-col gap-5 w-full md:basis-6/12">

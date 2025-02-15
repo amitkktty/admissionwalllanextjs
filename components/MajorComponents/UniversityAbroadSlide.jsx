@@ -30,6 +30,10 @@ const UniversityAbroadSlide = ({ object }) => {
             slidesPerView: 3,
             spaceBetween: 20,
           },
+          1280: {
+            slidesPerView: 4,
+            spaceBetween:25,
+          },
         }}
         modules={[Autoplay, Navigation, Pagination]}
       >

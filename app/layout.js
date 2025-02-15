@@ -123,7 +123,7 @@ export default function RootLayout({ children }) {
       <body
         className={`antialiased !overflow-x-hidden relative select-none `}
       >
-        <TypeWritterLoader/>
+        {/* <TypeWritterLoader/> */}
         <Navbar />
    
         <ShareDiv />

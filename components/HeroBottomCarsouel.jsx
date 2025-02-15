@@ -24,7 +24,7 @@ const HeroBottomCarsouel = ({ object }) => {
       "November",
       "December",
     ];
-    
+
     if (toReadable) {
       const d = new Date(date);
       return `${d.getDate()} ${months[d.getMonth()]}`;
@@ -37,41 +37,43 @@ const HeroBottomCarsouel = ({ object }) => {
   }
 
   return (
-    <div className="relative">
-      <Swiper
-        navigation={{
-          nextEl: ".custom-next",
-          prevEl: ".custom-prev",
-        }}
-        // pagination={{ type: "bullets", clickable: true }}
-        speed={1500}
-        autoplay={{
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true, // Pauses autoplay on hover
-        }}
-  
-        loop={true}
-        spaceBetween={10}
-        breakpoints={{
-          768: {
-            slidesPerView: 2,
-            spaceBetween: 10,
-          },
-          1024: {
-            slidesPerView: 3,
-            spaceBetween: 20,
-          },
-          1280: {
-            slidesPerView: 4,
-            spaceBetween: 20,
-          },
-        }}
-        modules={[Autoplay, Navigation, Pagination]}
-      >
-      
+    <div className="relative h-[100px]">
+      <div className="top-0 size-full absolute z-10" >
+        <Swiper
+          navigation={{
+            nextEl: ".custom-next",
+            prevEl: ".custom-prev",
+          }}
+          // pagination={{ type: "bullets", clickable: true }}
+          speed={1500}
+          autoplay={{
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true, // Pauses autoplay on hover
+          }}
+          loop={true}
+          spaceBetween={10}
+          breakpoints={{
+            768: {
+              slidesPerView: 2,
+              spaceBetween: 10,
+            },
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 20,
+            },
+            1280: {
+              slidesPerView: 4,
+              spaceBetween: 30,
+            },
+          }}
+          modules={[Autoplay, Navigation, Pagination]}
+        >
           {object.map((item, index) => (
-            <SwiperSlide key={index} >
-              <Link href={`/news_details/${item.id}`} className="flex p-3 border-b-4 border-[var(--active-color)]  cursor-pointer shadow-md bg-white rounded-lg items-center gap-2">
+            <SwiperSlide key={index}>
+              <Link
+                href={`/news&updates_details/${item.id}`}
+                className="flex p-3 border-b-4 border-[var(--active-color)]  cursor-pointer shadow-md bg-white rounded-lg items-center gap-2"
+              >
                 <img
                   src={item.img}
                   alt={"trendingnews" + index}
@@ -80,17 +82,28 @@ const HeroBottomCarsouel = ({ object }) => {
 
                 <div className="text-xs font-[500]">
                   <p className="line-clamp-2 ">{item.des}</p>
-                  <p className="mt-1 font-semibold">Category: <span className="text-[var(--active-color)] underline">{item.category}</span></p>
+                  <p className="mt-1 font-semibold">
+                    Category:{" "}
+                    <Link href={`/news&updates?category=${item.category}`} className="text-[var(--active-color)] underline">
+                      {item.category}
+                    </Link>
+                  </p>
                   <p className="text-xs text-[var(--active-color)] flex justify-between items-center  mt-1">
-                    <span className="flex items-center gap-1"><IoTimerOutline />{item.time}</span>
-                    <span className="flex items-center gap-1"><MdOutlineDateRange />{formatDate(item.date)}</span>
+                    <span className="flex items-center gap-1">
+                      <IoTimerOutline />
+                      {item.time}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <MdOutlineDateRange />
+                      {formatDate(item.date)}
+                    </span>
                   </p>
                 </div>
               </Link>
             </SwiperSlide>
           ))}
-      
-      </Swiper>
+        </Swiper>
+      </div>
       <div
         className={` md:absolute hidden md:block  ${
           object.length < 3 ? "" : "md:hidden"
