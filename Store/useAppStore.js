@@ -34,7 +34,7 @@ const useAppStore = create((set) => ({
   activeCourseId: null, // Default state
   setActiveCourseId: (id) => set({ activeCourseId: id }),
 
-  isUserLoggedIn: true, // Default state
+  isUserLoggedIn: false, // Default state
   setUserLoggedIn: (isOpen) => set({ isUserLoggedIn: isOpen }),
 
   isSearchOpen: false, // Default state

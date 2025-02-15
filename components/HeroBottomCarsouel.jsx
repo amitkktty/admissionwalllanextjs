@@ -39,7 +39,7 @@ const HeroBottomCarsouel = ({ object }) => {
 
   return (
     <div className="relative h-[100px]">
-      <div className="top-0 size-full absolute z-10" >
+      <div className="top-0 size-full absolute z-10">
         <Swiper
           navigation={{
             nextEl: ".custom-next",
@@ -83,29 +83,42 @@ const HeroBottomCarsouel = ({ object }) => {
 
                 <div className="text-xs font-[500]">
                   <p className="line-clamp-2 ">{item.des}</p>
-                  <div className=" mt-1 flex justify-between items-center font-semibold">
-                  <p >
+                  {/* <div className=" mt-1 flex justify-between items-center font-semibold">
+                    <p >
                     By:-{" "}
                     <Link href={`/news&updates?author=${item.author}`} className="text-[var(--active-color)] hover:underline">
                       {item.author}
                     </Link>
                   </p>
-                  <p >
-                    Category:{" "}
-                    <Link href={`/news&updates?category=${item.category}`} className="text-[var(--active-color)] hover:underline">
-                      {item.category}
-                    </Link>
-                  </p>
-                  </div>
-                  <p className="text-xs text-[var(--active-color)] flex justify-between items-center  mt-1">
+                    <p>
+                      Category:{" "}
+                      <Link
+                        href={`/news&updates?category=${item.category}`}
+                        className="text-[var(--active-color)] hover:underline"
+                      >
+                        {item.category}
+                      </Link>
+                    </p>
+                  </div> */}
+                  <p className="text-xs mt-2 text-[var(--active-color)] flex justify-between items-center">
+                    
+                    <p>
+                      Category:{" "}
+                      <Link
+                        href={`/news&updates?category=${item.category}`}
+                        className="text-[var(--active-color)] hover:underline"
+                      >
+                        {item.category}
+                      </Link>
+                    </p>
                     <span className="flex items-center gap-1">
                       <IoTimerOutline />
-                      {item.time}
+                      {formatDate(item.date)}{' '}{item.time}
                     </span>
-                    <span className="flex items-center gap-1">
+                    {/* <span className="flex items-center gap-1">
                       <MdOutlineDateRange />
-                      {formatDate(item.date)}
-                    </span>
+                      
+                    </span> */}
                   </p>
                 </div>
               </Link>
