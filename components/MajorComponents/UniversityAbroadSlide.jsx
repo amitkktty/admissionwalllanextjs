@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import UniversityCardStudyAbroad from "../UniversityCardStudyAbroad";
-import { ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const UniversityAbroadSlide = ({ object }) => {
   return (
