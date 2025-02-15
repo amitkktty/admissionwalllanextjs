@@ -136,10 +136,10 @@ function Testimonial() {
         <div data-aos='fade-right' data-aos-delay='100' className="md:w-[35%] ">
           <div className=" w-full grid grid-cols-3 gap-4">
           {testimonialCategories.map((item, index) => 
-            <div key={index} className="flex p-3  justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg border aspect-square">
+            <Link href={`/reviews?category=${item.name}`} key={index} className="flex p-3  justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg border aspect-square">
               <img src={`/Testimonial/${item.imgSrc}.png`} alt={item.name} className=" h-10" />
               <p className="mt-2 text-[var(--muted-color)] text-sm ">{item.name}</p>
-            </div>
+            </Link>
           )}
           </div>
         
