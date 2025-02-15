@@ -21,29 +21,29 @@ const FetchApiCallClientSide = () => {
     examCount,
   } = useAppStore();
 
-  // useEffect(() => {
-  //   const handleContextMenu = (e) => e.preventDefault();
+  useEffect(() => {
+    const handleContextMenu = (e) => e.preventDefault();
 
-  //   const handleKeyDown = (e) => {
-  //     if (
-  //       e.code === "F12" ||
-  //       (e.ctrlKey &&
-  //         e.shiftKey &&
-  //         ["I", "J", "C"].includes(e.key.toUpperCase())) ||
-  //       (e.ctrlKey && e.key.toUpperCase() === "U")
-  //     ) {
-  //       e.preventDefault();
-  //     }
-  //   };
+    const handleKeyDown = (e) => {
+      if (
+        e.code === "F12" ||
+        (e.ctrlKey &&
+          e.shiftKey &&
+          ["I", "J", "C"].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && e.key.toUpperCase() === "U")
+      ) {
+        e.preventDefault();
+      }
+    };
 
-  //   document.addEventListener("contextmenu", handleContextMenu);
-  //   document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("contextmenu", handleContextMenu);
+    document.addEventListener("keydown", handleKeyDown);
 
-  //   return () => {
-  //     document.removeEventListener("contextmenu", handleContextMenu);
-  //     document.removeEventListener("keydown", handleKeyDown);
-  //   };
-  // }, []);
+    return () => {
+      document.removeEventListener("contextmenu", handleContextMenu);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   useEffect(() => {
     if (!universityCount || !collegeCount || !courseCount || !examCount) {
