@@ -22,16 +22,16 @@ const page = () => {
           src="/Others/policy.png"
           alt="policy"
         />
-        <div className=" mt-3 mb-5 text-sm text-[var(--muted-color)]">
+       <div className=" mt-3 mb-5 text-sm text-[var(--muted-color)]">
           <p>
             The User of the web-site www.admissionwala.com must carefully read
             and agree to the following terms and conditions. including any
             future amendments (hereinafter collectively referred to as the
-            "Terms & Conditions") before using the web-site
+            &quot;Terms &amp; Conditions&quot;) before using the web-site
             www.admissionwala.com. By using the web-site user is accepting to be
-            bound by the provisions Of these terms & conditions, the privacy
+            bound by the provisions Of these terms &amp; conditions, the privacy
             policy of the Girnarsoft Education Services Pvt. Ltd. (hereinafter
-            referred to as "GESPL") and disclaimer by GESPL.
+            referred to as &quot;GESPL&quot;) and disclaimer by GESPL.
           </p>
           <p>
             These Terms and Conditions and the Privacy Policy Statement which
@@ -49,9 +49,9 @@ const page = () => {
             Maintain and update information (including email address) to keep it
             accurate. and complete. A User acknowledges that, if any information
             provided is untrue, inaccurate, not current or incomplete. GESPL
-            reserve the right to terminate this Agreement and the user's use of
-            this web-site, A user is requested to note his/ her Application ID &
-            Transactions ID at the time of filling up the application form &
+            reserve the right to terminate this Agreement and the user&apos;s use of
+            this web-site, A user is requested to note his/ her Application ID &amp;
+            Transactions ID at the time of filling up the application form &amp;
             making payments, Hereby a user declares that his/her parents are
             aware of his/her application to colleges via www.admissionwala.com,
             and the permission has been granted by them for unconditional use Of
@@ -79,7 +79,7 @@ const page = () => {
               by the User.
             </li>
             <li>
-              College directory reserves the right to use the user's mobile and
+              College directory reserves the right to use the user&apos;s mobile and
               demographic information such as age, sex and location to conduct
               targeted mobile marketing campaigns even for third parties wishing
               to advertise using our database.
@@ -92,7 +92,7 @@ const page = () => {
               any third party on its behalf or by any other party authorized by
               College directory in this regard to communicate with the user
               regarding any matter connected with admissionwala, Notwithstanding
-              the users registration with National Do Not Call Registry/ Fully
+              the user&apos;s registration with National Do Not Call Registry/ Fully
               or Partly blocked category under National Customer Preference
               Register set up under Telecom Regulatory Authority of India (T
               RAI), the user hereby expresses interest and accords his/her
@@ -106,7 +106,7 @@ const page = () => {
           <p>
             All content on this website, including site layout, software.
             images, photographs, text. services and other similar materials
-            (collectively, "Materials") are the properties of GESPL and are
+            (collectively, &quot;Materials&quot;) are the properties of GESPL and are
             protected under the copyright and other intellectual property laws.
             The User cannot copy, display, distribute, modify, publish,
             reproduce, store, transmit. create derivative works from, or sell or
@@ -134,8 +134,8 @@ const page = () => {
             and/or services to distribute multiple copies Of public domain
             information or shareware.
           </p>
-
         </div>
+
       </div>
     </>
   );
