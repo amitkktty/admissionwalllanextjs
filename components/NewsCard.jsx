@@ -70,26 +70,47 @@ const NewsCard = ({ object }) => {
           className="h-full w-full group-hover:scale-110 transition-all duration-200 ease-in-out"
         />
         <h3 className=" text-end max-w-fit absolute -mt-5 gap-1 whitespace-nowrap text-xs text-[var(--active-color)] font-semibold  bg-[#ffffffbe] rounded-tr-md py-[2px] px-1 flex items-center justify-end">
-            <MdOutlineAccessTime />
-            <span>{formattedDate}</span>
-          </h3>
+          <MdOutlineAccessTime />
+          <span>{formattedDate}</span>
+        </h3>
+        <Link
+          href={`/news&updates?category=${object.category}`}
+          className=" capitalize text-end max-w-fit absolute top-2 right-2 z-10 gap-1 whitespace-nowrap text-xs text-[var(--active-color)] font-semibold  bg-[#ffffffbe] rounded-tr-md rounded-bl-md py-[2px] px-1 flex items-center justify-end"
+        >
+          {object.category}
+        </Link>
       </div>
-      <div>      
-          <h3 className="-mt-3 mb-1 text-sm font-semibold line-clamp-2 text-[var(--active-color)]">
-            {object.title}
-          </h3>
- 
+      <div>
+        <h3 className="-mt-3 mb-1 text-sm font-semibold line-clamp-2 text-[var(--active-color)]">
+          {object.title}
+        </h3>
+
         <p className="text-sm line-clamp-2  text-[var(--muted-color)] font-sans">
-          {/* {object.description} */} Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam incidunt, illum molestiae dolore in dolorum eum esse asperiores et quos. Voluptatem, doloribus eaque, architecto nobis non reprehenderit voluptas delectus accusantium illum illo iure. Perferendis eveniet natus rerum ut, sunt maiores est in velit ipsa! Nesciunt possimus deleniti ex placeat ipsam.
+          {/* {object.description} */} Lorem ipsum dolor sit amet consectetur
+          adipisicing elit. Magnam incidunt, illum molestiae dolore in dolorum
+          eum esse asperiores et quos. Voluptatem, doloribus eaque, architecto
+          nobis non reprehenderit voluptas delectus accusantium illum illo iure.
+          Perferendis eveniet natus rerum ut, sunt maiores est in velit ipsa!
+          Nesciunt possimus deleniti ex placeat ipsam.
         </p>
 
-
+        <div className="absolute flex justify-between  mt-1 right-2 left-2 bottom-5">
+          <p className="text-xs">
+            By:-{" "}
+            <Link
+              href={`/news&updates?author=${object.author || 'known'}`}
+              className="text-[var(--active-color)] hover:font-semibold hover:underline"
+            >
+              {object.author || 'known'}
+            </Link>
+          </p>
           <Link
             href={`/news&updates_details/${object.id + "-" + object.title}`}
-            className="flex absolute bottom-5 right-2 max-w-fit items-center  gap-1 text-xs  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
+            className="flex  max-w-fit items-center  gap-1 text-xs  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Read More <FaLongArrowAltRight />
           </Link>
+        </div>
       </div>
     </div>
   );

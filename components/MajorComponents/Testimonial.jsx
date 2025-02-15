@@ -7,6 +7,7 @@ import Link from "next/link";
 function Testimonial() {
   const userTestimonials = [
     {
+      id: "1",
       image:
         "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
       name: "Aarav Sharma",
@@ -17,6 +18,7 @@ function Testimonial() {
       time: "09:30 AM",
     },
     {
+      id: "2",
       image:
         "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
       name: "Meera Patel",
@@ -27,6 +29,7 @@ function Testimonial() {
       time: "11:45 AM",
     },
     {
+      id: "3",
       image:
         "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
       name: "Rohan Gupta",
@@ -37,6 +40,7 @@ function Testimonial() {
       time: "03:15 PM",
     },
     {
+      id: "4",
       image:
         "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
       name: "Ananya Das",
@@ -47,6 +51,7 @@ function Testimonial() {
       time: "01:40 PM",
     },
     {
+      id: "5",
       image:
         "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
       name: "Rahul Verma",
@@ -57,6 +62,7 @@ function Testimonial() {
       time: "06:20 PM",
     },
     {
+      id: "6",
       image:
         "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
       name: "Sneha Kulkarni",
@@ -67,6 +73,7 @@ function Testimonial() {
       time: "08:10 AM",
     },
   ];
+  
 
   function formatDate(date, toReadable = true) {
     const months = [
@@ -126,8 +133,8 @@ function Testimonial() {
     <>
       <h2 data-aos='fade-right' className="text-xl py-5 pt-10   font-bold">Our Testimonials</h2>
       <div className="flex mb-10 flex-col md:flex-row gap-10">
-        <div data-aos ='fade-right' data-aos-delay='100' className="md:w-[30%] ">
-          <div className=" w-full grid grid-cols-3 gap-3">
+        <div data-aos='fade-right' data-aos-delay='100' className="md:w-[35%] ">
+          <div className=" w-full grid grid-cols-3 gap-4">
           {testimonialCategories.map((item, index) => 
             <div key={index} className="flex p-3  justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg border aspect-square">
               <img src={`/Testimonial/${item.imgSrc}.png`} alt={item.name} className=" h-10" />
@@ -137,18 +144,18 @@ function Testimonial() {
           </div>
         
         </div>
-        <div data-aos='fade-left' className="md:w-[70%] w-full">
-          <h3 data-aos ='fade-up' className=" uppercase font-raleway mb-3 font-bold text-xl">
+        <div data-aos='fade-left' className="flex-1 w-full">
+          {/* <h3 data-aos ='fade-up' className=" uppercase font-raleway mb-3 font-bold text-xl">
             What our student say
-          </h3>
+          </h3> */}
           <Marquee
             pauseOnHover
             vertical
-            className="rounded-lg border  md:h-[250px] h-[200px] "
+            className="rounded-lg border  md:h-[258px] h-[200px] "
             data-aos ='fade-up' data-aos-delay='100'
           >
             {userTestimonials.map((testimonial, index) => (
-              <div key={index} className="p-4 border rounded-xl">
+              <Link href={`/reviews?id=${testimonial.id+'-'+testimonial.title}`} key={index} className="p-4 border rounded-xl">
                 <p className="text-[var(--muted-color)] text-[15px]">
                   {testimonial.description}
                 </p>
@@ -174,12 +181,12 @@ function Testimonial() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </Marquee>
           <div className="flex justify-end  ">
             <Link
-              href={`/testimonials`}
+              href={`/reviews`}
               className="flex mt-1  items-center justify-center gap-1 text-sm  text-[var(--active-color)] hover:underline font-semibold underline-[var(--active-color)] transition-all duration-200 ease-in-out"
             >
               View All

@@ -607,7 +607,7 @@ const page = () => {
         </div>
       </div> */}
       <div className=" mt-5 both-side-padding !container mx-auto">
-        <h2 data-aos="fade-up" className="text-xl mb-5  font-bold">
+        <h2 data-aos="fade-right" className="text-xl mb-5  font-bold">
           <span className="border-b-2 border-black">Latest</span> News
         </h2>
         <News object={news} />

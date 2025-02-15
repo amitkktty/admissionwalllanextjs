@@ -313,20 +313,20 @@ const Footer = () => {
       <div className="bg-[var(--muted-color)] h-[1px]"></div>
       <div className=" !container both-side-padding mx-auto flex justify-between items-center py-1">
         <p className="text-center text-[var(--muted-color)] text-sm py-2">
-          <span className="hover:text-white transition-all duration-200 ease-in cursor-pointer">
+          <Link href={'/policies/terms&condition'} className="hover:text-white transition-all duration-200 ease-in cursor-pointer">
             Terms & Conditions
-          </span>{" "}
+          </Link>{" "}
           |{" "}
-          <span className="hover:text-white transition-all duration-200 ease-in cursor-pointer">
+          <Link href={'/policies/privacy'} className="hover:text-white transition-all duration-200 ease-in cursor-pointer">
             Privacy Policy
-          </span>{" "}
+          </Link>{" "}
           |{" "}
-          <span className="hover:text-white transition-all duration-200 ease-in cursor-pointer">
+          <Link href={'/policies/disclaimer'} className="hover:text-white transition-all duration-200 ease-in cursor-pointer">
             Disclaimer
-          </span>
+          </Link>
         </p>
         <p className="text-center text-[var(--muted-color)] text-sm py-2">
-          © {new Date().getFullYear()} . All Rights Reserved. @ Developed by Shish Technology
+          © {new Date().getFullYear()} . All Rights Reserved. @ Developed by <Link className=" underline" target="_blank" href={'https://www.shishtechnology.com/'}>Shish Technology</Link>
         </p>
       </div>
     </div>

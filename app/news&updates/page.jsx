@@ -451,8 +451,8 @@ const page = () => {
             <TrendingExams />
           </div>
         </div>
-        <h2 className="text-lg font-semibold mb-3">FAQ&apos;s</h2>
-        <MajorAccordion object={faqData} />
+        {/* <h2 className="text-lg font-semibold mb-3">FAQ&apos;s</h2>
+        <MajorAccordion object={faqData} /> */}
       </div>
     </>
   );
