@@ -71,9 +71,9 @@ const News = ({ object }) => {
         {canScrollLeft && (
           <button
             onClick={() => scroll("left")}
-            className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 active:scale-90"
+            className="p-2 bg-gray-200 rounded-full hover:bg-[var(--active-color)] hover:text-white text-[var(--activecolor)] active:scale-95"
           >
-            <ChevronLeft className="w-5 h-5 text-gray-700" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
         )}
 
@@ -104,7 +104,7 @@ const News = ({ object }) => {
             onClick={() => scroll("right")}
             className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 active:scale-90"
           >
-            <ChevronRight className="w-5 h-5 text-gray-700" />
+            <ChevronRight className="w-5 h-5" />
           </button>
         )}
       </div>

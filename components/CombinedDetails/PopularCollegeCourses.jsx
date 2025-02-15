@@ -89,7 +89,7 @@ const PopularCollegeCourses = () => {
           onClick={scrollLeft}
           className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 active:scale-90"
         >
-          <ChevronLeft className="w-5 h-5 text-gray-700" />
+          <ChevronLeft className="w-5 h-5" />
         </button>
       )}
 
@@ -133,7 +133,7 @@ const PopularCollegeCourses = () => {
           onClick={scrollRight}
           className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 active:scale-90"
         >
-          <ChevronRight className="w-5 h-5 text-gray-700" />
+          <ChevronRight className="w-5 h-5" />
         </button>
       )}
     </div>
