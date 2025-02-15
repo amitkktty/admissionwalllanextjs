@@ -17,7 +17,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
   }
 
   return (
-    <div className={`relative overflow-hidden mb-3 border rounded-lg p-1 ${!GridMode && 'md:p-3'}`}>
+    <div data-aos='fade-up' className={`relative overflow-hidden mb-3 border rounded-lg p-1 ${!GridMode && 'md:p-3'}`}>
       <div className="absolute  top-8 right-1">
         <p className="pt-1">
           <img

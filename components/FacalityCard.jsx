@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 
 const FacalityCard = ({ name, designation, department, expertise })=> {
     return (
-      <Card className="w-full overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 bg-white dark:bg-gray-800">
+      <Card data-aos='fade-right' className="w-full overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 bg-white dark:bg-gray-800">
         <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-800 flex flex-row justify-between items-center text-white p-4 py-2">
           <div>
           <h2 className="text-lg font-bold">{name}</h2>

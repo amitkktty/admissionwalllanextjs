@@ -4,7 +4,7 @@ const ListMap = ({object}) => {
     <>
       {
         object.map((item,index)=>
-        <li key={index}>{item}</li>
+        <li data-aos='fade-up' key={index}>{item}</li>
         )
       }
     </>

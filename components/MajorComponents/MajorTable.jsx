@@ -82,17 +82,17 @@ const MajorTable = ({ tableData, runSpan = false,isDownLoad = false }) => {
   return (
     <>
       {tableData.heading && (
-        <h1 className="text-lg md:text-xl mb-3 font-raleway font-bold">
+        <h1 data-aos='fade-right' className="text-lg md:text-xl mb-3 font-raleway font-bold">
           {tableData.heading}
         </h1>
       )}
       {tableData.description && (
-        <p className="text-sm text-[var(--muted-color)] mb-3">
+        <p data-aos='fade-up' className="text-sm text-[var(--muted-color)] mb-3">
           {tableData.description}
         </p>
       )}
 
-      <div className="max-w-full scrollbar-hide overflow-x-auto">
+      <div data-aos='fade-up' className="max-w-full scrollbar-hide overflow-x-auto">
         <table className="table-auto w-full overflow-auto border-collapse border border-gray-300">
           <thead>
             <tr className="bg-[var(--active-color)] text-white">

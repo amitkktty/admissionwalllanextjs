@@ -183,7 +183,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
           alt="banner img"
           className="w-full h-full object-cover absolute top-0 left-0  "
         />
-        <div className="absolute h-full w-full bg-[var(--banner-bg-color)] flex flex-col text-white justify-center items-center">
+        <div data-aos='fade-right' className="absolute h-full w-full bg-[var(--banner-bg-color)] flex flex-col text-white justify-center items-center">
           <div className=" both-side-padding !container mx-auto flex md:items-start items-center flex-col  ">
             <h1 className="md:text-5xl text-2xl text-center md:text-start font-bold ">
               {removeDoubleQuotes(
@@ -241,20 +241,20 @@ const CollegeDetails = async ({ params, searchParams }) => {
         </div>
         <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
           <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 className="text-lg  font-bold px-2">
+            <h3 data-aos='fade-right' className="text-lg  font-bold px-2">
               Trending News
             </h3>
             <CollegeDetailsNews object={trendingNews} />
           </div>
           <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 className="text-lg  font-bold px-2">
+            <h3 data-aos='fade-right' className="text-lg  font-bold px-2">
               Popular News
             </h3>
             <CollegeDetailsNews object={popularNews} />
           </div>
           <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 className="text-lg  font-bold px-2">Categories</h3>
-            <div className="flex  gap-2 px-2 flex-wrap mt-2">
+            <h3 data-aos='fade-right' className="text-lg  font-bold px-2">Categories</h3>
+            <div data-aos='fade-up' className="flex  gap-2 px-2 flex-wrap mt-2">
               {categories.map((category, index) => (
                 <SmButton key={index} object={category} />
               ))}

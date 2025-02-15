@@ -18,7 +18,7 @@ const CourseCard = ({ object }) => {
     fee = `${(fee / 100000).toFixed(1)} L`;
   }
   return (
-    <div className="w-full bg-[var(--college-card-bg-color)] mt-3 py-1 pb-3 rounded-lg">
+    <div data-aos='fade-up' className="w-full bg-[var(--college-card-bg-color)] mt-3 py-1 pb-3 rounded-lg">
       <div className="flex justify-between pb-3 px-2">
         <div>
           <div className="flex hover:underline justify-between">

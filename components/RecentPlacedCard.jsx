@@ -27,12 +27,12 @@ const RecentPlacedCard = () => {
   ];
   return (
     <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
-      <h3 className="text-lg font-raleway font-bold px-2">
+      <h3 data-aos='fade-right' className="text-lg font-raleway font-bold px-2">
         Recently Placed Students
       </h3>
       <div>
         {offers.map((offer, index) => (
-          <div key={index} className="flex my-3 justify-between items-center bg-gradient-to-r border from-white to-gray-100  px-2 py-3  rounded-lg ">
+          <div data-aos='fade-right' key={index} className="flex my-3 justify-between items-center bg-gradient-to-r border from-white to-gray-100  px-2 py-3  rounded-lg ">
             <div className="flex items-center gap-2 justify-center">
               <div>
                 <img

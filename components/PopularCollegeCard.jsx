@@ -7,7 +7,7 @@ const PopularCollegeCard = ({ object }) => {
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
   
   return (
-    <div className="w-full py-3 border-b ">
+    <div data-aos='fade-up' className="w-full py-3 border-b ">
       <div className="flex justify-between px-2 gap-8">
         <div className="flex gap-2">
           <img

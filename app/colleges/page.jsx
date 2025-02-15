@@ -293,10 +293,10 @@ const CollegeList = ({ searchParams }) => {
         />
         <div className="absolute h-full w-full bg-[var(--banner-bg-color)] flex flex-col text-center text-white justify-center items-center">
           <div className=" both-side-padding !container mx-auto   ">
-            <h1 className=" text-[27px] font-raleway font-bold">
+            <h1 data-aos='fade-up' className=" text-[27px] font-raleway font-bold">
               All College in India
             </h1>
-            <p className="text-sm leading-4 md:mt-3 line-clamp-5 md:line-clamp-none ">
+            <p data-aos='fade-up' className="text-sm leading-4 md:mt-3 line-clamp-5 md:line-clamp-none ">
               Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi
               neque molestiae dicta nesciunt officia tempore excepturi atque
               aliquam? Porro voluptates provident mollitia nam laborum
@@ -313,7 +313,7 @@ const CollegeList = ({ searchParams }) => {
           </div>
         </div>
       </div>
-      <div className="sticky md:hidden top-[55px] z-10 bg-white shadow-md">
+      <div data-aos='fade-up' className="sticky md:hidden top-[55px] z-10 bg-white shadow-md">
         <ShortFilter />
       </div>
       <div className="both-side-padding overflow-visible !container mx-auto">
@@ -326,14 +326,14 @@ const CollegeList = ({ searchParams }) => {
           </div>
         </div>
 
-        <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
+        <h2 data-aos='fade-right' className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
           <span className=" border-b-2 border-black">College Under 100</span> km
           around your search
         </h2>
         <CollegeCardSlide object={dummyColleges} />
       </div>
       <div className=" mt-5 both-side-padding !container mx-auto">
-        <h2 className="text-lg mb-5 font-raleway font-bold">
+        <h2 data-aos='fade-right' className="text-lg mb-5 font-raleway font-bold">
           <span className="border-b-2 border-black">College</span> Related News
         </h2>
         <News object={collegeNews} />

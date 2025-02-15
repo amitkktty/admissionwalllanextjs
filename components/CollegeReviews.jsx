@@ -5,7 +5,7 @@ import { IoIosTimer } from "react-icons/io";
 const CollegeReviews = ({ object }) => {
  
   return (
-    <div className="bg-[var(--college-card-bg-color)] border p-2 overflow-hidden rounded-lg relative">
+    <div data-aos='fade-up' className="bg-[var(--college-card-bg-color)] border p-2 overflow-hidden rounded-lg relative">
       <div className="flex justify-between items-center">
         <div className="flex gap-2 items-center">
           <img

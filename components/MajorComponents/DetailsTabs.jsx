@@ -56,7 +56,7 @@ const DetailsTabs = ({ object, active }) => {
   };
 
   return (
-    <div className="bg-[var(--college-card-bg-color)] sticky top-[55px] md:top-[93px] z-[11] pt-2">
+    <div data-aos='fade-up' className="bg-[var(--college-card-bg-color)] sticky top-[55px] md:top-[93px] z-[11] pt-2">
       <div className="both-side-padding !container mx-auto flex items-center gap-2">
         {/* Left Scroll Button */}
         {canScrollLeft && (
