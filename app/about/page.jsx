@@ -80,7 +80,7 @@ const page = () => {
     <>
       <div className="bg-[var(--college-card-bg-color)] py-5">
         <div className="both-side-padding !container mx-auto flex gap-10 justify-between items-center ">
-          <div className="text-sm text-[var(--muted-color)] space-y-2">
+          <div data-aos='fade-right' className="text-sm text-[var(--muted-color)] space-y-2">
             <h2 className="text-xl text-black font-bold">About US</h2>
             <p>
               At Admission Wala, we are dedicated to guiding students towards
@@ -111,6 +111,7 @@ const page = () => {
             </p>
           </div>
           <img
+          data-aos='fade-left'
             src="/about/hero-r.png"
             className="hidden md:block"
             alt="about-hero"
@@ -119,7 +120,7 @@ const page = () => {
       </div>
       <div className="about-bg-1">
         <div className="both-side-padding  my-5 py-5 !container mx-auto flex flex-row-reverse gap-10 justify-between items-center ">
-          <div className="text-sm relative text-[var(--muted-color)] space-y-2">
+          <div data-aos='fade-right' className="text-sm relative text-[var(--muted-color)] space-y-2">
             <p className=" absolute text-[var(--college-card-bg-color)] -top-3 z-[-1]  text-7xl font-bold uppercase">
               mission
             </p>
@@ -150,13 +151,14 @@ const page = () => {
             </p>
           </div>
           <img
+          data-aos='fade-left'
             src="/about/mission.png"
             className="hidden md:block"
             alt="about-mission"
           />
         </div>
       </div>
-      <div className=" text-center py-5 bg-[var(--college-card-bg-color)]">
+      <div data-aos='fade-up' className=" text-center py-5 bg-[var(--college-card-bg-color)]">
         <p className="text-[var(--muted-color)]">
           Join us and get exclusive education updates!{" "}
           <Link
@@ -169,7 +171,7 @@ const page = () => {
       </div>
       <div className="about-bg-2">
         <div className="both-side-padding my-5 py-5 !container mx-auto flex gap-10 justify-between items-center ">
-          <div className="text-sm relative text-[var(--muted-color)] space-y-2">
+          <div data-aos='fade-right' className="text-sm relative text-[var(--muted-color)] space-y-2">
             <p className=" absolute text-[var(--college-card-bg-color)] -top-3 z-[-1]  text-7xl font-bold uppercase">
               vision
             </p>
@@ -201,7 +203,7 @@ const page = () => {
               and beyond.
             </p>
           </div>
-          <img
+          <img data-aos='fade-left'
             src="/about/vision.png"
             className="hidden md:block"
             alt="about-vision"
@@ -214,7 +216,7 @@ const page = () => {
       <div className="both-side-padding my-5 !container mx-auto">
         <div className="flex my-5 justify-center  items-center">
           <div className=" relative">
-            <h2 className="text-2xl font-semibold text-center">
+            <h2 data-aos='fade-up' className="text-2xl font-semibold text-center">
               Let&apos;s Meet Our Team
             </h2>
             <p className="tracking-[1.5rem] absolute text-[var(--college-card-bg-color)] -top-5 -left-7 z-[-1]  text-7xl font-bold uppercase">
@@ -222,22 +224,22 @@ const page = () => {
             </p>
           </div>
         </div>
-        <p className="text-sm mb-5 text-center md:w-[80%] mx-auto text-[var(--muted-color)]">
+        <p data-aos='fade-up' className="text-sm mb-5 text-center md:w-[80%] mx-auto text-[var(--muted-color)]">
           Meet the passionate team behind our mission! Our experts are dedicated
           to guiding students toward the best academic opportunities with
           personalized counseling and expert insights.
         </p>
         <ExpertSlide object={expert} />
         <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
-          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div data-aos='fade-right' className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
             <TrendingCourses />
           </div>
-          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div data-aos='fade-left' className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
             <TrendingExams />
           </div>
         </div>
        <div className="my-5">
-       <h2 className="text-lg font-semibold mb-3">
+       <h2 data-aos='fade-right' className="text-lg font-semibold mb-3">
           FAQ&apos;s !
         </h2>
         <MajorAccordion object={faq} />

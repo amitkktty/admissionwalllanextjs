@@ -7,7 +7,7 @@ import OurExpertCard from "../OurExpertCard";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 const ExpertSlide = ({ object }) => {
   return (
-    <div className="relative">
+    <div data-aos='fade-up' className="relative">
       <Swiper
         navigation={{
           nextEl: ".custom1e-next",
