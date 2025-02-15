@@ -1,10 +1,9 @@
-'use client'
+"use client";
 import ListMap from "@/components/ListMap";
 import MajorTable from "@/components/MajorComponents/MajorTable";
 import useAppStore from "@/Store/useAppStore";
 
-const ExamDetailsTabContent = ({examData}) => {
-  
+const ExamDetailsTabContent = ({ examData }) => {
   const dummyArray = [
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
@@ -192,44 +191,137 @@ const ExamDetailsTabContent = ({examData}) => {
   };
   const examPatternData = {
     heading: "JEE Main Exam Pattern 2025",
-    description: "An overview of the JEE Main exam pattern for 2025, including the structure, duration, and marking scheme.",
+    description:
+      "An overview of the JEE Main exam pattern for 2025, including the structure, duration, and marking scheme.",
     columns: ["Aspect", "Details"],
     rows: [
-      { aspect: "Paper Type", details: "Computer Based Test (CBT) for Paper 1 and Paper 2" },
-      { aspect: "Mode of Examination", details: "Online (CBT) for Paper 1 and Paper 2, Offline mode for Paper 2 (Pen and Paper based)" },
+      {
+        aspect: "Paper Type",
+        details: "Computer Based Test (CBT) for Paper 1 and Paper 2",
+      },
+      {
+        aspect: "Mode of Examination",
+        details:
+          "Online (CBT) for Paper 1 and Paper 2, Offline mode for Paper 2 (Pen and Paper based)",
+      },
       { aspect: "Duration", details: "3 hours for each paper (180 minutes)" },
-      { aspect: "Total Marks", details: "300 marks for Paper 1 and Paper 2 each" },
+      {
+        aspect: "Total Marks",
+        details: "300 marks for Paper 1 and Paper 2 each",
+      },
       { aspect: "Subjects", details: "Physics, Chemistry, Mathematics" },
-      { aspect: "Number of Questions", details: "75 questions (25 each from Physics, Chemistry, and Mathematics)" },
-      { aspect: "Question Type", details: "Multiple Choice Questions (MCQs) and Numerical Value Based Questions" },
-      { aspect: "Marking Scheme", details: "For MCQs: +4 for correct answer, -1 for incorrect answer. For Numerical Value Based Questions: +4 for correct answer, no negative marking." },
-      { aspect: "Paper 1 Sections", details: "Physics: 25 questions, Chemistry: 25 questions, Mathematics: 25 questions" },
-      { aspect: "Paper 2 (Pen and Paper Based) Sections", details: "Mathematics: 20 questions, Aptitude Test: 50 questions, Drawing Test: 2 questions" },
+      {
+        aspect: "Number of Questions",
+        details:
+          "75 questions (25 each from Physics, Chemistry, and Mathematics)",
+      },
+      {
+        aspect: "Question Type",
+        details:
+          "Multiple Choice Questions (MCQs) and Numerical Value Based Questions",
+      },
+      {
+        aspect: "Marking Scheme",
+        details:
+          "For MCQs: +4 for correct answer, -1 for incorrect answer. For Numerical Value Based Questions: +4 for correct answer, no negative marking.",
+      },
+      {
+        aspect: "Paper 1 Sections",
+        details:
+          "Physics: 25 questions, Chemistry: 25 questions, Mathematics: 25 questions",
+      },
+      {
+        aspect: "Paper 2 (Pen and Paper Based) Sections",
+        details:
+          "Mathematics: 20 questions, Aptitude Test: 50 questions, Drawing Test: 2 questions",
+      },
     ],
   };
 
   const previousYearPapersData = {
     heading: "JEE Main Previous Year Question Papers",
-    description: "Access the previous year’s question papers for JEE Main exams. These papers will help you understand the exam format and question types.",
+    description:
+      "Access the previous year’s question papers for JEE Main exams. These papers will help you understand the exam format and question types.",
     columns: ["Subject", "Year", "Paper Link"],
     rows: [
-      { subject: "Physics", year: "2024", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Chemistry", year: "2024", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Mathematics", year: "2024", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Physics", year: "2023", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Chemistry", year: "2023", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Mathematics", year: "2023", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Physics", year: "2022", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Chemistry", year: "2022", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Mathematics", year: "2022", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Physics", year: "2021", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Chemistry", year: "2021", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
-      { subject: "Mathematics", year: "2021", "paper link": "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" },
+      {
+        subject: "Physics",
+        year: "2024",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Chemistry",
+        year: "2024",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Mathematics",
+        year: "2024",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Physics",
+        year: "2023",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Chemistry",
+        year: "2023",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Mathematics",
+        year: "2023",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Physics",
+        year: "2022",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Chemistry",
+        year: "2022",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Mathematics",
+        year: "2022",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Physics",
+        year: "2021",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Chemistry",
+        year: "2021",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
+      {
+        subject: "Mathematics",
+        year: "2021",
+        "paper link":
+          "https://images.pexels.com/photos/21336456/pexels-photo-21336456/free-photo-of-sage-bushes-in-arid-canyon-in-utah.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+      },
     ],
   };
   const importantDatesData = {
     heading: "JEE Main Important Dates 2025",
-    description: "Stay updated with the important dates for the JEE Main 2025 examination. These dates include registration, exam dates, and result announcements.",
+    description:
+      "Stay updated with the important dates for the JEE Main 2025 examination. These dates include registration, exam dates, and result announcements.",
     columns: ["Event", "Date"],
     rows: [
       { event: "JEE Main Registration Start", date: "December 2024" },
@@ -242,7 +334,10 @@ const ExamDetailsTabContent = ({examData}) => {
       { event: "JEE Main Counseling Start", date: "April 2025" },
       { event: "JEE Main Counseling End", date: "June 2025" },
       { event: "JEE Main Final Answer Key Release", date: "March 2025" },
-      { event: "JEE Main Application Form Correction Window", date: "January 2025" },
+      {
+        event: "JEE Main Application Form Correction Window",
+        date: "January 2025",
+      },
       { event: "JEE Main Paper 1 Result Declaration", date: "March 2025" },
       { event: "JEE Main Paper 2 Result Declaration", date: "March 2025" },
       { event: "JEE Main Session 2 Exam Date (Paper 1)", date: "April 2025" },
@@ -251,16 +346,14 @@ const ExamDetailsTabContent = ({examData}) => {
       { event: "JEE Main Session 2 Result Announcement", date: "May 2025" },
       { event: "JEE Main Rank List Declaration", date: "May 2025" },
       { event: "JEE Main Counseling Process for Session 2", date: "June 2025" },
-      { event: "JEE Main Last Date for Submission of Documents", date: "July 2025" },
+      {
+        event: "JEE Main Last Date for Submission of Documents",
+        date: "July 2025",
+      },
     ],
   };
-  
-  
-  
-  
-  
-  
-  const {tabActiveTab} = useAppStore();
+
+  const { tabActiveTab } = useAppStore();
 
   return (
     <>
@@ -306,15 +399,21 @@ const ExamDetailsTabContent = ({examData}) => {
           <MajorTable tableData={jeeMainSyllabus} />
         </div>
       )}
-      {tabActiveTab === "Exam Pattern" && <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-        <MajorTable tableData={examPatternData} />
-      </div>}
-      {tabActiveTab === "Previous Year Papers" && <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-        <MajorTable tableData={previousYearPapersData}  isDownLoad = {true} />
-      </div>}
-      {tabActiveTab === "Important Date" && <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-        <MajorTable tableData={importantDatesData}  />
-      </div>}
+      {tabActiveTab === "Exam Pattern" && (
+        <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+          <MajorTable tableData={examPatternData} />
+        </div>
+      )}
+      {tabActiveTab === "Previous Year Papers" && (
+        <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+          <MajorTable tableData={previousYearPapersData} isDownLoad={true} />
+        </div>
+      )}
+      {tabActiveTab === "Important Date" && (
+        <div className="px-2 my-3 py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+          <MajorTable tableData={importantDatesData} />
+        </div>
+      )}
     </>
   );
 };

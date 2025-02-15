@@ -23,7 +23,7 @@ import ReactPlayer from "react-player";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab } = useAppStore();
-  const [viewAll,setViewAll] = useState(false)
+  const [viewAll, setViewAll] = useState(false);
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
 
@@ -922,11 +922,15 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
     <>
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
         <div>
-          <h3 data-aos='fade-right'  className="text-lg  font-bold">About College/University</h3>
+          <h3 data-aos="fade-right" className="text-lg  font-bold">
+            About College/University
+          </h3>
           <div className="relative rounded-b-lg overflow-hidden">
-            <div 
-            data-aos='fade-up'
-              className={`prose prose-p:text-sm text-sm ${!viewAll && 'line-clamp-5'} max-w-none mb-1`}
+            <div
+              data-aos="fade-up"
+              className={`prose prose-p:text-sm text-sm ${
+                !viewAll && "line-clamp-5"
+              } max-w-none mb-1`}
               dangerouslySetInnerHTML={{
                 __html: removeDoubleQuotes(
                   collegeDetails.about_college
@@ -934,13 +938,27 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               }}
             />
 
-            {!viewAll && <div className=" absolute right-2 bg-white bottom-[2px]">
-              <span className="text-md font-bold pr-1">...</span>
-              <button onClick={()=>setViewAll(true)} className=" text-sm text-[var(--active-color)] hover:underline font-semibold">Read More</button>
-            </div>}
-            {viewAll && <div className=" absolute right-0 bottom-[2px]">
-              <button onClick={()=>setViewAll(false)} className=" text-sm text-[var(--active-color)] hover:underline font-semibold">Read Less</button>
-            </div>}
+            {!viewAll && (
+              <div className=" absolute right-2 bg-white bottom-[2px]">
+                <span className="text-md font-bold pr-1">...</span>
+                <button
+                  onClick={() => setViewAll(true)}
+                  className=" text-sm text-[var(--active-color)] hover:underline font-semibold"
+                >
+                  Read More
+                </button>
+              </div>
+            )}
+            {viewAll && (
+              <div className=" absolute right-0 bottom-[2px]">
+                <button
+                  onClick={() => setViewAll(false)}
+                  className=" text-sm text-[var(--active-color)] hover:underline font-semibold"
+                >
+                  Read Less
+                </button>
+              </div>
+            )}
           </div>
 
           {tabActiveTab === "Info" && (
@@ -970,7 +988,10 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               </div> */}
 
               {/* {Test} */}
-              <div data-aos='fade-up' className="h-[250px] bg-[var(--muted-color)] my-5 rounded-lg overflow-hidden">
+              <div
+                data-aos="fade-up"
+                className="h-[250px] bg-[var(--muted-color)] my-5 rounded-lg overflow-hidden"
+              >
                 <ReactPlayer
                   width="100%"
                   height="100%"
@@ -985,7 +1006,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               </div>
             </>
           )}
-          <h3 data-aos='fade-right' className="text-lg  font-bold mt-5 mb-3">
+          <h3 data-aos="fade-right" className="text-lg  font-bold mt-5 mb-3">
             {collegeDetails.college_name}{" "}
             <span className=" text-[var(--active-color)] ">Popular</span>{" "}
             Courses
@@ -1002,7 +1023,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             {/* {tabActiveTab === "Course & Fee" && <RenderPagination />} */}
           </div>
           <div className="bg-[var(--college-card-bg-color)] mt-5 rounded-lg py-3">
-            <h3 data-aos='fade-right' className="text-lg  font-bold  px-2">
+            <h3 data-aos="fade-right" className="text-lg  font-bold  px-2">
               Similar{" "}
               <span className=" text-[var(--active-color)] ">Colleges</span>{" "}
             </h3>
@@ -1012,8 +1033,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               </span>
             ))}
             <div className="flex justify-center mt-5 my-4">
-              <Link 
-              data-aos='fade-up'
+              <Link
+                data-aos="fade-up"
                 href={`/colleges`}
                 className="shadow-md text-[var(--active-color)] border-[var(--active-color)] hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-3 text-xs font-semibold border py-2"
               >
@@ -1026,7 +1047,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </div>
           {tabActiveTab === "Info" && (
             <>
-              <div data-aos='fade-up' className="h-[200px] my-5 w-full">
+              <div data-aos="fade-up" className="h-[200px] my-5 w-full">
                 <img
                   src="/Ad_img/college-details-info.png"
                   alt="ads"
@@ -1034,19 +1055,25 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 />
               </div>
               <div className="border px-2 py-3 rounded-lg">
-                <h3 data-aos='fade-right' className="text-lg  font-bold">
+                <h3 data-aos="fade-right" className="text-lg  font-bold">
                   Know More About{" "}
                   <span className=" text-[var(--active-color)] ">
                     NIT Patna
                   </span>
                 </h3>
-                <p data-aos='fade-up' className="text-sm text-[var(--muted-color)] ">
+                <p
+                  data-aos="fade-up"
+                  className="text-sm text-[var(--muted-color)] "
+                >
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Cmagni quia necessitatibus sed cumque optio vel pariatur odio
                   illo. Rerribus vitae cupiditate consequatur autem, fugit
                   possimus!
                 </p>
-                <div data-aos='fade-up' className="flex gap-2  flex-wrap md:gap-3 text-[var(--active-color)] mt-3 ">
+                <div
+                  data-aos="fade-up"
+                  className="flex gap-2  flex-wrap md:gap-3 text-[var(--active-color)] mt-3 "
+                >
                   <button className="shadow-md hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-3 text-xs font-semibold border py-2">
                     Download Brochure{" "}
                     <span className="text-sm">
@@ -1082,15 +1109,21 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             </>
           )}
 
-          <div data-aos='fade-up' className="bg-[var(--ask-question-bg-color)] my-5 relative flex justify-between rounded-lg p-3">
+          <div
+            data-aos="fade-up"
+            className="bg-[var(--ask-question-bg-color)] my-5 relative flex justify-between rounded-lg p-3"
+          >
             <div>
-              <h4 data-aos='fade-up'  className="font-bold  text-lg">
+              <h4 data-aos="fade-up" className="font-bold  text-lg">
                 Are you confused into selecting College or Courses ?
               </h4>
-              <ul data-aos='fade-up' className="list-disc pl-6 mt-2 text-sm">
+              <ul data-aos="fade-up" className="list-disc pl-6 mt-2 text-sm">
                 <ListMap object={dummyArray} />
               </ul>
-              <button data-aos='fade-up' className="shadow-md mt-3 bg-[var(--active-color)] text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-4 text-sm font-semibold border py-2">
+              <button
+                data-aos="fade-up"
+                className="shadow-md mt-3 bg-[var(--active-color)] text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-4 text-sm font-semibold border py-2"
+              >
                 Get Free Counselling
               </button>
             </div>
@@ -1106,7 +1139,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           {tabActiveTab === "Info" && (
             <>
               <div className="mb-5">
-                <h3 data-aos='fade-right' className="text-lg  font-bold mt-3">
+                <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
                   <span className=" text-[var(--active-color)] ">
                     Eligibility
                   </span>{" "}
@@ -1117,13 +1150,16 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 </ul>
               </div>
               <div className="mb-5">
-                <h3 data-aos='fade-right' className="text-lg  font-bold mt-3">
+                <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
                   <span className=" text-[var(--active-color)] ">
                     Documents
                   </span>{" "}
                   Required For Admission
                 </h3>
-                <p data-aos='fade-up' className="text-[var(--muted-color)] mb-3 text-sm">
+                <p
+                  data-aos="fade-up"
+                  className="text-[var(--muted-color)] mb-3 text-sm"
+                >
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Accusamus minus officiis quis esse facilis corporis eos autem
                   quos tenetur, sunt culpa dolorem eveniet asperiores eius
@@ -1134,20 +1170,23 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 </ul>
               </div>
               <div className="mb-5">
-                <h3 data-aos='fade-right' className="text-lg  font-bold mt-3">
+                <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
                   Hostel & Mess{" "}
                   <span className=" text-[var(--active-color)] ">
                     Facilities
                   </span>{" "}
                   For Students
                 </h3>
-                <p data-aos='fade-up' className="text-[var(--muted-color)] mb-3 text-sm">
+                <p
+                  data-aos="fade-up"
+                  className="text-[var(--muted-color)] mb-3 text-sm"
+                >
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Accusamus minus officiis quis esse facilis corporis eos autem
                   quos tenetur, sunt culpa dolorem eveniet asperiores eius
                   eligendi, enim maiores cupiditate magnam.
                 </p>
-                <p data-aos='fade-up' className=" mb-3 text-sm">
+                <p data-aos="fade-up" className=" mb-3 text-sm">
                   1. Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Accusamus minus officiis quis esse facilis corporis eos autem
                   quos tenetur, sunt culpa dolorem eveniet asperiores eius
@@ -1156,7 +1195,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
                   <ListMap object={dummyArray} />
                 </ul>
-                <p data-aos='fade-up' className=" mb-3 text-sm">
+                <p data-aos="fade-up" className=" mb-3 text-sm">
                   2. Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Accusamus minus officiis quis esse facilis corporis eos autem
                   quos tenetur, sunt culpa dolorem eveniet asperiores eius
@@ -1167,13 +1206,16 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 </ul>
               </div>
               <div className="mb-5">
-                <h3 data-aos='fade-right' className="text-lg  font-bold mt-3">
+                <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
                   <span className=" text-[var(--active-color)] ">
                     Admission
                   </span>{" "}
                   Process
                 </h3>
-                <p data-aos='fade-up' className="text-[var(--muted-color)] mb-3 text-sm">
+                <p
+                  data-aos="fade-up"
+                  className="text-[var(--muted-color)] mb-3 text-sm"
+                >
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Accusamus minus officiis quis esse facilis corporis eos autem
                   quos tenetur, sunt culpa dolorem eveniet asperiores eius
@@ -1182,13 +1224,16 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 <MajorTimeLine object={admissionProcess} />
               </div>
               <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
-                <h3 data-aos='fade-right' className="text-lg  font-bold ">
+                <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   College/University{" "}
                   <span className=" text-[var(--active-color)] ">
                     Invornment
                   </span>{" "}
                 </h3>
-                <p data-aos='fade-up' className="text-[var(--muted-color)] mb-3 text-sm">
+                <p
+                  data-aos="fade-up"
+                  className="text-[var(--muted-color)] mb-3 text-sm"
+                >
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Accusamus minus officiis quis esse facilis corporis eos autem
                   quos tenetur, sunt culpa dolorem eveniet asperiores eius
@@ -1206,10 +1251,13 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 />
               </div>
               <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
-                <h3 data-aos='fade-right' className="text-lg  font-bold ">
+                <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Why This College/University Best ?
                 </h3>
-                <p data-aos='fade-up' className="text-[var(--muted-color)] mb-3 text-sm">
+                <p
+                  data-aos="fade-up"
+                  className="text-[var(--muted-color)] mb-3 text-sm"
+                >
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Accusamus minus officiis quis esse facilis corporis eos autem
                   quos tenetur, sunt culpa dolorem eveniet asperiores eius
@@ -1220,10 +1268,13 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 </ul>
               </div>
               <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
-                <h3 data-aos='fade-right' className="text-lg  font-bold ">
+                <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Why Study in National Institute of Technology,Petna ?
                 </h3>
-                <p data-aos='fade-up' className="text-[var(--muted-color)] mb-3 text-sm">
+                <p
+                  data-aos="fade-up"
+                  className="text-[var(--muted-color)] mb-3 text-sm"
+                >
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Accusamus minus officiis quis esse facilis corporis eos autem
                   quos tenetur, sunt culpa dolorem eveniet asperiores eius
@@ -1233,11 +1284,14 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   <ListMap object={dummyArray} />
                 </ul>
               </div>
-              <div  className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
-                <h3 data-aos='fade-right' className="text-lg  font-bold ">
+              <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
+                <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Student life : Hostel & Facilities !
                 </h3>
-                <p data-aos='fade-up'  className="text-[var(--muted-color)] mb-3 text-sm">
+                <p
+                  data-aos="fade-up"
+                  className="text-[var(--muted-color)] mb-3 text-sm"
+                >
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
                   Accusamus minus officiis quis esse facilis corporis eos autem
                   quos tenetur, sunt culpa dolorem eveniet asperiores eius
@@ -1255,7 +1309,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       {tabActiveTab === "Admissions" && (
         <>
           <div className="mb-5">
-            <h3 data-aos='fade-right' className="text-lg  font-bold mt-3">
+            <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
               <span className=" text-[var(--active-color)] ">Eligibility</span>{" "}
               Criteria
             </h3>
@@ -1264,11 +1318,14 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             </ul>
           </div>
           <div className="mb-5">
-            <h3 data-aos='fade-right' className="text-lg  font-bold mt-3">
+            <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
               <span className=" text-[var(--active-color)] ">Documents</span>{" "}
               Required For Admission
             </h3>
-            <p data-aos='fade-up' className="text-[var(--muted-color)] mb-3 text-sm">
+            <p
+              data-aos="fade-up"
+              className="text-[var(--muted-color)] mb-3 text-sm"
+            >
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus
               minus officiis quis esse facilis corporis eos autem quos tenetur,
               sunt culpa dolorem eveniet asperiores eius eligendi, enim maiores
@@ -1279,11 +1336,14 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             </ul>
           </div>
           <div>
-            <h3 data-aos='fade-right' className="text-lg  font-bold mt-3">
+            <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
               <span className=" text-[var(--active-color)] ">Admission</span>{" "}
               Process
             </h3>
-            <p data-aos='fade-up' className="text-[var(--muted-color)] mb-3 text-sm">
+            <p
+              data-aos="fade-up"
+              className="text-[var(--muted-color)] mb-3 text-sm"
+            >
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus
               minus officiis quis esse facilis corporis eos autem quos tenetur,
               sunt culpa dolorem eveniet asperiores eius eligendi, enim maiores
@@ -1304,7 +1364,10 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             <h1 className="text-lg md:text-xl mb-3  font-bold">
               How can I prepare for admission to NIT Patna
             </h1>
-            <p data-aos='fade-up' className="text-sm text-[var(--muted-color)] mb-3">
+            <p
+              data-aos="fade-up"
+              className="text-sm text-[var(--muted-color)] mb-3"
+            >
               Lorem ipsum dolor, sit amet consectetur adipisicing elit. Natus
               maxime magnam vero! Quaerat fugit laborum commodi nemo harum,
               recusandae nisi? Molestias praesentium quam quisquam ex tempore
@@ -1336,13 +1399,15 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         </>
       )}
       {tabActiveTab === "Cutoff" && (
-        <div data-aos='fade-up' className="mb-5">
+        <div data-aos="fade-up" className="mb-5">
           <Chart />
         </div>
       )}
       {tabActiveTab === "Faculty" && (
         <div>
-          <h1 data-aos='fade-right' className="text-xl font-bold  mb-2 ">NIT Patna Faculty</h1>
+          <h1 data-aos="fade-right" className="text-xl font-bold  mb-2 ">
+            NIT Patna Faculty
+          </h1>
           <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-6">
             {facultyData.map((faculty, index) => (
               <FacalityCard key={index} {...faculty} />
@@ -1357,9 +1422,12 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         </div>
       )}
       {tabActiveTab === "News" && (
-        <div data-aos='fade-up' className="grid grid-cols-1 md:grid-cols-2 w-full mb-3 gap-6">
+        <div
+          data-aos="fade-up"
+          className="grid grid-cols-1 md:grid-cols-2 w-full mb-3 gap-6"
+        >
           {nitPatnaNews.map((news, index) => (
-            <NewsCard  key={index} object={news} />
+            <NewsCard key={index} object={news} />
           ))}
         </div>
       )}
@@ -1389,34 +1457,47 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
       {tabActiveTab === "Placement" && <RecentPlacedCard />}
 
-      <div  className="bg-gradient-to-r from-[var(--color1)] to-[var(--color2)] my-5 relative flex justify-between rounded-lg p-3">
-        <div data-aos='fade-rigth' className="flex flex-col justify-center md:pl-3">
+      <div className="bg-gradient-to-r from-[var(--color1)] to-[var(--color2)] my-5 relative flex justify-between rounded-lg p-3">
+        <div
+          data-aos="fade-rigth"
+          className="flex flex-col justify-center md:pl-3"
+        >
           <p className="text-sm text-[#ffffffde] uppercase">Mbbs in india</p>
           <h4 className="font-bold  text-xl text-white ">
             Top Government University in India
           </h4>
           <p className="text-sm text-[#ffffffde]">Admission Open 2024-2025</p>
 
-          <button data-aos='fade-up' data-aos-delay='100' className="shadow-md w-fit mt-5 bg-[var(--color2)] text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--color2)] flex gap-2 items-center rounded-full px-4 text-sm font-semibold border border-transparent hover:border-white py-2">
+          <button
+            data-aos="fade-up"
+            data-aos-delay="100"
+            className="shadow-md w-fit mt-5 bg-[var(--color2)] text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--color2)] flex gap-2 items-center rounded-full px-4 text-sm font-semibold border border-transparent hover:border-white py-2"
+          >
             Apply Now <FaLongArrowAltRight />
           </button>
         </div>
-        <div data-aos='fade-left' >
+        <div data-aos="fade-left">
           <img src="/Others/apply-college.png" alt="" className="-mb-3 pt-3" />
         </div>
       </div>
 
-      <h3 data-aos='fade-right' className="text-lg my-3  font-bold px-2">
+      <h3 data-aos="fade-right" className="text-lg my-3  font-bold px-2">
         NIT Patna Review & Rating
       </h3>
       <div className="flex flex-col gap-3 md:flex-row md:gap-5">
-        <div data-aos='fade-right' className="flex justify-center items-center shadow-md aspect-[16/9] h-[130px] rounded-lg bg-[var(--college-card-bg-color)]">
+        <div
+          data-aos="fade-right"
+          className="flex justify-center items-center shadow-md aspect-[16/9] h-[130px] rounded-lg bg-[var(--college-card-bg-color)]"
+        >
           <p className="flex items-center gap-2">
             <FaStar className="text-yellow-500 text-4xl" />
             <span className="text-5xl  font-bold">4.8/5</span>
           </p>
         </div>
-        <div data-aos='fade-left' className="flex-1 text-right px-3 py-3 shadow-md  h-[130px] rounded-lg bg-[var(--college-card-bg-color)]">
+        <div
+          data-aos="fade-left"
+          className="flex-1 text-right px-3 py-3 shadow-md  h-[130px] rounded-lg bg-[var(--college-card-bg-color)]"
+        >
           <div className="flex gap-3 items-center">
             <p className="flex items-center whitespace-nowrap gap-1">
               <FaStar className="text-yellow-500" />
@@ -1465,7 +1546,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       {tabActiveTab === "Review" && <CommentForm />}
 
       <div className="py-3 px-2 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-        <h3 data-aos='fade-right' className="text-lg  mb-3 font-extrabold ">
+        <h3 data-aos="fade-right" className="text-lg  mb-3 font-extrabold ">
           FAQ&apos;s About JEE Mains !
         </h3>
         <MajorAccordion object={nitPatnaFAQs} />

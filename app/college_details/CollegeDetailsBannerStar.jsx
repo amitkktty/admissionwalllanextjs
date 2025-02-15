@@ -1,8 +1,8 @@
-'use client'
+"use client";
 
 import StarRatings from "react-star-ratings";
 
-const CollegeDetailsBannerStar = ({object}) => {
+const CollegeDetailsBannerStar = ({ object }) => {
   return (
     <p className="flex font-raleway mt-5 text-lg font-semibold items-center gap-1 md:gap-3">
       <StarRatings

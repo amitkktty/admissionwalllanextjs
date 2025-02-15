@@ -204,8 +204,6 @@ const page = ({ params }) => {
       time: "11:00 AM",
     },
   ];
-  
-  
 
   return (
     <div className="both-side-padding overflow-visible !container mx-auto ">
@@ -319,7 +317,7 @@ const page = ({ params }) => {
 
       <h2 className="text-lg font-semibold my-3">Latest Blogs</h2>
       <div className="grid gap-3 md:grid-cols-4">
-        {latestBlogs.slice(0,4).map((blog, index) => (
+        {latestBlogs.slice(0, 4).map((blog, index) => (
           <BlogListingCard key={index} object={blog} />
         ))}
       </div>
@@ -332,7 +330,7 @@ const page = ({ params }) => {
         </Link>
       </div>
       <div className=" mb-5">
-      <CommentForm/>
+        <CommentForm />
       </div>
     </div>
   );

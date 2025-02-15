@@ -6,7 +6,6 @@ import TrendingExams from "@/components/TrendingExams";
 import Link from "next/link";
 
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import dummyColleges from "../constant";
 
 const newsUpdatesTabs = [

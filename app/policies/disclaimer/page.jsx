@@ -1,5 +1,3 @@
-import React from "react";
-
 const page = () => {
   return (
     <>
@@ -11,7 +9,7 @@ const page = () => {
             alt="policy"
           />
           <h1 className="text-2xl mt-[125px]  font-bold text-white">
-          Disclaimer !
+            Disclaimer !
           </h1>
         </div>
       </div>
@@ -39,7 +37,9 @@ const page = () => {
             complete agreement between User and GESPL for the use Of and access
             to the Services and/or Other contents Of this website,
           </p>
-          <h2 className=" text-lg font-semibold text-black mt-5 ">Registe / Login</h2>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            Registe / Login
+          </h2>
           <p>
             Some areas Of the Site require you to be or become a registered user
             or to provide your information details, When and if a user does the
@@ -49,15 +49,15 @@ const page = () => {
             Maintain and update information (including email address) to keep it
             accurate. and complete. A User acknowledges that, if any information
             provided is untrue, inaccurate, not current or incomplete. GESPL
-            reserve the right to terminate this Agreement and the user&apos;s use of
-            this web-site, A user is requested to note his/ her Application ID &amp;
-            Transactions ID at the time of filling up the application form &amp;
-            making payments, Hereby a user declares that his/her parents are
-            aware of his/her application to colleges via www.admissionwala.com,
-            and the permission has been granted by them for unconditional use Of
-            the same.
+            reserve the right to terminate this Agreement and the user&apos;s
+            use of this web-site, A user is requested to note his/ her
+            Application ID &amp; Transactions ID at the time of filling up the
+            application form &amp; making payments, Hereby a user declares that
+            his/her parents are aware of his/her application to colleges via
+            www.admissionwala.com, and the permission has been granted by them
+            for unconditional use Of the same.
           </p>
-          <h2 className=" text-lg font-semibold text-black mt-5 " >
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
             Upon providing his/her information, the User agrees to the following
             points:
           </h2>
@@ -79,10 +79,10 @@ const page = () => {
               by the User.
             </li>
             <li>
-              College directory reserves the right to use the user&apos;s mobile and
-              demographic information such as age, sex and location to conduct
-              targeted mobile marketing campaigns even for third parties wishing
-              to advertise using our database.
+              College directory reserves the right to use the user&apos;s mobile
+              and demographic information such as age, sex and location to
+              conduct targeted mobile marketing campaigns even for third parties
+              wishing to advertise using our database.
             </li>
             <li>
               College directory also reserves the right to sell this information
@@ -92,27 +92,29 @@ const page = () => {
               any third party on its behalf or by any other party authorized by
               College directory in this regard to communicate with the user
               regarding any matter connected with admissionwala, Notwithstanding
-              the user&apos;s registration with National Do Not Call Registry/ Fully
-              or Partly blocked category under National Customer Preference
-              Register set up under Telecom Regulatory Authority of India (T
-              RAI), the user hereby expresses interest and accords his/her
-              willful consent to receive communication, The user further
+              the user&apos;s registration with National Do Not Call Registry/
+              Fully or Partly blocked category under National Customer
+              Preference Register set up under Telecom Regulatory Authority of
+              India (T RAI), the user hereby expresses interest and accords
+              his/her willful consent to receive communication, The user further
               confirms that any communication, as mentioned hereinabove, shall
               not be construed as Unsolicited Commercial Communication under the
               TRAI guidelines.
             </li>
           </ul>
-          <h2 className=" text-lg font-semibold text-black mt-5 ">Ownership of Materials and Restrictions:</h2>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            Ownership of Materials and Restrictions:
+          </h2>
           <p>
             All content on this website, including site layout, software.
             images, photographs, text. services and other similar materials
-            (collectively, &quot;Materials&quot;) are the properties of GESPL and are
-            protected under the copyright and other intellectual property laws.
-            The User cannot copy, display, distribute, modify, publish,
-            reproduce, store, transmit. create derivative works from, or sell or
-            license all or any part of the Materials, products or services
-            obtained from our website in any medium to anyone. NO part Of the
-            Website, including logos, graphics, sounds or images, may be
+            (collectively, &quot;Materials&quot;) are the properties of GESPL
+            and are protected under the copyright and other intellectual
+            property laws. The User cannot copy, display, distribute, modify,
+            publish, reproduce, store, transmit. create derivative works from,
+            or sell or license all or any part of the Materials, products or
+            services obtained from our website in any medium to anyone. NO part
+            Of the Website, including logos, graphics, sounds or images, may be
             reproduced or retransmitted in any way, or by any means, without the
             prior express written permission of GESPL„ The User may print(or
             download content from the website for personal, non-commercial use
@@ -135,7 +137,6 @@ const page = () => {
             information or shareware.
           </p>
         </div>
-
       </div>
     </>
   );

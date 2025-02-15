@@ -1,11 +1,11 @@
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
+import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import News from "@/components/MajorComponents/News";
 import ReviewForm from "@/components/MajorComponents/ReviewForm";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import { IoIosArrowForward } from "react-icons/io";
 import dummyColleges from "../constant";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 
 const keyPoints = [
   "Help Future Students",
@@ -236,8 +236,7 @@ const collegeNews = [
     title: "Shiv Nadar University Wins International Research Grant",
     date: "2023-02-05",
     imgUrl: "https://example.com/images/news_24.jpg",
-    description:
-      "The grant supports innovative research in renewable energy.",
+    description: "The grant supports innovative research in renewable energy.",
     category: "research",
   },
   {
@@ -298,46 +297,55 @@ const collegeNews = [
 const faqData = [
   {
     title: "What is the purpose of this review page?",
-    description: "The primary goal of this review page is to create a platform where current and past students can share their experiences with prospective students. Whether your time at college was positive or negative, we believe in the power of honest and constructive feedback. By sharing your story, you can help future students make informed decisions about the colleges they are considering."
+    description:
+      "The primary goal of this review page is to create a platform where current and past students can share their experiences with prospective students. Whether your time at college was positive or negative, we believe in the power of honest and constructive feedback. By sharing your story, you can help future students make informed decisions about the colleges they are considering.",
   },
   {
     title: "How do I submit a review?",
-    description: "To submit a review, you need to complete a simple form with your basic information such as your college, course, degree, and the year you passed out. We ask for some personal details to authenticate your review and ensure it's from a real person with firsthand experience. Once you fill out the form, click on the 'Submit' button, and your review will be sent to us for moderation before it's published on the site."
+    description:
+      "To submit a review, you need to complete a simple form with your basic information such as your college, course, degree, and the year you passed out. We ask for some personal details to authenticate your review and ensure it's from a real person with firsthand experience. Once you fill out the form, click on the 'Submit' button, and your review will be sent to us for moderation before it's published on the site.",
   },
   {
     title: "Can I edit or delete my review after submission?",
-    description: "At this moment, we do not offer the option to edit or delete your review once it's been submitted. However, if you notice any errors or if there is any content you'd like to update, please reach out to our support team, and we will assist you in making necessary changes. We value the accuracy and authenticity of all reviews, so feel free to let us know if there is something you'd like to modify."
+    description:
+      "At this moment, we do not offer the option to edit or delete your review once it's been submitted. However, if you notice any errors or if there is any content you'd like to update, please reach out to our support team, and we will assist you in making necessary changes. We value the accuracy and authenticity of all reviews, so feel free to let us know if there is something you'd like to modify.",
   },
   {
     title: "Is my review anonymous?",
-    description: "Your review will not be fully anonymous, as it requires some personal details for verification and to ensure it's coming from someone with real experience. However, your personal contact information, such as email or phone number, will not be displayed publicly. Only your college, course, degree, and review details will be visible to others. This helps maintain trust and authenticity while protecting your privacy."
+    description:
+      "Your review will not be fully anonymous, as it requires some personal details for verification and to ensure it's coming from someone with real experience. However, your personal contact information, such as email or phone number, will not be displayed publicly. Only your college, course, degree, and review details will be visible to others. This helps maintain trust and authenticity while protecting your privacy.",
   },
   {
     title: "Who can submit a review?",
-    description: "Anyone who has attended a college or university, whether they are a current student or an alumnus, can submit a review. We encourage reviews from students in all programs and at all levels to provide a broad range of perspectives. Your input is valuable, whether your experience was positive or negative, as long as it is honest and constructive."
+    description:
+      "Anyone who has attended a college or university, whether they are a current student or an alumnus, can submit a review. We encourage reviews from students in all programs and at all levels to provide a broad range of perspectives. Your input is valuable, whether your experience was positive or negative, as long as it is honest and constructive.",
   },
   {
     title: "How are reviews moderated?",
-    description: "All reviews submitted to the platform are carefully reviewed by our moderation team before being published. Our team checks for offensive language, inappropriate content, or any other issues that violate our community guidelines. This process helps maintain the quality and relevance of the reviews shared on the site. If your review does not meet the required guidelines, we will notify you and provide guidance on how to make it suitable for publication."
+    description:
+      "All reviews submitted to the platform are carefully reviewed by our moderation team before being published. Our team checks for offensive language, inappropriate content, or any other issues that violate our community guidelines. This process helps maintain the quality and relevance of the reviews shared on the site. If your review does not meet the required guidelines, we will notify you and provide guidance on how to make it suitable for publication.",
   },
   {
     title: "Can I leave a review for any college?",
-    description: "Yes! You are welcome to leave a review for any college or university you've attended. We encourage you to be specific about your course, program, and degree as that information can be incredibly helpful to other prospective students. The more detailed and thoughtful your review is, the more valuable it will be for others who are considering the same institution. Your experience could greatly influence someone's decision about where to study."
+    description:
+      "Yes! You are welcome to leave a review for any college or university you've attended. We encourage you to be specific about your course, program, and degree as that information can be incredibly helpful to other prospective students. The more detailed and thoughtful your review is, the more valuable it will be for others who are considering the same institution. Your experience could greatly influence someone's decision about where to study.",
   },
   {
     title: "How long will it take for my review to be published?",
-    description: "After submitting your review, it will undergo a moderation process. Typically, it takes 1-2 business days for our team to review and approve it. During this time, we ensure that the content adheres to our community guidelines. Once approved, your review will be live on the website for other prospective students to read."
+    description:
+      "After submitting your review, it will undergo a moderation process. Typically, it takes 1-2 business days for our team to review and approve it. During this time, we ensure that the content adheres to our community guidelines. Once approved, your review will be live on the website for other prospective students to read.",
   },
   {
     title: "Can I leave a review for multiple colleges?",
-    description: "Yes, you can leave reviews for multiple colleges that you have attended. We recommend writing separate reviews for each college to ensure that your feedback is specific to your experience at each institution. This way, prospective students can get a more detailed view of what each college offers."
+    description:
+      "Yes, you can leave reviews for multiple colleges that you have attended. We recommend writing separate reviews for each college to ensure that your feedback is specific to your experience at each institution. This way, prospective students can get a more detailed view of what each college offers.",
   },
   {
     title: "What if I had a bad experience at a college?",
-    description: "We encourage honest and constructive feedback, whether your experience was good or bad. If you had a negative experience at a college, share your thoughts in a way that is respectful and helpful to others. Your feedback might help the college improve, and it could also help prospective students make an informed decision about whether it's the right fit for them."
-  }
+    description:
+      "We encourage honest and constructive feedback, whether your experience was good or bad. If you had a negative experience at a college, share your thoughts in a way that is respectful and helpful to others. Your feedback might help the college improve, and it could also help prospective students make an informed decision about whether it's the right fit for them.",
+  },
 ];
-
 
 const page = () => {
   return (
@@ -381,7 +389,7 @@ const page = () => {
           </div>
         </div>
         <div className=" p-5 my-5 rounded-md flex justify-between items-center gap-10 bg-[var(--college-card-bg-color)]">
-          <div data-aos='fade-right'>
+          <div data-aos="fade-right">
             <h2 className="text-xl font-semibold">Terms & Condition</h2>
             <h3 className=" text-sm font-semibold px-1">
               We will reject your review if ?
@@ -389,8 +397,8 @@ const page = () => {
             <ul className=" mt-3 pl-3">
               {mainRejectionReasons.map((point, index) => (
                 <li
-                data-aos='fade-up'
-                data-aos-delay='100'
+                  data-aos="fade-up"
+                  data-aos-delay="100"
                   key={index}
                   className="flex gap-2 hover:underline hover:text-[var(--active-color)] hover:font-semibold cursor-pointer items-center mb-1"
                 >
@@ -402,29 +410,43 @@ const page = () => {
               ))}
             </ul>
           </div>
-          <img data-aos='fade-left' className="hidden md:block" src="/review/term.png" alt="review-term" />
+          <img
+            data-aos="fade-left"
+            className="hidden md:block"
+            src="/review/term.png"
+            alt="review-term"
+          />
         </div>
       </div>
       <div className="bg-[var(--college-card-bg-color)] py-5 my-5">
         <div className="both-side-padding !container mx-auto">
-          <h2 data-aos='fade-right' className="text-2xl font-semibold">Review From</h2>
-          <ReviewForm/>
+          <h2 data-aos="fade-right" className="text-2xl font-semibold">
+            Review From
+          </h2>
+          <ReviewForm />
         </div>
       </div>
       <div className="bg-[var(--ask-question-bg-color)] relative py-1 my-5">
         <div className="both-side-padding py-10 md:pt-5 md:py-0 !container mx-auto flex justify-between items-center">
           <div>
-            <p data-aos='fade-up' className="text-[var(--active-color)] text-sm">
+            <p
+              data-aos="fade-up"
+              className="text-[var(--active-color)] text-sm"
+            >
               Ask us and get personalized response free of cost.
             </p>
-            <p data-aos='fade-up' className="text-md font-bold ">
+            <p data-aos="fade-up" className="text-md font-bold ">
               Still have questions about B Tech?
             </p>
-            <button data-aos='fade-up' data-aos-delay='100' className=" mt-3 whitespace-nowrap bg-[var(--h-bg-color)] text-white py-3 px-5 hover:shadow-lg hover:shadow-[var(--active-color)] rounded-lg font-raleway font-semibold text-xs  border-[1px] border-white transition-all duration-200 ease-in ">
+            <button
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className=" mt-3 whitespace-nowrap bg-[var(--h-bg-color)] text-white py-3 px-5 hover:shadow-lg hover:shadow-[var(--active-color)] rounded-lg font-raleway font-semibold text-xs  border-[1px] border-white transition-all duration-200 ease-in "
+            >
               Ask a Question
             </button>
           </div>
-          <div data-aos='fade-left' className=" hidden md:block relative">
+          <div data-aos="fade-left" className=" hidden md:block relative">
             <img
               src="/course-page/question-r.png"
               alt="question"
@@ -438,35 +460,46 @@ const page = () => {
           </div>
         </div>
         <img
-        
           src="/course-page/Blob-l.png"
           alt=""
           className=" absolute top-3 h-[250px]"
         />
       </div>
       <div className=" my-5 both-side-padding !container mx-auto">
-        <h2 data-aos='fade-right' className="text-lg mb-5 font-raleway font-bold">
+        <h2
+          data-aos="fade-right"
+          className="text-lg mb-5 font-raleway font-bold"
+        >
           <span className="border-b-2 border-black">Recent</span> Related News
         </h2>
         <News object={collegeNews} />
         <div className="flex flex-col md:flex-row gap-8 my-5 justify-between">
-          <div data-aos='fade-right' className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div
+            data-aos="fade-right"
+            className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full"
+          >
             <TrendingCourses />
           </div>
-          <div data-aos='fade-left' className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div
+            data-aos="fade-left"
+            className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full"
+          >
             <TrendingExams />
           </div>
         </div>
-        <h2 data-aos='fade-right' className="text-lg md:text-xl mt-5 font-raleway font-bold capitalize ">
+        <h2
+          data-aos="fade-right"
+          className="text-lg md:text-xl mt-5 font-raleway font-bold capitalize "
+        >
           <span className=" border-b-2 border-black">Recommended</span> Colleges
         </h2>
         <CollegeCardSlide object={dummyColleges} />
         <div className="my-5">
-       <h2 data-aos='fade-right' className="text-lg font-semibold mb-3">
-          FAQ&apos;s !
-        </h2>
-        <MajorAccordion object={faqData} />
-       </div>
+          <h2 data-aos="fade-right" className="text-lg font-semibold mb-3">
+            FAQ&apos;s !
+          </h2>
+          <MajorAccordion object={faqData} />
+        </div>
       </div>
     </>
   );
