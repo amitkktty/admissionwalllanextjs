@@ -484,7 +484,7 @@ const page = () => {
           className={`md:[--duration:53s] [--duration:103s]  bg-red-50 gap-5`}
         >
           {collegeCounselingNews.map((news, index) => (
-            <Link
+            <Link key={index}
               href={`news&updates?category=${news.id + "-" + news.title}`}
               className="text-red-600 text-xs  hover:font-semibold"
             >
