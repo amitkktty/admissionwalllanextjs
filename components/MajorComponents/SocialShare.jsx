@@ -1,11 +1,11 @@
-'use client'
+"use client";
 import React, { useState } from "react";
 
 const defaultText = "Check out this amazing website!"; // Default share text
 
 const SocialShare = () => {
   const [customText, setCustomText] = useState(defaultText);
-  
+
   // Capture the current URL dynamically
   const currentUrl = window.location.href;
 
@@ -47,7 +47,10 @@ const SocialShare = () => {
   return (
     <div className="p-4">
       <div className="mb-4">
-        <label htmlFor="shareText" className="block text-sm font-medium text-gray-700">
+        <label
+          htmlFor="shareText"
+          className="block text-sm font-medium text-gray-700"
+        >
           Enter your custom share text:
         </label>
         <input
@@ -59,22 +62,40 @@ const SocialShare = () => {
         />
       </div>
       <div className="flex space-x-3">
-        <button onClick={() => shareOnSocialMedia("facebook")} className="px-4 py-2 bg-blue-600 text-white rounded-lg">
+        <button
+          onClick={() => shareOnSocialMedia("facebook")}
+          className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+        >
           Share on Facebook
         </button>
-        <button onClick={() => shareOnSocialMedia("twitter")} className="px-4 py-2 bg-blue-400 text-white rounded-lg">
+        <button
+          onClick={() => shareOnSocialMedia("twitter")}
+          className="px-4 py-2 bg-blue-400 text-white rounded-lg"
+        >
           Share on Twitter
         </button>
-        <button onClick={() => shareOnSocialMedia("linkedin")} className="px-4 py-2 bg-blue-700 text-white rounded-lg">
+        <button
+          onClick={() => shareOnSocialMedia("linkedin")}
+          className="px-4 py-2 bg-blue-700 text-white rounded-lg"
+        >
           Share on LinkedIn
         </button>
-        <button onClick={() => shareOnSocialMedia("whatsapp")} className="px-4 py-2 bg-green-500 text-white rounded-lg">
+        <button
+          onClick={() => shareOnSocialMedia("whatsapp")}
+          className="px-4 py-2 bg-green-500 text-white rounded-lg"
+        >
           Share on WhatsApp
         </button>
-        <button onClick={() => shareOnSocialMedia("google-news")} className="px-4 py-2 bg-red-500 text-white rounded-lg">
+        <button
+          onClick={() => shareOnSocialMedia("google-news")}
+          className="px-4 py-2 bg-red-500 text-white rounded-lg"
+        >
           Share on Google News
         </button>
-        <button onClick={() => shareOnSocialMedia("telegram")} className="px-4 py-2 bg-blue-500 text-white rounded-lg">
+        <button
+          onClick={() => shareOnSocialMedia("telegram")}
+          className="px-4 py-2 bg-blue-500 text-white rounded-lg"
+        >
           Share on Telegram
         </button>
       </div>
