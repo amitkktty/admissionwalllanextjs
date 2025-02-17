@@ -217,16 +217,16 @@ const page = () => {
             src="https://images.pexels.com/photos/935979/pexels-photo-935979.jpeg?auto=compress&cs=tinysrgb&w=600"
             alt="details_img"
           />
-          <p className=" text-[var(--muted-color)] flex justify-between text-sm mt-1 px-1">
-            <span>
+          <div className=" text-[var(--muted-color)] flex justify-between text-sm mt-1 px-1">
+            <path>
               By-{" "}
               <Link href={`/news&updates?author=${'Shivam Kumar'}`} className=" hover:underline font-semibold  text-[var(--active-color)]">
                 Shivam Kumar
               </Link>
-            </span>
+            </path>
             <SocialShare/>
-            <span>{formatDate("2024-12-27")}</span>
-          </p>
+            <p>{formatDate("2024-12-27")}</p>
+          </div>
           <div className="my-3">
             <h2 className="text-lg font-semibold">
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quos

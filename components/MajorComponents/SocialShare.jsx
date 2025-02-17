@@ -1,20 +1,17 @@
 "use client";
 import React, { useState } from "react";
+import { FaFacebookF, FaLinkedinIn, FaTelegramPlane, FaWhatsapp } from "react-icons/fa";
+import { SiGooglenews } from "react-icons/si";
+import { FaXTwitter } from "react-icons/fa6";
 
-const defaultText = "Check out this amazing website!"; // Default share text
 
-const SocialShare = () => {
-  const [customText, setCustomText] = useState(defaultText);
 
+const SocialShare = ({ text='',isGoogle=false }) => {
   // Capture the current URL dynamically
   const currentUrl = window.location.href;
 
-  const handleTextChange = (event) => {
-    setCustomText(event.target.value);
-  };
-
   const shareOnSocialMedia = (platform) => {
-    const encodedText = encodeURIComponent(customText);
+    const encodedText = encodeURIComponent(text);
     const encodedUrl = encodeURIComponent(currentUrl); // Use current URL dynamically
     let shareUrl = "";
 
@@ -45,60 +42,44 @@ const SocialShare = () => {
   };
 
   return (
-    <div className="p-4">
-      <div className="mb-4">
-        <label
-          htmlFor="shareText"
-          className="block text-sm font-medium text-gray-700"
-        >
-          Enter your custom share text:
-        </label>
-        <input
-          type="text"
-          id="shareText"
-          value={customText}
-          onChange={handleTextChange}
-          className="mt-1 px-3 py-2 border rounded-md shadow-sm w-full"
-        />
-      </div>
-      <div className="flex space-x-3">
-        <button
-          onClick={() => shareOnSocialMedia("facebook")}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg"
-        >
-          Share on Facebook
-        </button>
-        <button
-          onClick={() => shareOnSocialMedia("twitter")}
-          className="px-4 py-2 bg-blue-400 text-white rounded-lg"
-        >
-          Share on Twitter
-        </button>
-        <button
-          onClick={() => shareOnSocialMedia("linkedin")}
-          className="px-4 py-2 bg-blue-700 text-white rounded-lg"
-        >
-          Share on LinkedIn
-        </button>
-        <button
-          onClick={() => shareOnSocialMedia("whatsapp")}
-          className="px-4 py-2 bg-green-500 text-white rounded-lg"
-        >
-          Share on WhatsApp
-        </button>
-        <button
-          onClick={() => shareOnSocialMedia("google-news")}
-          className="px-4 py-2 bg-red-500 text-white rounded-lg"
-        >
-          Share on Google News
-        </button>
-        <button
-          onClick={() => shareOnSocialMedia("telegram")}
-          className="px-4 py-2 bg-blue-500 text-white rounded-lg"
-        >
-          Share on Telegram
-        </button>
-      </div>
+    <div className=" w-full md:w-fit flex justify- gap-2">
+     {isGoogle && <button
+        title="Share on Google News"
+        className={"size-6 social-icon before:bg-[#ff0033] border-[#ff0033] text-[#ff0033] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-sm border font-semibold"}
+      >
+        <SiGooglenews />
+      </button>}
+      <button
+        title="Share on Whatsapp"
+        className={"size-6 social-icon before:bg-[#25d366] border-[#25d366] text-[#25d366] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-sm border font-semibold"}
+      >
+        <FaWhatsapp />
+      </button>
+      <button
+        title="Share on FaceBook"
+        className={"size-6 social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-sm border font-semibold"}
+      >
+        <FaFacebookF />
+      </button>
+      <button
+        title="Share on Telegram"
+        className={"size-6 social-icon before:bg-[#2ea5dd] border-[#2ea5dd] text-[#2ea5dd] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-sm border font-semibold"}
+      >
+        <FaTelegramPlane />
+      </button>
+      <button
+        title="Share on Linked In"
+        className={"size-6 social-icon before:bg-[#0a66c2] border-[#0a66c2] text-[#0a66c2] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-sm border font-semibold"}
+      >
+        <FaLinkedinIn />
+      </button>
+      <button
+        title="Share on Twitter"
+        className={"size-6 social-icon before:bg-[#000] border-[#000] text-[#000] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-sm border font-semibold"}
+      >
+        <FaXTwitter />
+      </button>
+      
     </div>
   );
 };
