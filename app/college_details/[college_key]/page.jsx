@@ -36,11 +36,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
   const active = addSpacesBetweenWords(searchParams.active);
 
   async function fetchCollegeData(key) {
-    if (!key) {
-      console.error("Invalid key: key is undefined or null.");
-      return null;
-    }
-
+    if (!key) notFound();
     try {
       const full_url = `${frontend_url}/api/colleges/single_college?id=${key}`;
 
@@ -62,9 +58,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
   }
   const collegeData = await fetchCollegeData(college_id);
 
-  if (!collegeData.collegeCourseDetails.length) {
-    notFound();
-  }
+  if (!collegeData.collegeCourseDetails.length) notFound();
 
   const trendingNews = [
     {
