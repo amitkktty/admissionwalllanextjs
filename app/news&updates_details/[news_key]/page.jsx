@@ -1,9 +1,11 @@
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 import CommentAndReply from "@/components/MajorComponents/CommentAndReply";
 import CommentForm from "@/components/MajorComponents/CommentForm";
+import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import SocialShare from "@/components/MajorComponents/SocialShare";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
+import Marquee from "@/components/ui/marquee";
 import Link from "next/link";
 import { SlDislike, SlLike } from "react-icons/sl";
 
@@ -199,6 +201,37 @@ const commentsAndReply = [
   },
 ];
 
+const newsUpdatesTabs = [
+  "All News",
+  "Medical News",
+  "Engineering News",
+  "Business News",
+  "Technology News",
+  "Politics News",
+  "Sports News",
+  "International News",
+  "Visual Stories",
+];
+const collegeCounselingNews = [
+  { id: 1, title: "NEET 2025 Counseling Schedule Announced" },
+  { id: 2, title: "JEE Advanced 2025 Seat Allotment Begins" },
+  { id: 3, title: "Top Colleges for MBA Admissions 2025" },
+  { id: 4, title: "New Scholarship Programs for Engineering Students" },
+  { id: 5, title: "NIRF 2025 Rankings: Best Universities in India" },
+  { id: 6, title: "Government Increases Quota for Medical Admissions" },
+  { id: 7, title: "CUET 2025 Exam Dates Released" },
+  { id: 8, title: "AICTE Approves New Engineering Courses for 2025" },
+  { id: 9, title: "IITs and NITs Introduce New Dual Degree Programs" },
+  { id: 10, title: "Education Loans: New Policies for Indian Students" },
+  { id: 11, title: "Delhi University UG Admission Process Begins" },
+  { id: 12, title: "Law Entrance Exam CLAT 2025 Registration Opens" },
+  { id: 13, title: "Best Colleges for Data Science and AI in 2025" },
+  { id: 14, title: "UGC Updates Guidelines for Distance Learning" },
+  { id: 15, title: "How to Choose the Right College for Your Career" },
+  { id: 16, title: "Study Abroad: Top Destinations for Indian Students" },
+  { id: 17, title: "Internship and Placement Trends for 2025 Graduates" },
+];
+
 const page = () => {
   function formatDate(dateString) {
     const date = new Date(dateString);
@@ -210,6 +243,27 @@ const page = () => {
   }
   return (
     <>
+      <DetailsTabs object={newsUpdatesTabs} />
+      <div className="flex both-side-padding !container mx-auto items-center pl-2">
+        <p className="text-sm text-red-600 whitespace-nowrap font-semibold pr-2">
+          Today News
+        </p>
+        <Marquee
+          // data-aos="fade-up"
+          pauseOnHover
+          className={`md:[--duration:53s] [--duration:103s]  bg-red-50 gap-5`}
+        >
+          {collegeCounselingNews.map((news, index) => (
+            <Link
+              key={index}
+              href={`news&updates?category=${news.id + "-" + news.title}`}
+              className="text-red-600 text-xs  hover:font-semibold"
+            >
+              {news.title}
+            </Link>
+          ))}
+        </Marquee>
+      </div>
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className=" md:flex-1 pb-6 min-h-[2vh]  rounded-lg bg-white">
           <img
@@ -217,16 +271,22 @@ const page = () => {
             src="https://images.pexels.com/photos/935979/pexels-photo-935979.jpeg?auto=compress&cs=tinysrgb&w=600"
             alt="details_img"
           />
-          <div className=" text-[var(--muted-color)] flex justify-between text-sm mt-1 px-1">
-            <path>
-              By-{" "}
-              <Link href={`/news&updates?author=${'Shivam Kumar'}`} className=" hover:underline font-semibold  text-[var(--active-color)]">
-                Shivam Kumar
-              </Link>
-            </path>
-            <SocialShare/>
-            <p>{formatDate("2024-12-27")}</p>
+          <div className=" text-[var(--muted-color)] flex flex-wrap md:flex-nowrap justify-between items-center text-sm mt-1 px-1">
+            <div className="flex w-full mb-3 md:mb-0 gap-3 justify-between md:justify-normal items-center">
+              <p>
+                By-{" "}
+                <Link
+                  href={`/news&updates?author=${"Shivam Kumar"}`}
+                  className=" hover:underline font-semibold  text-[var(--active-color)]"
+                >
+                  Shivam Kumar
+                </Link>
+              </p>
+              <p>{formatDate("2024-12-27")}</p>
+            </div>
+            <SocialShare text="Read this News     " isGoogle />
           </div>
+
           <div className="my-3">
             <h2 className="text-lg font-semibold">
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quos
