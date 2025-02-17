@@ -98,7 +98,7 @@ const NewsCard = ({ object }) => {
           <p className="text-xs">
             By:-{" "}
             <Link
-              href={`/news&updates?author=${object.author || 'known'}`}
+              href={`/news&updates/author/${object.author || 'known'}`}
               className="text-[var(--active-color)] hover:font-semibold hover:underline"
             >
               {object.author || 'known'}
