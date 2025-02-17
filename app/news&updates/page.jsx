@@ -7,29 +7,21 @@ import Link from "next/link";
 
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import dummyColleges from "../constant";
+import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
+import Marquee from "@/components/ui/marquee";
 
 const newsUpdatesTabs = [
   "All News",
-  "Medical",
-  "Engineering",
-  "Business",
-  "Technology",
-  "Law",
-  "Arts & Humanities",
-  "Science",
-  "Education",
-  "Finance",
-  "Politics",
-  "Sports",
-  "Entertainment",
-  "Health & Wellness",
-  "International",
-  "Scholarships",
-  "Career Guidance",
-  "Campus News",
-  "Research & Innovations",
-  "Admissions",
+  "Medical News",
+  "Engineering News",
+  "Business News",
+  "Technology News",
+  "Politics News",
+  "Sports News",
+  "International News",
+  "Visual Stories",
 ];
+
 const newsCards = [
   {
     id: 1,
@@ -145,35 +137,76 @@ const newsCards = [
 
 const latestNews = [
   {
-    id: 29,
-    title: "University of Hyderabad Develops COVID-19 Vaccine",
-    date: "2022-09-15",
-    imgUrl: "https://example.com/images/news_29.jpg",
-    description: "A breakthrough contribution to public health research.",
+    id: 19,
+    title: "Amity University Introduces AI and Data Science Program",
+    date: "2023-07-10",
+    imgUrl: "https://example.com/images/news_19.jpg",
+    description:
+      "A cutting-edge program designed to meet the growing demand for AI professionals.",
+    category: "education",
   },
   {
-    id: 30,
-    title: "KIIT Bhubaneswar Hosts National Sports Meet",
-    date: "2022-08-20",
-    imgUrl: "https://example.com/images/news_30.jpg",
+    id: 20,
+    title: "Banaras Hindu University Hosts Yoga Retreat",
+    date: "2023-06-15",
+    imgUrl: "https://example.com/images/news_20.jpg",
     description:
-      "An exciting display of athletic prowess with students from across the country.",
+      "A week-long retreat promoting mental and physical well-being.",
+    category: "wellness",
   },
   {
-    id: 28,
-    title: "IGNOU Expands Distance Learning Programs",
-    date: "2022-10-05",
-    imgUrl: "https://example.com/images/news_28.jpg",
+    id: 1,
+    title: "College Fest 2024: A Grand Celebration",
+    date: "2024-12-13",
+    imgUrl: "https://example.com/images/news_1.jpg",
     description:
-      "New courses added to cater to a broader audience of learners.",
+      "A grand event celebrating culture and education, bringing together students from various disciplines to showcase their talents.",
+    category: "college",
   },
   {
-    id: 27,
-    title: "Panjab University Collaborates with International Universities",
-    date: "2022-11-22",
-    imgUrl: "https://example.com/images/news_27.jpg",
+    id: 2,
+    title: "IIT Bombay Hosts Tech Meet 2024",
+    date: "2024-11-22",
+    imgUrl: "https://example.com/images/news_2.jpg",
     description:
-      "New partnerships to facilitate student exchange and collaborative research.",
+      "A premier technical conference featuring keynote speakers from the industry and innovative student projects.",
+    category: "technology",
+  },
+  {
+    id: 3,
+    title: "Christ University Celebrates Annual Day",
+    date: "2024-10-05",
+    imgUrl: "https://example.com/images/news_3.jpg",
+    description:
+      "An eventful day marking the achievements of students and faculty with cultural programs and awards.",
+    category: "college",
+  },
+  {
+    id: 4,
+    title: "DU Introduces New Undergraduate Programs",
+    date: "2024-09-15",
+    imgUrl: "https://example.com/images/news_4.jpg",
+    description:
+      "University of Delhi announces innovative undergraduate courses to adapt to modern educational needs.",
+    category: "education",
+  },
+  {
+    id: 5,
+    title: "St. Stephen's Organizes Alumni Reunion",
+    date: "2024-08-25",
+    imgUrl: "https://example.com/images/news_5.jpg",
+    description:
+      "A memorable gathering for alumni to reconnect and share their experiences.",
+    category: "college",
+  },
+  {
+    id: 6,
+    title: "National Law School Tops NIRF Rankings 2024",
+    date: "2024-07-18",
+    imgUrl: "https://example.com/images/news_6.jpg",
+    description:
+      "NLSIU retains its position as the leading law school in India according to the NIRF rankings.",
+    category: "rankings",
   },
 ];
 
@@ -411,11 +444,55 @@ const faqData = [
       "If you have any inquiries, suggestions, or concerns about the news stories we publish, you can easily contact our editorial team. Whether you need clarification on an article, want to report an error, or have feedback on the content, our team is here to assist you. You can reach us through the 'Contact Us' section on our website, where we provide all the necessary details, including an email address and a form for direct communication. We value your input and strive to maintain an open line of communication with our readers.",
   },
 ];
+const collegeCounselingNews = [
+  { id: 1, title: "NEET 2025 Counseling Schedule Announced" },
+  { id: 2, title: "JEE Advanced 2025 Seat Allotment Begins" },
+  { id: 3, title: "Top Colleges for MBA Admissions 2025" },
+  { id: 4, title: "New Scholarship Programs for Engineering Students" },
+  { id: 5, title: "NIRF 2025 Rankings: Best Universities in India" },
+  { id: 6, title: "Government Increases Quota for Medical Admissions" },
+  { id: 7, title: "CUET 2025 Exam Dates Released" },
+  { id: 8, title: "AICTE Approves New Engineering Courses for 2025" },
+  { id: 9, title: "IITs and NITs Introduce New Dual Degree Programs" },
+  { id: 10, title: "Education Loans: New Policies for Indian Students" },
+  { id: 11, title: "Delhi University UG Admission Process Begins" },
+  { id: 12, title: "Law Entrance Exam CLAT 2025 Registration Opens" },
+  { id: 13, title: "Best Colleges for Data Science and AI in 2025" },
+  { id: 14, title: "UGC Updates Guidelines for Distance Learning" },
+  { id: 15, title: "How to Choose the Right College for Your Career" },
+  { id: 16, title: "Study Abroad: Top Destinations for Indian Students" },
+  { id: 17, title: "Internship and Placement Trends for 2025 Graduates" },
+];
 
 const page = () => {
+  // const marqueTime = collegeCounselingNews.length * 5 + "s";
+  
+
+ 
+
+
   return (
     <>
-      {/* <DetailsTabs object={newsUpdatesTabs} /> */}
+      <DetailsTabs object={newsUpdatesTabs} />
+      <div className="flex both-side-padding !container mx-auto items-center pl-2">
+        <p className="text-sm text-red-600 whitespace-nowrap font-semibold pr-2">
+          Today News
+        </p>
+        <Marquee
+          // data-aos="fade-up"
+          pauseOnHover
+          className={`md:[--duration:53s] [--duration:103s]  bg-red-50 gap-5`}
+        >
+          {collegeCounselingNews.map((news, index) => (
+            <Link
+              href={`news&updates?category=${news.id + "-" + news.title}`}
+              className="text-red-600 text-xs  hover:font-semibold"
+            >
+              {news.title}
+            </Link>
+          ))}
+        </Marquee>
+      </div>
       <div className=" both-side-padding !container mx-auto">
         <NewsUpdatesSlide object={newsCards} />
         <div className="grid  md:grid-cols-3 lg:grid-cols-4  gap-5 my-5">

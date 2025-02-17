@@ -49,21 +49,7 @@ const MegaSearch = () => {
     return () => clearTimeout(timer); // Cleanup timer on input change or unmount
   }, [query]);
 
-  useEffect(() => {
-    const handleKeydown = (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key === "k") {
-        event.preventDefault();
-        setSearchOpen(true);
-      }
-      if (event.key === "Escape" && isSearchOpen) {
-        setSearchOpen(false);
-      }
-    };
-    document.addEventListener("keydown", handleKeydown);
-    return () => {
-      document.removeEventListener("keydown", handleKeydown);
-    };
-  }, []);
+  
   return (
     <>
       <CommandDialog open={isSearchOpen} onOpenChange={toggleSearch}>

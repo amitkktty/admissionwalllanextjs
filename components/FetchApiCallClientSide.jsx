@@ -3,6 +3,7 @@
 import useAppStore from "@/Store/useAppStore";
 import Aos from "aos";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 const FetchApiCallClientSide = () => {
   const {
@@ -19,29 +20,47 @@ const FetchApiCallClientSide = () => {
     collegeCount,
     courseCount,
     examCount,
+    setSearchOpen,
+    isSearchOpen,
   } = useAppStore();
+  const router = useRouter();
+
+  // useEffect(() => {
+  //   const handleContextMenu = (e) => e.preventDefault();
+
+  //   const handleKeyDown = (e) => {
+  //     if (
+  //       e.code === "F12" ||
+  //       (e.ctrlKey &&
+  //         e.shiftKey &&
+  //         ["I", "J", "C"].includes(e.key.toUpperCase())) ||
+  //       (e.ctrlKey && e.key.toUpperCase() === "U")
+  //     ) {
+  //       e.preventDefault();
+  //     }
+  //   };
+
+  //   document.addEventListener("contextmenu", handleContextMenu);
+  //   document.addEventListener("keydown", handleKeyDown);
+
+  //   return () => {
+  //     document.removeEventListener("contextmenu", handleContextMenu);
+  //     document.removeEventListener("keydown", handleKeyDown);
+  //   };
+  // }, []);
 
   useEffect(() => {
-    const handleContextMenu = (e) => e.preventDefault();
+    const handleKeydown = (event) => {
+      event.preventDefault();
+      if ((event.ctrlKey || event.metaKey) && event.key === "k") setSearchOpen(true);
+      if ((event.ctrlKey || event.metaKey) && event.key === "d") router.push("/dashboard");
+      if ((event.ctrlKey || event.metaKey) && event.key === "p") router.push("/profile");
 
-    const handleKeyDown = (e) => {
-      if (
-        e.code === "F12" ||
-        (e.ctrlKey &&
-          e.shiftKey &&
-          ["I", "J", "C"].includes(e.key.toUpperCase())) ||
-        (e.ctrlKey && e.key.toUpperCase() === "U")
-      ) {
-        e.preventDefault();
-      }
+      if (event.key === "Escape" && isSearchOpen) setSearchOpen(false);
     };
-
-    document.addEventListener("contextmenu", handleContextMenu);
-    document.addEventListener("keydown", handleKeyDown);
-
+    document.addEventListener("keydown", handleKeydown);
     return () => {
-      document.removeEventListener("contextmenu", handleContextMenu);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeydown);
     };
   }, []);
 
@@ -64,7 +83,7 @@ const FetchApiCallClientSide = () => {
   }, []);
 
   useEffect(() => {
-    Aos.init({duration: 1000,});
+    Aos.init({ duration: 1000 });
   }, []);
 };
 

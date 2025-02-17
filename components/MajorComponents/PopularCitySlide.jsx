@@ -26,7 +26,7 @@ const PopularCitySlide = async () => {
   }
   const data = await fetchCityData();
   if (!data) return null;
-
+   const time = data.length*5
   return (
     <Marquee data-aos='fade-up' pauseOnHover className={`[--duration:20s] gap-1`}>
       {data.map((city, index) => (

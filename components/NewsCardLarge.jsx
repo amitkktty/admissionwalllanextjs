@@ -29,7 +29,7 @@ const NewsCardLarge = ({ object }) => {
         <img src={object.imgUrl} alt={object.title} className="size-full object-cover" />
       </div>
       <div className="px-2 md:px-0">
-        <h3 className=" uppercase text-[var(--active-color)] text-lg">{object.category}</h3>
+        <Link href={`/news&updates?category=${object.category}`} className=" hover:underline uppercase text-[var(--active-color)] text-lg">{object.category}</Link>
         <h1 className=" text-xl font-semibold">{object.title}</h1>
         <p className=" text-sm">
           By- <span className="text-[var(--active-color)] font-semibold">{object.postedBy}</span>{' '}|{' '}

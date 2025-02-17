@@ -20,11 +20,27 @@ import { RiGraduationCapLine } from "react-icons/ri";
 import { RxUpdate } from "react-icons/rx";
 
 import {
+  CdropdownMenu,
+  CdropdownMenuContent,
+  CdropdownMenuItem,
+  CdropdownMenuTrigger,
+} from "@/components/ui/custom-dropdown-menu";
+
+import { Button } from "@/components/ui/button";
+import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/custom-dropdown-menu";
+} from "@/components/ui/dropdown-menu";
 
 import {
   Accordion,
@@ -70,18 +86,18 @@ const MenuAccordion = ({ data }) => {
                         href={sub.url + detail.id + "-" + detail.name}
                         className="hover:underline cursor-pointer "
                       >
-                        <DropdownMenuItem className="cursor-pointer py-1 my-1 bg-white capitalize">
+                        <CdropdownMenuItem className="cursor-pointer py-1 my-1 bg-white capitalize">
                           {detail.name}
-                        </DropdownMenuItem>
+                        </CdropdownMenuItem>
                       </Link>
                     ))}
                     <Link
                       href={`/${checkUrl(sub.url)}`}
                       className="hover:underline cursor-pointer "
                     >
-                      <DropdownMenuItem className="cursor-pointer text-center py-1 my-1 bg-slate-300 capitalize">
+                      <CdropdownMenuItem className="cursor-pointer text-center py-1 my-1 bg-slate-300 capitalize">
                         View All
-                      </DropdownMenuItem>
+                      </CdropdownMenuItem>
                     </Link>
                   </AccordionContent>
                 </AccordionItem>
@@ -1962,7 +1978,15 @@ const Navbar = () => {
     { label: "About Us", url: "/about" },
   ];
 
-  const { toggleSearch, toggleShareMenu } = useAppStore();
+  const {
+    toggleSearch,
+    toggleShareMenu,
+    isUserLoggedIn,
+    isAuthModalOpen,
+    setUserLoggedIn,
+    handleLogOut,
+    setAuthModalOpen,
+  } = useAppStore();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMegaMenuOpenCollege, setIsMegaMenuOpenCollege] = useState(false);
@@ -2042,9 +2066,7 @@ const Navbar = () => {
         <header className="bg-[var(--active-color)]  relative  left-0 overflow-x-hidden ">
           <div className="both-side-padding !container mx-auto bg-[var(--active-color)]">
             <div className="md:flex">
-              <div
-                className={`flex  items-center   justify-between  z-30`}
-              >
+              <div className={`flex  items-center   justify-between  z-30`}>
                 <div className="flex items-center gap-2">
                   {/* <button
                     title="Menu"
@@ -2092,12 +2114,56 @@ const Navbar = () => {
                       <GoShare className="text-lg  font-bold" />
                       <span className=" text-xs font-normal">Share</span>
                     </li>
-                    <Avatar className=" size-10">
-                    <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
-                    <AvatarFallback className="bg-transparent border-2">
-                      A
-                    </AvatarFallback>
-                  </Avatar>
+                    {isUserLoggedIn ? (
+                      <DropdownMenu className="md:hidden">
+                      <DropdownMenuTrigger asChild>
+                        <Avatar className=" size-10  cursor-pointer ">
+                          <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                          <AvatarFallback className="bg-transparent border-2">
+                            A
+                          </AvatarFallback>
+                        </Avatar>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="w-48">
+                        <DropdownMenuLabel>Hello, Shivam</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuGroup>
+                          <Link href={"/dashboard"}>
+                            <DropdownMenuItem className=" group hover:bg-[var(--active-color)] hover:text-white cursor-pointer">
+                              Dashboard
+                              <DropdownMenuShortcut className={'text-[#0f0d0d86] group-hover:text-white'}>
+                                Ctrl + D
+                              </DropdownMenuShortcut>
+                            </DropdownMenuItem>
+                          </Link>
+                          <Link href={"/profile"}>
+                            <DropdownMenuItem className=" group hover:bg-[var(--active-color)] hover:text-white cursor-pointer">
+                              Profile
+                              <DropdownMenuShortcut className={'text-[#0f0d0d86] group-hover:text-white'}>
+                                Ctrl + P
+                              </DropdownMenuShortcut>
+                            </DropdownMenuItem>
+                          </Link>
+                        </DropdownMenuGroup>
+                        <DropdownMenuSeparator />
+
+                        <DropdownMenuItem
+                          className="text-red-600 bg-red-100 cursor-pointer hover:bg-red-600 hover:text-white hover:font-semibold"
+                          onClick={handleLogOut}
+                        >
+                          Log out
+                          <DropdownMenuShortcut>Ctrl + Q</DropdownMenuShortcut>
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                    ) : (
+                      <button
+                        onClick={() => setAuthModalOpen(true)}
+                        className="bg-white py-1 px-4 text-sm font-semibold text-[var(--active-color)] rounded-md border-2 border-white hover:bg-transparent hover:shadow-md hover:shadow-white hover:text-white transition-all duration-150 ease-in-out "
+                      >
+                        Login
+                      </button>
+                    )}
                   </ul>
                 </div>
               </div>
@@ -2174,14 +2240,57 @@ const Navbar = () => {
                     </div>
                   </li>
 
-                  <Avatar className="h-8 w-8 hidden md:block ">
-                    <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
-                    <AvatarFallback className="bg-transparent border-2">
-                      A
-                    </AvatarFallback>
-                  </Avatar>
+                  {isUserLoggedIn ? (
+                    <DropdownMenu className="hidden md:block">
+                      <DropdownMenuTrigger asChild>
+                        <Avatar className=" size-8 hidden md:block cursor-pointer ">
+                          <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
+                          <AvatarFallback className="bg-transparent border-2">
+                            A
+                          </AvatarFallback>
+                        </Avatar>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="w-48">
+                        <DropdownMenuLabel>Hello, Shivam</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuGroup>
+                          <Link href={"/dashboard"}>
+                            <DropdownMenuItem className=" group hover:bg-[var(--active-color)] hover:text-white cursor-pointer">
+                              Dashboard
+                              <DropdownMenuShortcut className={'text-[#0f0d0d86] group-hover:text-white'}>
+                                Ctrl + D
+                              </DropdownMenuShortcut>
+                            </DropdownMenuItem>
+                          </Link>
+                          <Link href={"/profile"}>
+                            <DropdownMenuItem className=" group hover:bg-[var(--active-color)] hover:text-white cursor-pointer">
+                              Profile
+                              <DropdownMenuShortcut className={'text-[#0f0d0d86] group-hover:text-white'}>
+                                Ctrl + P
+                              </DropdownMenuShortcut>
+                            </DropdownMenuItem>
+                          </Link>
+                        </DropdownMenuGroup>
+                        <DropdownMenuSeparator />
 
-                  
+                        <DropdownMenuItem
+                          className="text-red-600 bg-red-100 cursor-pointer hover:bg-red-600 hover:text-white hover:font-semibold"
+                          onClick={handleLogOut}
+                        >
+                          Log out
+                          <DropdownMenuShortcut>Ctrl + Q</DropdownMenuShortcut>
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ) : (
+                    <button
+                      onClick={() => setAuthModalOpen(true)}
+                      className="bg-white py-1 px-4 text-sm font-semibold text-[var(--active-color)] rounded-md border-2 border-white hover:bg-transparent hover:shadow-md hover:shadow-white hover:text-white transition-all duration-150 ease-in-out "
+                    >
+                      Login
+                    </button>
+                  )}
+
                   <li
                     title="Ask a Question"
                     // onClick={toggleShareMenu}
@@ -2278,8 +2387,8 @@ const Navbar = () => {
           </Link>
 
           {/* More Menu with Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger className="outline-none" asChild>
+          <CdropdownMenu>
+            <CdropdownMenuTrigger className="outline-none" asChild>
               <button
                 type="button"
                 className="inline-flex flex-col items-center justify-center px-5"
@@ -2287,8 +2396,8 @@ const Navbar = () => {
                 <CgMoreO className="text-xl" />
                 <span className="text-sm pt-1">More</span>
               </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="min-w-[16rem]  max-h-[calc(90dvh)] overflow-y-auto p-2">
+            </CdropdownMenuTrigger>
+            <CdropdownMenuContent className="min-w-[16rem]  max-h-[calc(90dvh)] overflow-y-auto p-2">
               <Accordion type="multiple" className="w-full">
                 {/* Colleges Section */}
                 <AccordionItem value="colleges" className="border-b-0">
@@ -2327,13 +2436,13 @@ const Navbar = () => {
                   href={item.url}
                   className="hover:underline cursor-pointer"
                 >
-                  <DropdownMenuItem className="cursor-pointer">
+                  <CdropdownMenuItem className="cursor-pointer">
                     {item.label}
-                  </DropdownMenuItem>
+                  </CdropdownMenuItem>
                 </Link>
               ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </CdropdownMenuContent>
+          </CdropdownMenu>
         </div>
       </div>
     </>

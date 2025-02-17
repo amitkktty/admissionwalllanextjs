@@ -140,10 +140,10 @@ const DropdownMenuShortcut = ({
 DropdownMenuShortcut.displayName = "DropdownMenuShortcut"
 
 export {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenu as CdropdownMenu,
+  DropdownMenuTrigger as CdropdownMenuTrigger,
+  DropdownMenuContent as CdropdownMenuContent,
+  DropdownMenuItem as CdropdownMenuItem,
   DropdownMenuCheckboxItem,
   DropdownMenuRadioItem,
   DropdownMenuLabel,

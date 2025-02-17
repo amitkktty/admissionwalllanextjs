@@ -1,6 +1,7 @@
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 import CommentAndReply from "@/components/MajorComponents/CommentAndReply";
 import CommentForm from "@/components/MajorComponents/CommentForm";
+import SocialShare from "@/components/MajorComponents/SocialShare";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import Link from "next/link";
@@ -219,10 +220,11 @@ const page = () => {
           <p className=" text-[var(--muted-color)] flex justify-between text-sm mt-1 px-1">
             <span>
               By-{" "}
-              <span className=" font-semibold  text-[var(--active-color)]">
+              <Link href={`/news&updates?author=${'Shivam Kumar'}`} className=" hover:underline font-semibold  text-[var(--active-color)]">
                 Shivam Kumar
-              </span>
+              </Link>
             </span>
+            <SocialShare/>
             <span>{formatDate("2024-12-27")}</span>
           </p>
           <div className="my-3">
