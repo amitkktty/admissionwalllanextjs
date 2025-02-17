@@ -14,11 +14,13 @@ import { FaLocationDot } from "react-icons/fa6";
 import { MdCall, MdEmail } from "react-icons/md";
 
 const Modal = () => {
-  const { isAuthModalOpen, setAuthModalOpen, isUserLoggedIn,setUserLoggedIn } = useAppStore();
+  const { isAuthModalOpen, setAuthModalOpen, isUserLoggedIn, setUserLoggedIn } =
+    useAppStore();
   const [isPasswordShow, setIsPasswordShow] = useState(false);
   const [isConfirmPasswordShow, setIsConfirmPasswordShow] = useState(false);
   const [isLoginPage, setIsLoginPage] = useState(false);
   const [courses, setCourses] = useState([]);
+  const [selectedOption, setSelectedOption] = useState(null);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -45,40 +47,51 @@ const Modal = () => {
     e.preventDefault();
     console.log(formData);
 
-    if (formData.mobile === '8102560390' && isLoginPage) {
-      setUserLoggedIn(true)
+    if (formData.mobile === "8102560390" && isLoginPage) {
+      setUserLoggedIn(true);
     }
   };
-
-  useEffect(() => {
-    // Fetching data from the API
-    fetch(
-      "https://admissioninnepal.in/api/course-list?key=12321&columns=id,course_short_name as name"
-    )
-      .then((response) => response.json())
-      .then((data) => setCourses(data.data))
-      .catch((error) => console.error("Error fetching data:", error));
-  }, []);
-
   function removeDoubleQuotes(input) {
     if (!input) return "";
     const strInput = String(input);
     if (strInput.includes('"')) return strInput.replace(/"/g, "");
     return strInput;
   }
+  const transfromForReactSelect = (arr) => {
+    return arr.map((item) => ({
+      value: `${item.id}-${removeDoubleQuotes(item.name)}`,
+      label: removeDoubleQuotes(item.name),
+    }));
+  };
+  useEffect(() => {
+    // Fetching data from the API
+    fetch(
+      "https://admissioninnepal.in/api/course-list?key=12321&columns=id,course_short_name as name"
+    )
+      .then((response) => response.json())
+      .then((data) => setCourses(transfromForReactSelect(data.data)))
+      .catch((error) => console.error("Error fetching data:", error));
+  }, []);
 
   useEffect(() => {
     let timeout;
     if (!isUserLoggedIn && !isAuthModalOpen) {
       timeout = setTimeout(() => {
         setAuthModalOpen(true);
-      }, 20000); 
+      }, 20000);
     }
     return () => clearTimeout(timeout);
   }, [isUserLoggedIn, isAuthModalOpen]);
-
+  const options = [
+    { value: "chocolate", label: "Chocolate" },
+    { value: "strawberry", label: "Strawberry" },
+    { value: "vanilla", label: "Vanilla" },
+  ];
   return (
-    <Dialog open={isAuthModalOpen && !isUserLoggedIn} onOpenChange={setAuthModalOpen}>
+    <Dialog
+      open={isAuthModalOpen && !isUserLoggedIn}
+      onOpenChange={setAuthModalOpen}
+    >
       <DialogContent className="flex flex-col md:flex-row border-none outline-none rounded-lg w-[95dvw] overflow-hidden min-h-[80dvh] md:h-[80dvh]  max-h-[450px] max-w-[1002px] p-0">
         <div className="md:w-[28%] bg-[var(--h-bg-color)] text-white md:p-2">
           <img
@@ -118,7 +131,10 @@ const Modal = () => {
             Get details & latest updates
           </p>
 
-          <form className="px-3 overflow-y-auto max-h-[calc(80dvh-9rem)] mt-3 md:mt-10" onSubmit={handleSubmit}>
+          <form
+            className="px-3 overflow-y-auto max-h-[calc(80dvh-9rem)] mt-3 md:mt-10"
+            onSubmit={handleSubmit}
+          >
             {!isLoginPage && (
               <>
                 <div className="w-full grid md:grid-cols-2 gap-4">
@@ -240,6 +256,7 @@ const Modal = () => {
                           )
                       )}
                   </select>
+                 
                 </div>
               </>
             )}
