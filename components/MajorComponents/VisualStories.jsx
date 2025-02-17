@@ -1,4 +1,5 @@
 import React from "react";
+import Stories from "stories-react";
 
 const VisualStories = () => {
   const stories = [
