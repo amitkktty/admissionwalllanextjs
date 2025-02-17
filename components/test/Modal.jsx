@@ -14,7 +14,7 @@ import { FaLocationDot } from "react-icons/fa6";
 import { MdCall, MdEmail } from "react-icons/md";
 
 const Modal = () => {
-  const { isAuthModalOpen, setAuthModalOpen, isUserLoggedIn } = useAppStore();
+  const { isAuthModalOpen, setAuthModalOpen, isUserLoggedIn,setUserLoggedIn } = useAppStore();
   const [isPasswordShow, setIsPasswordShow] = useState(false);
   const [isConfirmPasswordShow, setIsConfirmPasswordShow] = useState(false);
   const [isLoginPage, setIsLoginPage] = useState(false);
@@ -44,6 +44,10 @@ const Modal = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log(formData);
+
+    if (formData.mobile === '8102560390' && isLoginPage) {
+      setUserLoggedIn(true)
+    }
   };
 
   useEffect(() => {
@@ -65,7 +69,7 @@ const Modal = () => {
 
   useEffect(() => {
     let timeout;
-    if (!isUserLoggedIn) {
+    if (!isUserLoggedIn && !isAuthModalOpen) {
       timeout = setTimeout(() => {
         setAuthModalOpen(true);
       }, 20000); 
@@ -74,7 +78,7 @@ const Modal = () => {
   }, [isUserLoggedIn, isAuthModalOpen]);
 
   return (
-    <Dialog open={isAuthModalOpen} onOpenChange={setAuthModalOpen}>
+    <Dialog open={isAuthModalOpen && !isUserLoggedIn} onOpenChange={setAuthModalOpen}>
       <DialogContent className="flex flex-col md:flex-row border-none outline-none rounded-lg w-[95dvw] overflow-hidden min-h-[80dvh] md:h-[80dvh]  max-h-[450px] max-w-[1002px] p-0">
         <div className="md:w-[28%] bg-[var(--h-bg-color)] text-white md:p-2">
           <img
