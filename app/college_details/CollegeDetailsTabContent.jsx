@@ -927,7 +927,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </h3>
           <div className="relative rounded-b-lg overflow-hidden">
             <div
-              data-aos="fade-up"
               className={`prose prose-p:text-sm text-sm ${
                 !viewAll && "line-clamp-5"
               } max-w-none mb-1`}

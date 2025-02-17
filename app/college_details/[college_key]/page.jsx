@@ -237,19 +237,19 @@ const CollegeDetails = async ({ params, searchParams }) => {
         </div>
         <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
           <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 data-aos="fade-right" className="text-lg  font-bold px-2">
+            <h3  className="text-lg  font-bold px-2">
               Trending News
             </h3>
             <CollegeDetailsNews object={trendingNews} />
           </div>
           <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 data-aos="fade-right" className="text-lg  font-bold px-2">
+            <h3  className="text-lg  font-bold px-2">
               Popular News
             </h3>
             <CollegeDetailsNews object={popularNews} />
           </div>
           <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 data-aos="fade-right" className="text-lg  font-bold px-2">
+            <h3  className="text-lg  font-bold px-2">
               Categories
             </h3>
             <div data-aos="fade-up" className="flex  gap-2 px-2 flex-wrap mt-2">

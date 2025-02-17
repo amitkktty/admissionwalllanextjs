@@ -6,7 +6,7 @@ const CollegeDetailsNews = ({ object }) => {
     <>
       {object.map((item, index) => (
         <Link
-        data-aos='fade-up'
+        
           key={index}
           href={`/news&updates_details/${item.id + "-" + item.title}`}
         >
