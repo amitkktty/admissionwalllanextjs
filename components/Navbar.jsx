@@ -2222,7 +2222,7 @@ const Navbar = () => {
 
                   <li className="flex hover:underline items-center gap-1 group ">
                     {" "}
-                    <Link href={"/news&updates"}>News & Updates</Link>
+                    <Link href={"/news_updates"}>News & Updates</Link>
                   </li>
 
                   <li
@@ -2376,7 +2376,7 @@ const Navbar = () => {
             <span className="text-sm pt-1">Search</span>
           </button>
           <Link
-            href={"/news&updates"}
+            href={"/news_updates"}
             className={`inline-flex flex-col ${
               isActiveRoute("/updates") &&
               " bg-[var(--active-bottom-color)] rounded-t-lg"

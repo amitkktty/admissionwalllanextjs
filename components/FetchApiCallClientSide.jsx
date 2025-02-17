@@ -51,10 +51,18 @@ const FetchApiCallClientSide = () => {
 
   useEffect(() => {
     const handleKeydown = (event) => {
-      event.preventDefault();
-      if ((event.ctrlKey || event.metaKey) && event.key === "k") setSearchOpen(true);
-      if ((event.ctrlKey || event.metaKey) && event.key === "d") router.push("/dashboard");
-      if ((event.ctrlKey || event.metaKey) && event.key === "p") router.push("/profile");
+      if ((event.ctrlKey || event.metaKey) && event.key === "k") {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key === "d") {
+        event.preventDefault();
+        router.push("/dashboard");
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key === "p") {
+        event.preventDefault();
+        router.push("/profile");
+      }
 
       if (event.key === "Escape" && isSearchOpen) setSearchOpen(false);
     };

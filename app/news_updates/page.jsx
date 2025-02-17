@@ -485,7 +485,7 @@ const page = () => {
         >
           {collegeCounselingNews.map((news, index) => (
             <Link key={index}
-              href={`news&updates?category=${news.id + "-" + news.title}`}
+              href={`news_updates?category=${news.id + "-" + news.title}`}
               className="text-red-600 text-xs  hover:font-semibold"
             >
               {news.title}

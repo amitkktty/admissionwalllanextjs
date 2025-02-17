@@ -8,7 +8,7 @@ const CollegeDetailsNews = ({ object }) => {
         <Link
         
           key={index}
-          href={`/news&updates_details/${item.id + "-" + item.title}`}
+          href={`/news_updates_details/${item.id + "-" + item.title}`}
         >
           <div className=" hover:bg-white transition-all duration-200 ease-in-out cursor-pointer pt-2">
             <div className="flex gap-2 px-2">

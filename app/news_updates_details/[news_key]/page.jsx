@@ -3,6 +3,7 @@ import CommentAndReply from "@/components/MajorComponents/CommentAndReply";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import SocialShare from "@/components/MajorComponents/SocialShare";
+import VisualStories from "@/components/MajorComponents/VisualStories";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import Marquee from "@/components/ui/marquee";
@@ -243,6 +244,7 @@ const page = () => {
   }
   return (
     <>
+    {/* <VisualStories/> */}
       <DetailsTabs object={newsUpdatesTabs} />
       <div className="flex both-side-padding !container mx-auto items-center pl-2">
         <p className="text-sm text-red-600 whitespace-nowrap font-semibold pr-2">
@@ -256,7 +258,7 @@ const page = () => {
           {collegeCounselingNews.map((news, index) => (
             <Link
               key={index}
-              href={`news&updates?category=${news.id + "-" + news.title}`}
+              href={`news_updates?category=${news.id + "-" + news.title}`}
               className="text-red-600 text-xs  hover:font-semibold"
             >
               {news.title}
@@ -276,7 +278,7 @@ const page = () => {
               <p>
                 By-{" "}
                 <Link
-                  href={`/news&updates?author=${"Shivam Kumar"}`}
+                  href={`/news_updates?author=${"Shivam Kumar"}`}
                   className=" hover:underline font-semibold  text-[var(--active-color)]"
                 >
                   Shivam Kumar

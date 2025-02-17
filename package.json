@@ -47,6 +47,7 @@
     "react-share-social": "^0.1.60",
     "react-star-ratings": "^2.3.0",
     "recharts": "^2.15.0",
+    "stories-react": "^1.1.2",
     "swiper": "^11.1.15",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",

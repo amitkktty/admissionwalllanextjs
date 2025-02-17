@@ -12,6 +12,8 @@ import {
 } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { MdCall, MdEmail } from "react-icons/md";
+import Select from 'react-select';
+import SelectTest from "./SelectTest";
 
 const Modal = () => {
   const { isAuthModalOpen, setAuthModalOpen, isUserLoggedIn, setUserLoggedIn } =
@@ -87,6 +89,7 @@ const Modal = () => {
     { value: "strawberry", label: "Strawberry" },
     { value: "vanilla", label: "Vanilla" },
   ];
+
   return (
     <Dialog
       open={isAuthModalOpen && !isUserLoggedIn}
@@ -229,7 +232,7 @@ const Modal = () => {
                 </div>
                 <div className="bg-[var(--lighter-bg-color)] mt-4 mb-2 md:mb-7 h-10 pr-2 rounded-md pl-2 flex gap-2 items-center">
                   <FaUserGraduate className="text-xl text-[var(--h-bg-color)]" />
-                  <select
+                  {/* <select
                     name="selectedCourse"
                     value={formData.selectedCourse}
                     onChange={handleInputChange}
@@ -255,9 +258,15 @@ const Modal = () => {
                             </option>
                           )
                       )}
-                  </select>
-                 
+                  </select> */}
+                  <Select
+                    defaultValue={selectedOption}
+                    onChange={setSelectedOption}
+                    options={courses}
+                    className="max-h-24 flex-1 bg-[var(--lighter-bg-color)] focus:outline-none border-none outline-none"
+                  />
                 </div>
+                {/* <SelectTest/> */}
               </>
             )}
 

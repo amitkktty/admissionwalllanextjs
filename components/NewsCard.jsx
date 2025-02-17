@@ -74,7 +74,7 @@ const NewsCard = ({ object }) => {
           <span>{formattedDate}</span>
         </h3>
         <Link
-          href={`/news&updates?category=${object.category}`}
+          href={`/news_updates?category=${object.category}`}
           className=" capitalize text-end max-w-fit absolute top-2 right-2 z-10 gap-1 whitespace-nowrap text-xs text-[var(--active-color)] font-semibold  bg-[#ffffffbe] rounded-tr-md rounded-bl-md py-[2px] px-1 flex items-center justify-end"
         >
           {object.category}
@@ -98,14 +98,14 @@ const NewsCard = ({ object }) => {
           <p className="text-xs">
             By:-{" "}
             <Link
-              href={`/news&updates/author/${object.author || 'known'}`}
+              href={`/news_updates/author/${object.author || 'known'}`}
               className="text-[var(--active-color)] hover:font-semibold hover:underline"
             >
               {object.author || 'known'}
             </Link>
           </p>
           <Link
-            href={`/news&updates_details/${object.id + "-" + object.title}`}
+            href={`/news_updates_details/${object.id + "-" + object.title}`}
             className="flex  max-w-fit items-center  gap-1 text-xs  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Read More <FaLongArrowAltRight />

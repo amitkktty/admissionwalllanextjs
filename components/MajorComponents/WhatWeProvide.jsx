@@ -34,7 +34,7 @@ const WhatWeProvide = () => {
           />
         </div>
         <div className="mt-2">
-         <Link href={'/news&updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
+         <Link href={'/news_updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
             Get Started <FaArrowRightLong />
           </Link>
         </div>
@@ -61,7 +61,7 @@ const WhatWeProvide = () => {
           />
         </div>
         <div className="mt-2">
-         <Link href={'/news&updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
+         <Link href={'/news_updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
             Get Started <FaArrowRightLong />
           </Link>
         </div>
@@ -87,7 +87,7 @@ const WhatWeProvide = () => {
           />
         </div>
         <div className="mt-2">
-          <Link href={'/news&updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
+          <Link href={'/news_updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
             Get Started <FaArrowRightLong />
           </Link>
         </div>
@@ -113,7 +113,7 @@ const WhatWeProvide = () => {
           />
         </div>
         <div className="mt-2">
-         <Link href={'/news&updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
+         <Link href={'/news_updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
             Get Started <FaArrowRightLong />
           </Link>
         </div>
