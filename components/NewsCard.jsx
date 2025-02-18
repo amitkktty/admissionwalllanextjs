@@ -82,7 +82,7 @@ const NewsCard = ({ object }) => {
         </Link>
       </div>
       <div>
-        <Link href={`/news_updates_details/${object.id + "-" + object.title}`}>
+        <Link href={`/news_updates_details/${object.id + "-" + object.title}`} className=" hover:underline">
           <h3 className="-mt-3 mb-1 text-sm font-semibold line-clamp-2 text-[var(--active-color)]">
             {object.title}
           </h3>
