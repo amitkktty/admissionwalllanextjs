@@ -9,6 +9,7 @@ import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import dummyColleges from "../constant";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import Marquee from "@/components/ui/marquee";
+import VisualStories from "@/components/MajorComponents/VisualStories";
 
 const newsUpdatesTabs = [
   "All News",
@@ -466,10 +467,6 @@ const collegeCounselingNews = [
 
 const page = () => {
   // const marqueTime = collegeCounselingNews.length * 5 + "s";
-  
-
- 
-
 
   return (
     <>
@@ -488,7 +485,8 @@ const page = () => {
           className={`md:[--duration:53s] [--duration:103s]  bg-red-50 gap-5`}
         >
           {collegeCounselingNews.map((news, index) => (
-            <Link key={index}
+            <Link
+              key={index}
               href={`news_updates?category=${news.id + "-" + news.title}`}
               className="text-red-600 text-xs  hover:font-semibold"
             >
@@ -497,14 +495,18 @@ const page = () => {
           ))}
         </Marquee>
       </div>
-      <div className=" both-side-padding !container mx-auto">
+
+      {<div className=" both-side-padding !container mx-auto">
         <NewsUpdatesSlide object={newsCards} />
+
         <div className="grid  md:grid-cols-3 lg:grid-cols-4  gap-5 my-5">
           {latestNews.map((news, index) => (
             <NewsCard key={index} object={news} />
           ))}
         </div>
-      </div>
+        <VisualStories />
+      </div>}
+      
       <div className=" text-center py-5 bg-[var(--college-card-bg-color)]">
         <p className="text-[var(--muted-color)]">
           Join us and get exclusive education updates!{" "}

@@ -43,6 +43,12 @@ const useAppStore = create((set) => ({
   toggleSearch: () => set((state) => ({ isSearchOpen: !state.isSearchOpen })),
   setSearchOpen: (isOpen) => set({ isSearchOpen: isOpen }),
 
+  isStoryOpen: false, // Default state
+  toggleStoryOpen: () => set((state) => ({ isStoryOpen: !state.isStoryOpen })),
+   
+  storyCurrenIndex :null,
+  setStoryIndex:(index) => set({ storyCurrenIndex: index }),
+
   isShareMenuOpen: false, // Default state
   toggleShareMenu: () =>
     set((state) => ({ isShareMenuOpen: !state.isShareMenuOpen })),
