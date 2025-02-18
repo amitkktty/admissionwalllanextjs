@@ -24,7 +24,7 @@ const Hero = () => {
           </div>
 
           <HeroSearchBox />
-          <div className="px-3 md:px-0">
+          <div className="px-3 md:-mt-3  flex justify-center md:px-0">
             <HeroSectionNumberShow />
           </div>
         </div>

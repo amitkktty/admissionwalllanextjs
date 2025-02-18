@@ -44,6 +44,7 @@ import {
 import { usePathname } from "next/navigation";
 import { TbMessage2Question } from "react-icons/tb";
 import { useMemo } from "react";
+import { LuCircleUser } from "react-icons/lu";
 
 const colleges = [
   {
@@ -1129,8 +1130,8 @@ const Navbar = () => {
                         title="Login"
                         className=" flex flex-col items-center justify-center text-center"
                       >
-                        <GoShare className="text-lg  font-bold" />
-                        <span className=" text-xs font-normal">Share</span>
+                        <LuCircleUser className="text-lg  font-bold" />
+                        <span className=" text-xs font-normal">Login</span>
                       </button>
                     )}
                   </ul>
