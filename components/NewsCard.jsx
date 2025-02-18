@@ -62,7 +62,8 @@ const NewsCard = ({ object }) => {
   return (
     <div className="flex relative group border rounded-lg h-[260px]  p-2  border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
       <div className="w-full overflow-hidden rounded-md aspect-[2/1] ">
-        <img loading="lazy"
+        <img
+          loading="lazy"
           src={
             "https://images.pexels.com/photos/6335/man-coffee-cup-pen.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
           }
@@ -81,9 +82,11 @@ const NewsCard = ({ object }) => {
         </Link>
       </div>
       <div>
-        <h3 className="-mt-3 mb-1 text-sm font-semibold line-clamp-2 text-[var(--active-color)]">
-          {object.title}
-        </h3>
+        <Link href={`/news_updates_details/${object.id + "-" + object.title}`}>
+          <h3 className="-mt-3 mb-1 text-sm font-semibold line-clamp-2 text-[var(--active-color)]">
+            {object.title}
+          </h3>
+        </Link>
 
         <p className="text-sm line-clamp-2  text-[var(--muted-color)] font-sans">
           {/* {object.description} */} Lorem ipsum dolor sit amet consectetur
@@ -98,10 +101,10 @@ const NewsCard = ({ object }) => {
           <p className="text-xs">
             By:-{" "}
             <Link
-              href={`/news_updates/author/${object.author || 'known'}`}
+              href={`/news_updates/author/${object.author || "known"}`}
               className="text-[var(--active-color)] hover:font-semibold hover:underline"
             >
-              {object.author || 'known'}
+              {object.author || "known"}
             </Link>
           </p>
           <Link
