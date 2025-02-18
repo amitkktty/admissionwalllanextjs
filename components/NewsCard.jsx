@@ -60,7 +60,7 @@ const NewsCard = ({ object }) => {
   const formattedDate = days + "days ago";
 
   return (
-    <div className="flex group border rounded-lg h-[275px]  p-2 border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
+    <div className="flex relative group border rounded-lg h-[260px]  p-2  border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
       <div className="w-full overflow-hidden rounded-md aspect-[2/1] ">
         <img loading="lazy"
           src={
@@ -94,7 +94,7 @@ const NewsCard = ({ object }) => {
           Nesciunt possimus deleniti ex placeat ipsam.
         </p>
 
-        <div className="absolute flex justify-between  mt-1 right-2 left-2 bottom-5">
+        <div className="absolute flex justify-between  mt-1 right-2 left-2 bottom-1 ">
           <p className="text-xs">
             By:-{" "}
             <Link
@@ -106,7 +106,7 @@ const NewsCard = ({ object }) => {
           </p>
           <Link
             href={`/news_updates_details/${object.id + "-" + object.title}`}
-            className="flex  max-w-fit items-center  gap-1 text-xs  text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
+            className="flex  max-w-fit items-center  gap-1 text-xs text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Read More <FaLongArrowAltRight />
           </Link>

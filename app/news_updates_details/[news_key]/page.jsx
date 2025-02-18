@@ -242,7 +242,7 @@ const page = () => {
     <>
       {/* <VisualStories/> */}
       <div className="flex justify-center">
-        <div className="max-w-[900px] pt-1 mx-auto">
+        <div className="md:max-w-[900px] w-full px-2 md:0 pb-1 md:pb-0 md:pt-1 mx-auto">
           <DetailsTabs isZero object={newsUpdatesTabs} />
         </div>
       </div>
