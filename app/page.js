@@ -10,6 +10,7 @@ import News from "@/components/MajorComponents/News";
 import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
+import StoryTest from "@/components/test/StoryTest";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
@@ -516,6 +517,7 @@ const page = () => {
   return (
     <>
       <Hero />
+
       {/* <HeroSlider/> */}
       <div
         data-aos="fade-up"
@@ -531,6 +533,7 @@ const page = () => {
           Popular City
         </h2>
         <PopularCitySlide />
+        {/* <StoryTest/> */}
 
         <div className="grid my-6 lg:grid-cols-2 py-5 pt-8 justify-between">
           <div data-aos="fade-right" className="flex gap-8 flex-col">
