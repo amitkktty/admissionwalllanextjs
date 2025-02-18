@@ -29,7 +29,7 @@ const VisualStorySection = ({ visualStory }) => {
                   className="w-full h-full object-cover rounded-t-lg md:rounded-none md:rounded-l-lg"
                 />
               ) : (
-                <img
+                <img loading="lazy"
                   src={section.image}
                   alt={section.title}
                   className="w-full h-full object-cover rounded-t-lg md:rounded-none md:rounded-l-lg"

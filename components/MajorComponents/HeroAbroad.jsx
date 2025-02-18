@@ -31,7 +31,7 @@ const HeroAbroad = () => {
             </button>
           </div>
         </div>
-        <img src="/study-abroad/study-abroad-r.png" alt="hero abroad" className=" hidden md:block md:h-[359px] object-contain" />
+        <img loading="lazy" src="/study-abroad/study-abroad-r.png" alt="hero abroad" className=" hidden md:block md:h-[359px] object-contain" />
       </div>
     </div>
   );

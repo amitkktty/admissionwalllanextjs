@@ -97,7 +97,7 @@ const Modal = () => {
     >
       <DialogContent className="flex flex-col md:flex-row border-none outline-none rounded-lg w-[95dvw] overflow-hidden min-h-[80dvh] md:h-[80dvh]  max-h-[450px] max-w-[1002px] p-0">
         <div className="md:w-[28%] bg-[var(--h-bg-color)] text-white md:p-2">
-          <img
+          <img loading="lazy"
             src="/Logo/admission-wala-white-logo.png"
             className="h-[4rem]"
             alt="logo"

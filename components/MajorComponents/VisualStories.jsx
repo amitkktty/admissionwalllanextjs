@@ -1,4 +1,4 @@
-import React from "react";
+'use client'
 import Stories from "stories-react";
 
 const VisualStories = () => {

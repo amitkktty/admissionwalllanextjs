@@ -3,6 +3,7 @@ import CommentAndReply from "@/components/MajorComponents/CommentAndReply";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import SocialShare from "@/components/MajorComponents/SocialShare";
+import VisualStories from "@/components/MajorComponents/VisualStories";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import Marquee from "@/components/ui/marquee";
@@ -205,10 +206,6 @@ const newsUpdatesTabs = [
   "All News",
   "Medical News",
   "Engineering News",
-  "Business News",
-  "Technology News",
-  "Politics News",
-  "Sports News",
   "International News",
   "Visual Stories",
 ];
@@ -243,8 +240,12 @@ const page = () => {
   }
   return (
     <>
-    {/* <VisualStories/> */}
-      <DetailsTabs object={newsUpdatesTabs} />
+      {/* <VisualStories/> */}
+      <div className="flex justify-center">
+        <div className="max-w-[900px] pt-1 mx-auto">
+          <DetailsTabs isZero object={newsUpdatesTabs} />
+        </div>
+      </div>
       <div className="flex both-side-padding !container mx-auto items-center pl-2">
         <p className="text-sm text-red-600 whitespace-nowrap font-semibold pr-2">
           Today News
@@ -268,6 +269,7 @@ const page = () => {
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className=" md:flex-1 pb-6 min-h-[2vh]  rounded-lg bg-white">
           <img
+            loading="lazy"
             className="w-full h-[350px] object-cover rounded-md "
             src="https://images.pexels.com/photos/935979/pexels-photo-935979.jpeg?auto=compress&cs=tinysrgb&w=600"
             alt="details_img"

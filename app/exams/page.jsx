@@ -125,7 +125,7 @@ const page = () => {
               </h1>
             </div>
             <div className="hidden md:block">
-              <img src="/Others/exam.png" alt="" className="h-[150px]" />
+              <img loading="lazy" src="/Others/exam.png" alt="" className="h-[150px]" />
             </div>
           </div>
         </div>

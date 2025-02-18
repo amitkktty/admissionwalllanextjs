@@ -35,7 +35,7 @@ const RecentPlacedCard = () => {
           <div data-aos='fade-right' key={index} className="flex my-3 justify-between items-center bg-gradient-to-r border from-white to-gray-100  px-2 py-3  rounded-lg ">
             <div className="flex items-center gap-2 justify-center">
               <div>
-                <img
+                <img loading="lazy"
                   src="https://via.placeholder.com/150"
                   alt="Placed Student"
                   className="w-16 h-16 rounded-full border-4 border-white shadow-md"

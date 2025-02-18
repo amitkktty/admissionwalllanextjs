@@ -8,7 +8,7 @@ const UniversityCardStudyAbroad = ({ object }) => {
   return (
     <Card className=" overflow-hidden rounded-md">
       <div className="relative">
-        <img
+        <img loading="lazy"
           src={
             "https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHVuaXZlcnNpdHl8ZW58MHx8MHx8fDA%3D"
           }

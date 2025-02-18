@@ -123,7 +123,7 @@ const ReviewForm = () => {
         </div>
       </form>
 
-      <img data-aos='fade-left' className="h-[300px] hidden md:block object-cover" src="/review/form.png" alt="review-form" />
+      <img loading="lazy" data-aos='fade-left' className="h-[300px] hidden md:block object-cover" src="/review/form.png" alt="review-form" />
     </div>
   );
 };

@@ -284,7 +284,7 @@ const page = () => {
   return (
     <>
       <div className="md:h-[300px] h-[250px] relative ">
-        <img
+        <img loading="lazy"
           className=" absolute size-full object-cover"
           src="/study-abroad/study-abroad-details-hero.png"
           alt="hero"
@@ -322,7 +322,7 @@ const page = () => {
             repudiandae sapiente. Ab.
           </p>
         </div>
-        <img
+        <img loading="lazy"
           className="hidden md:block size-[15rem] object-contain rounded-md"
           src="/study-abroad/study-abroad-details-info-r.png"
           alt="info"
@@ -342,7 +342,7 @@ const page = () => {
             </button>
           </div>
           <div>
-            <img
+            <img loading="lazy"
               src="/Others/apply-college.png"
               alt="apply-mbbs"
               className="-mb-3 pt-3 hidden md:block"

@@ -150,7 +150,7 @@ const CollegeDetails = ({ params }) => {
   return (
     <>
       <div className="h-[250px] md:h-[351px] relative">
-        <img
+        <img loading="lazy"
           src="/Banner-img/college-details.png"
           alt="banner img"
           className="w-full h-full object-cover absolute top-0 left-0  "
@@ -216,7 +216,7 @@ const CollegeDetails = ({ params }) => {
                   <div className="h-full w-full rounded-[30px] bg-white/10 backdrop-blur-md"></div>
                 </div>
 
-                <img
+                <img loading="lazy"
                   src="/test/1.png"
                   alt="JNU Campus"
                   className="w-full h-full object-contain absolute bottom-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110 group-hover:translate-y-4 group-hover:translate-x-4"

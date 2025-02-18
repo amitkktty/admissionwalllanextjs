@@ -5,7 +5,7 @@ const OurExpertCard = ({object}) => {
 
   return (
     <div className=' rounded-md hover:shadow-md overflow-hidden group' >
-        <img src={object.img} alt={object.name} className=' h-[200px] w-full object-fill mix-blend-color-burn ' />
+        <img loading="lazy" src={object.img} alt={object.name} className=' h-[200px] w-full object-fill mix-blend-color-burn ' />
         <div className=' text-center flex flex-col items-center bg-[var(--lighter-bg-color)] py-1 px-3 '>
             <p className='text-[var(--active-color)] text-lg'>{object.name}</p>
             <p className='text-xs'>Senior Counsellor | {object.experience}+ Years Of Experience</p>

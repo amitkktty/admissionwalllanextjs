@@ -831,24 +831,24 @@ const Course = async ({ params, searchParams }) => {
             </button>
           </div>
           <div className=" hidden md:block relative">
-            <img
+            <img loading="lazy"
               src="/course-page/call-back-r-img.png"
               alt="course"
               className="h-[250px] object-contain"
             />
-            <img
+            <img loading="lazy"
               src="/course-page/Blob-b.png"
               alt=""
               className=" absolute -bottom-1 left-[-58%]"
             />
           </div>
         </div>
-        <img
+        <img loading="lazy"
           src="/course-page/Blob-l.png"
           alt=""
           className=" absolute top-3 h-[250px]"
         />
-        <img
+        <img loading="lazy"
           src="/course-page/Blob-t.png"
           alt=""
           className=" absolute hidden md:block top-0 right-0 h-[80px]"
@@ -880,24 +880,24 @@ const Course = async ({ params, searchParams }) => {
             </button>
           </div>
           <div className=" hidden md:block relative">
-            <img
+            <img loading="lazy"
               src="/course-page/call-back-r-img.png"
               alt="course"
               className="h-[250px] object-contain"
             />
-            <img
+            <img loading="lazy"
               src="/course-page/Blob-b.png"
               alt=""
               className=" absolute -bottom-1 left-[-58%]"
             />
           </div>
         </div>
-        <img
+        <img loading="lazy"
           src="/course-page/Blob-l.png"
           alt=""
           className=" absolute top-3 h-[250px]"
         />
-        <img
+        <img loading="lazy"
           src="/course-page/Blob-t.png"
           alt=""
           className=" absolute hidden md:block top-0 right-0 h-[80px]"
@@ -1072,19 +1072,19 @@ const Course = async ({ params, searchParams }) => {
             </button>
           </div>
           <div className=" hidden md:block relative">
-            <img
+            <img loading="lazy"
               src="/course-page/question-r.png"
               alt="question"
               className="h-[250px] -mb-[22px] object-contain"
             />
-            <img
+            <img loading="lazy"
               src="/course-page/question-b.png"
               alt=""
               className=" absolute w-full h-[200px] -bottom-1 right-[150%]"
             />
           </div>
         </div>
-        <img
+        <img loading="lazy"
           src="/course-page/Blob-l.png"
           alt=""
           className=" absolute top-3 h-[250px]"

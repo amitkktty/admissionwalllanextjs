@@ -472,7 +472,7 @@ const page = () => {
               Our Blogs
             </h1>
             <div className="hidden md:block">
-              <img src="/Others/exam.png" alt="" className="h-[150px]" />
+              <img loading="lazy" src="/Others/exam.png" alt="" className="h-[150px]" />
             </div>
           </div>
         </div>
@@ -558,19 +558,19 @@ const page = () => {
             </button>
           </div>
           <div className=" hidden md:block relative">
-            <img
+            <img loading="lazy"
               src="/course-page/question-r.png"
               alt="question"
               className="h-[250px] -mb-[22px] object-contain"
             />
-            <img
+            <img loading="lazy"
               src="/course-page/question-b.png"
               alt=""
               className=" absolute w-full h-[200px] -bottom-1 right-[150%]"
             />
           </div>
         </div>
-        <img
+        <img loading="lazy"
           src="/course-page/Blob-l.png"
           alt=""
           className=" absolute top-3 h-[250px]"

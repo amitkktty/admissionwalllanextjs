@@ -56,7 +56,7 @@ const ExamPreParationSlide = () => {
                     Join Now <FaLongArrowAltRight />
                   </button>
                 </div>
-                <img
+                <img loading="lazy"
                   src={`/exam-prep/${index % 2 === 0 ? "neet" : "aieee"}.png`}
                   alt="side img"
                   className=" absolute  bottom-0 right-0 object-contain z-[-1] opacity-75 blur-[2px]"

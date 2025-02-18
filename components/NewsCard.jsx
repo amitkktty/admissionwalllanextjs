@@ -61,8 +61,8 @@ const NewsCard = ({ object }) => {
 
   return (
     <div className="flex group border rounded-lg h-[275px]  p-2 border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
-      <div className="w-full overflow-hidden rounded-md h-[150px] ">
-        <img
+      <div className="w-full overflow-hidden rounded-md aspect-[2/1] ">
+        <img loading="lazy"
           src={
             "https://images.pexels.com/photos/6335/man-coffee-cup-pen.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
           }

@@ -473,7 +473,11 @@ const page = () => {
 
   return (
     <>
-      <DetailsTabs object={newsUpdatesTabs} />
+      <div className="flex justify-center">
+        <div className="max-w-[900px] pt-1 mx-auto">
+          <DetailsTabs isZero object={newsUpdatesTabs} />
+        </div>
+      </div>
       <div className="flex both-side-padding !container mx-auto items-center pl-2">
         <p className="text-sm text-red-600 whitespace-nowrap font-semibold pr-2">
           Today News

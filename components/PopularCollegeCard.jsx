@@ -10,10 +10,10 @@ const PopularCollegeCard = ({ object }) => {
     <div data-aos='fade-up' className="w-full py-3 border-b ">
       <div className="flex justify-between px-2 gap-8">
         <div className="flex gap-2">
-          <img
+          <img loading="lazy"
             src="/college-section/college logo.png"
             alt=""
-            className="h-[50px] w-[50px] rounded-full"
+            className="h-[50px] w-[50px] object-cover rounded-full"
           />
           <div>
             <div className="flex mb-2 md:mb-0">

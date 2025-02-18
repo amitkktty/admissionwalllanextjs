@@ -8,7 +8,7 @@ const CollegeReviews = ({ object }) => {
     <div data-aos='fade-up' className="bg-[var(--college-card-bg-color)] border p-2 overflow-hidden rounded-lg relative">
       <div className="flex justify-between items-center">
         <div className="flex gap-2 items-center">
-          <img
+          <img loading="lazy"
             src="/college-section/college-pic.png"
             alt="user"
             className="h-12 w-12 rounded-lg"

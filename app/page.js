@@ -549,7 +549,7 @@ const page = () => {
             data-aos="fade-left"
             className="hidden lg:flex justify-center items-center"
           >
-            <img
+            <img loading="lazy"
               src="/tranding-course-and-exam/r-side-img.png"
               alt=""
               className=" object-contain"
@@ -594,7 +594,7 @@ const page = () => {
           <h2 className="text-xl mb-2  font-bold">
             <span className="border-b-2 border-black">Study</span> Abroad !
           </h2>
-          <img
+          <img loading="lazy"
             src="/Others/countries.png"
             alt=""
             className=" md:h-[85vh] object-contain w-full"
@@ -614,7 +614,7 @@ const page = () => {
       </div>
       <div data-aos="fade-up" className="custom-bg mt-16  ">
         <div className=" flex justify-between !container both-side-padding mx-auto">
-          <img
+          <img loading="lazy"
             data-aos="fade-right"
             src="/Others/free-counselling-left-area.png"
             alt=""

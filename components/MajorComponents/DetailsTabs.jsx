@@ -4,7 +4,7 @@ import useAppStore from "@/Store/useAppStore";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const DetailsTabs = ({ object, active }) => {
+const DetailsTabs = ({ object, active ,isZero=false}) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
   const scrollContainerRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -56,8 +56,8 @@ const DetailsTabs = ({ object, active }) => {
   };
 
   return (
-    <div data-aos='fade-up' className="bg-[var(--college-card-bg-color)] sticky top-[55px] md:top-[93px] z-[11] pt-2">
-      <div className="both-side-padding !container mx-auto flex items-center gap-2">
+    <div data-aos='fade-up' className={`${!isZero && 'bg-[var(--college-card-bg-color)]'} sticky top-[55px] md:top-[93px] z-[11] pt-2`}>
+      <div className={`${!isZero && 'both-side-padding !container mx-auto'}  flex items-center gap-2`}>
         {/* Left Scroll Button */}
         {canScrollLeft && (
           <button

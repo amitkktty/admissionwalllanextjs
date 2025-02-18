@@ -13,12 +13,7 @@ import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
 import ShareDiv from "@/components/MajorComponents/ShareDiv";
 import Modal from "@/components/test/Modal";
 
-import 'aos/dist/aos.css';
 import TypeWritterLoader from "@/components/TypeWritterLoader";
-
-
-
-
 
 export const metadata = {
   title: "Admission Wala - #1 College Admission Portal for Students",
@@ -93,19 +88,20 @@ export const metadata = {
     images: ["https://admission-wala.netlify.app/Banner-img/banner.png"], // Twitter preview image
     site: "@admissionwala", // Update with your Twitter handle
   },
-  robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  robots:
+    "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   viewport: "width=device-width, initial-scale=1.0",
   // manifest: "/site.webmanifest", // Optional: for PWA setup
   category: "Education",
-  
+
   referrer: "origin-when-cross-origin",
   applicationName: "Admission Wala",
- 
+
   alternates: {
     canonical: "https://admission-wala.netlify.app", // Main URL for SEO ranking
     languages: {
       "en-US": "https://admission-wala.netlify.app",
-      // "hi-IN": "https://admission-wala.netlify.app/hi", 
+      // "hi-IN": "https://admission-wala.netlify.app/hi",
     },
   },
   // verification: {
@@ -116,28 +112,25 @@ export const metadata = {
   sitemap: "https://admission-wala.netlify.app/sitemap.xml",
 };
 
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`antialiased !overflow-x-hidden relative select-none `}
-      >
+      <body className={`antialiased !overflow-x-hidden relative select-none `}>
         {/* <TypeWritterLoader/> */}
         <Navbar />
-   
+
         <ShareDiv />
         {/* <ScrollProgress className="top-0" /> */}
         <FetchApiCallClientSide />
-        <Modal/>
+        <Modal />
         <div className="both-side-padding !container mx-auto ">
           <MegaSearch />
         </div>
         {children}
         {/* <CompareDrawer/> */}
         <div id="newsLetter"></div>
-        <div  className="bg-[var(--active-color)]">
-          <div  className=" py-5 pb-8 both-side-padding !container mx-auto">
+        <div className="bg-[var(--active-color)]">
+          <div className=" py-5 pb-8 both-side-padding !container mx-auto">
             <NewsLetter />
           </div>
         </div>

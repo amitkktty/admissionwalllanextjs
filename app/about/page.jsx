@@ -120,7 +120,7 @@ const page = () => {
               today and take the first step toward a successful college journey!
             </p>
           </div>
-          <img
+          <img loading="lazy"
             data-aos="fade-left"
             src="/about/hero-r.png"
             className="hidden md:block"
@@ -163,7 +163,7 @@ const page = () => {
               professional future.
             </p>
           </div>
-          <img
+          <img loading="lazy"
             data-aos="fade-left"
             src="/about/mission.png"
             className="hidden md:block"
@@ -222,7 +222,7 @@ const page = () => {
               and beyond.
             </p>
           </div>
-          <img
+          <img loading="lazy"
             data-aos="fade-left"
             src="/about/vision.png"
             className="hidden md:block"

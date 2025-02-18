@@ -979,7 +979,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 <ListMap object={collegeFacilities} />
               </ul>
               <div className="h-[200px] my-3 w-full">
-                <img
+                <img loading="lazy"
                   src="/Ad_img/college-details-info.png"
                   alt="ads"
                   className="h-full w-full grayscale-[.5] object-cover"
@@ -1047,7 +1047,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           {tabActiveTab === "Info" && (
             <>
               <div data-aos="fade-up" className="h-[200px] my-5 w-full">
-                <img
+                <img loading="lazy"
                   src="/Ad_img/college-details-info.png"
                   alt="ads"
                   className="h-full w-full grayscale-[.5] object-cover"
@@ -1127,9 +1127,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               </button>
             </div>
             <div>
-              <img src="/Others/confused.png" alt="" />
+              <img loading="lazy" src="/Others/confused.png" alt="" />
             </div>
-            <img
+            <img loading="lazy"
               src="/Others/confused-b.png"
               alt=""
               className=" absolute bottom-0 right-2"
@@ -1243,7 +1243,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 </ul>
               </div>
               <div className="h-[200px] my-5 w-full">
-                <img
+                <img loading="lazy"
                   src="/Ad_img/college-details-info.png"
                   alt="ads"
                   className="h-full w-full grayscale-[.5] object-cover"
@@ -1476,7 +1476,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </button>
         </div>
         <div data-aos="fade-left">
-          <img src="/Others/apply-college.png" alt="" className="-mb-3 pt-3" />
+          <img loading="lazy" src="/Others/apply-college.png" alt="" className="-mb-3 pt-3" />
         </div>
       </div>
 

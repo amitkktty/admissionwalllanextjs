@@ -7,7 +7,7 @@ const BlogListingCard = ({ object }) => {
   return (
     <div className=" rounded-lg overflow-hidden border hover:shadow-md transition-all duration-200 ease-in-out bg-white">
       <div className=" relative">
-        <img
+        <img loading="lazy"
           src={
             "https://images.pexels.com/photos/28271638/pexels-photo-28271638/free-photo-of-a-desert-landscape-with-mountains-in-the-background.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
           }

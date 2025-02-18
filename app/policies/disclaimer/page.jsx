@@ -3,7 +3,7 @@ const page = () => {
     <>
       <div className="bg-[var(--active-color)] h-[170px]">
         <div className="both-side-padding !container mx-auto">
-          <img
+          <img loading="lazy"
             className=" float-end size-[250px] hidden  md:block mt-[20px] "
             src="/Others/policy.png"
             alt="policy"
@@ -15,7 +15,7 @@ const page = () => {
       </div>
 
       <div className="both-side-padding overflow-y-visible !container mx-auto">
-        <img
+        <img loading="lazy"
           className=" float-end size-[250px] hidden md:block opacity-0 -mt-[150px]"
           src="/Others/policy.png"
           alt="policy"

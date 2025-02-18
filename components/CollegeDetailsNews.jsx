@@ -13,7 +13,7 @@ const CollegeDetailsNews = ({ object }) => {
           <div className=" hover:bg-white transition-all duration-200 ease-in-out cursor-pointer pt-2">
             <div className="flex gap-2 px-2">
               {item.img && (
-                <img
+                <img loading="lazy"
                   src="https://images.shiksha.com/mediadata/images/articles/1737698897phpU460OY.jpeg "
                   alt=""
                   className="h-12 w-12 rounded-lg"

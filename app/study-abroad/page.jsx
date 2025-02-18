@@ -268,7 +268,7 @@ const page = () => {
               Know More About MBBS <MdOutlineArrowForwardIos />
             </button>
           </div>
-          <img
+          <img loading="lazy"
             src="/study-abroad/study-abroad-mbbs-r.png"
             alt="mbbs"
             className="hidden md:block object-contain h-[250px]"
@@ -322,7 +322,7 @@ const page = () => {
               Know More <MdOutlineArrowForwardIos />
             </button>
           </div>
-          <img
+          <img loading="lazy"
             src="/study-abroad/study-abroad-exams-r.png"
             alt="exams"
             className="hidden md:block object-contain h-[250px]"

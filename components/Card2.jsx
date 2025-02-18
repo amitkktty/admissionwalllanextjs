@@ -9,7 +9,7 @@ const Card2 = ({img,detail}) => {
       <div className="absolute w-[80%] h-64 z-10 top-4 left-4 p-3 rounded-2xl flex flex-col justify-end items-start gap-4 [transform:rotate3d(1_,-1,_1,_30deg)] duration-500 group-hover:[transform:rotate3d(1_,-1,_1,_0deg)]">
         
         <span className="text-red-800 text-2xl font-extrabold">
-            <img src={img} alt="" className="h-12 rounded-full" />
+            <img loading="lazy" src={img} alt="" className="h-12 rounded-full" />
         </span>
         <p className="text-gray-800 overflow-hidden text-sm font-bold">
         {detail}

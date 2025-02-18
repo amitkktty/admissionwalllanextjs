@@ -5,7 +5,7 @@ const page = () => {
     <>
       <div className="bg-[var(--college-card-bg-color)] py-3">
         <div className="both-side-padding !container mx-auto flex flex-col md:flex-row gap-5 ">
-          <img
+          <img loading="lazy"
             data-aos="fade-right"
             src="https://images.pexels.com/photos/3772623/pexels-photo-3772623.jpeg?auto=compress&cs=tinysrgb&w=600"
             alt="author"

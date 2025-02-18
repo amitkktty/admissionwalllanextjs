@@ -282,7 +282,7 @@ const CollegeList = ({ searchParams }) => {
     <>
       {/* Banner */}
       <div className="h-[200px] md:h-[250px] relative">
-        <img
+        <img loading="lazy"
           src="/Banner-img/college-list.png"
           alt=""
           className="w-full h-full object-cover absolute top-0 left-0  "

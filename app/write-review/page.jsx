@@ -352,7 +352,7 @@ const page = () => {
     <>
       <div className="both-side-padding py-5 md:py-0 !container mx-auto">
         <div className="flex gap-10 justify-between items-center">
-          <img
+          <img loading="lazy"
             data-aos="fade-right"
             className="h-[421px] hidden md:block object-cover"
             src="/review/hero.png"
@@ -410,7 +410,7 @@ const page = () => {
               ))}
             </ul>
           </div>
-          <img
+          <img loading="lazy"
             data-aos="fade-left"
             className="hidden md:block"
             src="/review/term.png"
@@ -447,19 +447,19 @@ const page = () => {
             </button>
           </div>
           <div data-aos="fade-left" className=" hidden md:block relative">
-            <img
+            <img loading="lazy"
               src="/course-page/question-r.png"
               alt="question"
               className="h-[250px] -mb-[22px] object-contain"
             />
-            <img
+            <img loading="lazy"
               src="/course-page/question-b.png"
               alt=""
               className=" absolute w-full h-[200px] -bottom-1 right-[150%]"
             />
           </div>
         </div>
-        <img
+        <img loading="lazy"
           src="/course-page/Blob-l.png"
           alt=""
           className=" absolute top-3 h-[250px]"

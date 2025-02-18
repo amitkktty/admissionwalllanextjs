@@ -27,7 +27,7 @@ const WhatWeProvide = () => {
               future.
             </p>
           </div>
-          <img
+          <img loading="lazy"
             className=" hidden md:block size-44 -mt-7"
             src="/what-we-provide/guide.png"
             alt="guideline"
@@ -54,7 +54,7 @@ const WhatWeProvide = () => {
               goals.
             </p>
           </div>
-          <img
+          <img loading="lazy"
             className=" hidden md:block size-44 -mt-7"
             src="/what-we-provide/guide.png"
             alt="guideline"
@@ -80,7 +80,7 @@ const WhatWeProvide = () => {
               your academic and professional journey.
             </p>
           </div>
-          <img
+          <img loading="lazy"
             className=" hidden md:block size-44 -mt-7"
             src="/what-we-provide/guide.png"
             alt="guideline"
@@ -106,7 +106,7 @@ const WhatWeProvide = () => {
               your career and stand out in competitive job markets.
             </p>
           </div>
-          <img
+          <img loading="lazy"
             className=" hidden md:block size-44 -mt-7"
             src="/what-we-provide/guide.png"
             alt="guideline"

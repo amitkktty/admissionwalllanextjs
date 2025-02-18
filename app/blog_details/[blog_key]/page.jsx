@@ -77,7 +77,7 @@ function AuthorBio({ author }) {
   return (
     <div className="mt-8 border p-3 bg-gray-50 rounded-lg shadow-md">
       <div className="flex items-center">
-        <img
+        <img loading="lazy"
           src={author.avatar || "/placeholder.svg"}
           alt={author.name}
           width={64}
@@ -209,7 +209,7 @@ const page = ({ params }) => {
     <div className="both-side-padding overflow-visible !container mx-auto ">
       <div className="flex flex-col md:flex-row gap-5 mt-3">
         <div className="flex-1">
-          {/* <img
+          {/* <img loading="lazy"
           src={post.image}
           alt={post.title}
           width={800}
@@ -217,7 +217,7 @@ const page = ({ params }) => {
           className="w-full h-60 md:hidden object-cover "
         /> */}
           <div className="mb-5">
-            <img
+            <img loading="lazy"
               src={post.image}
               alt={post.title}
               width={800}
@@ -255,7 +255,7 @@ const page = ({ params }) => {
                   key={index}
                   className="flex gap-3 py-2 hover:bg-white px-2 items-center"
                 >
-                  <img
+                  <img loading="lazy"
                     className="size-14 rounded-md  object-cover"
                     src={item.image}
                     alt={item.title}

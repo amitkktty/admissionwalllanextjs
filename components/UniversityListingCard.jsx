@@ -22,7 +22,7 @@ const UniversityListingCard = ({
   return (
     <Card className="w-full p-0">
       <div className="p-3 flex items-center gap-3 pt-2">
-        <img src="/college-section/college logo.png" alt="" className=" size-12 rounded-lg" />
+        <img loading="lazy" src="/college-section/college logo.png" alt="" className=" size-12 rounded-lg" />
         <div>
           <CardTitle className="text-lg font-bold">{name}</CardTitle>
           <CardDescription className="flex gap-2 text-sm items-center">

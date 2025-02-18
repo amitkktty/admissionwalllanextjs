@@ -34,7 +34,7 @@ const Hero = () => {
           data-aos="fade-left"
           className="hidden md:flex md:basis-6/12 justify-end bg-no-repeat"
         >
-          <img
+          <img loading="lazy"
             src="/hero-section/right-image.png"
             alt="hero image"
             className="image-scale-anim h-[20rem] object-contain"

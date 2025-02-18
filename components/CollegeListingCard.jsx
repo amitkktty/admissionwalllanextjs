@@ -20,7 +20,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
     <div data-aos='fade-up' className={`relative overflow-hidden mb-3 border rounded-lg p-1 ${!GridMode && 'md:p-3'}`}>
       <div className="absolute  top-8 right-1">
         <p className="pt-1">
-          <img
+          <img loading="lazy"
             src={`/naac-rating-image/${object.naac_grade.toUpperCase()}.png`}
             alt=""
             className="h-8 md:h-10"
@@ -30,7 +30,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
 
       <div className="flex gap-3">
         {/* College Logo */}
-        <img
+        <img loading="lazy"
             src={image_url + object.logo}
             alt={object.college_name}
             className="h-[50px] w-[50px] rounded-full object-contain"
@@ -38,7 +38,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
 
         {/* College Details */}
         <div className="flex-1">
-        <img src={`/Others/verified.png`} alt="" className={`h-7 float-end ${!GridMode && 'md:-mr-2 md:-mt-2'}`} />
+        <img loading="lazy" src={`/Others/verified.png`} alt="" className={`h-7 float-end ${!GridMode && 'md:-mr-2 md:-mt-2'}`} />
             <Link
               href={`college_details/${object.id + "-" + object.college_name}`}
               className="text-lg md:mr-[45px]  flex items-center gap-2 hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"

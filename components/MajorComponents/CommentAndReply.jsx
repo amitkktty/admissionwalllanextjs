@@ -51,7 +51,7 @@ const CommentAndReply = ({ object }) => {
     return comments.map((comment) => (
       <div key={comment.id} className=" p-2 py-3 rounded-md">
         <div className="flex items-start space-x-3">
-          <img
+          <img loading="lazy"
             src={"/Logo/user.png"}
             alt={comment.user}
             className="rounded-full border mt-1 size-9"

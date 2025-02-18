@@ -1,9 +1,8 @@
 "use client";
 
 import useAppStore from "@/Store/useAppStore";
-import Aos from "aos";
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 const FetchApiCallClientSide = () => {
   const {
@@ -88,10 +87,6 @@ const FetchApiCallClientSide = () => {
     if (topCountries.length === 0) {
       fetchTopCountries();
     }
-  }, []);
-
-  useEffect(() => {
-    Aos.init({ duration: 1000 });
   }, []);
 };
 

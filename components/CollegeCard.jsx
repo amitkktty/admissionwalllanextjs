@@ -28,8 +28,8 @@ const CollegeCard = ({ object }) => {
     <div
       className=" bg-[var(--lighter-bg-color)] my-3 hover:shadow-md rounded-lg overflow-hidden  transition-all duration-200 ease-in-out group min-w-[300px]  "
     >
-      <div className="top-section h-[150px] w-full overflow-hidden relative">
-        <img
+      <div className="top-section aspect-[2/1]  w-full overflow-hidden relative">
+        <img loading="lazy"
           src={`${image_base_url + object.banner}`}
           alt={object.college_name}
           className="absolute object-cover group-hover:scale-110 transition-all duration-200 ease-in-out top-0 left-0 h-full w-full z-[1]"
@@ -39,10 +39,10 @@ const CollegeCard = ({ object }) => {
             href={`/college_details/${object.id + "-" + object.popular_name}`}
           >
             <div className="flex gap-3 p-3  ">
-              <img
+              <img loading="lazy"
                 src={`${image_base_url + object.logo}`}
                 alt={object.college_name + "logo"}
-                className="w-[43px] object-cover h-[39px] rounded-xl"
+                className=" aspect-square size-[45px] object-cover  rounded-xl"
               />
               <div>
                 <p className="   text-sm leading-4">

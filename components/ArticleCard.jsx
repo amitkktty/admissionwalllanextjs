@@ -21,8 +21,8 @@ const ArticleCard = ({object}) => {
     });
   }
   return (
-    <Link data-aos='fade-up' href={`/news_updates_details/${object.id+'-'+object.title}`} className="cursor-default px-2 md:px-0 overflow-hidden md:pr-2 rounded-md flex w-full flex-col md:flex-row gap-5 ">
-      <img
+    <Link data-aos='fade-up' href={`/news_updates_details/${object.id+'-'+object.title}`} className="cursor-default  bg-white overflow-hidden p-2 rounded-md flex w-full flex-col md:flex-row gap-5 ">
+      <img loading="lazy"
         className="w-[150px] rounded-md"
         src="https://images.pexels.com/photos/4132326/pexels-photo-4132326.jpeg?auto=compress&cs=tinysrgb&w=600"
         alt=""

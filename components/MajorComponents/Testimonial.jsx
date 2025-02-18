@@ -137,7 +137,7 @@ function Testimonial() {
           <div className=" w-full grid grid-cols-3 gap-4">
           {testimonialCategories.map((item, index) => 
             <Link href={`/reviews?category=${item.name}`} key={index} className="flex p-3  justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg border aspect-square">
-              <img src={`/Testimonial/${item.imgSrc}.png`} alt={item.name} className=" h-10" />
+              <img loading="lazy" src={`/Testimonial/${item.imgSrc}.png`} alt={item.name} className=" h-10" />
               <p className="mt-2 text-[var(--muted-color)] text-sm ">{item.name}</p>
             </Link>
           )}
@@ -160,7 +160,7 @@ function Testimonial() {
                   {testimonial.description}
                 </p>
                 <div className="flex items-center gap-2 mt-3">
-                  <img
+                  <img loading="lazy"
                     src="/Logo/user.png"
                     alt="user"
                     className="h-10 w-10 border p-1 rounded-full"

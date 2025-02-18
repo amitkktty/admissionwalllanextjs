@@ -639,7 +639,7 @@ const ExamDetails = async ({ params, searchParams }) => {
                 <span>Lorem ipsum dolor sit amet.</span>
               </li>
             </ul>
-            <img
+            <img loading="lazy"
               src="/Others/answer-key-r.png"
               className=" object-contain h-[80%] hidden md:block mr-3"
               alt=""
@@ -697,19 +697,19 @@ const ExamDetails = async ({ params, searchParams }) => {
             </button>
           </div>
           <div className=" hidden md:block relative">
-            <img
+            <img loading="lazy"
               src="/course-page/question-r.png"
               alt="question"
               className="h-[250px] -mb-[22px] object-contain"
             />
-            <img
+            <img loading="lazy"
               src="/course-page/question-b.png"
               alt=""
               className=" absolute w-full h-[200px] -bottom-1 right-[150%]"
             />
           </div>
         </div>
-        <img
+        <img loading="lazy"
           src="/course-page/Blob-l.png"
           alt=""
           className=" absolute top-3 h-[250px]"

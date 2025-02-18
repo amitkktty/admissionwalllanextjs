@@ -6,7 +6,7 @@ const ImageGallery = () => {
     <div data-aos='fade-up' class="md:columns-3 ">
       {
         Array(9).fill(0).map((_, i) => (
-            <img  key={i} src={`/Others/Gallery/${i}.jfif`} alt={'gallery'+i} className="w-full mb-4 shadow-lg rounded-lg" />
+            <img loading="lazy"  key={i} src={`/Others/Gallery/${i}.jfif`} alt={'gallery'+i} className="w-full mb-4 shadow-lg rounded-lg" />
         ))
       }
     </div>

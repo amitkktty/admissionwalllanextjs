@@ -46,42 +46,42 @@ const SocialShare = ({ text='',isGoogle=false }) => {
      {isGoogle && <button
      onClick={()=>shareOnSocialMedia('google-news')}
         title="Share on Google News"
-        className={"md:size-6 size-10  social-icon before:bg-[#4685eb] border-[#4685eb] text-[#4685eb] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
+        className={"md:size-6 size-10  bg-[#4685eb] text-white  social-icon md:bg-transparent  md:before:bg-[#4685eb] border-[#4685eb] md:text-[#4685eb] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
       >
         <SiGooglenews />
       </button>}
       <button
       onClick={()=>shareOnSocialMedia('whatsapp')}
         title="Share on Whatsapp"
-        className={"md:size-6 size-10  social-icon before:bg-[#25d366] border-[#25d366] text-[#25d366] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
+        className={"md:size-6 size-10  bg-[#25d366] text-white  social-icon md:bg-transparent md:before:bg-[#25d366] border-[#25d366] md:text-[#25d366] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
       >
         <FaWhatsapp />
       </button>
       <button
       onClick={()=>shareOnSocialMedia('facebook')}
         title="Share on FaceBook"
-        className={"md:size-6 size-10  social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
+        className={"md:size-6 size-10  bg-[#0866ff] text-white  social-icon md:bg-transparent md:before:bg-[#0866ff] border-[#0866ff] md:text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
       >
         <FaFacebookF />
       </button>
       <button
       onClick={()=>shareOnSocialMedia('telegram')}
         title="Share on Telegram"
-        className={"md:size-6 size-10  social-icon before:bg-[#2ea5dd] border-[#2ea5dd] text-[#2ea5dd] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
+        className={"md:size-6 size-10  bg-[#2ea5dd] text-white  social-icon md:bg-transparent md:before:bg-[#2ea5dd] border-[#2ea5dd] md:text-[#2ea5dd] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
       >
         <FaTelegramPlane />
       </button>
       <button
       onClick={()=>shareOnSocialMedia('linkedin')}
         title="Share on Linked In"
-        className={"md:size-6 size-10  social-icon before:bg-[#0a66c2] border-[#0a66c2] text-[#0a66c2] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
+        className={"md:size-6 size-10  bg-[#0a66c2] text-white  social-icon md:bg-transparent md:before:bg-[#0a66c2] border-[#0a66c2] md:text-[#0a66c2] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
       >
         <FaLinkedinIn />
       </button>
       <button
       onClick={()=>shareOnSocialMedia('twitter')}
         title="Share on Twitter"
-        className={"md:size-6 size-10  social-icon before:bg-[#000] border-[#000] text-[#000] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
+        className={"md:size-6 size-10  bg-[#000] text-white  social-icon md:bg-transparent before:bg-[#000] border-[#000] md:text-[#000] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center md:text-sm text-xl border font-semibold"}
       >
         <FaXTwitter />
       </button>

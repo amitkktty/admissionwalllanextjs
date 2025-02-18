@@ -57,7 +57,7 @@ const CountryFreeCounselling = async () => {
         <div className="mt-3">
           {data.slice(0,9).map((item, index) => (
             <Link data-aos ='fade-up' href={`/country_details/${item.id + '-' + item.name}`} key={index} className="flex mt-2 hover:underline items-center gap-3">
-              <img
+              <img loading="lazy"
                 src={`${image_url + "/" + removeDoubleQuotes(item.flag)}`}
                 alt={item.name}
                 className="w-6 h-6 object-contain rounded-md"
@@ -68,12 +68,12 @@ const CountryFreeCounselling = async () => {
             </Link>
           ))}
         </div>
-        <img
+        <img loading="lazy"
           src="/Others/c-counselling-l-bg.png"
           alt="bg-img"
           className=" absolute bottom-0 right-0 z-[-1] blur-[1px]"
         />
-        <img
+        <img loading="lazy"
           src="/Others/c-counselling-l.png"
           alt="bg-img"
           className=" absolute bottom-0 right-0 z-[-1] opacity-70 md:opacity-100"
@@ -108,7 +108,7 @@ const CountryFreeCounselling = async () => {
         <button data-aos ='fade-up' data-aos-delay='100' className=" mt-5 mb-3   hover:bg-[var(--active-color)] rounded-lg hover:scale-95  bg-[var(--h-bg-color)] py-2 px-3 text-sm font-semibold text-white transition-all duration-200 ease-linear ">
           Free Counselling
         </button>
-        <img
+        <img loading="lazy"
         data-aos ='fade-up'
           src="/Others/c-counselling-r.png"
           alt="bg-img"

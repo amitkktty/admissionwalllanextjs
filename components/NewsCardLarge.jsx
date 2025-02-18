@@ -26,7 +26,7 @@ const NewsCardLarge = ({ object }) => {
           }}
           controls
         /> */}
-        <img src={object.imgUrl} alt={object.title} className="size-full object-cover" />
+        <img loading="lazy" src={object.imgUrl} alt={object.title} className="size-full object-cover" />
       </div>
       <div className="px-2 md:px-0">
         <Link href={`/news_updates?category=${object.category}`} className=" hover:underline uppercase text-[var(--active-color)] text-lg">{object.category}</Link>

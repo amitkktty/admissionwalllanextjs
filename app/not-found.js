@@ -22,12 +22,12 @@ const not = () => {
               </div>
             </div>
             <div>
-              <img src="https://i.ibb.co/G9DC8S0/404-2.png" />
+              <img loading="lazy" src="https://i.ibb.co/G9DC8S0/404-2.png" />
             </div>
           </div>
         </div>
         <div>
-          <img src="https://i.ibb.co/ck1SGFJ/Group.png" />
+          <img loading="lazy" src="https://i.ibb.co/ck1SGFJ/Group.png" />
         </div>
       </div>
     </>

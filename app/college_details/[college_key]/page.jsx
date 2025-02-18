@@ -168,7 +168,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
   return (
     <>
       <div className="h-[250px] md:h-[351px] relative">
-        <img
+        <img loading="lazy"
           src={`${
             image_url + collegeData.collegeDetails.banner ||
             "https://via.placeholder.com/1920x1080.png"

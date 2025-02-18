@@ -16,16 +16,16 @@ const HeroSlider = () => {
         modules={[Autoplay,EffectFade, Navigation, Pagination]}
       >
         <SwiperSlide>
-          <img src="https://swiperjs.com/demos/images/nature-1.jpg" loading="lazy" className=" top-0 z-10 left-0 absolute w-full h-full" />
+          <img loading="lazy" src="https://swiperjs.com/demos/images/nature-1.jpg" loading="lazy" className=" top-0 z-10 left-0 absolute w-full h-full" />
         </SwiperSlide>
         <SwiperSlide>
-          <img src="https://swiperjs.com/demos/images/nature-2.jpg" loading="lazy" className=" top-0 z-10 left-0 absolute w-full h-full"/>
+          <img loading="lazy" src="https://swiperjs.com/demos/images/nature-2.jpg" loading="lazy" className=" top-0 z-10 left-0 absolute w-full h-full"/>
         </SwiperSlide>
         <SwiperSlide>
-          <img src="https://swiperjs.com/demos/images/nature-3.jpg" loading="lazy" className=" top-0 z-10 left-0 absolute w-full h-full"/>
+          <img loading="lazy" src="https://swiperjs.com/demos/images/nature-3.jpg" loading="lazy" className=" top-0 z-10 left-0 absolute w-full h-full"/>
         </SwiperSlide>
         <SwiperSlide>
-          <img src="https://swiperjs.com/demos/images/nature-4.jpg" loading="lazy" className=" top-0 z-10 left-0 absolute w-full h-full"/>
+          <img loading="lazy" src="https://swiperjs.com/demos/images/nature-4.jpg" loading="lazy" className=" top-0 z-10 left-0 absolute w-full h-full"/>
         </SwiperSlide>
       </Swiper>
     </div>

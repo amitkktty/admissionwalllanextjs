@@ -13,7 +13,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
         {object.isOnline ? "Online" : "Offline"}
       </Badge> */}
       <div className="p-2 flex gap-3 pb-3">
-        <img
+        <img loading="lazy"
           src="/college-section/college logo.png"
           alt=""
           className=" size-10 rounded-lg"
