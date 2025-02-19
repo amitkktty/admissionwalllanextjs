@@ -14,6 +14,7 @@ import ShareDiv from "@/components/MajorComponents/ShareDiv";
 import Modal from "@/components/test/Modal";
 
 import TypeWritterLoader from "@/components/TypeWritterLoader";
+import AskQuestion from "@/components/MajorComponents/AskQuestion";
 
 export const metadata = {
   title: "Admission Wala - #1 College Admission Portal for Students",
@@ -118,7 +119,7 @@ export default function RootLayout({ children }) {
       <body className={`antialiased !overflow-x-hidden relative select-none `}>
         {/* <TypeWritterLoader/> */}
         <Navbar />
-
+        <AskQuestion />
         <ShareDiv />
         {/* <ScrollProgress className="top-0" /> */}
         <FetchApiCallClientSide />

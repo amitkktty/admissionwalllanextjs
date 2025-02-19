@@ -6,6 +6,7 @@ import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import { IoIosArrowForward } from "react-icons/io";
 import dummyColleges from "../constant";
+import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
 
 const keyPoints = [
   "Help Future Students",
@@ -426,51 +427,13 @@ const page = () => {
           <ReviewForm />
         </div>
       </div>
-      <div className="bg-[var(--ask-question-bg-color)] relative py-1 my-5">
-        <div className="both-side-padding py-10 md:pt-5 md:py-0 !container mx-auto flex justify-between items-center">
-          <div>
-            <p
-              data-aos="fade-up"
-              className="text-[var(--active-color)] text-sm"
-            >
-              Ask us and get personalized response free of cost.
-            </p>
-            <p data-aos="fade-up" className="text-md font-bold ">
-              Still have questions about B Tech?
-            </p>
-            <button
-              data-aos="fade-up"
-              data-aos-delay="100"
-              className=" mt-3 whitespace-nowrap bg-[var(--h-bg-color)] text-white py-3 px-5 hover:shadow-lg hover:shadow-[var(--active-color)] rounded-lg font-raleway font-semibold text-xs  border-[1px] border-white transition-all duration-200 ease-in "
-            >
-              Ask a Question
-            </button>
-          </div>
-          <div data-aos="fade-left" className=" hidden md:block relative">
-            <img loading="lazy"
-              src="/course-page/question-r.png"
-              alt="question"
-              className="h-[250px] -mb-[22px] object-contain"
-            />
-            <img loading="lazy"
-              src="/course-page/question-b.png"
-              alt=""
-              className=" absolute w-full h-[200px] -bottom-1 right-[150%]"
-            />
-          </div>
-        </div>
-        <img loading="lazy"
-          src="/course-page/Blob-l.png"
-          alt=""
-          className=" absolute top-3 h-[250px]"
-        />
-      </div>
+      <AskQuestionSection/>
       <div className=" my-5 both-side-padding !container mx-auto">
         <h2
           data-aos="fade-right"
           className="text-lg mb-5 font-raleway font-bold"
         >
-          <span className="border-b-2 border-black">Recent</span> Related News
+          <span className="">Recent</span> Related News
         </h2>
         <News object={collegeNews} />
         <div className="flex flex-col md:flex-row gap-8 my-5 justify-between">
@@ -491,7 +454,7 @@ const page = () => {
           data-aos="fade-right"
           className="text-lg md:text-xl mt-5 font-raleway font-bold capitalize "
         >
-          <span className=" border-b-2 border-black">Recommended</span> Colleges
+          <span className=" ">Recommended</span> Colleges
         </h2>
         <CollegeCardSlide object={dummyColleges} />
         <div className="my-5">

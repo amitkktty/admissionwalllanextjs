@@ -28,7 +28,7 @@ const useAppStore = create((set) => ({
   filterData: [],
   isLoading: false,
   error: null,
-
+  
 
   // Action to toggle the search state
   activeCourseId: null, // Default state
@@ -42,6 +42,11 @@ const useAppStore = create((set) => ({
   isSearchOpen: false, // Default state
   toggleSearch: () => set((state) => ({ isSearchOpen: !state.isSearchOpen })),
   setSearchOpen: (isOpen) => set({ isSearchOpen: isOpen }),
+
+  isAskQuestionOpen: false, // Default state
+  askedQuestion:'',
+  setAskQuestionOpen: (isOpen) => set({ isAskQuestionOpen: isOpen, askedQuestion:'' }),
+  setAskedQuestion: (q) => set({ askedQuestion: q }),
 
   isStoryOpen: false, // Default state
   toggleStoryOpen: () => set((state) => ({ isStoryOpen: !state.isStoryOpen })),

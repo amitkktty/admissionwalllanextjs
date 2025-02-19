@@ -567,7 +567,7 @@ const page = () => {
       <div className="  mt-4 both-side-padding !container mx-auto">
         {/* <Timeline/> */}
         <h2 data-aos="fade-right" className="text-xl mb-5  font-bold">
-          <span className="border-b-2 border-black">What</span> We Provide
+          <span className="">What</span> We Provide
         </h2>
         <WhatWeProvide />
       </div>
@@ -582,7 +582,7 @@ const page = () => {
             data-aos-delay="100"
             className="text-xl mb-5  font-bold"
           >
-            <span className="border-b-2 border-black">Exam Preparation</span>
+            <span className="">Exam Preparation</span>
           </h2>
           <ExamPreParationSlide />
         </div>
@@ -595,7 +595,7 @@ const page = () => {
       {/* <div className="bg-[var(--light-green-color)] mt-15 pt-3">
         <div className=" both-side-padding !container mx-auto">
           <h2 className="text-xl mb-2  font-bold">
-            <span className="border-b-2 border-black">Study</span> Abroad !
+            <span className="">Study</span> Abroad !
           </h2>
           <img loading="lazy"
             src="/Others/countries.png"
@@ -611,7 +611,7 @@ const page = () => {
       </div> */}
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 data-aos="fade-right" className="text-xl mb-5  font-bold">
-          <span className="border-b-2 border-black">Latest</span> News
+          <span className="">Latest</span> News
         </h2>
         <News object={news} />
       </div>

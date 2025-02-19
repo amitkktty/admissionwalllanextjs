@@ -42,9 +42,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { usePathname } from "next/navigation";
-import { TbMessage2Question } from "react-icons/tb";
 import { useMemo } from "react";
 import { LuCircleUser } from "react-icons/lu";
+import { TbMessage2Question } from "react-icons/tb";
 
 const colleges = [
   {
@@ -944,6 +944,7 @@ const Navbar = () => {
     setUserLoggedIn,
     handleLogOut,
     setAuthModalOpen,
+    setAskQuestionOpen,
   } = useAppStore();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -1058,7 +1059,7 @@ const Navbar = () => {
                     </li> */}
                     <li
                       title="Ask a Question"
-                      // onClick={toggleShareMenu}
+                      onClick={()=>setAskQuestionOpen(true)}
                       className=" flex-col items-center justify-center text-center"
                     >
                       <TbMessage2Question className="text-lg  font-bold" />
@@ -1271,7 +1272,7 @@ const Navbar = () => {
 
                   <li
                     title="Ask a Question"
-                    // onClick={toggleShareMenu}
+                    onClick={()=>setAskQuestionOpen(true)}
                     className=" md:flex hidden flex-col items-center justify-center text-center"
                   >
                     <TbMessage2Question className="text-lg  font-bold" />

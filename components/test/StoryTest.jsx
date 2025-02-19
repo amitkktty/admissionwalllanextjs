@@ -11,6 +11,15 @@ const StoryTest = ({ object }) => {
     setStoryIndex(null);
     toggleStoryOpen();
   }
+  function handleNext() {
+    if (storyCurrenIndex +1< object.length) {
+      setStoryIndex(storyCurrenIndex + 1);
+    } else {
+      setStoryIndex(null);
+      toggleStoryOpen();
+    }
+
+  }
   
   const [up,setUp] = useState(false)
 
@@ -20,7 +29,8 @@ const StoryTest = ({ object }) => {
     >
       <div className="relative md:h-[calc(100dvh-5rem)] h-full aspect-[9/16] transition-transform duration-300 scale-90">
         <Stories
-          pauseStoryWhenInActiveWindow
+          // pauseStoryWhenInActiveWindow
+          onAllStoriesEnd={() => handleNext()}
           width="100%"
           height="100%"
           stories={object[storyCurrenIndex].stories}

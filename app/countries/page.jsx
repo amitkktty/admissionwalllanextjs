@@ -293,13 +293,13 @@ const page = () => {
         <ExpertSlide object={expert} />
         <h2 className="text-xl my-5  font-bold">
           Popular{" "}
-          <span className="border-b-2 border-black">Abroad University</span>
+          <span className="">Abroad University</span>
         </h2>
         <UniversityAbroadSlide object={topUniversities} />
         <div>
           <h2 className="text-xl my-5  font-bold">
             Study Abroad{" "}
-            <span className="border-b-2 border-black">Process</span>
+            <span className="">Process</span>
           </h2>
           <MajorTimeLine object={process} />
         </div>

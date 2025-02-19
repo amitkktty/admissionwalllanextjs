@@ -335,7 +335,7 @@ const CollegeList = ({ searchParams }) => {
           data-aos="fade-right"
           className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize "
         >
-          <span className=" border-b-2 border-black">College Under 100</span> km
+          <span className=" ">College Under 100</span> km
           around your search
         </h2>
         <CollegeCardSlide object={dummyColleges} />
@@ -345,7 +345,7 @@ const CollegeList = ({ searchParams }) => {
           data-aos="fade-right"
           className="text-lg mb-5 font-raleway font-bold"
         >
-          <span className="border-b-2 border-black">College</span> Related News
+          <span className="">College</span> Related News
         </h2>
         <News object={collegeNews} />
       </div>
