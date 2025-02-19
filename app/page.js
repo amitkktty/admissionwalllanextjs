@@ -582,7 +582,7 @@ const page = () => {
             data-aos-delay="100"
             className="text-xl mb-5  font-bold"
           >
-            <span className="border-b-2 border-black">Exam</span> Preparation
+            <span className="border-b-2 border-black">Exam Preparation</span>
           </h2>
           <ExamPreParationSlide />
         </div>

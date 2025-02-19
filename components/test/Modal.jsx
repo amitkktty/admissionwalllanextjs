@@ -80,7 +80,7 @@ const Modal = () => {
     if (!isUserLoggedIn && !isAuthModalOpen) {
       timeout = setTimeout(() => {
         setAuthModalOpen(true);
-      }, 20000);
+      }, 30000);
     }
     return () => clearTimeout(timeout);
   }, [isUserLoggedIn, isAuthModalOpen]);

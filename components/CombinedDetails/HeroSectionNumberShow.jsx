@@ -20,9 +20,9 @@ const HeroSectionNumberShow = () => {
         <p className="flex flex-col md:flex-row md:gap-1 md:items-center ">
           <NumberTicker
             value={parseInt(collegeCount)}
-            className={"text-lg  font-semibold text-white"}
+            className={"text-sm  font-semibold text-white"}
           />
-          <span><span className="text-sm hidden md:inline font-bold">+</span> Colleges</span>
+          <span className="text-xs"><span className="text-sm hidden md:inline font-semibold">+</span> Colleges</span>
           
         </p>
       </Link>
@@ -36,9 +36,9 @@ const HeroSectionNumberShow = () => {
         <p className="flex pr-2 flex-col md:flex-row md:gap-1 md:items-center ">
           <NumberTicker
             value={parseInt(universityCount)}
-            className={"text-lg  font-semibold text-white"}
+            className={"text-sm  font-semibold text-white"}
           />
-          <span><span className="text-sm hidden md:inline font-bold">+</span> Universities</span>
+          <span className="text-xs"><span className="text-sm hidden md:inline font-semibold">+</span> Universities</span>
           
         </p>
       </Link>
@@ -52,9 +52,9 @@ const HeroSectionNumberShow = () => {
         <p className="flex flex-col md:flex-row md:gap-1 md:items-center ">
           <NumberTicker
             value={parseInt(courseCount)}
-            className={"text-lg  font-semibold text-white"}
+            className={"text-sm  font-semibold text-white"}
           />
-          <span><span className="text-sm hidden md:inline font-bold">+</span> Courses</span>
+          <span className="text-xs"><span className="text-sm hidden md:inline font-semibold">+</span> Courses</span>
           
         </p>
       </Link>
@@ -68,9 +68,9 @@ const HeroSectionNumberShow = () => {
         <p className="flex flex-col md:flex-row md:gap-1 md:items-center ">
           <NumberTicker
             value={parseInt(examCount)}
-            className={"text-lg  font-semibold text-white"}
+            className={"text-sm  font-semibold text-white"}
           />
-          <span><span className="text-sm hidden md:inline font-bold">+</span> Exams</span>
+          <span className="text-xs"><span className="text-sm hidden md:inline font-semibold">+</span> Exams</span>
           
         </p>
       </Link>
