@@ -60,7 +60,7 @@ const NewsCard = ({ object }) => {
   const formattedDate = days + "days ago";
 
   return (
-    <div className="flex relative group border rounded-lg h-[260px]  p-2  border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
+    <div className="flex bg-white relative group border rounded-lg h-[260px]  p-2  border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
       <div className="w-full overflow-hidden rounded-md aspect-[2/1] ">
         <img
           loading="lazy"

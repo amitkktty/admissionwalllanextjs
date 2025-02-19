@@ -1,21 +1,31 @@
 import HeroSectionNumberShow from "@/components/CombinedDetails/HeroSectionNumberShow";
 import HeroSearchBox from "@/components/HeroSearchBox";
+import { BorderBeam } from "../ui/border-beam";
 
 const Hero = () => {
   return (
-    <div className="bg-[var(--h-bg-color)]  md:py-10 py-1 pb-12 flex flex-col justify-between relative  h-fit w-full lg:h-[73dvh]  text-white">
-      <div className="flex both-side-padding !container mx-auto h-full items-center justify-between">
-
+    <div className=" md:py-10 py-1 pb-12 flex flex-col justify-between relative  w-full h-[63dvh] md:h-[73dvh]  text-white">
+      <div className=" absolute top-0 left-0  bg-[var(--h-bg-color)]  size-full "></div>
+      <div className=" absolute top-[10%] left-0  h-[80%] hidden md:block  bg-[#ffffff15]  w-[55%] rounded-r-full">
+        <BorderBeam
+          colorFrom="#fff"
+          colorTo="#6f61e9"
+          borderWidth={2}
+          duration={8}
+          size={500}
+        />
+      </div>
+      <div className="  absolute size-full top-0 left-0 flex both-side-padding !container mx-auto h-full items-center justify-between">
         <div className="flex flex-col gap-5 w-full md:basis-6/12">
           <div
             data-aos="fade-right"
-            className="lg:text-[48px] pl-5 pt-10 md:pt-0 md:pl-0 text-4xl md:text-left font-bold"
+            className="lg:text-[48px] pl-5  md:pl-0 text-4xl md:text-left font-bold"
           >
             <p className="md:whitespace-nowrap ">
-              <span className="text-[#a9a3d3]">Your</span> Dream College,
+              <span className="text-[var(--green-color)]">Your</span> Dream College,
             </p>
             <p className="md:mt-4">
-              <span className="text-[#a9a3d3]">At</span> One Click!
+              <span className="text-[var(--green-color)]">At</span> One Click!
             </p>
             <p className="text-lg  text-[var(--muted-color)] font-normal mt-3">
               We&apos;ve got countless colleges covered to find the best fit for
@@ -29,20 +39,49 @@ const Hero = () => {
           </div>
         </div>
 
-        <div
-          data-aos="fade-left"
-          className="hidden md:flex md:basis-6/12 justify-end bg-no-repeat"
-        >
-          <img loading="lazy"
-            src="/hero-section/right-image.png"
-            alt="hero image"
-            className="image-scale-anim h-[20rem] object-contain"
-          />
+        <div>
+          <div className="md:flex hidden w-fit min-w-[16rem] mr-[9rem]  min-h-[19rem]  flex-col items-center justify-center ">
+            <div className="relative">
+              <div className="relative flex size-52 rotate-45 transform items-center justify-center overflow-hidden rounded-md bg-blue-500 shadow-lg">
+                <img
+                  src="/test/c1.png"
+                  alt=""
+                  className="absolute top-0 left-0 size-full scale-[1.39] -rotate-45"
+                />
+              </div>
+
+              <div className="absolute -top-9 -right-[103px]">
+                <div className="flex relative overflow-hidden rounded-md size-28 rotate-45 transform items-center justify-center bg-red-500 shadow-md">
+                  <img
+                    src="/test/c2.png"
+                    alt=""
+                    className="absolute top-0 left-0 size-full scale-[1.39] -rotate-45"
+                  />
+                </div>
+              </div>
+              <div className="absolute top-12 -right-[185px]">
+                <div className="flex relative overflow-hidden rounded-md size-28 rotate-45 transform items-center justify-center bg-red-500 shadow-md">
+                  <img
+                    src="/test/c3.png"
+                    alt=""
+                    className="absolute top-0 left-0 size-full scale-[1.39] -rotate-45"
+                  />
+                </div>
+              </div>
+              <div className="absolute -right-[103px] -bottom-9">
+                <div className="flex relative overflow-hidden rounded-md size-28 rotate-45 transform items-center justify-center bg-red-500 shadow-md">
+                  <img
+                    src="/test/c4.png"
+                    alt=""
+                    className="absolute top-0 left-0 size-full scale-[1.39] -rotate-45"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
     </div>
-    
   );
 };
 

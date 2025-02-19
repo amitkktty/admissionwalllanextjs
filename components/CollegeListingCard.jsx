@@ -17,7 +17,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
   }
 
   return (
-    <div data-aos='fade-up' className={`relative overflow-hidden mb-3 border rounded-lg p-1 ${!GridMode && 'md:p-3'}`}>
+    <div data-aos='fade-up' className={`relative overflow-hidden mb-3 border bg-white rounded-lg p-1 ${!GridMode && 'md:p-3'}`}>
       <div className="absolute  top-8 right-1">
         <p className="pt-1">
           <img loading="lazy"
@@ -41,7 +41,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
         <img loading="lazy" src={`/Others/verified.png`} alt="" className={`h-7 float-end ${!GridMode && 'md:-mr-2 md:-mt-2'}`} />
             <Link
               href={`college_details/${object.id + "-" + object.college_name}`}
-              className="text-lg md:mr-[45px]  flex items-center gap-2 hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"
+              className=" text-sm md:mr-[45px]  flex items-center gap-2 hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"
             >
               {removeDoubleQuotes(object.college_name)}{" "}
             </Link>

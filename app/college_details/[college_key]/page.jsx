@@ -1,3 +1,4 @@
+'use client'
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 
 import SmButton from "@/components/SmButton";
@@ -11,6 +12,7 @@ import CollegeDetailsBannerStar from "../CollegeDetailsBannerStar";
 import CollegeDetailsTabContent from "../CollegeDetailsTabContent";
 
 import { notFound } from "next/navigation";
+import DetailsHeroSectionImageCollage from "@/components/MajorComponents/DetailsHeroSectionImageCollage";
 
 const CollegeDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -167,66 +169,71 @@ const CollegeDetails = async ({ params, searchParams }) => {
   ];
   return (
     <>
-      <div className="h-[250px] md:h-[351px] relative">
-        <img loading="lazy"
+      <div className="h-[250px] md:h-[351px] bg-gradient-to-bl from-[#8888f5a6] to-[#569e56a2] relative">
+        {/* <img
+          loading="lazy"
           src={`${
             image_url + collegeData.collegeDetails.banner ||
             "https://via.placeholder.com/1920x1080.png"
           }`}
           alt="banner img"
           className="w-full h-full object-cover absolute top-0 left-0  "
-        />
+        /> */}
         <div
           data-aos="fade-right"
-          className="absolute h-full w-full bg-[var(--banner-bg-color)] flex flex-col text-white justify-center items-center"
+          className="absolute h-full w-full  flex flex-col text-white justify-center items-center"
         >
-          <div className=" both-side-padding !container mx-auto flex md:items-start items-center flex-col  ">
-            <h1 className="md:text-5xl text-2xl text-center md:text-start font-bold ">
-              {removeDoubleQuotes(
-                collegeData.collegeDetails.college_name || "coming soon"
-              )}
-            </h1>
-            <p className="flex flex-wrap justify-center mt-2 -mb-3 md:mb-0 md:flex-nowrap gap-1 md:gap-3 text-sm text-[#ffffffbb] md:mt-3">
-              <span className="flex gap-1 items-center">
-                <FaLocationDot />{" "}
+          <div className=" both-side-padding !container mx-auto flex justify-between items-center">
+            <div className=" ">
+              <h1 className="md:text-5xl text-2xl text-center md:text-start font-bold ">
                 {removeDoubleQuotes(
-                  collegeData.collegeDetails.city_name || "coming soon"
+                  collegeData.collegeDetails.college_name || "coming soon"
                 )}
-              </span>
-              <span className="flex gap-1 items-center">
-                <FaBookmark />{" "}
-                {removeDoubleQuotes(
-                  collegeData.collegeDetails.approved_by || "coming soon"
-                )}
-              </span>
-              <span className="flex gap-1 items-center">
-                <BsPinFill /> Estd.{" "}
-                {removeDoubleQuotes(
-                  collegeData.collegeDetails.established_year || "coming soon"
-                )}
-              </span>
-              <span className="flex gap-1 items-center">
-                <FaRegStar />{" "}
-                {removeDoubleQuotes(
-                  collegeData.collegeDetails.type_of_institute || "coming soon"
-                )}
-              </span>
-              <span className="flex gap-1 items-center">
-                <PiRankingLight /> Ranked{" "}
-                {removeDoubleQuotes(
-                  collegeData.collegeDetails.display_rank || "coming soon"
-                )}{" "}
-                B. Tech by The Teek 2025
-              </span>
-            </p>
+              </h1>
+              <p className="flex flex-wrap justify-center mt-2 -mb-3 md:mb-0 md:flex-nowrap gap-1 text-xs md:gap-3  text-white md:mt-3">
+                <span className="flex gap-1 items-center">
+                  <FaLocationDot />{" "}
+                  {removeDoubleQuotes(
+                    collegeData.collegeDetails.city_name || "coming soon"
+                  )}
+                </span>
+                <span className="flex gap-1 items-center">
+                  <FaBookmark />{" "}
+                  {removeDoubleQuotes(
+                    collegeData.collegeDetails.approved_by || "coming soon"
+                  )}
+                </span>
+                <span className="flex gap-1 items-center">
+                  <BsPinFill /> Estd.{" "}
+                  {removeDoubleQuotes(
+                    collegeData.collegeDetails.established_year || "coming soon"
+                  )}
+                </span>
+                <span className="flex gap-1 items-center">
+                  <FaRegStar />{" "}
+                  {removeDoubleQuotes(
+                    collegeData.collegeDetails.type_of_institute ||
+                      "coming soon"
+                  )}
+                </span>
+                <span className="flex gap-1 items-center">
+                  <PiRankingLight /> Ranked{" "}
+                  {removeDoubleQuotes(
+                    collegeData.collegeDetails.display_rank || "coming soon"
+                  )}{" "}
+                  B. Tech by The Teek 2025
+                </span>
+              </p>
 
-            <CollegeDetailsBannerStar
-              object={parseInt(collegeData.collegeDetails.rating || 4.5)}
-            />
+              <CollegeDetailsBannerStar
+                object={parseInt(collegeData.collegeDetails.rating || 4.5)}
+              />
 
-            <p className=" capitalize font-semibold text-md mt-1">
-              1352 reviews
-            </p>
+              <p className=" capitalize font-semibold text-md mt-1">
+                1352 reviews
+              </p>
+            </div>
+            <DetailsHeroSectionImageCollage/>
           </div>
         </div>
       </div>
@@ -237,21 +244,15 @@ const CollegeDetails = async ({ params, searchParams }) => {
         </div>
         <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
           <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3  className="text-lg  font-bold px-2">
-              Trending News
-            </h3>
+            <h3 className="text-lg  font-bold px-2">Trending News</h3>
             <CollegeDetailsNews object={trendingNews} />
           </div>
           <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3  className="text-lg  font-bold px-2">
-              Popular News
-            </h3>
+            <h3 className="text-lg  font-bold px-2">Popular News</h3>
             <CollegeDetailsNews object={popularNews} />
           </div>
           <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3  className="text-lg  font-bold px-2">
-              Categories
-            </h3>
+            <h3 className="text-lg  font-bold px-2">Categories</h3>
             <div data-aos="fade-up" className="flex  gap-2 px-2 flex-wrap mt-2">
               {categories.map((category, index) => (
                 <SmButton key={index} object={category} />

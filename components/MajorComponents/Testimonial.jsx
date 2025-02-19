@@ -136,7 +136,7 @@ function Testimonial() {
         <div data-aos='fade-right' data-aos-delay='100' className="md:w-[35%] ">
           <div className=" w-full grid grid-cols-3 gap-4">
           {testimonialCategories.map((item, index) => 
-            <Link href={`/reviews?category=${item.name}`} key={index} className="flex p-3  justify-center hover:shadow-lg cursor-pointer  items-center flex-col rounded-lg border aspect-square">
+            <Link href={`/reviews?category=${item.name}`} key={index} className="flex p-3  justify-center hover:shadow-lg cursor-pointer bg-white  items-center flex-col rounded-lg border aspect-square">
               <img loading="lazy" src={`/Testimonial/${item.imgSrc}.png`} alt={item.name} className=" h-10" />
               <p className="mt-2 text-[var(--muted-color)] text-sm ">{item.name}</p>
             </Link>
@@ -151,11 +151,11 @@ function Testimonial() {
           <Marquee
             pauseOnHover
             vertical
-            className="rounded-lg border  md:h-[258px] h-[200px] "
+            className="rounded-lg border  border-white md:h-[258px] h-[200px] "
             data-aos ='fade-up' data-aos-delay='100'
           >
             {userTestimonials.map((testimonial, index) => (
-              <Link href={`/reviews?id=${testimonial.id+'-'+testimonial.title}`} key={index} className="p-4 border rounded-xl">
+              <Link href={`/reviews?id=${testimonial.id+'-'+testimonial.title}`} key={index} className="p-4 border bg-white rounded-xl">
                 <p className="text-[var(--muted-color)] text-[15px]">
                   {testimonial.description}
                 </p>

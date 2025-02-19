@@ -40,9 +40,9 @@ const CollapsibleFilter = ({
     return strInput;
   }
   return (
-    <div className="mb-2 border rounded-lg">
+    <div className="mb-2 border overflow-hidden bg-white rounded-lg">
       <div
-        className="flex justify-between items-center px-2 pr-4 py-1 bg-gray-100 cursor-pointer"
+        className="flex justify-between items-center px-2 pr-4 py-1 bg-gray-100 md:bg-white cursor-pointer"
         onClick={() => onOpen(category)}
       >
         <h2 className="text-md capitalize font-semibold">{category}</h2>
@@ -210,9 +210,9 @@ const MajorFilter = ({ filterArray }) => {
         isFilterOpen
           ? "max-h-[90dvh] md:h-full mb-8 overflow-y-auto md:overflow-hidden"
           : "hidden"
-      } md:block md:static top-0 z-[11111] md:z-0 bg-white left-0 px-2 md:px-0 md:pt-0 pt-5 w-full h-full`}
+      } md:block md:static top-0 z-[11111] md:z-0  left-0 px-2 md:px-0 md:pt-0 pt-5 w-full h-full`}
     >
-      <div data-aos='fade-right' className="flex justify-between fixed md:static w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 bg-white md:mb-2">
+      <div data-aos='fade-right' className="flex justify-between fixed md:static w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 md:mb-2">
         <button
           onClick={handleFilterClose}
           className="flex md:hidden py-4 border bg-red-600 hover:bg-red-700 text-white my-2 w-full justify-center rounded-lg items-center gap-2"

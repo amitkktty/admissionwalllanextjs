@@ -518,7 +518,6 @@ const page = () => {
   return (
     <>
       <Hero />
-   {/* <HeroTest/> */}
       {/* <HeroSlider/> */}
       <div
         data-aos="fade-up"
@@ -526,6 +525,8 @@ const page = () => {
       >
         <HeroBottomCarsouel object={data} />
       </div>
+   {/* <HeroTest/> */}
+
       <div className="py-5  both-side-padding !container mx-auto">
         <h2 className="text-xl pb-5  font-bold">Top Colleges</h2>
         <PopularCollegeCourses />

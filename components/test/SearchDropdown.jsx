@@ -37,9 +37,9 @@ const SearchDropdown = ({ page }) => {
   }, [query]);
 
   return (
-    <div className="w-full relative">
-      <div className="flex items-center border rounded-lg px-3 w-full">
-        <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
+    <div className="w-full relative bg-white rounded-md  overflow-hidden">
+      <div className="flex items-center border  px-3 w-full">
+        <Search className="mr-2 h-4 w-4 shrink-0 rounded-md opacity-50" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}

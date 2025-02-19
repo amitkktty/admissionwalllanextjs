@@ -76,7 +76,7 @@ const colleges = [
           { id: 5, name: "AEEE 2025" },
           { id: 6, name: "BVP CET 2025" },
           { id: 7, name: "KIITEE 2025" },
-          { id: 8, name: "SAAT 2025" }
+          // { id: 8, name: "SAAT 2025" }
         ],
       },
       {

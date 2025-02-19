@@ -33,7 +33,7 @@ const HeroSectionNumberShow = () => {
         className="pl-2 md:hover:underline   cursor-pointer transition-all duration-200 ease-in-out  text-center"
       >
         
-        <p className="flex pr-2 flex-col md:flex-row md:gap-1 md:items-center ">
+        <p className="flex flex-col md:flex-row md:gap-1 md:items-center ">
           <NumberTicker
             value={parseInt(universityCount)}
             className={"text-sm  font-semibold text-white"}

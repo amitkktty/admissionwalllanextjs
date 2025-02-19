@@ -44,7 +44,7 @@ const AskQuestion = () => {
 
   return (
     <Dialog open={isAskQuestionOpen} onOpenChange={setAskQuestionOpen}>
-      <DialogContent className="  overflow-hidden  md:h-fit p-0 m-0 pb-3 border-none outline-none bg-white">
+      <DialogContent className="  overflow-hidden  md:h-fit p-0 m-0 pb-3 border-none outline-none bg-gradient-to-bl from-[#ececff] to-[#d7f7d7]">
         <div className="bg-[var(--active-color)] h-fit relative  py-4">
           <button
             title="close"
@@ -68,7 +68,7 @@ const AskQuestion = () => {
               value={askedQuestion}
               onChange={(e) => setAskedQuestion(e.target.value)}
               placeholder="Type your question here..."
-              className="w-full p-2 border border-neutral-200 rounded-md  focus:outline-none focus:border-[var(--active-color)]"
+              className="w-full p-2 border placeholder:text-[var(--active-color)] border-white rounded-md  focus:outline-none focus:border-[var(--active-color)]"
             ></textarea>
 
             <button
