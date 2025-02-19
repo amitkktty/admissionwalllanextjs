@@ -10,6 +10,7 @@ import News from "@/components/MajorComponents/News";
 import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
+import HeroTest from "@/components/test/HeroTest";
 import StoryTest from "@/components/test/StoryTest";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
@@ -517,7 +518,7 @@ const page = () => {
   return (
     <>
       <Hero />
-
+   {/* <HeroTest/> */}
       {/* <HeroSlider/> */}
       <div
         data-aos="fade-up"
