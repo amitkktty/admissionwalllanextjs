@@ -7,13 +7,13 @@ const Hero = () => {
     <div className=" md:py-10 py-1 pb-12 flex flex-col justify-between relative  w-full h-[63dvh] md:h-[73dvh]  text-white">
       <div className=" absolute top-0 left-0  bg-[var(--h-bg-color)]  size-full "></div>
       <div className=" absolute top-[10%] left-0  h-[80%] hidden md:block  bg-[#ffffff15]  w-[55%] rounded-r-full">
-        <BorderBeam
+        {/* <BorderBeam
           colorFrom="#fff"
           colorTo="#6f61e9"
           borderWidth={2}
           duration={8}
           size={500}
-        />
+        /> */}
       </div>
       <div className="  absolute size-full top-0 left-0 flex both-side-padding !container mx-auto h-full items-center justify-between">
         <div className="flex flex-col gap-5 w-full md:basis-6/12">
