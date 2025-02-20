@@ -1,4 +1,3 @@
-"use client";
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 
 import SmButton from "@/components/SmButton";
