@@ -384,6 +384,13 @@ header li {
   height: 100px !important;
 } */
 
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 @keyframes bounce05 {
   85%,
   92%,

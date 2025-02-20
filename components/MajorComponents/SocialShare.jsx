@@ -120,7 +120,7 @@ const SocialShare = ({
       </button>
       {isPrint && (
         <button
-          onClick={() => reactToPrintFn()}
+          onClick={() => handlePrint()}
           title="Print this page" 
           className={`${
             isBig ? "md:size-10 md:text-lg" : "md:size-6 md:text-sm "
