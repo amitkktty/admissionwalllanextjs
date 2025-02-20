@@ -1,3 +1,4 @@
+"use client";
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 
 import SmButton from "@/components/SmButton";
@@ -10,9 +11,9 @@ import { PiRankingLight } from "react-icons/pi";
 import CollegeDetailsBannerStar from "../CollegeDetailsBannerStar";
 import CollegeDetailsTabContent from "../CollegeDetailsTabContent";
 
-import { notFound } from "next/navigation";
 import DetailsHeroSectionImageCollage from "@/components/MajorComponents/DetailsHeroSectionImageCollage";
 import SocialShare from "@/components/MajorComponents/SocialShare";
+import { notFound } from "next/navigation";
 
 const CollegeDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -233,7 +234,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
                 1352 reviews
               </p>
             </div>
-            <DetailsHeroSectionImageCollage/>
+            <DetailsHeroSectionImageCollage />
           </div>
         </div>
       </div>
@@ -243,27 +244,34 @@ const CollegeDetails = async ({ params, searchParams }) => {
           <CollegeDetailsTabContent collegeData={collegeData} />
         </div>
         <div className=" md:w-[35%] lg:w-[28%]">
-         <div>
-          <SocialShare isBig={true} text="Here is the college to see you"/>
-         </div>
-        <div className=" md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
-          <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 className="text-lg  font-bold px-2">Trending News</h3>
-            <CollegeDetailsNews object={trendingNews} />
+          <div>
+            <SocialShare
+              
+              isBig={true}
+              text="Here is the college to see you"
+            />
           </div>
-          <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 className="text-lg  font-bold px-2">Popular News</h3>
-            <CollegeDetailsNews object={popularNews} />
-          </div>
-          <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 className="text-lg  font-bold px-2">Categories</h3>
-            <div data-aos="fade-up" className="flex  gap-2 px-2 flex-wrap mt-2">
-              {categories.map((category, index) => (
-                <SmButton key={index} object={category} />
-              ))}
+          <div className=" md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
+            <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Trending News</h3>
+              <CollegeDetailsNews object={trendingNews} />
+            </div>
+            <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Popular News</h3>
+              <CollegeDetailsNews object={popularNews} />
+            </div>
+            <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Categories</h3>
+              <div
+                data-aos="fade-up"
+                className="flex  gap-2 px-2 flex-wrap mt-2"
+              >
+                {categories.map((category, index) => (
+                  <SmButton key={index} object={category} />
+                ))}
+              </div>
             </div>
           </div>
-        </div>
         </div>
       </div>
     </>

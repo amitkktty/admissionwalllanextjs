@@ -11,6 +11,7 @@ import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
 import HeroTest from "@/components/test/HeroTest";
+import SelectTest from "@/components/test/SelectTest";
 import StoryTest from "@/components/test/StoryTest";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
@@ -214,9 +215,6 @@ const page = () => {
       author: "Prof. Neha Kapoor",
     },
   ];
-  
-
-  
 
   const news = [
     {
@@ -525,8 +523,8 @@ const page = () => {
       >
         <HeroBottomCarsouel object={data} />
       </div>
-   {/* <HeroTest/> */}
-
+      {/* <HeroTest/> */}
+      {/* <SelectTest/> */}
       <div className="py-5  both-side-padding !container mx-auto">
         <h2 className="text-xl pb-5  font-bold">Top Colleges</h2>
         <PopularCollegeCourses />
@@ -554,7 +552,8 @@ const page = () => {
             data-aos="fade-left"
             className="hidden lg:flex justify-center items-center"
           >
-            <img loading="lazy"
+            <img
+              loading="lazy"
               src="/tranding-course-and-exam/r-side-img.png"
               alt=""
               className=" object-contain"
@@ -619,7 +618,8 @@ const page = () => {
       </div>
       <div data-aos="fade-up" className="custom-bg mt-16  ">
         <div className=" flex justify-between !container both-side-padding mx-auto">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             data-aos="fade-right"
             src="/Others/free-counselling-left-area.png"
             alt=""

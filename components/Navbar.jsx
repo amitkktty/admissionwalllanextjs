@@ -846,6 +846,394 @@ const colleges = [
       },
     ],
   },
+  {
+    "name": "Architecture and Planning",
+    "subCategory": [
+      {
+        "name": "Popular Exams",
+        "url": "exam_details/",
+        "details": [
+          { id: 1, name: "JEE MAIN" },
+          { id: 2, name: "NATA" },
+          { id: 3, name: "AAT" },
+          { id: 4, name: "CUET" },
+          { id: 5, name: "GATE" },
+          { id: 6, name: "MAH CET" },
+          { id: 7, name: "COMEDK" }
+        ]
+      },
+      {
+        "name": "University Exams",
+        "url": "exam_details/",
+        "details": []
+      },
+      {
+        "name": "Popular Location",
+        "url": "colleges?city_id=",
+        "details":[
+          { id: 1, name: "Popular College in Bangalore" },
+          { id: 2, name: "Popular College in Delhi NCR" },
+          { id: 3, name: "Popular College in Kolkata" },
+          { id: 4, name: "Popular College in Pune" },
+          { id: 5, name: "Popular College in Dehradun" },
+          { id: 6, name: "Popular College in Jaipur" },
+          { id: 7, name: "Popular College in Chennai" }
+        ]
+      },
+      {
+        "name": "Popular Courses",
+        "url": "course_details/",
+        "details":  [
+          { id: 1, name: "B.Arch." },
+          { id: 2, name: "M.Arch." },
+          { id: 3, name: "B.Plan." },
+          { id: 4, name: "M.Plan." }
+        ]
+      },
+      {
+        "name": "Popular Colleges",
+        "url": "college_details/",
+        "details":[
+          { id: 1, name: "IIT - Roorkee, Kharagpur" },
+          { id: 2, name: "NIT - Calicut, Tiruchirappalli" },
+          { id: 3, name: "IIEST - Shibpur" },
+          { id: 4, name: "SPA - New Delhi" },
+          { id: 5, name: "CEPT University - Ahmedabad" },
+          { id: 6, name: "JMI University - New Delhi" },
+          { id: 7, name: "NIT - Rourkela, Nagpur" },
+          { id: 8, name: "SPA - Bhopal" },
+          { id: 9, name: "AMU - Aligarh" },
+          { id: 10, name: "NIT - Jaipur, Bhopal, Patna" },
+          { id: 11, name: "BIT - Ranchi" },
+          { id: 12, name: "SPA - Mysore" },
+          { id: 13, name: "SPA - Vijayawada" },
+          { id: 14, name: "Dr. MGR Institute - Chennai" },
+          { id: 15, name: "CCA - Chandigarh" },
+          { id: 16, name: "MSAP, MAHE - Udupi" }
+        ]
+      },
+      {
+        "name": "Our Recommended Colleges",
+        "url": "college_details/",
+        "details": [
+          { id: 1, name: "RIT - Bengaluru" },
+          { id: 2, name: "BMS COA - Bengaluru" },
+          { id: 3, name: "VIT - Chennai" },
+          { id: 4, name: "KIIT - Bhubaneshwar" },
+          { id: 5, name: "SRMIST - Chennai" },
+          { id: 6, name: "Anna University - Chennai" },
+          { id: 7, name: "GITM - Visakhapatnam" },
+          { id: 8, name: "NMIMS - Mumbai" },
+          { id: 9, name: "BVP COA - Pune" },
+          { id: 10, name: "Amity University - Noida" },
+          { id: 11, name: "Galgotias University - Gr. Noida" },
+          { id: 12, name: "Sharda SAP - Gr. Noida" },
+          { id: 13, name: "UVCE - Bangalore" },
+          { id: 14, name: "RV COA - Bangalore" },
+          { id: 15, name: "Techno India University - Salt Lake" },
+          { id: 16, name: "Chandigarh University - Chandigarh" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Computer Application and IT",
+    "subCategory": [
+      {
+        "name": "Popular Exams",
+        "url": "exam_details/",
+        "details": [
+          { id: 1, name: "CUET UG" },
+          { id: 2, name: "CUET PG" },
+          { id: 3, name: "OJEE" },
+          { id: 4, name: "MAH BCA CET" },
+          { id: 5, name: "MAH MCA CET" },
+          { id: 6, name: "NIMCET" },
+          { id: 7, name: "IPU CET" }
+        ]
+      },
+      {
+        "name": "University Exams",
+        "url": "exam_details/",
+        "details": [
+          { id: 1, name: "BVP - BUMAT" },
+          { id: 2, name: "BVP - BMAT" },
+          { id: 3, name: "KITEEE" },
+          { id: 4, name: "SET" }
+        ]
+      },
+      {
+        "name": "Popular Location",
+        "url": "colleges?city_id=",
+        "details": [
+          { id: 1, name: "Popular College in Bangalore" },
+          { id: 2, name: "Popular College in Delhi NCR" },
+          { id: 3, name: "Popular College in Kolkata" },
+          { id: 4, name: "Popular College in Pune" },
+          { id: 5, name: "Popular College in Dehradun" },
+          { id: 6, name: "Popular College in Jaipur" },
+          { id: 7, name: "Popular College in Chennai" }
+        ]
+      },
+      {
+        "name": "Popular Courses",
+        "url": "course_details/",
+        "details": [
+          { id: 1, name: "B.C.A." },
+          { id: 2, name: "M.C.A." },
+          { id: 3, name: "D.C.A." },
+          { id: 4, name: "B.Sc. IT" },
+          { id: 5, name: "P.G.D.C.A." },
+          { id: 6, name: "Ph.D in Computer Applications" },
+          { id: 7, name: "M.Sc in Computer Applications" }
+        ]
+      },
+      {
+        "name": "Popular Colleges",
+        "url": "college_details/",
+        "details": [
+          { id: 1, name: "University of Rajasthan - Jaipur" },
+          { id: 2, name: "University of Lucknow - Lucknow" },
+          { id: 3, name: "University of Kerala - Thiruvananthapuram" },
+          { id: 4, name: "Christ University - Bangalore" },
+          { id: 5, name: "University of Allahabad - Allahabad" },
+          { id: 6, name: "Bundelkhand University - Jhansi" },
+          { id: 7, name: "University of Burdwan - Bardhaman" },
+          { id: 8, name: "VIT University - Vellore" },
+          { id: 9, name: "Presidency University - Bangalore" },
+          { id: 10, name: "SRM University - Chennai" },
+          { id: 11, name: "Sathyabama University - Chennai" },
+          { id: 12, name: "GITAM University - Visakhapatnam" },
+          { id: 13, name: "NIMS University - Jaipur" },
+          { id: 14, name: "NIM - Mumbai" },
+          { id: 15, name: "GLS ICA - Ahmedabad" },
+          { id: 16, name: "Xavier's ICA - Ahmedabad" }
+        ]
+      },
+      {
+        "name": "Our Recommended Colleges",
+        "url": "college_details/",
+        "details": [
+          { id: 1, name: "BVP University - Pune" },
+          { id: 2, name: "SICSR - Pune" },
+          { id: 3, name: "IMS - Noida" },
+          { id: 4, name: "KIIT - Bhubaneswar" },
+          { id: 5, name: "IEM - Kolkata" },
+          { id: 6, name: "JIIT - Noida" },
+          { id: 7, name: "IITM - New Delhi" },
+          { id: 8, name: "JBIT - Dehradun" },
+          { id: 9, name: "IIMTCM - Greater Noida" },
+          { id: 10, name: "UPES SCS - Dehradun" },
+          { id: 11, name: "MIT ADT - Pune" },
+          { id: 12, name: "PES University - Bangalore" },
+          { id: 13, name: "Galgotias University - Gr. Noida" },
+          { id: 14, name: "Tula's Institute - Dehradun" },
+          { id: 15, name: "RIT - Roorkee" },
+          { id: 16, name: "VIPS - New Delhi" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pharmacy",
+    "subCategory": [
+      {
+        "name": "Popular Exams",
+        "url": "exam_details/",
+        "details": [
+          { id: 1, name: "GPAT" },
+          { id: 2, name: "NIPER JEE" },
+          { id: 3, name: "CUET" },
+          { id: 4, name: "BCECE / BCECE-LE" },
+          { id: 5, name: "DCECE" },
+          { id: 6, name: "MHTCET" },
+          { id: 7, name: "WBJEE Pharmacy" }
+        ]
+      },
+      {
+        "name": "University Exams",
+        "url": "exam_details/",
+        "details":  [
+          { id: 1, name: "BV-BPharm" },
+          { id: 2, name: "BV-PharmPG" },
+          { id: 3, name: "SAAT" },
+          { id: 4, name: "UPESPAT" },
+          { id: 5, name: "MHTCET" },
+          { id: 6, name: "SRMJEEE" }
+        ]
+      },
+      {
+        "name": "Popular Location",
+        "url": "colleges?city_id=",
+        "details": [
+          { id: 1, name: "Popular College in Bihar" },
+          { id: 2, name: "Popular College in Uttar Pradesh" },
+          { id: 3, name: "Popular College in Uttarakhand" },
+          { id: 4, name: "Popular College in Karnataka" },
+          { id: 5, name: "Popular College in Chhattisgarh" },
+          { id: 6, name: "Popular College in Telangana" },
+          { id: 7, name: "Popular College in Punjab" }
+        ]
+      },
+      {
+        "name": "Popular Courses",
+        "url": "course_details/",
+        "details": [
+          { id: 1, name: "D.Pharm" },
+          { id: 2, name: "B.Pharm / B.Pharm (L.E.)" },
+          { id: 3, name: "PharmD" },
+          { id: 4, name: "M.Pharm" },
+          { id: 5, name: "Ph.D in Pharmacy" },
+          { id: 6, name: "B.Sc. in Pharmaceutical Science" }
+        ]
+      },
+      {
+        "name": "Popular Colleges",
+        "url": "college_details/",
+        "details": [
+          { id: 1, name: "Jamia Hamdard - New Delhi" },
+          { id: 2, name: "NIPER - Hyderabad" },
+          { id: 3, name: "BITS - Pilani" },
+          { id: 4, name: "JSS COP - Ooty" },
+          { id: 5, name: "Panjab University - Chandigarh" },
+          { id: 6, name: "MCOPS - Manipal" },
+          { id: 7, name: "NIPER - Mohali" },
+          { id: 8, name: "SVKM's NMIMS - Mumbai" },
+          { id: 9, name: "SRMIST - Chennai" },
+          { id: 10, name: "Amrita - Coimbatore" },
+          { id: 11, name: "DPSRU - Delhi" },
+          { id: 12, name: "NIPER - Raebareli" },
+          { id: 13, name: "NIPER - Ahmedabad" },
+          { id: 14, name: "BIT - Mesra" },
+          { id: 15, name: "Dr. D Y Patil IPSR - Pune" },
+          { id: 16, name: "Annamalai University - Annamalainagar" }
+        ]
+      },
+      {
+        "name": "Our Recommended Colleges",
+        "url": "college_details/",
+        "details": [
+          { id: 1, name: "NMIMS - Mumbai" },
+          { id: 2, name: "BVP University - Pune" },
+          { id: 3, name: "KIIT SOP - Bhubaneswar" },
+          { id: 4, name: "SOA - Bhubaneswar" },
+          { id: 5, name: "KIET - Ghaziabad" },
+          { id: 6, name: "NIET - Noida" },
+          { id: 7, name: "MIT WPU - Pune" },
+          { id: 8, name: "Galgotias University - Gr. Noida" },
+          { id: 9, name: "GNIPST - Kolkata" },
+          { id: 10, name: "BCRCP - Durgapur" },
+          { id: 11, name: "SHUATS - Prayagraj" },
+          { id: 12, name: "Sharda University - Gr. Noida" },
+          { id: 13, name: "GLA University - Mathura" },
+          { id: 14, name: "ACCOP - B G Nagar" },
+          { id: 15, name: "AKU - Patna" },
+          { id: 16, name: "MIT - Muzaffarpur" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Paramedical",
+    "subCategory": [
+      {
+        "name": "Popular Exams",
+        "url": "exam_details/",
+        "details": [
+          { id: 1, name: "AIIMS Paramedical" },
+          { id: 2, name: "PGIMER Paramedical" },
+          { id: 3, name: "JIPMER Paramedical" },
+          { id: 4, name: "CUET" },
+          { id: 5, name: "MHT CET" },
+          { id: 6, name: "KEAM" },
+          { id: 7, name: "BCECE / DCECE Paramedical" }
+        ]
+      },
+      {
+        "name": "University Exams",
+        "url": "exam_details/",
+        "details":  [
+          { id: 1, name: "SRMJEEE" },
+          { id: 2, name: "Manipal MET" }
+        ]
+      },
+      {
+        "name": "Popular Location",
+        "url": "colleges?city_id=",
+        "details":  [
+          { id: 1, name: "Popular College in Bihar" },
+          { id: 2, name: "Popular College in Uttar Pradesh" },
+          { id: 3, name: "Popular College in Uttarakhand" },
+          { id: 4, name: "Popular College in Karnataka" },
+          { id: 5, name: "Popular College in Chhattisgarh" },
+          { id: 6, name: "Popular College in Telangana" },
+          { id: 7, name: "Popular College in Punjab" }
+        ]
+      },
+      {
+        "name": "Popular Courses",
+        "url": "course_details/",
+        "details": [
+          { id: 1, name: "B.Sc. / M.Sc. Paramedical" },
+          { id: 2, name: "D.M.L.T. / B.M.L.T. / M.M.L.T." },
+          { id: 3, name: "B.M.R.I.T. / M.R.I.T." },
+          { id: 4, name: "Anesthesia Technician" },
+          { id: 5, name: "OT Technician" },
+          { id: 6, name: "Optometry Technician" },
+          { id: 7, name: "D.P.T. / B.P.T. / M.P.T." },
+          { id: 8, name: "B.O.T. / M.O.T." },
+          { id: 9, name: "B.O.T.T. / M.O.T.T." }
+        ]
+      },
+      {
+        "name": "Popular Colleges",
+        "url": "college_details/",
+        "details": [
+          { id: 1, name: "AIIMS" },
+          { id: 2, name: "PGIMER" },
+          { id: 3, name: "JIPMER" },
+          { id: 4, name: "CMC - Vellore" },
+          { id: 5, name: "BHU - Varanasi" },
+          { id: 6, name: "AMU - Aligarh" },
+          { id: 7, name: "Jamia Hamdard - New Delhi" },
+          { id: 8, name: "IGIMS - Patna" },
+          { id: 9, name: "KGMU - Lucknow" },
+          { id: 10, name: "MAMC - New Delhi" },
+          { id: 11, name: "PMC - Patna" },
+          { id: 12, name: "TMU CPS - Moradabad" },
+          { id: 13, name: "Manipal University - Manipal" },
+          { id: 14, name: "HIMSR - New Delhi" },
+          { id: 15, name: "MMC - Mysuru" },
+          { id: 16, name: "DYPU - Mumbai" }
+        ]
+      },
+      {
+        "name": "Our Recommended Colleges",
+        "url": "college_details/",
+        "details": [
+          { id: 1, name: "SIHS - Pune" },
+          { id: 2, name: "BVP UMC - Pune" },
+          { id: 3, name: "KLE University AHS - Belagavi" },
+          { id: 4, name: "GMC - Hyderabad" },
+          { id: 5, name: "AIHE - Patna" },
+          { id: 6, name: "DRIEMS University - Cuttack" },
+          { id: 7, name: "Uttaranchal University - Dehradun" },
+          { id: 8, name: "IIMT University - Meerut" },
+          { id: 9, name: "NIMS University - Jaipur" },
+          { id: 10, name: "KIMS - Karad" },
+          { id: 11, name: "SIMATS - Chennai" },
+          { id: 12, name: "JNU - Jaipur" },
+          { id: 13, name: "VMMC - New Delhi" },
+          { id: 14, name: "DMIHER - Wardha" },
+          { id: 15, name: "Bundelkhand University - Jhansi" },
+          { id: 16, name: "Galgotias University - Gr. Noida" }
+        ]
+      }
+    ]
+  },
+  
+  
+  
 ];
 const moreMenuItems = [
   { label: "Blogs", url: "/blogs" },
