@@ -397,11 +397,11 @@ header li {
     zoom: 1 !important;
   }
 
-  /* Ensure flex/grid layouts stay as in desktop */
+  /* Ensure flex/grid layouts stay as in desktop
   .container, .both-side-padding{
     display: block !important;
     width: 100% !important;
-  }
+  } */
 
 }
 
