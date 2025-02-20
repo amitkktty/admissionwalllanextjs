@@ -1,7 +1,8 @@
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { MdOutlineAccessTime } from "react-icons/md";
-const NewsCard = ({ object }) => {
+const NewsCard = ({ object,className }) => {
   function daysBetweenDates(startDate) {
     const currentDate = new Date();
     const start = new Date(startDate);
@@ -60,7 +61,7 @@ const NewsCard = ({ object }) => {
   const formattedDate = days + "days ago";
 
   return (
-    <div className="flex bg-white relative group border rounded-lg h-[260px]  p-2  border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center">
+    <div className={cn("flex bg-white relative group border rounded-lg h-[260px]  p-2  border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center",className)}>
       <div className="w-full overflow-hidden rounded-md aspect-[2/1] ">
         <img
           loading="lazy"

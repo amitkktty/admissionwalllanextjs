@@ -922,10 +922,11 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
     <>
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
         <div>
-          <h3 data-aos="fade-right" className="text-lg  font-bold">
+         <div className=" rounded-md bg-white p-2">
+         <h3 data-aos="fade-right" className="text-lg  font-bold">
             About College/University
           </h3>
-          <div className="relative rounded-b-lg overflow-hidden">
+          <div className="relative  overflow-hidden">
             <div
               className={`prose prose-p:text-sm text-sm ${
                 !viewAll && "line-clamp-5"
@@ -959,10 +960,11 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               </div>
             )}
           </div>
+         </div>
 
           {tabActiveTab === "Info" && (
             <>
-              <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+              <div className="py-3 px-2 my-5 rounded-lg bg-white">
                 <MajorTable tableData={universityDetails} />
               </div>
 
@@ -1021,7 +1023,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
             {/* {tabActiveTab === "Course & Fee" && <RenderPagination />} */}
           </div>
-          <div className="bg-[var(--college-card-bg-color)] mt-5 rounded-lg py-3">
+          <div className="bg-white mt-5 rounded-lg py-3">
             <h3 data-aos="fade-right" className="text-lg  font-bold  px-2">
               Similar{" "}
               <span className=" text-[var(--active-color)] ">Colleges</span>{" "}
@@ -1046,14 +1048,14 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </div>
           {tabActiveTab === "Info" && (
             <>
-              <div data-aos="fade-up" className="h-[200px] my-5 w-full">
+              <div data-aos="fade-up" className="h-[200px] rounded-md overflow-hidden my-5 w-full">
                 <img loading="lazy"
                   src="/Ad_img/college-details-info.png"
                   alt="ads"
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
               </div>
-              <div className="border px-2 py-3 rounded-lg">
+              <div className="bg-white px-2 py-3  rounded-lg">
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
                   Know More About{" "}
                   <span className=" text-[var(--active-color)] ">
@@ -1137,8 +1139,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </div>
           {tabActiveTab === "Info" && (
             <>
-              <div className="mb-5">
-                <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
+              <div className="mb-5 rounded-md bg-white p-2">
+                <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   <span className=" text-[var(--active-color)] ">
                     Eligibility
                   </span>{" "}
@@ -1148,8 +1150,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   <ListMap object={dummyArray} />
                 </ul>
               </div>
-              <div className="mb-5">
-                <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
+              <div className="mb-5 rounded-md bg-white p-2">
+                <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   <span className=" text-[var(--active-color)] ">
                     Documents
                   </span>{" "}
@@ -1168,8 +1170,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   <ListMap object={dummyArray} />
                 </ul>
               </div>
-              <div className="mb-5">
-                <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
+              <div className="mb-5 rounded-md bg-white p-2">
+                <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Hostel & Mess{" "}
                   <span className=" text-[var(--active-color)] ">
                     Facilities
@@ -1204,8 +1206,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   <ListMap object={dummyArray} />
                 </ul>
               </div>
-              <div className="mb-5">
-                <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
+              <div className="mb-5 rounded-md bg-white p-2">
+                <h3 data-aos="fade-right" className="text-lg  font-bold">
                   <span className=" text-[var(--active-color)] ">
                     Admission
                   </span>{" "}
@@ -1222,7 +1224,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 </p>
                 <MajorTimeLine object={admissionProcess} />
               </div>
-              <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
+              <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   College/University{" "}
                   <span className=" text-[var(--active-color)] ">
@@ -1242,14 +1244,14 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   <ListMap object={dummyArray} />
                 </ul>
               </div>
-              <div className="h-[200px] my-5 w-full">
+              <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
                 <img loading="lazy"
                   src="/Ad_img/college-details-info.png"
                   alt="ads"
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
               </div>
-              <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
+              <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Why This College/University Best ?
                 </h3>
@@ -1266,7 +1268,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   <ListMap object={dummyArray} />
                 </ul>
               </div>
-              <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
+              <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Why Study in National Institute of Technology,Petna ?
                 </h3>
@@ -1283,7 +1285,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   <ListMap object={dummyArray} />
                 </ul>
               </div>
-              <div className="mb-5 bg-[var(--college-card-bg-color)] px-2 py-3 rounded-lg ">
+              <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Student life : Hostel & Facilities !
                 </h3>
@@ -1307,8 +1309,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
       {tabActiveTab === "Admissions" && (
         <>
-          <div className="mb-5">
-            <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
+          <div className="mb-5 rounded-md bg-white p-2">
+            <h3 data-aos="fade-right" className="text-lg  font-bold ">
               <span className=" text-[var(--active-color)] ">Eligibility</span>{" "}
               Criteria
             </h3>
@@ -1316,8 +1318,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               <ListMap object={dummyArray} />
             </ul>
           </div>
-          <div className="mb-5">
-            <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
+          <div className="mb-5 rounded-md bg-white p-2">
+            <h3 data-aos="fade-right" className="text-lg  font-bold">
               <span className=" text-[var(--active-color)] ">Documents</span>{" "}
               Required For Admission
             </h3>
@@ -1334,7 +1336,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               <ListMap object={dummyArray} />
             </ul>
           </div>
-          <div>
+          <div className="rounded-md bg-white p-2">
             <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
               <span className=" text-[var(--active-color)] ">Admission</span>{" "}
               Process
@@ -1350,16 +1352,16 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             </p>
             <MajorTimeLine object={admissionProcess} />
           </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+          <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={nitPatnaDetails} />
           </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+          <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={eligibleByCourse} />
           </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+          <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={seatIntakeByCourse} />
           </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+          <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <h1 className="text-lg md:text-xl mb-3  font-bold">
               How can I prepare for admission to NIT Patna
             </h1>
@@ -1383,16 +1385,16 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       )}
       {tabActiveTab === "Placement" && (
         <>
-          <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+          <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={placementHighlight} />
           </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+          <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={branchWisePackage} />
           </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+          <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={placementComparison} />
           </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-[var(--college-card-bg-color)]">
+          <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={courseWisePlacement} />
           </div>
         </>
@@ -1416,7 +1418,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       )}
       {/* {tabActiveTab === "Hostel & Campus" && <div>Hostel & Campus</div>} */}
       {tabActiveTab === "Scholarship" && (
-        <div className="py-3 px-2 mb-5 rounded-lg bg-[var(--college-card-bg-color)]">
+        <div className="py-3 px-2 mb-5 rounded-lg bg-white">
           <MajorTable tableData={nitPatnaScholarships} />
         </div>
       )}
@@ -1426,7 +1428,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           className="grid grid-cols-1 md:grid-cols-2 w-full mb-3 gap-6"
         >
           {nitPatnaNews.map((news, index) => (
-            <NewsCard key={index} object={news} />
+            <NewsCard key={index} object={news} className={'h-[320px]'} />
           ))}
         </div>
       )}
@@ -1486,7 +1488,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       <div className="flex flex-col gap-3 md:flex-row md:gap-5">
         <div
           data-aos="fade-right"
-          className="flex justify-center items-center shadow-md aspect-[16/9] h-[130px] rounded-lg bg-[var(--college-card-bg-color)]"
+          className="flex justify-center items-center shadow-md aspect-[16/9] h-[130px] rounded-lg bg-white"
         >
           <p className="flex items-center gap-2">
             <FaStar className="text-yellow-500 text-4xl" />
@@ -1495,7 +1497,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         </div>
         <div
           data-aos="fade-left"
-          className="flex-1 text-right px-3 py-3 shadow-md  h-[130px] rounded-lg bg-[var(--college-card-bg-color)]"
+          className="flex-1 text-right px-3 py-3 shadow-md  h-[130px] rounded-lg bg-white"
         >
           <div className="flex gap-3 items-center">
             <p className="flex items-center whitespace-nowrap gap-1">
@@ -1544,7 +1546,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       </div>
       {tabActiveTab === "Review" && <CommentForm />}
 
-      <div className="py-3 px-2 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
+      <div className="py-3 px-2 mt-5 rounded-lg ">
         <h3 data-aos="fade-right" className="text-lg  mb-3 font-extrabold ">
           FAQ&apos;s About JEE Mains !
         </h3>

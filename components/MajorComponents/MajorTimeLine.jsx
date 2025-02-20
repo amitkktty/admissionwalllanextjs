@@ -14,7 +14,7 @@ const MajorTimeLine = ({object}) => {
               {index +1}
             </span>
           </div>
-          <span className="md:mt-5 z-10"><SmButton object={item} className={'group-hover:bg-[var(--active-color)] group-hover:text-white'} /></span>
+          <span className="md:mt-5 z-10"><SmButton object={item} className={'group-hover:bg-[var(--active-color)] text-[var(--active-color)] group-hover:text-white border border-[var(--active-color)]'} /></span>
           <div className=" absolute group-hover:bg-[var(--active-color)] md:hidden h-1 z-0 w-full bg-[var(--light-color)] top-1/2 left-0 md:w-1 md:h-full md:top-0 md:left-1/2 md:transform md:-translate-x-1/2"></div>
         </div>
       ))}

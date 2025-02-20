@@ -1,4 +1,3 @@
-'use client'
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 
 import SmButton from "@/components/SmButton";
@@ -13,6 +12,7 @@ import CollegeDetailsTabContent from "../CollegeDetailsTabContent";
 
 import { notFound } from "next/navigation";
 import DetailsHeroSectionImageCollage from "@/components/MajorComponents/DetailsHeroSectionImageCollage";
+import SocialShare from "@/components/MajorComponents/SocialShare";
 
 const CollegeDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -169,7 +169,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
   ];
   return (
     <>
-      <div className="h-[250px] md:h-[351px] bg-gradient-to-bl from-[#8888f5a6] to-[#569e56a2] relative">
+      <div className="h-[250px] md:h-[351px] bg-[var(--active-color)]  relative">
         {/* <img
           loading="lazy"
           src={`${
@@ -190,7 +190,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
                   collegeData.collegeDetails.college_name || "coming soon"
                 )}
               </h1>
-              <p className="flex flex-wrap justify-center mt-2 -mb-3 md:mb-0 md:flex-nowrap gap-1 text-xs md:gap-3  text-white md:mt-3">
+              <p className="flex flex-wrap justify-center md:justify-normal mt-2 -mb-3 md:mb-0 md:flex-nowrap gap-1 text-xs md:gap-3  text-white md:mt-3">
                 <span className="flex gap-1 items-center">
                   <FaLocationDot />{" "}
                   {removeDoubleQuotes(
@@ -239,10 +239,14 @@ const CollegeDetails = async ({ params, searchParams }) => {
       </div>
       <DetailsTabs object={collegeDetailsTabs} active={active} />
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
-        <div className=" md:flex-1 pb-6  rounded-lg bg-white">
+        <div className=" md:flex-1 pb-6  rounded-lg">
           <CollegeDetailsTabContent collegeData={collegeData} />
         </div>
-        <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
+        <div className=" md:w-[35%] lg:w-[28%]">
+         <div>
+          <SocialShare isBig={true} text="Here is the college to see you"/>
+         </div>
+        <div className=" md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
           <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
             <h3 className="text-lg  font-bold px-2">Trending News</h3>
             <CollegeDetailsNews object={trendingNews} />
@@ -259,6 +263,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
               ))}
             </div>
           </div>
+        </div>
         </div>
       </div>
     </>

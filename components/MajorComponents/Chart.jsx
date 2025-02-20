@@ -14,7 +14,7 @@ const maxValue = Math.max(...data.map((d) => Math.max(d.opening, d.closing)));
 
 const Chart = () => {
   return (
-    <div className="w-full p-3 border rounded-lg bg-[var(--college-card-bg-color)] ">
+    <div className="w-full p-3  rounded-lg bg-white ">
         <h3 className="text-lg font-raleway font-bold">
           NIT Patna Cutoff 2024
         </h3>
