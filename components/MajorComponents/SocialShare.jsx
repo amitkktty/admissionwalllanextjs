@@ -1,15 +1,14 @@
 "use client";
-import React, { useCallback, useState } from "react";
 import {
   FaFacebookF,
   FaLinkedinIn,
   FaTelegramPlane,
   FaWhatsapp,
 } from "react-icons/fa";
-import { SiGooglenews } from "react-icons/si";
 import { FaXTwitter } from "react-icons/fa6";
 import { IoPrint } from "react-icons/io5";
-import { useReactToPrint } from "react-to-print";
+import { SiGooglenews } from "react-icons/si";
+
 
 const SocialShare = ({
   text = "",
@@ -17,12 +16,7 @@ const SocialShare = ({
   isBig = false,
   isPrint = true,
 }) => {
-  // Capture the current URL dynamically
-  const reactToPrintFn = useReactToPrint({
-    content: useCallback(() => document.body, []),
-    documentTitle: "Print Page",
-    removeAfterPrint: true,
-  });
+  
 
   const shareOnSocialMedia = (platform) => {
     const currentUrl = window.location.href;

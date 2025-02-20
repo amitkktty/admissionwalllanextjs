@@ -25,7 +25,7 @@ const ArticleCard = ({object}) => {
       <img loading="lazy"
         className="w-[150px] rounded-md"
         src="https://images.pexels.com/photos/4132326/pexels-photo-4132326.jpeg?auto=compress&cs=tinysrgb&w=600"
-        alt=""
+        alt="article card"
       />
       <div className="w-full py-1">
         <Link href={`/news_updates_details/${object.id+'-'+object.title}`} className="text-lg font-semibold hover:underline">{object.title}</Link>

@@ -1,17 +1,13 @@
 "use client";
-import React, { useState } from "react";
-import { FaSearch } from "react-icons/fa";
 import {
   Accordion,
+  AccordionContent,
   AccordionItem,
   AccordionTrigger,
-  AccordionContent,
 } from "@/components/ui/accordion";
 import Link from "next/link";
-import { RiGraduationCapLine } from "react-icons/ri";
-import { FiBookOpen } from "react-icons/fi";
-import { TfiWrite } from "react-icons/tfi";
-import { HiMiniUserGroup } from "react-icons/hi2";
+import { useState } from "react";
+import { FaSearch } from "react-icons/fa";
 
 const faquestionsAnwer = [
   {
