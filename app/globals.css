@@ -389,13 +389,11 @@ header li {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  html, body {
-    width: 100% !important;
-    max-width: 1200px !important; /* Adjust this to your desktop layout width */
-    margin: 0 auto !important;
-    overflow: visible !important;
+  /* html, body {
+    width: 100dvh !important;
     zoom: 1 !important;
-  }
+    transform: scale(1) !important;
+  } */
 
   /* Ensure flex/grid layouts stay as in desktop
   .container, .both-side-padding{

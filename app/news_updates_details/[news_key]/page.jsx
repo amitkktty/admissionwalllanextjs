@@ -206,9 +206,14 @@ const newsUpdatesTabs = [
   "All News",
   "Medical News",
   "Engineering News",
+  "Business News",
+  "Technology News",
+  "Politics News",
+  "Sports News",
   "International News",
   "Visual Stories",
 ];
+
 const collegeCounselingNews = [
   { id: 1, title: "NEET 2025 Counseling Schedule Announced" },
   { id: 2, title: "JEE Advanced 2025 Seat Allotment Begins" },
@@ -241,25 +246,25 @@ const page = () => {
   return (
     <>
       {/* <VisualStories/> */}
-      <div className="flex justify-center">
-        <div className="md:max-w-[900px] w-full px-2 md:0 pb-1 md:pb-0 md:pt-1 mx-auto">
+      <div className="flex bg-white mb-3 justify-center">
+        <div className="md:max-w-[700px] w-full px-2 md:px-0 pb-1  mx-auto">
           <DetailsTabs isZero object={newsUpdatesTabs} />
         </div>
       </div>
       <div className="flex both-side-padding !container mx-auto items-center pl-2">
-        <p className="text-sm text-red-600 whitespace-nowrap font-semibold pr-2">
+        <p className="text-sm text-[var(--active-color)] whitespace-nowrap font-semibold pr-2">
           Today News
         </p>
         <Marquee
           // data-aos="fade-up"
           pauseOnHover
-          className={`md:[--duration:53s] [--duration:103s]  bg-red-50 gap-5`}
+          className={`md:[--duration:83s] [--duration:103s]  bg-white gap-5`}
         >
           {collegeCounselingNews.map((news, index) => (
             <Link
               key={index}
               href={`news_updates?category=${news.id + "-" + news.title}`}
-              className="text-red-600 text-xs  hover:font-semibold"
+              className="text-[var(--active-color)] text-xs  hover:font-semibold"
             >
               {news.title}
             </Link>
@@ -267,30 +272,32 @@ const page = () => {
         </Marquee>
       </div>
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
-        <div className=" md:flex-1 pb-6 min-h-[2vh]  rounded-lg bg-white">
-          <img
-            loading="lazy"
-            className="w-full h-[350px] object-cover rounded-md "
-            src="https://images.pexels.com/photos/935979/pexels-photo-935979.jpeg?auto=compress&cs=tinysrgb&w=600"
-            alt="details_img"
-          />
-          <div className=" text-[var(--muted-color)] flex flex-wrap md:flex-nowrap justify-between items-center text-sm mt-1 px-1">
-            <div className="flex w-full mb-3 md:mb-0 gap-3 justify-between md:justify-normal items-center">
-              <p>
-                By-{" "}
-                <Link
-                  href={`/news_updates?author=${"Shivam Kumar"}`}
-                  className=" hover:underline font-semibold  text-[var(--active-color)]"
-                >
-                  Shivam Kumar
-                </Link>
-              </p>
-              <p>{formatDate("2024-12-27")}</p>
+        <div className=" md:flex-1 pb-6   rounded-lg ">
+          <div className="bg-white pb-3 rounded-md">
+            <img
+              loading="lazy"
+              className="w-full h-[350px] object-cover rounded-md "
+              src="https://images.pexels.com/photos/935979/pexels-photo-935979.jpeg?auto=compress&cs=tinysrgb&w=600"
+              alt="details_img"
+            />
+            <div className=" text-[var(--muted-color)] flex flex-wrap md:flex-nowrap justify-between items-center text-sm mt-1 px-2">
+              <div className="flex w-full mb-3 md:mb-0 gap-3 justify-between md:justify-normal items-center">
+                <p>
+                  By-{" "}
+                  <Link
+                    href={`/news_updates?author=${"Shivam Kumar"}`}
+                    className=" hover:underline font-semibold  text-[var(--active-color)]"
+                  >
+                    Shivam Kumar
+                  </Link>
+                </p>
+                <p>{formatDate("2024-12-27")}</p>
+              </div>
+              <SocialShare text="Read this News     " isGoogle />
             </div>
-            <SocialShare text="Read this News     " isGoogle />
           </div>
 
-          <div className="my-3">
+          <div className="my-3 bg-white py-3 px-2 rounded-md">
             <h2 className="text-lg font-semibold">
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quos
               unde doloribus, architecto necessitatibus illum debitis?
@@ -319,7 +326,7 @@ const page = () => {
               consequatur reiciendis placeat!
             </p>
           </div>
-          <div className=" text-center rounded-md mb-3 py-5 bg-[var(--college-card-bg-color)]">
+          <div className=" text-center rounded-md mb-3 py-5 bg-white">
             <p className="text-[var(--muted-color)]">
               Join us and get exclusive education updates!{" "}
               <Link
@@ -330,7 +337,7 @@ const page = () => {
               </Link>
             </p>
           </div>
-          <div>
+          <div className="bg-white py-3 px-2 rounded-md">
             <h2 className="text-lg font-semibold">
               Lorem ipsum dolor sit amet.
             </h2>
@@ -358,7 +365,7 @@ const page = () => {
           </div>
         </div>
       </div>
-      <div className="bg-[var(--college-card-bg-color)] py-5 my-5">
+      <div className="bg-white py-5 my-5">
         <div className="both-side-padding text-center !container mx-auto">
           <h2 className="text-xl mb-3 font-semibold">
             Was this article helpful ?
@@ -382,17 +389,17 @@ const page = () => {
 
       <div className="both-side-padding  my-5 !container mx-auto">
         <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
-          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-2 bg-white md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
             <TrendingCourses />
           </div>
-          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-1 bg-white border px-2 py-4 md:px-4 rounded-lg h-full">
             <TrendingExams />
           </div>
         </div>
         <div className="my-5">
           <CommentForm />
         </div>
-        <div className="bg-[var(--college-card-bg-color)] rounded-md">
+        <div className="bg-white rounded-md">
           <h2 className="text-lg font-semibold px-2 py-2">
             Comments{" "}
             <span className="text-[var(--active-color)]">

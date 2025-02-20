@@ -2,10 +2,11 @@ import HeroSectionNumberShow from "@/components/CombinedDetails/HeroSectionNumbe
 import HeroSearchBox from "@/components/HeroSearchBox";
 import { BorderBeam } from "../ui/border-beam";
 import DetailsHeroSectionImageCollage from "./DetailsHeroSectionImageCollage";
+import CardStackSlider from "../test/CardStackSlider";
 
 const Hero = () => {
   return (
-    <div className=" md:py-10 py-1 pb-12 flex flex-col justify-between relative  w-full h-[63dvh] md:h-[73dvh] md:max-h-[441px]  text-white">
+    <div className=" md:py-10 py-1 pb-12 flex flex-col justify-between relative  w-full h-[63dvh] md:h-[73dvh] md:max-h-[641px]  text-white">
       <div className=" absolute top-0 left-0  bg-[var(--h-bg-color)]  size-full "></div>
       <div className=" absolute top-[10%] left-0  h-[80%] hidden md:block  bg-[#ffffff15]  w-[55%] rounded-r-full">
         {/* <BorderBeam
@@ -44,7 +45,7 @@ const Hero = () => {
             </div>
           </div>
           <div>
-            <div className="md:flex hidden w-fit min-w-[16rem] mr-[9rem]   min-h-[19rem]  flex-col items-center justify-center ">
+            <div className=" hidden md:flex w-fit min-w-[16rem] mr-[9rem]   min-h-[19rem]  flex-col items-center justify-center ">
               <div className="relative">
                 <div className="relative flex size-52 rotate-45 transform items-center justify-center overflow-hidden rounded-md bg-blue-500 shadow-lg">
                   <img
@@ -111,6 +112,7 @@ const Hero = () => {
                 </div> */}
               </div>
             </div>
+            {/* <CardStackSlider/> */}
           </div>
         </div>
       </div>

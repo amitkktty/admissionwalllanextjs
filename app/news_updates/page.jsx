@@ -470,25 +470,25 @@ const page = () => {
 
   return (
     <>
-      <div className="flex justify-center">
-        <div className="md:max-w-[900px] w-full px-2 md:px-0 pb-1 md:pb-0 md:pt-1 mx-auto">
+      <div className="flex bg-white mb-3 justify-center">
+        <div className="md:max-w-[700px] w-full px-2 md:px-0 pb-1  mx-auto">
           <DetailsTabs isZero object={newsUpdatesTabs} />
         </div>
       </div>
       <div className="flex both-side-padding !container mx-auto items-center pl-2">
-        <p className="text-sm text-red-600 whitespace-nowrap font-semibold pr-2">
+        <p className="text-sm text-[var(--active-color)] whitespace-nowrap font-semibold pr-2">
           Today News
         </p>
         <Marquee
           // data-aos="fade-up"
           pauseOnHover
-          className={`md:[--duration:53s] [--duration:103s]  bg-red-50 gap-5`}
+          className={`md:[--duration:83s] [--duration:103s]  bg-white gap-5`}
         >
           {collegeCounselingNews.map((news, index) => (
             <Link
               key={index}
               href={`news_updates?category=${news.id + "-" + news.title}`}
-              className="text-red-600 text-xs  hover:font-semibold"
+              className="text-[var(--active-color)] text-xs  hover:font-semibold"
             >
               {news.title}
             </Link>
@@ -498,13 +498,13 @@ const page = () => {
 
       {<div className=" both-side-padding !container mx-auto">
         <NewsUpdatesSlide object={newsCards} />
-
+        <VisualStories />
         <div className="grid  md:grid-cols-3 lg:grid-cols-4  gap-5 my-5">
           {latestNews.map((news, index) => (
             <NewsCard key={index} object={news} />
           ))}
         </div>
-        <VisualStories />
+        
       </div>}
       
       <div className=" text-center py-5 bg-[var(--college-card-bg-color)]">
@@ -526,10 +526,10 @@ const page = () => {
           <CollegeCardSlide object={dummyColleges} />
         </div>
         <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
-          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-2 bg-white md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
             <TrendingCourses />
           </div>
-          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-1 bg-white border px-2 py-4 md:px-4 rounded-lg h-full">
             <TrendingExams />
           </div>
         </div>

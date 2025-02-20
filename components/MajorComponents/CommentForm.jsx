@@ -23,7 +23,7 @@ const CommentForm = () => {
     setStars(newRating);
   };
   return (
-    <div className="py-3 px-2 rounded-lg bg-[var(--college-card-bg-color)] pb-[72px]">
+    <div className="py-3 px-2 rounded-lg bg-white pb-[72px]">
       <h2 className="text-lg mb-2 font-raleway font-bold">Comment</h2>
       <StarRatings
         rating={stars}
@@ -38,7 +38,7 @@ const CommentForm = () => {
       <textarea
         value={text}
         onChange={handleChange}
-        className={`w-full mt-3 p-3 border ${(text.length === 500)? 'border-red-700 focus:outline-red-600':'' } rounded-lg`}
+        className={`w-full mt-3 bg-[var(--college-card-bg-color)] p-3 border ${(text.length === 500)? 'border-red-700 focus:outline-red-600':'' } rounded-lg`}
         placeholder="Write your comment here..."
         rows="5"
       />

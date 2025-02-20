@@ -13,7 +13,7 @@ const NewsCardLarge = ({ object }) => {
   }
 
   return (
-    <div className="flex flex-col pb-5 md:flex-row gap-2 md:gap-5 md:p-2 md:pr-4 rounded-md overflow-hidden items-center bg-[var(--college-card-bg-color)]">
+    <div className="flex flex-col pb-5 md:flex-row gap-2 md:gap-5 md:p-2 md:pr-4 rounded-md overflow-hidden items-center bg-white">
       <div className="w-full md:max-w-[40%] h-[250px] rounded-lg overflow-hidden ">
         {/* <ReactPlayer
           width="100%"

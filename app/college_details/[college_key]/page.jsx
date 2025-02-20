@@ -243,7 +243,8 @@ const CollegeDetails = async ({ params, searchParams }) => {
           <CollegeDetailsTabContent collegeData={collegeData} />
         </div>
         <div className=" md:w-[35%] lg:w-[28%]">
-          <div>
+          <div className="bg-white py-3 px-2 rounded-md mb-5">
+            <h3 className="text-lg font-semibold pb-3">Share on Social Media</h3>
             <SocialShare
               
               isBig={true}

@@ -108,8 +108,8 @@ const VisualStories = () => {
   }
 
   return (
-    <>
-      <h3 className="text-xl mb-3 font-semibold ">Visual Stories</h3>
+    <div className=" px-2 py-3 bg-white rounded-md">
+      <h3 id="visualStory" className="text-xl mb-3 font-semibold ">Visual Stories</h3>
       <div className=" mb-5 flex gap-3  flex-wrap">
         {users.map((u, index) => (
           <div className=" flex-1 cursor-pointer group transition-all ease-in-out duration-200" onClick={() => handleClick(index)} key={index}>
@@ -129,7 +129,7 @@ const VisualStories = () => {
 
         {isStoryOpen && <StoryTest object={users} />}
       </div>
-    </>
+    </div>
   );
 };
 

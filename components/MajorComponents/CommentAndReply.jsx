@@ -100,7 +100,7 @@ const CommentAndReply = ({ object }) => {
             )}
           </div>
         </div>
-        <div className=" ml-3 mt-2 bg-white rounded-md">{renderComments(comment.replies)}</div>
+        <div className=" ml-3 mt-2 bg-[var(--college-card-bg-color)] rounded-md">{renderComments(comment.replies)}</div>
       </div>
     ));
   };
