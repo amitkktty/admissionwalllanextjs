@@ -233,7 +233,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
                 1352 reviews
               </p>
             </div>
-            <DetailsHeroSectionImageCollage />
+            <DetailsHeroSectionImageCollage className={'hidden md:block'} />
           </div>
         </div>
       </div>
