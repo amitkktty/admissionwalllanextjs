@@ -16,7 +16,7 @@ const AboutCounterAndVideoSection = () => {
 
   return (
     <>
-      <div data-aos='fade-up' className="grid grid-cols-2 rounded-md md:grid-cols-4 border divide-y divide-x">
+      <div data-aos='fade-up' className="grid grid-cols-2 bg-white rounded-md md:grid-cols-4 border divide-y divide-x">
         <Link
         data-aos='fade-right'
         data-aos-delay='100'

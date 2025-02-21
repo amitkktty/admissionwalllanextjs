@@ -75,9 +75,10 @@ function formatDate(dateString) {
 
 function AuthorBio({ author }) {
   return (
-    <div className="mt-8 border p-3 bg-gray-50 rounded-lg shadow-md">
+    <div className="mt-8 border p-3 bg-white rounded-lg shadow-md">
       <div className="flex items-center">
-        <img loading="lazy"
+        <img
+          loading="lazy"
           src={author.avatar || "/placeholder.svg"}
           alt={author.name}
           width={64}
@@ -217,32 +218,35 @@ const page = ({ params }) => {
           className="w-full h-60 md:hidden object-cover "
         /> */}
           <div className="mb-5">
-            <img loading="lazy"
+            <img
+              loading="lazy"
               src={post.image}
               alt={post.title}
               width={800}
               height={400}
               className="w-full h-60 md:h-64 object-cover rounded-lg "
             />
-            <h1 className="text-xl  font-extrabold my-2 ">{post.title}</h1>
-            <div className="flex flex-col md:flex-row md:items-center gap-2 items-end justify-between text-sm text-gray-600 mb-6">
-              <p>{formatDate(post.date)}</p>
-              <div className="flex whitespace-nowrap flex-wrap gap-2 md:space-x-2">
-                {post.tags.map((tag) => (
-                  <Link
-                    href={`/blogs?category=${tag}`}
-                    key={tag}
-                    className="bg-blue-100 hover:text-white hover:bg-[var(--active-color)]  text-[var(--active-color)] px-3 py-1 rounded-full text-xs font-semibold"
-                  >
-                    #{tag}
-                  </Link>
-                ))}
+            <div className="bg-white py-3 px-2 rounded-md">
+              <h1 className="text-xl  font-extrabold  ">{post.title}</h1>
+              <div className="flex flex-col md:flex-row md:items-center gap-2 items-end justify-between text-sm text-gray-600 mb-6">
+                <p>{formatDate(post.date)}</p>
+                <div className="flex whitespace-nowrap flex-wrap gap-2 md:space-x-2">
+                  {post.tags.map((tag) => (
+                    <Link
+                      href={`/blogs?category=${tag}`}
+                      key={tag}
+                      className="bg-blue-100 hover:text-white hover:bg-[var(--active-color)]  text-[var(--active-color)] px-3 py-1 rounded-full text-xs font-semibold"
+                    >
+                      #{tag}
+                    </Link>
+                  ))}
+                </div>
               </div>
+              <div
+                className="prose prose-headings:my-0 prose-headings:p-0 prose-h1:text-xl prose-h2:text-lg prose-headings:text-sm prose-p:py-1 prose-p:m-0 prose-p:text-[15px] prose-th:bg-[var(--active-color)] prose-th:text-white max-w-none"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
             </div>
-            <div
-              className="prose prose-headings:my-0 prose-headings:p-0 prose-h1:text-xl prose-h2:text-lg prose-headings:text-sm prose-p:py-1 prose-p:m-0 prose-p:text-[15px] prose-th:bg-[var(--active-color)] prose-th:text-white max-w-none"
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
             <AuthorBio author={post.author} />
           </div>
         </div>
@@ -255,7 +259,8 @@ const page = ({ params }) => {
                   key={index}
                   className="flex gap-3 py-2 hover:bg-white px-2 items-center"
                 >
-                  <img loading="lazy"
+                  <img
+                    loading="lazy"
                     className="size-14 rounded-md  object-cover"
                     src={item.image}
                     alt={item.title}
