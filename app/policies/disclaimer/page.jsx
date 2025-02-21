@@ -1,9 +1,12 @@
+import Link from "next/link";
+
 const page = () => {
   return (
     <>
       <div className="bg-[var(--active-color)] h-[170px]">
         <div className="both-side-padding !container mx-auto">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             className=" float-end size-[250px] hidden  md:block mt-[20px] "
             src="/Others/policy.png"
             alt="policy"
@@ -15,126 +18,105 @@ const page = () => {
       </div>
 
       <div className="both-side-padding overflow-y-visible !container mx-auto">
-        <img loading="lazy"
+        <img
+          loading="lazy"
           className=" float-end size-[250px] hidden md:block opacity-0 -mt-[150px]"
           src="/Others/policy.png"
           alt="policy"
         />
-        <div className=" mt-3 mb-5 text-sm text-[var(--muted-color)]">
-          <p>
-            The User of the web-site www.admissionwala.com must carefully read
-            and agree to the following terms and conditions. including any
-            future amendments (hereinafter collectively referred to as the
-            &quot;Terms &amp; Conditions&quot;) before using the web-site
-            www.admissionwala.com. By using the web-site user is accepting to be
-            bound by the provisions Of these terms &amp; conditions, the privacy
-            policy of the Girnarsoft Education Services Pvt. Ltd. (hereinafter
-            referred to as &quot;GESPL&quot;) and disclaimer by GESPL.
-          </p>
-          <p>
-            These Terms and Conditions and the Privacy Policy Statement which
-            are hereby incorporated as if set forth fully herein, represent the
-            complete agreement between User and GESPL for the use Of and access
-            to the Services and/or Other contents Of this website,
-          </p>
-          <h2 className=" text-lg font-semibold text-black mt-5 ">
-            Registe / Login
+        <div className=" bg-white py-3 md:px-3 px-2 rounded-md mb-5 text-sm text-[var(--muted-color)]">
+          <h2 className=" text-lg font-semibold text-black ">
+            WEBSITE DISCLAIMER
           </h2>
           <p>
-            Some areas Of the Site require you to be or become a registered user
-            or to provide your information details, When and if a user does the
-            Same, he/she agrees to
+            The information provided by Admission Wala ("we," "us," or "our") on
+            <Link
+              href={"/"}
+              className="text-[var(--active-color)] underline hover:font-semibold whitespace-nowrap"
+            >
+              https://admissionwala.com/
+            </Link>{" "}
+            (the "Site") is for general informational purposes only. All
+            information on the Site is provided in good faith, however, we make
+            no representation or warranty of any kind, express or implied,
+            regarding the accuracy, adequacy, validity, reliability,
+            availability, or completeness of any information on the Site.
           </p>
-          <p>
-            Maintain and update information (including email address) to keep it
-            accurate. and complete. A User acknowledges that, if any information
-            provided is untrue, inaccurate, not current or incomplete. GESPL
-            reserve the right to terminate this Agreement and the user&apos;s
-            use of this web-site, A user is requested to note his/ her
-            Application ID &amp; Transactions ID at the time of filling up the
-            application form &amp; making payments, Hereby a user declares that
-            his/her parents are aware of his/her application to colleges via
-            www.admissionwala.com, and the permission has been granted by them
-            for unconditional use Of the same.
+          <p className="my-1 text-black">
+            UNDER NO CIRCUMSTANCE SHALL WE HAVE ANY LIABILITY TO YOU FOR ANY
+            LOSS OR DAMAGE OF ANY KIND INCURRED AS A RESULT OF THE USE OF THE
+            SITE OR RELIANCE ON ANY INFORMATION PROVIDED ON THE SITE.
+          </p>
+          <p className="my-1 text-black">
+            YOUR USE OF THE SITE AND YOUR RELIANCE ON ANY INFORMATION ON THE
+            SITE IS SOLELY AT YOUR OWN RISK.
           </p>
           <h2 className=" text-lg font-semibold text-black mt-5 ">
-            Upon providing his/her information, the User agrees to the following
-            points:
-          </h2>
-          <ul className="pl-6 space-y-2 list-disc">
-            <li>
-              Make his/her contact details available to GESPL; the User may be
-              contacted by GESPL for education / application information through
-              email, telephone an SMS, if the User does not wish to be
-              contacted, he/she shall communicate the same to
-              hello@admissionwala.com and necessary action shall then be taken
-              admissionwala.
-            </li>
-            <li>
-              Receive promotional mails/special offers from GESPL or any of its
-              associate/partner websites.
-            </li>
-            <li>
-              Be contacted by GESPL in accordance with the information provided
-              by the User.
-            </li>
-            <li>
-              College directory reserves the right to use the user&apos;s mobile
-              and demographic information such as age, sex and location to
-              conduct targeted mobile marketing campaigns even for third parties
-              wishing to advertise using our database.
-            </li>
-            <li>
-              College directory also reserves the right to sell this information
-              and also the entire site to a third party if a third party is
-              desirous of purchasing this informatiom The user shall not have
-              any objection upon any call/SMS/Communication by admissionwala, by
-              any third party on its behalf or by any other party authorized by
-              College directory in this regard to communicate with the user
-              regarding any matter connected with admissionwala, Notwithstanding
-              the user&apos;s registration with National Do Not Call Registry/
-              Fully or Partly blocked category under National Customer
-              Preference Register set up under Telecom Regulatory Authority of
-              India (T RAI), the user hereby expresses interest and accords
-              his/her willful consent to receive communication, The user further
-              confirms that any communication, as mentioned hereinabove, shall
-              not be construed as Unsolicited Commercial Communication under the
-              TRAI guidelines.
-            </li>
-          </ul>
-          <h2 className=" text-lg font-semibold text-black mt-5 ">
-            Ownership of Materials and Restrictions:
+            EXTERNAL LINKS DISCLAIMER
           </h2>
           <p>
-            All content on this website, including site layout, software.
-            images, photographs, text. services and other similar materials
-            (collectively, &quot;Materials&quot;) are the properties of GESPL
-            and are protected under the copyright and other intellectual
-            property laws. The User cannot copy, display, distribute, modify,
-            publish, reproduce, store, transmit. create derivative works from,
-            or sell or license all or any part of the Materials, products or
-            services obtained from our website in any medium to anyone. NO part
-            Of the Website, including logos, graphics, sounds or images, may be
-            reproduced or retransmitted in any way, or by any means, without the
-            prior express written permission of GESPL„ The User may print(or
-            download content from the website for personal, non-commercial use
-            only. provided he/she adhere to all copyright and other proprietary
-            notices of the website. The User cannot use the services on the site
-            to publish or distribute any information (including software or
-            other content/material) which is illegal, which violates or
-            infringes upon the rights of any other person, which is abusive,
-            offensive, profane, pornographic, threatening, or vulgar, which
-            contains errors, viruses or other harmful components, or which is
-            otherwise actionable at law. GESPL reserves the right to exercise
-            editorial control over the content/ material that is submitted or
-            distributed through its facilities and/or services. The User cannot,
-            without the approval of GESPL use the website to publish or
-            distribute any advertising, promotional material, or invite other
-            users of the website to use any goods or services. Similarly, the
-            user cannot use the website to download and redistribute public
-            information or shareware for personal gain or use the facilities
-            and/or services to distribute multiple copies Of public domain
-            information or shareware.
+            The Site may contain (or you may be sent through the Site) links to
+            other websites or content belonging to or originating from third
+            parties or links to websites and features in banners or other
+            advertising. Such external links are not investigated, monitored, or
+            checked for accuracy, adequacy, validity, reliability, availability,
+            or completeness by us.
+          </p>
+          <p className="my-1 text-black">
+            WE DO NOT WARRANT, ENDORSE, GUARANTEE, OR ASSUME RESPONSIBILITY FOR
+            THE ACCURACY OR RELIABILITY OF ANY INFORMATION OFFERED BY
+            THIRD-PARTY WEBSITES LINKED THROUGH THE SITE OR ANY WEBSITE OR
+            FEATURE LINKED IN ANY BANNER OR OTHER ADVERTISING. WE WILL NOT BE A
+            PARTY TO OR IN ANY WAY BE RESPONSIBLE FOR MONITORING ANY TRANSACTION
+            BETWEEN YOU AND THIRD-PARTY PROVIDERS OF PRODUCTS OR SERVICES.
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            PROFESSIONAL DISCLAIMER
+          </h2>
+          <p>
+            The Site cannot and does not contain education advice. The education
+            information is provided for general informational and educational
+            purposes only and is not a substitute for professional advice.
+            Accordingly, before taking any actions based upon such information,
+            we encourage you to consult with the appropriate professionals. We
+            do not provide any kind of education advice.
+          </p>
+          <p className="my-1 text-black">
+            THE USE OR RELIANCE OF ANY INFORMATION CONTAINED ON THE SITE IS
+            SOLELY AT YOUR OWN RISK
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            TESTIMONIALS DISCLAIMER
+          </h2>
+
+          <p>
+            The Site may contain testimonials by users of our products and/or
+            services. These testimonials reflect the real-life experiences and
+            opinions of such users.{" "}
+          </p>
+          <p>
+            However, the experiences are personal to those particular users, and
+            may not necessarily be representative of all users of our products
+            and/or services. We do not claim, and you should not assume, that
+            all users will have the same experiences.
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            YOUR INDIVIDUAL RESULTS MAY VARY.
+          </h2>
+          <p>
+            The testimonials on the Site are submitted in various forms such as
+            text, audio and/or video, and are reviewed by us before being
+            posted. They appear on the Site verbatim as given by the users,
+            except for the correction of grammar or typing errors. Some
+            testimonials may have been shortened for the sake of brevity where
+            the full testimonial contained extraneous information not relevant
+            to the general public.
+          </p>
+          <p>
+            The views and opinions contained in the testimonials belong solely
+            to the individual user and do not reflect our views and opinions. We
+            are not affiliated with users who provide testimonials, and users
+            are not paid or otherwise compensated for their testimonials.
           </p>
         </div>
       </div>

@@ -59,6 +59,7 @@ const MegaSearch = () => {
             placeholder="Enter what you are looking for: College, Course, Specialization..."
             value={query}
             onChange={handleInputChange}
+            type="text"
             className="h-12 w-full border-none focus:outline-none bg-transparent py-3 mr-7 md:mr-0 text-sm"
           />
         </div>

@@ -467,6 +467,9 @@ const Faq = ({ searchParams }) => {
 
         {!search && (
           <>
+          <h2 className="text-2xl font-bold my-5">
+              How Can We Help You?
+            </h2>
             <div
               data-aos="fade-up"
               className="grid grid-cols-2 my-5 bg-white rounded-md overflow-hidden md:grid-cols-4 border divide-y divide-x"
@@ -601,7 +604,7 @@ const Faq = ({ searchParams }) => {
               </Link>
             </div>
 
-            <h2 className="text-2xl font-bold text-center my-5">
+            <h2 className="text-2xl font-bold my-5">
               Frequently Asked Questions
             </h2>
           </>
@@ -655,3 +658,11 @@ const Faq = ({ searchParams }) => {
 };
 
 export default Faq;
+
+
+
+
+
+
+
+

@@ -1,9 +1,12 @@
+import Link from "next/link";
+
 const page = () => {
   return (
     <>
       <div className="bg-[var(--active-color)] h-[170px]">
         <div className="both-side-padding !container mx-auto">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             className=" float-end size-[250px] hidden  md:block mt-[20px] "
             src="/Others/policy.png"
             alt="policy"
@@ -15,126 +18,287 @@ const page = () => {
       </div>
 
       <div className="both-side-padding overflow-y-visible !container mx-auto">
-        <img loading="lazy"
+        <img
+          loading="lazy"
           className=" float-end size-[250px] hidden md:block opacity-0 -mt-[150px]"
           src="/Others/policy.png"
           alt="policy"
         />
-        <div className=" mt-3 mb-5 text-sm text-[var(--muted-color)]">
+        <div className=" bg-white py-3 md:px-3 px-2 rounded-md mb-5 text-sm text-[var(--muted-color)]">
           <p>
-            The User of the web-site www.admissionwala.com must carefully read
-            and agree to the following terms and conditions. including any
-            future amendments (hereinafter collectively referred to as the
-            &quot;Terms &amp; Conditions&quot;) before using the web-site
-            www.admissionwala.com. By using the web-site user is accepting to be
-            bound by the provisions Of these terms &amp; conditions, the privacy
-            policy of the Girnarsoft Education Services Pvt. Ltd. (hereinafter
-            referred to as &quot;GESPL&quot;) and disclaimer by GESPL.
+            This Privacy Notice for using our website describes how and why we
+            might access, collect, store, use, and/or share ("process") your
+            personal information when you use our services ("Services"),
+            including when you: Questions or concerns?
           </p>
           <p>
-            These Terms and Conditions and the Privacy Policy Statement which
-            are hereby incorporated as if set forth fully herein, represent the
-            complete agreement between User and GESPL for the use Of and access
-            to the Services and/or Other contents Of this website,
+            Reading this Privacy Notice will help you understand your privacy
+            rights and choices. We are responsible for making decisions about
+            how your personal information is processed. If you do not agree with
+            our policies and practices, please do not use our Services.
           </p>
           <h2 className=" text-lg font-semibold text-black mt-5 ">
-            Registe / Login
+            SUMMARY OF KEY POINTS
           </h2>
           <p>
-            Some areas Of the Site require you to be or become a registered user
-            or to provide your information details, When and if a user does the
-            Same, he/she agrees to
+            This summary provides key points from our Privacy Notice, but you
+            can find out more details about any of these topics by clicking the
+            link following each key point or by using our table of contents
+            below to find the section you are looking for.
           </p>
           <p>
-            Maintain and update information (including email address) to keep it
-            accurate. and complete. A User acknowledges that, if any information
-            provided is untrue, inaccurate, not current or incomplete. GESPL
-            reserve the right to terminate this Agreement and the user&apos;s
-            use of this web-site, A user is requested to note his/ her
-            Application ID &amp; Transactions ID at the time of filling up the
-            application form &amp; making payments, Hereby a user declares that
-            his/her parents are aware of his/her application to colleges via
-            www.admissionwala.com, and the permission has been granted by them
-            for unconditional use Of the same.
+            <span className="text-black font-semibold">
+              What personal information do we process?{" "}
+            </span>
+            When you visit, use, or navigate our Services, we may process
+            personal information depending on how you interact with us and the
+            Services, the choices you make, and the products and features you
+            use. Do we process any sensitive personal information? Some of the
+            information may be considered "special" or "sensitive" in certain
+            jurisdictions, for example your racial or ethnic origins, sexual
+            orientation, and religious beliefs. We do not process sensitive
+            personal information.
           </p>
+
+          <p>
+            Do we collect any information from third parties? We may collect
+            information from public databases, marketing partners, social media
+            platforms, and other outside sources. Learn more about information
+            collected from other sources.
+          </p>
+
+          <p>
+            <span className="text-black font-semibold">
+              How do we process your information?{" "}
+            </span>
+            We process your information to provide, improve, and administer our
+            Services, communicate with you, for security and fraud prevention,
+            and to comply with law. We may also process your information for
+            other purposes with your consent. We process your information only
+            when we have a valid legal reason to do so.
+          </p>
+
+          <p>
+            <span className="text-black font-semibold">
+              In what situations and with which parties do we share personal
+              information?{" "}
+            </span>
+            We may share information in specific situations and with specific
+            third parties. Learn more about when and with whom we share your
+            personal information.
+          </p>
+
+          <p>
+            <span className="text-black font-semibold">
+              What are your rights?{" "}
+            </span>
+            Depending on where you are located geographically, the applicable
+            privacy law may mean you have certain rights regarding your personal
+            information. Learn more about your privacy rights.
+          </p>
+          <p>
+            <span className="text-black font-semibold">
+              How do you exercise your rights?{" "}
+            </span>
+            The easiest way to exercise your rights is by submitting a data
+            subject access request, or by contacting us. We will consider and
+            act upon any request in accordance with applicable data protection
+            laws.
+          </p>
+
+          <hr className="my-3" />
           <h2 className=" text-lg font-semibold text-black mt-5 ">
-            Upon providing his/her information, the User agrees to the following
-            points:
+            WHAT INFORMATION DO WE COLLECT?
           </h2>
-          <ul className="pl-6 space-y-2 list-disc">
-            <li>
-              Make his/her contact details available to GESPL; the User may be
-              contacted by GESPL for education / application information through
-              email, telephone an SMS, if the User does not wish to be
-              contacted, he/she shall communicate the same to
-              hello@admissionwala.com and necessary action shall then be taken
-              admissionwala.
-            </li>
-            <li>
-              Receive promotional mails/special offers from GESPL or any of its
-              associate/partner websites.
-            </li>
-            <li>
-              Be contacted by GESPL in accordance with the information provided
-              by the User.
-            </li>
-            <li>
-              College directory reserves the right to use the user&apos;s mobile
-              and demographic information such as age, sex and location to
-              conduct targeted mobile marketing campaigns even for third parties
-              wishing to advertise using our database.
-            </li>
-            <li>
-              College directory also reserves the right to sell this information
-              and also the entire site to a third party if a third party is
-              desirous of purchasing this informatiom The user shall not have
-              any objection upon any call/SMS/Communication by admissionwala, by
-              any third party on its behalf or by any other party authorized by
-              College directory in this regard to communicate with the user
-              regarding any matter connected with admissionwala, Notwithstanding
-              the user&apos;s registration with National Do Not Call Registry/
-              Fully or Partly blocked category under National Customer
-              Preference Register set up under Telecom Regulatory Authority of
-              India (T RAI), the user hereby expresses interest and accords
-              his/her willful consent to receive communication, The user further
-              confirms that any communication, as mentioned hereinabove, shall
-              not be construed as Unsolicited Commercial Communication under the
-              TRAI guidelines.
-            </li>
-          </ul>
+          <p className="text-black font-semibold text-sm">
+            Personal information you disclose to us
+          </p>
+          <p>
+            We collect personal information that you voluntarily provide to us
+            when you register on the Services, express an interest in obtaining
+            information about us or our products and Services, when you
+            participate in activities on the Services, or otherwise when you
+            contact us.
+          </p>
+          <p>Sensitive Information. We do not process sensitive information.</p>
+          <p>
+            All personal information that you provide to us must be true,
+            complete, and accurate, and you must notify us of any changes to
+            such personal information.
+          </p>
+          <p className="text-black font-semibold text-sm">
+            Information automatically collected
+          </p>
+          <p>
+            We automatically collect certain information when you visit, use, or
+            navigate the Services. This information does not reveal your
+            specific identity (like your name or contact information) but may
+            include device and usage information, such as your IP address,
+            browser and device characteristics, operating system, language
+            preferences, referring URLs, device name, country, location,
+            information about how and when you use our Services, and other
+            technical information. This information is primarily needed to
+            maintain the security and operation of our Services, and for our
+            internal analytics and reporting purposes.
+          </p>
+          <p>
+            Like many businesses, we also collect information through cookies
+            and similar technologies.
+          </p>
+
           <h2 className=" text-lg font-semibold text-black mt-5 ">
-            Ownership of Materials and Restrictions:
+            DO WE USE COOKIES AND OTHER TRACKING TECHNOLOGIES?
           </h2>
           <p>
-            All content on this website, including site layout, software.
-            images, photographs, text. services and other similar materials
-            (collectively, &quot;Materials&quot;) are the properties of GESPL
-            and are protected under the copyright and other intellectual
-            property laws. The User cannot copy, display, distribute, modify,
-            publish, reproduce, store, transmit. create derivative works from,
-            or sell or license all or any part of the Materials, products or
-            services obtained from our website in any medium to anyone. NO part
-            Of the Website, including logos, graphics, sounds or images, may be
-            reproduced or retransmitted in any way, or by any means, without the
-            prior express written permission of GESPL„ The User may print(or
-            download content from the website for personal, non-commercial use
-            only. provided he/she adhere to all copyright and other proprietary
-            notices of the website. The User cannot use the services on the site
-            to publish or distribute any information (including software or
-            other content/material) which is illegal, which violates or
-            infringes upon the rights of any other person, which is abusive,
-            offensive, profane, pornographic, threatening, or vulgar, which
-            contains errors, viruses or other harmful components, or which is
-            otherwise actionable at law. GESPL reserves the right to exercise
-            editorial control over the content/ material that is submitted or
-            distributed through its facilities and/or services. The User cannot,
-            without the approval of GESPL use the website to publish or
-            distribute any advertising, promotional material, or invite other
-            users of the website to use any goods or services. Similarly, the
-            user cannot use the website to download and redistribute public
-            information or shareware for personal gain or use the facilities
-            and/or services to distribute multiple copies Of public domain
-            information or shareware.
+            We may use cookies and similar tracking technologies (like web
+            beacons and pixels) to gather information when you interact with our
+            Services. Some online tracking technologies help us maintain the
+            security of our Services, prevent crashes, fix bugs, save your
+            preferences, and assist with basic site functions.
+          </p>
+          <p>
+            We also permit third parties and service providers to use online
+            tracking technologies on our Services for analytics and advertising,
+            including to help manage and display advertisements, to tailor
+            advertisements to your interests, or to send abandoned shopping cart
+            reminders (depending on your communication preferences). The third
+            parties and service providers use their technology to provide
+            advertising about products and services tailored to your interests
+            which may appear either on our Services or on other websites.
+          </p>
+          <p>
+            Specific information about how we use such technologies and how you
+            can refuse certain cookies is set out in our Cookie Notice.
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            HOW DO WE HANDLE YOUR SOCIAL LOGINS?
+          </h2>
+          <p>
+            Our Services offer you the ability to register and log in using your
+            third-party social media account details (like your Facebook or X
+            logins). Where you choose to do this, we will receive certain
+            profile information about you from your social media provider. The
+            profile information we receive may vary depending on the social
+            media provider concerned, but will often include your name, email
+            address, friends list, and profile picture, as well as other
+            information you choose to make public on such a social media
+            platform.
+          </p>
+          <p>
+            We will use the information we receive only for the purposes that
+            are described in this Privacy Notice or that are otherwise made
+            clear to you on the relevant Services. Please note that we do not
+            control, and are not responsible for, other uses of your personal
+            information by your third-party social media provider. We recommend
+            that you review their privacy notice to understand how they collect,
+            use, and share your personal information, and how you can set your
+            privacy preferences on their sites and apps.
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            HOW LONG DO WE KEEP YOUR INFORMATION?
+          </h2>
+          <p>
+            We will only keep your personal information for as long as it is
+            necessary for the purposes set out in this Privacy Notice, unless a
+            longer retention period is required or permitted by law (such as
+            tax, accounting, or other legal requirements).
+          </p>
+          <p>
+            When we have no ongoing legitimate business need to process your
+            personal information, we will either delete or anonymize such
+            information, or, if this is not possible (for example, because your
+            personal information has been stored in backup archives), then we
+            will securely store your personal information and isolate it from
+            any further processing until deletion is possible.
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            WHAT ARE YOUR PRIVACY RIGHTS?
+          </h2>
+          <p>
+            Withdrawing your consent: If we are relying on your consent to
+            process your personal information, which may be express and/or
+            implied consent depending on the applicable law, you have the right
+            to withdraw your consent at any time. You can withdraw your consent
+            at any time by contacting us by using the contact details provided
+            in the section{" "}
+            <span className="text-black">
+              "HOW CAN YOU CONTACT US ABOUT THIS NOTICE?"
+            </span>{" "}
+            below.
+          </p>
+          <p>
+            However, please note that this will not affect the lawfulness of the
+            processing before its withdrawal nor, when applicable law allows,
+            will it affect the processing of your personal information conducted
+            in reliance on lawful processing grounds other than consent.
+          </p>
+
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            Account Information
+          </h2>
+          <p>
+            If you would at any time like to review or change the information in
+            your account or terminate your account, you can:
+          </p>
+          <p>
+            Upon your request to terminate your account, we will deactivate or
+            delete your account and information from our active databases.
+            However, we may retain some information in our files to prevent
+            fraud, troubleshoot problems, assist with any investigations,
+            enforce our legal terms and/or comply with applicable legal
+            requirements.
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            CONTROLS FOR DO-NOT-TRACK FEATURES
+          </h2>
+          <p>
+            Most web browsers and some mobile operating systems and mobile
+            applications include a Do-Not-Track ("DNT") feature or setting you
+            can activate to signal your privacy preference not to have data
+            about your online browsing activities monitored and collected. At
+            this stage, no uniform technology standard for recognizing and
+            implementing DNT signals has been finalized. As such, we do not
+            currently respond to DNT browser signals or any other mechanism that
+            automatically communicates your choice not to be tracked online. If
+            a standard for online tracking is adopted that we must follow in the
+            future, we will inform you about that practice in a revised version
+            of this Privacy Notice.
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            DO WE MAKE UPDATES TO THIS NOTICE?
+          </h2>
+          <p>
+            We may update this Privacy Notice from time to time. The updated
+            version will be indicated by an updated "Revised" date at the top of
+            this Privacy Notice. If we make material changes to this Privacy
+            Notice, we may notify you either by prominently posting a notice of
+            such changes or by directly sending you a notification. We encourage
+            you to review this Privacy Notice frequently to be informed of how
+            we are protecting your information.
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            HOW CAN YOU CONTACT US ABOUT THIS NOTICE?
+          </h2>
+          <p>
+            If you have questions or comments about this notice, you may contact
+            us at:
+            <Link
+              href="mailto:support@admissionwala.com"
+              className="text-[var(--active-color)] whitespace-nowrap hover:font-semibold underline"
+            >
+              support@admissionwala.com
+            </Link>
+          </p>
+          <h2 className=" text-lg font-semibold text-black mt-5 ">
+            HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?
+          </h2>
+          <p>
+            Based on the applicable laws of your country, you may have the right
+            to request access to the personal information we collect from you,
+            details about how we have processed it, correct inaccuracies, or
+            delete your personal information. You may also have the right to
+            withdraw your consent to our processing of your personal
+            information.
           </p>
         </div>
       </div>

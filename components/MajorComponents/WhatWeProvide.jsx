@@ -12,7 +12,7 @@ import Link from "next/link";
 const WhatWeProvide = () => {
   return (
     <div className="grid mt-3 md:grid-cols-2 gap-5 ">
-      <div className="  bg-[var(--active-color)] text-white flex flex-col justify-around p-3 rounded-xl ">
+      <div className=" relative  bg-[var(--active-color)] text-white flex flex-col justify-around p-3 rounded-xl ">
         <div className="flex gap-2">
           <div>
             <h3 className="flex gap-2 items-center text-lg font-sans font-semibold ">
@@ -26,20 +26,24 @@ const WhatWeProvide = () => {
               to ensure a successful academic journey and a bright professional
               future.
             </p>
+            <div className=" absolute bottom-2 left-2">
+              <Link
+                href={"/news_updates"}
+                className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md"
+              >
+                Get Started <FaArrowRightLong />
+              </Link>
+            </div>
           </div>
-          <img loading="lazy"
-            className=" hidden md:block size-44 -mt-7"
+          <img
+            loading="lazy"
+            className=" hidden md:block size-44 "
             src="/what-we-provide/guide.png"
             alt="guideline"
           />
         </div>
-        <div className="mt-2">
-         <Link href={'/news_updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
-            Get Started <FaArrowRightLong />
-          </Link>
-        </div>
       </div>
-      <div className="  bg-[var(--active-color)] text-white flex flex-col justify-around p-3 rounded-xl ">
+      <div className=" relative bg-[var(--active-color)] text-white flex flex-col justify-around p-3 rounded-xl ">
         <div className="flex gap-2">
           <div>
             <h3 className="flex gap-2 items-center text-lg font-sans font-semibold ">
@@ -53,20 +57,24 @@ const WhatWeProvide = () => {
               ensuring the perfect match for your educational and professional
               goals.
             </p>
+            <div className=" absolute bottom-2 left-2">
+              <Link
+                href={"/news_updates"}
+                className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md"
+              >
+                Get Started <FaArrowRightLong />
+              </Link>
+            </div>
           </div>
-          <img loading="lazy"
-            className=" hidden md:block size-44 -mt-7"
-            src="/what-we-provide/guide.png"
-            alt="guideline"
+          <img
+            loading="lazy"
+            className=" hidden md:block size-44 "
+            src="/what-we-provide/predict.png"
+            alt="predict"
           />
         </div>
-        <div className="mt-2">
-         <Link href={'/news_updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
-            Get Started <FaArrowRightLong />
-          </Link>
-        </div>
       </div>
-      <div className="  bg-[var(--active-color)] text-white flex flex-col justify-around p-3 rounded-xl ">
+      <div className=" relative  bg-[var(--active-color)] text-white flex flex-col justify-around p-3 rounded-xl ">
         <div className="flex gap-2">
           <div>
             <h3 className="flex gap-2 items-center text-lg font-sans font-semibold ">
@@ -79,20 +87,24 @@ const WhatWeProvide = () => {
               expert insights, and the latest news to help you stay ahead in
               your academic and professional journey.
             </p>
+            <div className=" absolute bottom-2 left-2">
+              <Link
+                href={"/news_updates"}
+                className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md"
+              >
+                Get Started <FaArrowRightLong />
+              </Link>
+            </div>
           </div>
-          <img loading="lazy"
-            className=" hidden md:block size-44 -mt-7"
-            src="/what-we-provide/guide.png"
-            alt="guideline"
+          <img
+            loading="lazy"
+            className=" hidden md:block size-44 "
+            src="/what-we-provide/update.png"
+            alt="news and updates"
           />
         </div>
-        <div className="mt-2">
-          <Link href={'/news_updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
-            Get Started <FaArrowRightLong />
-          </Link>
-        </div>
       </div>
-      <div className="  bg-[var(--active-color)] text-white flex flex-col justify-around p-3 rounded-xl ">
+      <div className="  relative bg-[var(--active-color)] text-white flex flex-col justify-around p-3 rounded-xl ">
         <div className="flex gap-2">
           <div>
             <h3 className="flex gap-2 items-center text-lg font-sans font-semibold ">
@@ -105,20 +117,23 @@ const WhatWeProvide = () => {
               jobs. Gain hands-on experience and in-depth knowledge to excel in
               your career and stand out in competitive job markets.
             </p>
+            <div className=" absolute bottom-2 left-2">
+              <Link
+                href={"/news_updates"}
+                className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md"
+              >
+                Get Started <FaArrowRightLong />
+              </Link>
+            </div>
           </div>
-          <img loading="lazy"
-            className=" hidden md:block size-44 -mt-7"
-            src="/what-we-provide/guide.png"
-            alt="guideline"
+          <img
+            loading="lazy"
+            className=" hidden md:block size-44 "
+            src="/what-we-provide/job.png"
+            alt="job ready courses"
           />
         </div>
-        <div className="mt-2">
-         <Link href={'/news_updates'} className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md">
-            Get Started <FaArrowRightLong />
-          </Link>
-        </div>
       </div>
-     
     </div>
   );
 };
