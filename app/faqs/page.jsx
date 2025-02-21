@@ -9,7 +9,8 @@ import
 import Link from "next/link";
 
 import { FaSearch } from "react-icons/fa";
-import React, { useState } from 'react'
+import { useState } from "react";
+
 
 const faquestionsAnwer = [
   {
@@ -533,9 +534,9 @@ const faquestionsAnwer = [
 
 
 const page = () => {
-  const [search, setSearch]= useState('');
+  const [search, setSearch]= useState('dvfbgnhmj,');
   return (
-    <div>faq</div>
+    <div>{search}</div>
   )
 }
 
