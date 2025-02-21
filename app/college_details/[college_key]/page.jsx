@@ -169,28 +169,17 @@ const CollegeDetails = async ({ params, searchParams }) => {
   ];
   return (
     <>
-      <div className="h-[250px] md:h-[351px] bg-[var(--active-color)]  relative">
-        {/* <img
-          loading="lazy"
-          src={`${
-            image_url + collegeData.collegeDetails.banner ||
-            "https://via.placeholder.com/1920x1080.png"
-          }`}
-          alt="banner img"
-          className="w-full h-full object-cover absolute top-0 left-0  "
-        /> */}
-        <div
-          data-aos="fade-right"
-          className="absolute h-full w-full  flex flex-col text-white justify-center items-center"
-        >
-          <div className=" both-side-padding !container mx-auto flex justify-between items-center">
+      <div className="h-[200px] md:h-[351px] bg-[var(--active-color)] flex items-center md:flex-none md:items-start  relative">
+       
+        
+          <div className=" both-side-padding !container mx-auto flex justify-between text-white items-center">
             <div className=" ">
-              <h1 className="md:text-5xl text-2xl text-center md:text-start font-bold ">
+              <h1 className="md:text-5xl text-2xl  font-bold ">
                 {removeDoubleQuotes(
                   collegeData.collegeDetails.college_name || "coming soon"
                 )}
               </h1>
-              <p className="flex flex-wrap justify-center md:justify-normal mt-2 -mb-3 md:mb-0 md:flex-nowrap gap-1 text-xs md:gap-3  text-white md:mt-3">
+              <p className="flex flex-wrap mt-2 -mb-3 md:mb-0 md:flex-nowrap gap-1 text-xs md:gap-3  text-white md:mt-3">
                 <span className="flex gap-1 items-center">
                   <FaLocationDot />{" "}
                   {removeDoubleQuotes(
@@ -235,7 +224,6 @@ const CollegeDetails = async ({ params, searchParams }) => {
             </div>
             <DetailsHeroSectionImageCollage className={'hidden md:block'} />
           </div>
-        </div>
       </div>
       <DetailsTabs object={collegeDetailsTabs} active={active} />
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
