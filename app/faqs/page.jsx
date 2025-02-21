@@ -397,7 +397,7 @@ const Faq = ({ searchParams }) => {
     <>
       <div
         className={
-          !search && "w-full h-[63dvh] md:h-[73dvh] md:max-h-[641px] relative"
+          !search && "w-full h-[43vh] md:h-[73dvh] md:max-h-[641px] relative"
         }
       >
         {!search && (

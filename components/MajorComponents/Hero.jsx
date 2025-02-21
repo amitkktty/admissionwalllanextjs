@@ -6,7 +6,7 @@ import CardStackSlider from "../test/CardStackSlider";
 
 const Hero = () => {
   return (
-    <div className=" md:py-10 py-1 pb-12 flex flex-col justify-between relative  w-full h-[63dvh] md:h-[73dvh] md:max-h-[641px]  text-white">
+    <div className=" md:py-10 py-1 pb-12 flex flex-col justify-between relative  w-full h-[53vh] md:h-[73dvh] md:max-h-[641px]  text-white">
       <div className=" absolute top-0 left-0  bg-[var(--h-bg-color)]  size-full "></div>
       <div className=" absolute top-[10%] left-0  h-[80%] hidden md:block  bg-[#ffffff15]  w-[55%] rounded-r-full">
         {/* <BorderBeam
