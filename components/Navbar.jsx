@@ -1237,7 +1237,7 @@ const colleges = [
 ];
 const moreMenuItems = [
   { label: "Blogs", url: "/blogs" },
-  { label: "FAQ's", url: "/questions-answers" },
+  { label: "FAQ's", url: "/faqs" },
   { label: "Testimonials", url: "/reviews" },
   { label: "Write Review", url: "/write-review" },
   { label: "Fill Form", url: "#" },
