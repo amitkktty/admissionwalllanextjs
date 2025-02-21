@@ -353,189 +353,189 @@ const faquestionsAnwer = [
     ],
   },
 ];
-// const page = () => {
-//   const [search, setSearch] = useState("");
-//   return (
-//     <>
-//       <div className="w-full h-[63dvh] md:h-[73dvh] md:max-h-[641px] relative">
-//         <img
-//           src="/Others/faq-hero.png"
-//           alt="faq-hero"
-//           className=" absolute size-full top-0 left-0 object-cover"
-//         />
-//         <div className=" absolute size-full top-0 left-0 bg-[#00000055]"></div>
-//         <div className=" absolute size-full top-0 left-0">
-//           <div className=" flex flex-col justify-center items-center h-full w-full px-2 max-w-[900px] mx-auto">
-//             <h3 className="text-5xl font-bold text-white">Admission Wala</h3>
-//             <p className="text-white text-sm md:px-7 text-center mb-3">
-//               Find answers to common questions about our services, admissions
-//               process, fees, eligibility, deadlines, and more in our FAQ
-//               section. Get the information you need quickly and easily.
-//             </p>
-//             <div
-//               data-aos="fade-down"
-//               className="bg-white max-w-[700px] relative rounded-full  focus:border pl-5  cursor-pointer flex w-full items-center mx-3 md:mx-0 text-black"
-//             >
-//               <FaSearch className="text-[var(--muted-color)] mr-2" />
-//               <input
-//                 value={search}
-//                 onChange={(e) => setSearch(e.target.value)}
-//                 type="text"
-//                 placeholder="Search for, questions and answers ......"
-//                 className="w-[65%] md:w-full h-12   bg-transparent border-none outline-none  cursor-pointer "
-//               />
-//               <button className="bg-[var(--light-color)] absolute px-4 rounded-r-full text-sm h-full  top-0 right-0 text-[var(--active-color)] font-semibold">
-//                 Search
-//               </button>
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-//       <div className=" both-side-padding mx-auto !container">
-
-//       <div data-aos='fade-up' className="grid grid-cols-2 my-5 bg-white rounded-md overflow-hidden md:grid-cols-4 border divide-y divide-x">
-//         <Link
-//         data-aos='fade-right'
-//         data-aos-delay='100'
-//           href={"/colleges"}
-//           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
-//         >
-//           <img src="/Others/communication.png" alt="counselling" className="md:h-20 h-16 " />
-          
-//           <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
-//             Counselling
-//           </p>
-//         </Link>
-//         <Link
-//         data-aos='fade-right'
-//         data-aos-delay='200'
-//           href={"/courses"}
-//           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
-//         >
-//           <img src="/Others/exam1.png" alt="counselling" className="md:h-20 h-16 " />
-         
-//           <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
-//             Exams
-//           </p>
-//         </Link>
-//         <Link
-//         data-aos='fade-right'
-//         data-aos-delay='300'
-//           href={"/exams"}
-//           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
-//         >
-//           <img src="/Others/admission.png" alt="counselling" className="md:h-20 h-16 " />
-         
-//          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
-//            Admission
-//          </p>
-//         </Link>
-//         <Link
-//         data-aos='fade-right'
-//         data-aos-delay='400'
-//           href={"/"}
-//           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
-//         >
-//           <img src="/Others/medical-result.png" alt="counselling" className="md:h-20 h-16 " />
-         
-//          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
-//            Results
-//          </p>
-//         </Link>
-//         <Link
-//         data-aos='fade-right'
-//         data-aos-delay='100'
-//           href={"/colleges"}
-//           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
-//         >
-//           <img src="/Others/campus.png" alt="counselling" className="md:h-20 h-16 " />
-         
-//          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
-//            Campus
-//          </p>
-//         </Link>
-//         <Link
-//         data-aos='fade-right'
-//         data-aos-delay='200'
-//           href={"/courses"}
-//           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
-//         >
-//          <img src="/Others/placement.png" alt="counselling" className="md:h-20 h-16 " />
-         
-//          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
-//            Placement
-//          </p>
-//         </Link>
-//         <Link
-//         data-aos='fade-right'
-//         data-aos-delay='300'
-//           href={"/exams"}
-//           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
-//         >
-//           <img src="/Others/job.png" alt="counselling" className="md:h-20 h-16 " />
-         
-//          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
-//            Jop/Search
-//          </p>
-//         </Link>
-//         <Link
-//         data-aos='fade-right'
-//         data-aos-delay='400'
-//           href={"/"}
-//           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
-//         >
-//           <img src="/Others/what.png" alt="counselling" className="md:h-20 h-16 " />
-         
-//          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
-//            Others
-//          </p>
-//         </Link>
-//       </div>
-
-
-
-
-//         <h2 className="text-2xl font-bold text-center mb-4">
-//           Frequently Asked Questions
-//         </h2>
-//         <div className=" mx-auto  ">
-//           <Accordion type="single" defaultValue="faq-0" collapsible>
-//             {faquestionsAnwer.map((faq, index) => (
-//               <AccordionItem
-//                 className="bg-white px-2 rounded-md mb-3"
-//                 key={index}
-//                 value={`faq-${index}`}
-//               >
-//                 <AccordionTrigger>{faq.question.text}</AccordionTrigger>
-//                 <AccordionContent>
-//                   {faq.answers.map((answer) => (
-//                     <div key={answer.id}>
-//                       <p className="text-sm text-[var(--active-color)] font-semibold">{answer.user}</p>
-//                       <p className="text-[var(--muted-color)] ">{answer.text}</p>
-//                       <p className="text-xs text-gray-400 mt-2">{answer.date}</p>
-//                     </div>
-//                   ))}
-//                 </AccordionContent>
-//               </AccordionItem>
-//             ))}
-//           </Accordion>
-//         </div>
-//       </div>
-//     </>
-//   );
-// };
-
-// export default page;
-
-
-
-
-
-
 const page = () => {
+  const [search, setSearch] = useState("");
   return (
-    <div>faq</div>
-  )
-}
+    <>
+      <div className="w-full h-[63dvh] md:h-[73dvh] md:max-h-[641px] relative">
+        <img
+          src="/Others/faq-hero.png"
+          alt="faq-hero"
+          className=" absolute size-full top-0 left-0 object-cover"
+        />
+        <div className=" absolute size-full top-0 left-0 bg-[#00000055]"></div>
+        <div className=" absolute size-full top-0 left-0">
+          <div className=" flex flex-col justify-center items-center h-full w-full px-2 max-w-[900px] mx-auto">
+            <h3 className="text-5xl font-bold text-white">Admission Wala</h3>
+            <p className="text-white text-sm md:px-7 text-center mb-3">
+              Find answers to common questions about our services, admissions
+              process, fees, eligibility, deadlines, and more in our FAQ
+              section. Get the information you need quickly and easily.
+            </p>
+            <div
+              data-aos="fade-down"
+              className="bg-white max-w-[700px] relative rounded-full  focus:border pl-5  cursor-pointer flex w-full items-center mx-3 md:mx-0 text-black"
+            >
+              <FaSearch className="text-[var(--muted-color)] mr-2" />
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                type="text"
+                placeholder="Search for, questions and answers ......"
+                className="w-[65%] md:w-full h-12   bg-transparent border-none outline-none  cursor-pointer "
+              />
+              <button className="bg-[var(--light-color)] absolute px-4 rounded-r-full text-sm h-full  top-0 right-0 text-[var(--active-color)] font-semibold">
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className=" both-side-padding mx-auto !container">
 
-export default page
+      <div data-aos='fade-up' className="grid grid-cols-2 my-5 bg-white rounded-md overflow-hidden md:grid-cols-4 border divide-y divide-x">
+        <Link
+        data-aos='fade-right'
+        data-aos-delay='100'
+          href={"/colleges"}
+          className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
+        >
+          <img src="/Others/communication.png" alt="counselling" className="md:h-20 h-16 " />
+          
+          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
+            Counselling
+          </p>
+        </Link>
+        <Link
+        data-aos='fade-right'
+        data-aos-delay='200'
+          href={"/courses"}
+          className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
+        >
+          <img src="/Others/exam1.png" alt="counselling" className="md:h-20 h-16 " />
+         
+          <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
+            Exams
+          </p>
+        </Link>
+        <Link
+        data-aos='fade-right'
+        data-aos-delay='300'
+          href={"/exams"}
+          className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
+        >
+          <img src="/Others/admission.png" alt="counselling" className="md:h-20 h-16 " />
+         
+         <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
+           Admission
+         </p>
+        </Link>
+        <Link
+        data-aos='fade-right'
+        data-aos-delay='400'
+          href={"/"}
+          className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
+        >
+          <img src="/Others/medical-result.png" alt="counselling" className="md:h-20 h-16 " />
+         
+         <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
+           Results
+         </p>
+        </Link>
+        <Link
+        data-aos='fade-right'
+        data-aos-delay='100'
+          href={"/colleges"}
+          className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
+        >
+          <img src="/Others/campus.png" alt="counselling" className="md:h-20 h-16 " />
+         
+         <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
+           Campus
+         </p>
+        </Link>
+        <Link
+        data-aos='fade-right'
+        data-aos-delay='200'
+          href={"/courses"}
+          className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
+        >
+         <img src="/Others/placement.png" alt="counselling" className="md:h-20 h-16 " />
+         
+         <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
+           Placement
+         </p>
+        </Link>
+        <Link
+        data-aos='fade-right'
+        data-aos-delay='300'
+          href={"/exams"}
+          className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
+        >
+          <img src="/Others/job.png" alt="counselling" className="md:h-20 h-16 " />
+         
+         <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
+           Jop/Search
+         </p>
+        </Link>
+        <Link
+        data-aos='fade-right'
+        data-aos-delay='400'
+          href={"/"}
+          className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 md:p-8 "
+        >
+          <img src="/Others/what.png" alt="counselling" className="md:h-20 h-16 " />
+         
+         <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
+           Others
+         </p>
+        </Link>
+      </div>
+
+
+
+
+        <h2 className="text-2xl font-bold text-center mb-4">
+          Frequently Asked Questions
+        </h2>
+        <div className=" mx-auto  ">
+          <Accordion type="single" defaultValue="faq-0" collapsible>
+            {faquestionsAnwer.map((faq, index) => (
+              <AccordionItem
+                className="bg-white px-2 rounded-md mb-3"
+                key={index}
+                value={`faq-${index}`}
+              >
+                <AccordionTrigger>{faq.question.text}</AccordionTrigger>
+                <AccordionContent>
+                  {faq.answers.map((answer) => (
+                    <div key={answer.id}>
+                      <p className="text-sm text-[var(--active-color)] font-semibold">{answer.user}</p>
+                      <p className="text-[var(--muted-color)] ">{answer.text}</p>
+                      <p className="text-xs text-gray-400 mt-2">{answer.date}</p>
+                    </div>
+                  ))}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default page;
+
+
+
+
+
+
+// const page = () => {
+//   return (
+//     <div>faq</div>
+//   )
+// }
+
+// export default page
