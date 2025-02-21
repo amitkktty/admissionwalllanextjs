@@ -3,8 +3,10 @@ import { IoMdClose } from "react-icons/io";
 import { Dialog, DialogContent } from "../ui/storyPlayerDialog";
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 
 const AskQuestion = () => {
+  const router = useRouter();
   const {
     isAskQuestionOpen,
     setAskQuestionOpen,
@@ -16,7 +18,8 @@ const AskQuestion = () => {
   const inputRef = useRef(null);
 
   function submitQuestion() {
-    alert("Question submitted successfully");
+    // alert("Question submitted successfully");
+    router.push('/faqs?myQuestionId=5&id=1-'+askedQuestion);
     setAskedQuestion("");
     setAskQuestionOpen(false);
   }
