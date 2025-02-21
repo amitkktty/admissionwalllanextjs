@@ -15,6 +15,7 @@ import Modal from "@/components/test/Modal";
 
 import TypeWritterLoader from "@/components/TypeWritterLoader";
 import AskQuestion from "@/components/MajorComponents/AskQuestion";
+import MajorFilter from "@/components/MajorComponents/MajorFilter";
 
 export const metadata = {
   title: "Admission Wala - #1 College Admission Portal for Students",
@@ -124,6 +125,9 @@ export default function RootLayout({ children }) {
         {/* <ScrollProgress className="top-0" /> */}
         <FetchApiCallClientSide />
         <Modal />
+        <div className=" md:hidden" >
+          <MajorFilter/>
+        </div>
         <div className="both-side-padding !container mx-auto ">
           <MegaSearch />
         </div>

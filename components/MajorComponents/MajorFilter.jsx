@@ -208,10 +208,14 @@ const MajorFilter = ({ filterArray }) => {
     <div
       className={`fixed ${
         isFilterOpen
-          ? "max-h-[90dvh] md:h-full mb-8 overflow-y-auto md:overflow-hidden"
+          ? " bg-white h-full min-w-[100vw] min-h-screen  w-full overflow-y-auto md:overflow-hidden"
           : "hidden"
-      } md:block md:static top-0 z-[11111] md:z-0  left-0 px-2 md:px-0 md:pt-0 pt-5 w-full h-full`}
+      } md:block md:static  top-0 z-[11111] md:z-0  left-0 px-2 md:px-0 md:size-full`}
     >
+      <p className="font-bold md:hidden  py-2 items-center text-2xl flex gap-1">
+          <FiFilter className=" text-[var(--active-color)]" />
+          Filters
+        </p>
       <div data-aos='fade-right' className="flex justify-between fixed md:static w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 md:mb-2">
         <button
           onClick={handleFilterClose}
@@ -238,7 +242,7 @@ const MajorFilter = ({ filterArray }) => {
           <VscGitStashApply /> Apply all
         </button>
       </div>
-      <div className=" max-h-[80dvh] overflow-y-auto">
+      <div className="  overflow-y-auto">
         {Object.entries(filterData).map(([category, items]) => (
           <CollapsibleFilter
             key={category}

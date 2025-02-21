@@ -108,7 +108,7 @@ const Footer = () => {
   ];
 
   return (
-    <div className="bg-[var(--footer-bg-color)] mb-[53px] md:mb-0 ">
+    <div className="bg-[var(--footer-bg-color)] pb-14 md:pb-0 ">
       <div className=" !container both-side-padding mx-auto grid grid-cols-2 pt-4 pb-4 md:grid-cols-4 lg:grid-cols-5 gap-4">
         <div>
           <h2 className="text-lg font-semibold text-white">Trending Links</h2>

@@ -50,7 +50,7 @@ const CollegeCardsFilled = () => {
 
   return (
     <>
-      <div data-aos='fade-up' className="flex mb-3 sticky z-10 top-[93px]  py-2 gap-2 bg-gradient-to-bl from-[#ececff] to-[#d7f7d7]">
+      <div data-aos='fade-up' className="md:flex mb-3 sticky z-10 hidden top-[93px]  py-2 gap-2 bg-gradient-to-bl from-[#ececff] to-[#d7f7d7]">
         <div className="text-2xl hidden md:flex bg-white text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
           <div onClick={()=>setIsGridMode(false)} className={`p-2 cursor-pointer ${!isGridMode && 'bg-[var(--active-color)] text-white'} rounded-md`}>
             <FaListUl />

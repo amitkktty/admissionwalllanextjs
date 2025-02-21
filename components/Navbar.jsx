@@ -1410,8 +1410,8 @@ const Navbar = () => {
           </li>
         ))}
       </ul> */}
-      <div className="z-30 sticky border-b border-white top-[-5px] md:top-0">
-        <header className="bg-[var(--active-color)]  relative  left-0 overflow-x-hidden py-1 md:py-0 ">
+      <div className="fixed top-0 left-0 z-50 w-screen h-14 md:h-full  border-b border-white ">
+        <header className="bg-[var(--active-color)] py-1 md:py-0   ">
           <div className="both-side-padding !container mx-auto bg-[var(--active-color)]">
             <div className="md:flex">
               <div className={`flex  items-center   justify-between  z-30`}>
@@ -1679,8 +1679,8 @@ const Navbar = () => {
               </div>
             </div>
           </div>
-          {/* <div className="h-[1px] hidden md:block bg-[white] absolute top-[50%] md:left-[35.2dvw] lg:left-[30.5dvw] xl:left-[25.4dvw] 2xl:left-[22.1dvw]  w-full "></div> */}
 
+          <div className="hidden md:block">
           {isMegaMenuOpenCourse && (
             <MegaDropDown
               object={colleges}
@@ -1709,11 +1709,12 @@ const Navbar = () => {
               refEle={dropdownMenuRef}
             />
           )}
+          </div>
         </header>
         {/* <ShareDiv /> */}
       </div>
 
-      <div className="fixed md:hidden  bottom-0 left-0 z-50 w-full max-w-[100dvw] rounded-t-lg h-14 bg-[var(--footer-bg-color)] border-t border-white text-white">
+      <div className="fixed md:hidden  bottom-0 left-0 z-50 w-screen  rounded-t-lg h-14 bg-[var(--footer-bg-color)] border-t border-white text-white">
         <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
           <Link
             href={"/"}
