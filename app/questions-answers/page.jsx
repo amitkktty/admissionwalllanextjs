@@ -7,9 +7,9 @@ import
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import Link from "next/link";
-import { useState } from "react";
+
 import { FaSearch } from "react-icons/fa";
-import React from 'react'
+import React, { useState } from 'react'
 
 const faquestionsAnwer = [
   {
@@ -354,7 +354,7 @@ const faquestionsAnwer = [
   },
 ];
 const page = () => {
-  const [search, setSearch] = useState("");
+  const [search, setSearch]= useState('');
   return (
     <>
       <div className="w-full h-[63dvh] md:h-[73dvh] md:max-h-[641px] relative">
