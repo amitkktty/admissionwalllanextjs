@@ -27,8 +27,8 @@ const page = () => {
         <div className=" bg-white py-3 md:px-3 px-2 rounded-md mb-5 text-sm text-[var(--muted-color)]">
           <p>
             This Privacy Notice for using our website describes how and why we
-            might access, collect, store, use, and/or share ("process") your
-            personal information when you use our services ("Services"),
+            might access, collect, store, use, and/or share (&quot;process&quot;) your
+            personal information when you use our services (&quot;Services&quot;),
             including when you: Questions or concerns?
           </p>
           <p>
@@ -54,7 +54,7 @@ const page = () => {
             personal information depending on how you interact with us and the
             Services, the choices you make, and the products and features you
             use. Do we process any sensitive personal information? Some of the
-            information may be considered "special" or "sensitive" in certain
+            information may be considered &quot;special&quot; or &quot;sensitive&quot; in certain
             jurisdictions, for example your racial or ethnic origins, sexual
             orientation, and religious beliefs. We do not process sensitive
             personal information.
@@ -222,7 +222,7 @@ const page = () => {
             at any time by contacting us by using the contact details provided
             in the section{" "}
             <span className="text-black">
-              "HOW CAN YOU CONTACT US ABOUT THIS NOTICE?"
+              &quot;HOW CAN YOU CONTACT US ABOUT THIS NOTICE?&quot;
             </span>{" "}
             below.
           </p>
@@ -253,7 +253,7 @@ const page = () => {
           </h2>
           <p>
             Most web browsers and some mobile operating systems and mobile
-            applications include a Do-Not-Track ("DNT") feature or setting you
+            applications include a Do-Not-Track (&quot;DNT&quot;) feature or setting you
             can activate to signal your privacy preference not to have data
             about your online browsing activities monitored and collected. At
             this stage, no uniform technology standard for recognizing and
@@ -269,7 +269,7 @@ const page = () => {
           </h2>
           <p>
             We may update this Privacy Notice from time to time. The updated
-            version will be indicated by an updated "Revised" date at the top of
+            version will be indicated by an updated &quot;Revised&quot; date at the top of
             this Privacy Notice. If we make material changes to this Privacy
             Notice, we may notify you either by prominently posting a notice of
             such changes or by directly sending you a notification. We encourage

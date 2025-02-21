@@ -211,7 +211,7 @@ const page = () => {
             <span className="text-sm font-semibold text-black">
               8.1 Disclaimers:
             </span>{" "}
-            The Site is provided on an "as-is" and "as-available" basis.
+            The Site is provided on an &quot;as-is&quot; and &quot;as-available&quot; basis.
             Admission Wala makes no warranties, express or implied, regarding
             the accuracy, reliability, or completeness of the Site’s content or
             services.

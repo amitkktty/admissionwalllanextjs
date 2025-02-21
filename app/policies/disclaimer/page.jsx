@@ -29,14 +29,14 @@ const page = () => {
             WEBSITE DISCLAIMER
           </h2>
           <p>
-            The information provided by Admission Wala ("we," "us," or "our") on
+            The information provided by Admission Wala (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) on
             <Link
               href={"/"}
               className="text-[var(--active-color)] underline hover:font-semibold whitespace-nowrap"
             >
               https://admissionwala.com/
             </Link>{" "}
-            (the "Site") is for general informational purposes only. All
+            (the &quot;Site&quot;) is for general informational purposes only. All
             information on the Site is provided in good faith, however, we make
             no representation or warranty of any kind, express or implied,
             regarding the accuracy, adequacy, validity, reliability,
@@ -83,7 +83,7 @@ const page = () => {
           </p>
           <p className="my-1 text-black">
             THE USE OR RELIANCE OF ANY INFORMATION CONTAINED ON THE SITE IS
-            SOLELY AT YOUR OWN RISK
+            SOLELY AT YOUR OWN RISK.
           </p>
           <h2 className=" text-lg font-semibold text-black mt-5 ">
             TESTIMONIALS DISCLAIMER
