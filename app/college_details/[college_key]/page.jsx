@@ -169,7 +169,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
   ];
   return (
     <>
-      <div className="h-[200px] md:h-[351px] bg-[var(--active-color)] flex items-center md:flex-none md:items-start  relative">
+      <div className="h-[250px] md:h-[351px] bg-[var(--active-color)] flex items-center md:flex-none md:items-start  relative">
        
         
           <div className=" both-side-padding !container mx-auto flex justify-between text-white items-center">
