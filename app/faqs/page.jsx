@@ -533,11 +533,12 @@ const faquestionsAnwer = [
 
 
 
-const page = () => {
-  const [search, setSearch]= useState('dvfbgnhmj,');
+
+const Faq = () => {
+  const [search, setSearch]= useState('dvfbgnhmj');
   return (
     <div>{search}</div>
   )
 }
 
-export default page
+export default Faq;
