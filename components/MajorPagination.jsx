@@ -120,7 +120,7 @@ const MajorPagination = ({ totalPages, onPageChange }) => {
             : "bg-[var(--h-bg-color)] text-white hover:bg-[var(--active-color)] hover:shadow-md transition-all duration-200 ease-in-out hover:shadow-[var(--active-color)]"
         }`}
       >
-        Previous
+        Prev
       </button>
 
       {renderPageNumbers()}

@@ -16,6 +16,7 @@ import Modal from "@/components/test/Modal";
 import TypeWritterLoader from "@/components/TypeWritterLoader";
 import AskQuestion from "@/components/MajorComponents/AskQuestion";
 import MajorFilter from "@/components/MajorComponents/MajorFilter";
+import FixedIcon from "@/components/FixedIcon";
 
 export const metadata = {
   title: "Admission Wala - #1 College Admission Portal for Students",
@@ -118,7 +119,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`antialiased !overflow-x-hidden relative select-none bg-gradient-to-bl from-[#ececff] to-[#d7f7d7] `}>
-        {/* <TypeWritterLoader/> */}
+        <TypeWritterLoader/>
         <Navbar />
         <AskQuestion />
         <ShareDiv />
@@ -136,10 +137,12 @@ export default function RootLayout({ children }) {
         <div id="newsLetter"></div>
         <div className="bg-[var(--active-color)]">
           <div className=" py-5 pb-8 both-side-padding !container mx-auto">
-            <NewsLetter />
+            <NewsLetter  />
           </div>
         </div>
-        <Footer />
+
+        {/* <Footer /> */}
+        <FixedIcon/>
       </body>
     </html>
   );

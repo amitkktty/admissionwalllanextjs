@@ -228,10 +228,10 @@ const CollegeDetails = async ({ params, searchParams }) => {
       </div>
       <DetailsTabs object={collegeDetailsTabs} active={active} />
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
-        <div className=" md:flex-1 pb-6  rounded-lg">
+        <div className="flex-1 md:max-w-[65%] lg:max-w-[72%] pb-6  rounded-lg">
           <CollegeDetailsTabContent collegeData={collegeData} />
         </div>
-        <div className=" md:w-[35%] lg:w-[28%]">
+        <div className=" md:w-[35%] lg:w-[28%] no-print">
         <div className="bg-white  p-2 pb-3 rounded-md mb-5">
             <h3 className="text-lg font-semibold pb-3">Is this college the right fit for you?</h3>
             <div className="flex gap-2 justify-between">

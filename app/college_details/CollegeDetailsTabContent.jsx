@@ -1,6 +1,7 @@
 "use client";
 import CollegeFeaturesCard from "@/components/CollegeFeaturesCard";
 import CollegeReviews from "@/components/CollegeReviews";
+import RenderPagination from "@/components/CombinedDetails/RenderPagination";
 import CourseCard from "@/components/CourseCard";
 import FacalityCard from "@/components/FacalityCard";
 import ImageGallery from "@/components/ImageGallery";
@@ -21,6 +22,8 @@ import { useState } from "react";
 import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
+import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
+import FacilitiesCard from "./FacilitiesCard";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab } = useAppStore();
@@ -37,7 +40,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name
-    const highlightKey = `${universityData.college_name.toLowerCase()} highlights`;
+    const highlightKey = `${removeDoubleQuotes(
+      universityData.college_name.toLowerCase()
+    )} highlights`;
 
     /**
      * Helper function to clean input values:
@@ -919,124 +924,113 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
     },
   ];
 
+  const collegeFacilities = [
+    "Library",
+    "Hostel Accommodation",
+    "Sports Complex",
+    "Cafeteria",
+    "Auditorium"
+  ];
+  
   return (
     <>
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
         <div>
-          <div className="relative rounded-md bg-white p-2">
-            <h3 data-aos="fade-right" className="text-lg  font-bold">
-              About College/University
-            </h3>
-            <div className=" mt-1   overflow-hidden">
-              <div
-                className={`prose prose-p:text-sm text-sm mb-2 ${
-                  !viewAll && "line-clamp-6"
-                } max-w-none `}
-                dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(
-                    collegeDetails.about_college
-                  ).replace(/\n/g, "</br>"),
-                }}
-              />
-
-              <div
-                className={`absolute  bottom-0 w-full  ${
-                  !viewAll &&
-                  "bg-gradient-to-t from-white  to-transparent  h-[80%] left-0"
-                }`}
-              >
-                <button
-                  onClick={() => setViewAll(!viewAll)}
-                  className={` flex justify-center items-center gap-[1px] absolute bottom-[2px] ${
-                    viewAll ? "right-2 bottom-2" : "left-[50%]"
-                  } text-xs text-[var(--active-color)] hover:underline font-semibold`}
-                >
-                  {viewAll ? "Read Less" : "Read More"}{" "}
-                  {viewAll ? (
-                    <ChevronUp className="size-4" />
-                  ) : (
-                    <ChevronDown className="size-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-
           {tabActiveTab === "Info" && (
             <>
+              <div className="relative rounded-md overflow-hidden bg-white p-2">
+                <h3 data-aos="fade-right" className="text-lg  font-bold">
+                  About College/University
+                </h3>
+                <div className=" mt-1   overflow-hidden">
+                  <div
+                    className={`prose prose-p:text-sm text-sm mb-2 ${
+                      !viewAll && "line-clamp-6"
+                    } max-w-none `}
+                    dangerouslySetInnerHTML={{
+                      __html: removeDoubleQuotes(
+                        collegeDetails.about_college
+                      ).replace(/\n/g, "</br>"),
+                    }}
+                  />
+
+                  <div
+                    className={`absolute  bottom-0 w-full  ${
+                      !viewAll &&
+                      "bg-gradient-to-t from-white  to-transparent  h-[80%] left-0"
+                    }`}
+                  >
+                    <button
+                      onClick={() => setViewAll(!viewAll)}
+                      className={` flex justify-center items-center gap-[1px] absolute bottom-[2px] ${
+                        viewAll ? "right-2 bottom-2" : "left-[calc(50%-27px)]"
+                      } text-xs text-[var(--active-color)] hover:underline font-semibold`}
+                    >
+                      {viewAll ? "Read Less" : "Read More"}{" "}
+                      {viewAll ? (
+                        <ChevronUp className="size-4" />
+                      ) : (
+                        <ChevronDown className="size-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
               <div className="py-3 px-2 my-5 rounded-lg bg-white">
                 <MajorTable tableData={universityDetails} />
               </div>
 
-              {/* <h3 data-aos='fade-right' className="text-lg  font-bold mt-5 mb-3">
-                <span className=" text-[var(--active-color)] ">Facility</span>{" "}
-                of College
-              </h3>
-              <p className="text-sm text-[var(--muted-color)] ">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Cmagni
-                quia necessitatibus sed incidunt ab cumque velit, libero
-                adipisci
-              </p>
-              <ul className=" mt-3 pl-3 text-sm text-[var(--muted-color)]">
-                <ListMap object={collegeFacilities} />
-              </ul>
-              <div className="h-[200px] my-3 w-full">
-                <img loading="lazy"
+              <div className="py-3 px-2 my-5 rounded-md">
+                <h3 data-aos="fade-right" className="text-lg  font-bold">
+                  <span className=" text-[var(--active-color)] ">Facility</span>
+                  of College
+                </h3>
+
+                <div className=" grid grid-cols-2  md:grid-cols-5  gap-2 gap-x-2 mt-3">
+                  {collegeFacilities.map((item, index) => (
+                    <FacilitiesCard key={index} object={item} />
+                  ))}
+                </div>
+              </div>
+
+              <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
+                <img
+                  loading="lazy"
                   src="/Ad_img/college-details-info.png"
                   alt="ads"
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
-              </div> */}
+              </div>
 
-              {/* {Test} */}
               <div
                 data-aos="fade-up"
                 className="h-[250px] bg-[var(--muted-color)] my-5 rounded-lg overflow-hidden"
-              >
-                <ReactPlayer
-                  width="100%"
-                  height="100%"
-                  url={`https://youtu.be/UTky8eipUhA?si=JIkmwyLhQzUcbbIc`}
-                  config={{
-                    youtube: {
-                      playerVars: { showinfo: 1 },
-                      rel: 0,
-                    },
-                  }}
-                  light={
-                    <img
-                      src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29sbGVnZXxlbnwwfHwwfHx8MA%3D%3D"
-                      className="size-full object-cover"
-                      alt="Thumbnail"
-                    />
-                  }
-                  controls
-                />
-              </div>
+              ></div>
             </>
           )}
-          <h3 data-aos="fade-right" className="text-lg  font-bold mt-5 mb-3">
-            {collegeDetails.college_name}{" "}
-            <span className=" text-[var(--active-color)] ">Popular</span>{" "}
-            Courses
-          </h3>
-          <p className="text-sm text-[var(--muted-color)] ">
-            {removeDoubleQuotes(collegeDetails.short_description)}
-          </p>
+          {tabActiveTab === "Course & Fee" && (
+            <>
+              <h3
+                data-aos="fade-right"
+                className="text-lg  font-bold mt-5 mb-3"
+              >
+                {collegeDetails.college_name}{" "}
+                <span className=" text-[var(--active-color)] ">Popular</span>{" "}
+                Courses
+              </h3>
+              <p className="text-sm text-[var(--muted-color)] ">
+                {removeDoubleQuotes(collegeDetails.short_description)}
+              </p>
+              <PopularCoursesWithPagination object={collegeCourseDetails} />
+            </>
+          )}
 
-          <div>
-            {collegeCourseDetails.map((course, index) => (
-              <CourseCard key={index} object={course} />
-            ))}
-
-            {/* {tabActiveTab === "Course & Fee" && <RenderPagination />} */}
-          </div>
           <div className="bg-white mt-5 rounded-lg py-3">
             <h3 data-aos="fade-right" className="text-lg  font-bold  px-2">
               Similar{" "}
               <span className=" text-[var(--active-color)] ">Colleges</span>{" "}
             </h3>
-            {popularCollegeCards.map((college, index) => (
+            {popularCollegeCards.slice(0, 4).map((college, index) => (
               <span key={index}>
                 <PopularCollegeCard object={college} />
               </span>
@@ -1449,29 +1443,28 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
       {tabActiveTab !== "Review" && (
         <>
-          {removeDoubleQuotes(collegeDetails.college_video_url) && (
-            <div className="w-full bg-[var(--muted-color)] h-[300px] rounded-lg overflow-hidden ">
-              <ReactPlayer
-                width="100%"
-                height="100%"
-                url={`https://youtu.be/UTky8eipUhA?si=JIkmwyLhQzUcbbIc`}
-                config={{
-                  youtube: {
-                    playerVars: { showinfo: 1 },
-                    rel: 0,
-                  },
-                }}
-                light={
-                  <img
-                    src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29sbGVnZXxlbnwwfHwwfHx8MA%3D%3D"
-                    className="size-full object-cover"
-                    alt="Thumbnail"
-                  />
-                }
-                controls
-              />
-            </div>
-          )}
+          <div className="w-full  h-[300px] bg-white rounded-lg overflow-hidden ">
+            <ReactPlayer
+              width="100%"
+              height="100%"
+              url={`https://youtu.be/UTky8eipUhA?si=JIkmwyLhQzUcbbIc`}
+              config={{
+                youtube: {
+                  playerVars: { showinfo: 1 },
+                  rel: 0,
+                },
+              }}
+              light={
+                <img
+                  src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29sbGVnZXxlbnwwfHwwfHx8MA%3D%3D"
+                  className="size-full object-cover"
+                  alt="Thumbnail"
+                />
+              }
+              controls
+            />
+          </div>
+
           <div className=" my-5">
             <ImageGallery />
           </div>

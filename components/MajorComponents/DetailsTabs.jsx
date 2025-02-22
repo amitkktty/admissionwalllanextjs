@@ -56,7 +56,7 @@ const DetailsTabs = ({ object, active ,isZero=false}) => {
   };
 
   return (
-    <div data-aos='fade-up' className={`${!isZero && 'bg-[var(--college-card-bg-color)]'} sticky top-[55px] md:top-[93px] z-[11] pt-2`}>
+    <div data-aos='fade-up' className={`${!isZero && 'bg-[var(--college-card-bg-color)]'} sticky top-[58px] md:top-[93px] z-[11] pt-2`}>
       <div className={`${!isZero && 'both-side-padding !container mx-auto'}  flex items-center gap-2`}>
         {/* Left Scroll Button */}
         {canScrollLeft && (
@@ -72,15 +72,15 @@ const DetailsTabs = ({ object, active ,isZero=false}) => {
         <div className="flex-1 overflow-hidden">
           <ul
             ref={scrollContainerRef}
-            className="flex overflow-x-auto hide-scroll gap-2 scroll-smooth"
+            className="flex overflow-x-auto hide-scroll gap-3 scroll-smooth"
           >
             {object.map((tab, index) => (
               <li
                 onClick={() => setTabActiveTab(tab)}
                 key={index}
-                className={`px-3 cursor-pointer whitespace-nowrap relative before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)] before:w-0 before:transition-all before:duration-300 before:ease-in-out text-sm ${
+                className={`cursor-pointer px-1 whitespace-nowrap relative before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)] before:w-0 before:transition-all before:duration-300 before:ease-in-out text-sm ${
                   tabActiveTab === tab
-                    ? "text-[var(--active-color)] border-b-2 border-[var(--active-color)]"
+                    ? "text-[var(--active-color)] font-semibold border-b-[3px] border-[var(--active-color)]"
                     : "hover:before:w-full"
                 }`}
               >
