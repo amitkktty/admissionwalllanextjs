@@ -121,7 +121,7 @@ const MajorTable = ({ tableData, runSpan = false,isDownLoad = false }) => {
                     return (
                       <td
                         key={`${rowIndex}-${colIndex}`}
-                        className={`border border-gray-300 px-4 py-2 ${
+                        className={`border border-gray-300 px-4 py-1 ${
                           !value ? "bg-red-100 text-red-600" : ""
                         }`}
                         rowSpan={runSpan ? rowspan : 1} // Apply rowspan if runSpan is true

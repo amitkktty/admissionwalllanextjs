@@ -9,7 +9,7 @@ const ExamPreParationSlide = () => {
   const { topExams } = useAppStore();
 
   return (
-    <div className=" relative pb-16 md:pb-0">
+    <div className=" relative">
       <Swiper
         navigation={{
           nextEl: ".custom21-next",
@@ -67,7 +67,7 @@ const ExamPreParationSlide = () => {
         </div>
       </Swiper>
       <div
-        className={`mb-5 w-[106%] h-0 md:top-[35%] bottom-10 -left-[3%] absolute z-[1] ${
+        className={` w-[106%] h-0 md:top-[35%] hidden md:block bottom-10 -left-[3%] absolute z-[1] ${
           topExams.length < 3 ? "" : "md:hidden"
         }${topExams.length < 1 ? "" : "hidden"}`}
       >

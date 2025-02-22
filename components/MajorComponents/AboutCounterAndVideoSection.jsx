@@ -16,10 +16,13 @@ const AboutCounterAndVideoSection = () => {
 
   return (
     <>
-      <div data-aos='fade-up' className="grid grid-cols-2 bg-white rounded-md md:grid-cols-4 border divide-y divide-x">
+      <div
+        data-aos="fade-up"
+        className="grid grid-cols-2 bg-white rounded-md md:grid-cols-4 border divide-y divide-x"
+      >
         <Link
-        data-aos='fade-right'
-        data-aos-delay='100'
+          data-aos="fade-right"
+          data-aos-delay="100"
           href={"/colleges"}
           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 "
         >
@@ -33,8 +36,8 @@ const AboutCounterAndVideoSection = () => {
           </p>
         </Link>
         <Link
-        data-aos='fade-right'
-        data-aos-delay='200'
+          data-aos="fade-right"
+          data-aos-delay="200"
           href={"/courses"}
           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 "
         >
@@ -48,8 +51,8 @@ const AboutCounterAndVideoSection = () => {
           </p>
         </Link>
         <Link
-        data-aos='fade-right'
-        data-aos-delay='300'
+          data-aos="fade-right"
+          data-aos-delay="300"
           href={"/exams"}
           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 "
         >
@@ -63,8 +66,8 @@ const AboutCounterAndVideoSection = () => {
           </p>
         </Link>
         <Link
-        data-aos='fade-right'
-        data-aos-delay='400'
+          data-aos="fade-right"
+          data-aos-delay="400"
           href={"/"}
           className="flex hover:bg-[var(--college-card-bg-color)] cursor-pointer justify-center items-center flex-col p-5 "
         >
@@ -78,11 +81,28 @@ const AboutCounterAndVideoSection = () => {
           </p>
         </Link>
       </div>
-      <div data-aos='fade-up' className="h-[350px] bg-[var(--muted-color)] rounded-md overflow-hidden mt-5">
+      <div
+        data-aos="fade-up"
+        className="h-[350px] bg-[var(--muted-color)] rounded-md overflow-hidden mt-5"
+      >
         <ReactPlayer
-          width={"100%"}
-          height={"100%"}
-          url={"https://www.youtube.com/live/y7XMDKwTQxY?si=gD73Qwf-FLclsBia"}
+          width="100%"
+          height="100%"
+          url={`https://youtu.be/UTky8eipUhA?si=JIkmwyLhQzUcbbIc`}
+          config={{
+            youtube: {
+              playerVars: { showinfo: 1 },
+              rel: 0,
+            },
+          }}
+          light={
+            <img
+              src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29sbGVnZXxlbnwwfHwwfHx8MA%3D%3D"
+              className="size-full object-cover"
+              alt="Thumbnail"
+            />
+          }
+          controls
         />
       </div>
     </>

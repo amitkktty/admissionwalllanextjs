@@ -15,6 +15,7 @@ import PopularCollegeCard from "@/components/PopularCollegeCard";
 import RecentPlacedCard from "@/components/RecentPlacedCard";
 import { Progress } from "@/components/ui/progress";
 import useAppStore from "@/Store/useAppStore";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
@@ -922,45 +923,44 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
     <>
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
         <div>
-         <div className=" rounded-md bg-white p-2">
-         <h3 data-aos="fade-right" className="text-lg  font-bold">
-            About College/University
-          </h3>
-          <div className="relative  overflow-hidden">
-            <div
-              className={`prose prose-p:text-sm text-sm ${
-                !viewAll && "line-clamp-5"
-              } max-w-none mb-1`}
-              dangerouslySetInnerHTML={{
-                __html: removeDoubleQuotes(
-                  collegeDetails.about_college
-                ).replace(/\n/g, "</br>"),
-              }}
-            />
+          <div className="relative rounded-md bg-white p-2">
+            <h3 data-aos="fade-right" className="text-lg  font-bold">
+              About College/University
+            </h3>
+            <div className=" mt-1   overflow-hidden">
+              <div
+                className={`prose prose-p:text-sm text-sm mb-2 ${
+                  !viewAll && "line-clamp-6"
+                } max-w-none `}
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(
+                    collegeDetails.about_college
+                  ).replace(/\n/g, "</br>"),
+                }}
+              />
 
-            {!viewAll && (
-              <div className=" absolute right-2 bg-white bottom-[2px]">
-                <span className="text-md font-bold pr-1">...</span>
+              <div
+                className={`absolute  bottom-0 w-full  ${
+                  !viewAll &&
+                  "bg-gradient-to-t from-white  to-transparent  h-[80%] left-0"
+                }`}
+              >
                 <button
-                  onClick={() => setViewAll(true)}
-                  className=" text-sm text-[var(--active-color)] hover:underline font-semibold"
+                  onClick={() => setViewAll(!viewAll)}
+                  className={` flex justify-center items-center gap-[1px] absolute bottom-[2px] ${
+                    viewAll ? "right-2 bottom-2" : "left-[50%]"
+                  } text-xs text-[var(--active-color)] hover:underline font-semibold`}
                 >
-                  Read More
+                  {viewAll ? "Read Less" : "Read More"}{" "}
+                  {viewAll ? (
+                    <ChevronUp className="size-4" />
+                  ) : (
+                    <ChevronDown className="size-4" />
+                  )}
                 </button>
               </div>
-            )}
-            {viewAll && (
-              <div className=" absolute right-0 bottom-[2px]">
-                <button
-                  onClick={() => setViewAll(false)}
-                  className=" text-sm text-[var(--active-color)] hover:underline font-semibold"
-                >
-                  Read Less
-                </button>
-              </div>
-            )}
+            </div>
           </div>
-         </div>
 
           {tabActiveTab === "Info" && (
             <>
@@ -996,12 +996,20 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 <ReactPlayer
                   width="100%"
                   height="100%"
-                  url={collegeDetails.college_video_url}
+                  url={`https://youtu.be/UTky8eipUhA?si=JIkmwyLhQzUcbbIc`}
                   config={{
                     youtube: {
                       playerVars: { showinfo: 1 },
+                      rel: 0,
                     },
                   }}
+                  light={
+                    <img
+                      src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29sbGVnZXxlbnwwfHwwfHx8MA%3D%3D"
+                      className="size-full object-cover"
+                      alt="Thumbnail"
+                    />
+                  }
                   controls
                 />
               </div>
@@ -1048,8 +1056,12 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </div>
           {tabActiveTab === "Info" && (
             <>
-              <div data-aos="fade-up" className="h-[200px] rounded-md overflow-hidden my-5 w-full">
-                <img loading="lazy"
+              <div
+                data-aos="fade-up"
+                className="h-[200px] rounded-md overflow-hidden my-5 w-full"
+              >
+                <img
+                  loading="lazy"
                   src="/Ad_img/college-details-info.png"
                   alt="ads"
                   className="h-full w-full grayscale-[.5] object-cover"
@@ -1131,7 +1143,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             <div>
               <img loading="lazy" src="/Others/confused.png" alt="" />
             </div>
-            <img loading="lazy"
+            <img
+              loading="lazy"
               src="/Others/confused-b.png"
               alt=""
               className=" absolute bottom-0 right-2"
@@ -1245,7 +1258,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 </ul>
               </div>
               <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
-                <img loading="lazy"
+                <img
+                  loading="lazy"
                   src="/Ad_img/college-details-info.png"
                   alt="ads"
                   className="h-full w-full grayscale-[.5] object-cover"
@@ -1428,7 +1442,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           className="grid grid-cols-1 md:grid-cols-2 w-full mb-3 gap-6"
         >
           {nitPatnaNews.map((news, index) => (
-            <NewsCard key={index} object={news} className={'h-[320px]'} />
+            <NewsCard key={index} object={news} className={"h-[320px]"} />
           ))}
         </div>
       )}
@@ -1440,12 +1454,20 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               <ReactPlayer
                 width="100%"
                 height="100%"
-                url={removeDoubleQuotes(collegeDetails.college_video_url)}
+                url={`https://youtu.be/UTky8eipUhA?si=JIkmwyLhQzUcbbIc`}
                 config={{
                   youtube: {
                     playerVars: { showinfo: 1 },
+                    rel: 0,
                   },
                 }}
+                light={
+                  <img
+                    src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29sbGVnZXxlbnwwfHwwfHx8MA%3D%3D"
+                    className="size-full object-cover"
+                    alt="Thumbnail"
+                  />
+                }
                 controls
               />
             </div>
@@ -1478,7 +1500,12 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </button>
         </div>
         <div data-aos="fade-left">
-          <img loading="lazy" src="/Others/apply-college.png" alt="" className="-mb-3 pt-3" />
+          <img
+            loading="lazy"
+            src="/Others/apply-college.png"
+            alt=""
+            className="-mb-3 pt-3"
+          />
         </div>
       </div>
 

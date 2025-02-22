@@ -18,30 +18,52 @@ const NewsCardLarge = ({ object }) => {
         {/* <ReactPlayer
           width="100%"
           height="100%"
-          url={object.imgUrl}
+          url={`https://youtu.be/UTky8eipUhA?si=JIkmwyLhQzUcbbIc`}
           config={{
             youtube: {
               playerVars: { showinfo: 1 },
+              rel: 0,
             },
           }}
+          light={
+            <img
+              src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29sbGVnZXxlbnwwfHwwfHx8MA%3D%3D"
+              className="size-full object-cover"
+              alt="Thumbnail"
+            />
+          }
           controls
         /> */}
-        <img loading="lazy" src={object.imgUrl} alt={object.title} className="size-full object-cover" />
+        <img
+          loading="lazy"
+          src={object.imgUrl}
+          alt={object.title}
+          className="size-full object-cover"
+        />
       </div>
       <div className="px-2 md:px-0">
-        <Link href={`/news_updates?category=${object.category}`} className=" hover:underline uppercase text-[var(--active-color)] text-lg">{object.category}</Link>
+        <Link
+          href={`/news_updates?category=${object.category}`}
+          className=" hover:underline uppercase text-[var(--active-color)] text-lg"
+        >
+          {object.category}
+        </Link>
         <h1 className=" text-xl font-semibold">{object.title}</h1>
         <p className=" text-sm">
-          By- <span className="text-[var(--active-color)] font-semibold">{object.postedBy}</span>{' '}|{' '}
-          {formatDate(object.date)}{' '},{' '}
-          {object.time}
+          By-{" "}
+          <span className="text-[var(--active-color)] font-semibold">
+            {object.postedBy}
+          </span>{" "}
+          | {formatDate(object.date)} , {object.time}
         </p>
         <p className=" text-[var(--muted-color)] mt-3 mb-6">{object.desc}</p>
         <div className=" flex justify-center md:justify-normal">
-        <Link href={`/news_updates_details/${object.id+'-'+object.title}`} 
-        className=" text-[var(--active-color)] border border-[var(--active-color)] px-5 py-2 rounded-sm hover:text-white hover:bg-[var(--active-color)] transition-all duration-200 ease-in-out"
-        >Continue Reading
-        </Link>
+          <Link
+            href={`/news_updates_details/${object.id + "-" + object.title}`}
+            className=" text-[var(--active-color)] border border-[var(--active-color)] px-5 py-2 rounded-sm hover:text-white hover:bg-[var(--active-color)] transition-all duration-200 ease-in-out"
+          >
+            Continue Reading
+          </Link>
         </div>
       </div>
     </div>

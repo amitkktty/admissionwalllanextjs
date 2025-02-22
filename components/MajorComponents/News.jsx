@@ -149,7 +149,7 @@ const News = ({ object }) => {
         </Swiper>
         {
           <div
-            className={`md:absolute mb-[4rem]  md:mt-0 w-[106%] h-1 top-[35%] left-[-3%] z-[1] ${
+            className={`md:absolute hidden md:block  mt-0 w-[106%] h-1 top-[35%] left-[-3%] z-[1] ${
               object.length < 3 ? "" : "md:hidden"
             }${object.length < 1 ? "" : "hidden"}`}
           >

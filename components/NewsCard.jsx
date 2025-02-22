@@ -61,7 +61,7 @@ const NewsCard = ({ object,className }) => {
   const formattedDate = days + "days ago";
 
   return (
-    <div className={cn("flex bg-white relative group border rounded-lg h-[260px]  p-2  border-b-4 border-b-[var(--active-color)] hover:shadow-lg  mb-3  flex-col  gap-5 items-center",className)}>
+    <div className={cn("flex bg-white relative group border rounded-lg h-[260px]  p-2 pb-7 md:pb-0  border-b-4 border-b-[var(--active-color)]   mb-3  flex-col  gap-5 items-center",className)}>
       <div className="w-full overflow-hidden rounded-md aspect-[2/1] ">
         <img
           loading="lazy"
@@ -103,7 +103,7 @@ const NewsCard = ({ object,className }) => {
             By:-{" "}
             <Link
               href={`/news_updates/author/${object.author || "known"}`}
-              className="text-[var(--active-color)] hover:font-semibold hover:underline"
+              className="text-[var(--light-color)]  hover:font-semibold hover:underline"
             >
               {object.author || "known"}
             </Link>

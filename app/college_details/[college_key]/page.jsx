@@ -13,6 +13,7 @@ import CollegeDetailsTabContent from "../CollegeDetailsTabContent";
 import DetailsHeroSectionImageCollage from "@/components/MajorComponents/DetailsHeroSectionImageCollage";
 import SocialShare from "@/components/MajorComponents/SocialShare";
 import { notFound } from "next/navigation";
+import { Download, ExternalLink } from "lucide-react";
 
 const CollegeDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -231,6 +232,13 @@ const CollegeDetails = async ({ params, searchParams }) => {
           <CollegeDetailsTabContent collegeData={collegeData} />
         </div>
         <div className=" md:w-[35%] lg:w-[28%]">
+        <div className="bg-white  p-2 pb-3 rounded-md mb-5">
+            <h3 className="text-lg font-semibold pb-3">Is this college the right fit for you?</h3>
+            <div className="flex gap-2 justify-between">
+            <button className="flex  gap-2 py-2 px-4 bg-[var(--active-color)] hover:ring-2 ring-[var(--active-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out"><Download className="size-5" /> Get Brochure</button>
+            <button className="flex gap-2 py-2 px-4 bg-[var(--dark-green-color)] hover:ring-2 ring-[var(--dark-green-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out">Enroll Now <ExternalLink className="size-5" /></button>
+            </div>
+          </div>
           <div className="bg-white py-3 px-2 rounded-md mb-5">
             <h3 className="text-lg font-semibold pb-3">Share on Social Media</h3>
             <SocialShare

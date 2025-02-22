@@ -43,7 +43,7 @@ const SuccessStorySlide = ({ object }) => {
         </div>
       </Swiper>
       <div
-        className={`md:absolute mb-[65px]  ${
+        className={`md:absolute hidden md:block  ${
           object.length < 3 ? "" : "md:hidden"
         }${
           object.length < 1 ? "" : "hidden"

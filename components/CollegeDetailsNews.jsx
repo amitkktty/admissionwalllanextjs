@@ -16,11 +16,11 @@ const CollegeDetailsNews = ({ object }) => {
                 <img loading="lazy"
                   src="https://images.shiksha.com/mediadata/images/articles/1737698897phpU460OY.jpeg "
                   alt=""
-                  className="h-12 w-12 rounded-lg"
+                  className="size-12 rounded-lg"
                 />
               )}
               <div>
-                <h4 className=" leading-4 font-semibold text-sm">
+                <h4 className=" leading-4  text-xs mb-1">
                   {item.title}
                 </h4>
                 <p className="flex items-center whitespace-nowrap gap-1 text-xs text-[var(--muted-color)]">
