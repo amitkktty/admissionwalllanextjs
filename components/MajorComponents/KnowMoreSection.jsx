@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 import React from "react";
 
 const KnowMoreSection = () => {
@@ -12,9 +13,9 @@ const KnowMoreSection = () => {
           We are here to guide you at every single step of admission. Click
           here!
         </p>
-        <button data-aos='fade-up' data-aos-delay='100' className=" flex justify-between items-center  transition-all duration-200 ease-in-out hover:scale-95 font-raleway font-semibold mt-4 bg-white  text-[var(--active-color)] py-2 px-4 rounded-sm">
+        <Link href={'/application-form'} data-aos='fade-up' data-aos-delay='100' className=" flex justify-between items-center  transition-all duration-200 ease-in-out hover:scale-95 font-raleway font-semibold mt-4 bg-white  text-[var(--active-color)] py-2 px-4 rounded-sm">
           Start Now <ChevronRight className="h-5" />
-        </button>
+        </Link>
       </div>
     </div>
   );

@@ -3,7 +3,6 @@ import CommentAndReply from "@/components/MajorComponents/CommentAndReply";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import SocialShare from "@/components/MajorComponents/SocialShare";
-import VisualStories from "@/components/MajorComponents/VisualStories";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import Marquee from "@/components/ui/marquee";
@@ -293,7 +292,7 @@ const page = () => {
                 </p>
                 <p>{formatDate("2024-12-27")}</p>
               </div>
-              <SocialShare text="Read this News     " isGoogle />
+              <SocialShare text="Read this News    " isGoogle isPrint />
             </div>
           </div>
 

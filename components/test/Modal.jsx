@@ -185,50 +185,7 @@ const Modal = () => {
                       className="bg-transparent py-2 focus:border-none focus:outline-none w-full"
                     />
                   </div>
-                  <div className="bg-[var(--lighter-bg-color)] rounded-md pl-2 flex gap-2 items-center">
-                    <FaUnlockAlt className="text-xl text-[var(--h-bg-color)]" />
-                    <input
-                      type={isPasswordShow ? "text" : "password"}
-                      name="password"
-                      placeholder="Password"
-                      value={formData.password}
-                      onChange={handleInputChange}
-                      className="bg-transparent py-2 focus:border-none focus:outline-none w-full"
-                    />
-                    <div
-                      className="mr-2 cursor-pointer"
-                      onClick={() => setIsPasswordShow(!isPasswordShow)}
-                    >
-                      {isPasswordShow ? (
-                        <FaRegEye className="text-xl text-[var(--h-bg-color)]" />
-                      ) : (
-                        <FaRegEyeSlash className="text-xl text-[var(--h-bg-color)]" />
-                      )}
-                    </div>
-                  </div>
-                  <div className="bg-[var(--lighter-bg-color)] rounded-md pl-2 flex gap-2 items-center">
-                    <FaLock className="text-xl text-[var(--h-bg-color)]" />
-                    <input
-                      type={isConfirmPasswordShow ? "text" : "password"}
-                      name="confirmPassword"
-                      placeholder="Confirm Password"
-                      value={formData.confirmPassword}
-                      onChange={handleInputChange}
-                      className="bg-transparent py-2 focus:border-none focus:outline-none w-full"
-                    />
-                    <div
-                      className="mr-2 cursor-pointer"
-                      onClick={() =>
-                        setIsConfirmPasswordShow(!isConfirmPasswordShow)
-                      }
-                    >
-                      {isConfirmPasswordShow ? (
-                        <FaRegEye className="text-xl text-[var(--h-bg-color)]" />
-                      ) : (
-                        <FaRegEyeSlash className="text-xl text-[var(--h-bg-color)]" />
-                      )}
-                    </div>
-                  </div>
+                  
                 </div>
                 <div className="bg-[var(--lighter-bg-color)] mt-4 mb-2 md:mb-7 h-10 pr-2 rounded-md pl-2 flex gap-2 items-center">
                   <FaUserGraduate className="text-xl text-[var(--h-bg-color)]" />

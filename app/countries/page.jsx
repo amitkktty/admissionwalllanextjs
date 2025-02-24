@@ -110,41 +110,6 @@ const page = () => {
     },
   ];
 
-  const expert = [
-    {
-      id: 1,
-      name: "Amit Kumar",
-      img: "https://images.unsplash.com/photo-1557862921-37829c790f19?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aW5kaWFuJTIwdGVhY2hlcnxlbnwwfHwwfHx8MA%3D%3D",
-      experience: 5,
-      description:
-        "Expert in academic counseling, guiding students toward successful applications.",
-    },
-    {
-      id: 2,
-      name: "Priya Sharma",
-      img: "https://plus.unsplash.com/premium_photo-1682089854123-740310ebad43?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8aW5kaWFuJTIwdGVhY2hlcnxlbnwwfHwwfHx8MA%3D%3D",
-      experience: 8,
-      description:
-        "Specializes in scholarship opportunities and personal statement refinement.",
-    },
-    {
-      id: 3,
-      name: "Rajesh Gupta",
-      img: "https://media.istockphoto.com/id/1330084984/photo/portrait-of-indian-male-teacher-outside-of-library.jpg?s=612x612&w=0&k=20&c=Oe90Wxrwp20lvxempbnf8mvzqtWAcX40oZ4Egbkf61I=",
-      experience: 10,
-      description:
-        "Experienced in graduate school applications, interview coaching, and strategy.",
-    },
-    {
-      id: 4,
-      name: "Sneha Desai",
-      img: "https://media.istockphoto.com/id/1367498582/photo/indian-teacher-stock-photo.jpg?s=612x612&w=0&k=20&c=mVC_e-kpK0DPwrVg0e8ST7w6eBiAs9bMG7uGEGnfN_o=",
-      experience: 6,
-      description:
-        "Guides students applying to medical schools with entrance exam strategies.",
-    },
-  ];
-
   const successStories = [
     {
       id: 1,
@@ -290,7 +255,7 @@ const page = () => {
             stand out!
           </p>
         </div>
-        <ExpertSlide object={expert} />
+        <ExpertSlide  />
         <h2 className="text-xl my-5  font-bold">
           Popular{" "}
           <span className="">Abroad University</span>

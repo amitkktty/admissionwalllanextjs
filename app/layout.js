@@ -119,7 +119,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`antialiased !overflow-x-hidden relative select-none bg-gradient-to-bl from-[#ececff] to-[#d7f7d7] `}>
-        <TypeWritterLoader/>
+        {/* <TypeWritterLoader/> */}
         <Navbar />
         <AskQuestion />
         <ShareDiv />
@@ -141,8 +141,8 @@ export default function RootLayout({ children }) {
           </div>
         </div>
 
-        {/* <Footer /> */}
-        <FixedIcon/>
+        <Footer />
+        {/* <FixedIcon/> */}
       </body>
     </html>
   );

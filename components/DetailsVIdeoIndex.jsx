@@ -44,7 +44,7 @@ const DetailsVIdeoIndex = () => {
             data-aos='fade-up'
             data-aos-delay='200'
               href="/get-started"
-              className="md:mt-8 mt-3 inline-block bg-[var(--active-color)] text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition duration-200"
+              className="md:mt-8 mt-3 inline-block bg-[var(--active-color)] text-white px-6 py-3 rounded-lg shadow hover:bg-white hover:text-[var(--active-color)] transition duration-200"
             >
               Get Started Now
             </Link>

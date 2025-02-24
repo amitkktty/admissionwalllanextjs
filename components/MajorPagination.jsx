@@ -1,16 +1,17 @@
-import { useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const MajorPagination = ({ totalPages, onPageChange }) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [maxVisiblePages, setMaxVisiblePages] = useState(5);
+  const [maxVisiblePages, setMaxVisiblePages] = useState(7);
 
   // Update visible pages based on screen size
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth <= 768) {
-        setMaxVisiblePages(3); // Mobile: 3 pages
+        setMaxVisiblePages(5); // Mobile: 3 pages
       } else {
-        setMaxVisiblePages(5); // Desktop: 5 pages
+        setMaxVisiblePages(7); // Desktop: 5 pages
       }
     };
 
@@ -70,7 +71,7 @@ const MajorPagination = ({ totalPages, onPageChange }) => {
       pages.push(
         <button
           key="start-ellipsis"
-          className="px-2 py-1 mx-1 text-gray-500"
+          className="px-1 pb-2 text-xl font-semibold mx-1 text-[var(--active-color)]"
           disabled
         >
           ...
@@ -83,10 +84,10 @@ const MajorPagination = ({ totalPages, onPageChange }) => {
         <button
           key={i}
           onClick={(e) => handlePageClick(i, e)}
-          className={`relative px-3 py-2 mx-1 rounded overflow-hidden ${
+          className={`relative font-semibold px-3 py-1 mx-1 rounded overflow-hidden ${
             i === currentPage
-              ? "bg-[var(--h-bg-color)] text-white font-semibold"
-              : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+              ? "bg-[var(--active-color)] text-white "
+              : "text-[var(--active-color)]"
           }`}
         >
           {i}
@@ -98,7 +99,7 @@ const MajorPagination = ({ totalPages, onPageChange }) => {
       pages.push(
         <button
           key="end-ellipsis"
-          className="px-2 py-1 mx-1 text-gray-500"
+          className="px-1 pb-2 text-xl font-semibold mx-1 text-[var(--active-color)]"
           disabled
         >
           ...
@@ -114,13 +115,13 @@ const MajorPagination = ({ totalPages, onPageChange }) => {
       <button
         onClick={handlePrevious}
         disabled={currentPage === 1}
-        className={`relative px-4 py-2 rounded overflow-hidden ${
+        className={`relative px-2 py-1 rounded overflow-hidden ${
           currentPage === 1
             ? "bg-gray-300 text-gray-500 cursor-not-allowed"
             : "bg-[var(--h-bg-color)] text-white hover:bg-[var(--active-color)] hover:shadow-md transition-all duration-200 ease-in-out hover:shadow-[var(--active-color)]"
         }`}
       >
-        Prev
+        <ChevronLeft />
       </button>
 
       {renderPageNumbers()}
@@ -128,13 +129,13 @@ const MajorPagination = ({ totalPages, onPageChange }) => {
       <button
         onClick={handleNext}
         disabled={currentPage === totalPages}
-        className={`relative px-4 py-2 rounded overflow-hidden ${
+        className={`relative px-2 py-1 rounded overflow-hidden ${
           currentPage === totalPages
             ? "bg-gray-300 text-gray-500 cursor-not-allowed"
             : "bg-[var(--h-bg-color)] text-white hover:bg-[var(--active-color)] hover:shadow-md transition-all duration-200 ease-in-out hover:shadow-[var(--active-color)]"
         }`}
       >
-        Next
+        <ChevronRight />
       </button>
     </div>
   );

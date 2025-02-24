@@ -498,6 +498,7 @@ const page = () => {
 
       {<div className=" both-side-padding !container mx-auto">
         <NewsUpdatesSlide object={newsCards} />
+        <div id="visualStory"></div>
         <VisualStories />
         <div className="grid  md:grid-cols-3 lg:grid-cols-4  gap-5 my-5">
           {latestNews.map((news, index) => (

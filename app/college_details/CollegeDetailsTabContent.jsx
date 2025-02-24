@@ -24,6 +24,7 @@ import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
 import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
 import FacilitiesCard from "./FacilitiesCard";
+import { IoPrint } from "react-icons/io5";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab } = useAppStore();
@@ -929,9 +930,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
     "Hostel Accommodation",
     "Sports Complex",
     "Cafeteria",
-    "Auditorium"
+    "Auditorium",
   ];
-  
+
   return (
     <>
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
@@ -939,6 +940,11 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           {tabActiveTab === "Info" && (
             <>
               <div className="relative rounded-md overflow-hidden bg-white p-2">
+                <button onClick={()=>window.print()} title="Print Page" className=" flex items-center gap-1 text-xs absolute top-0 right-0 px-3 bg-[#000000c2] hover:bg-black  transition-all duration-150 ease-in-out rounded-bl-md   py-1 text-white">
+                Print  <IoPrint/>
+                </button>
+
+
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
                   About College/University
                 </h3>

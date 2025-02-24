@@ -14,7 +14,7 @@ const SocialShare = ({
   text = "",
   isGoogle = false,
   isBig = false,
-  isPrint = true,
+  isPrint = false,
 }) => {
   
 
@@ -55,7 +55,7 @@ const SocialShare = ({
   };
 
   return (
-    <div className=" w-full md:w-fit flex justify-between md:justify-normal gap-2">
+    <div className=" w-full flex justify-between  gap-2">
       {isGoogle && (
         <button
           onClick={() => shareOnSocialMedia("google-news")}

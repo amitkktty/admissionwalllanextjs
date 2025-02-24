@@ -236,7 +236,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
             <h3 className="text-lg font-semibold pb-3">Is this college the right fit for you?</h3>
             <div className="flex gap-2 justify-between">
             <button className="flex  gap-2 py-2 px-4 bg-[var(--active-color)] hover:ring-2 ring-[var(--active-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out"><Download className="size-5" /> Get Brochure</button>
-            <button className="flex gap-2 py-2 px-4 bg-[var(--dark-green-color)] hover:ring-2 ring-[var(--dark-green-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out">Enroll Now <ExternalLink className="size-5" /></button>
+            <button className="flex gap-2 py-2 px-4 bg-[var(--dark-green-color)] hover:ring-2 ring-[var(--dark-green-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out">Apply Now <ExternalLink className="size-5" /></button>
             </div>
           </div>
           <div className="bg-white py-3 px-2 rounded-md mb-5">
