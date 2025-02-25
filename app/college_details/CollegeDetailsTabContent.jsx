@@ -115,25 +115,25 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         particulars: "Title",
         [highlightKey]: cleanValue(universityData.title),
       },
-      {
-        particulars: "Hostel Facilities",
-        [highlightKey]:
-          "Separate hostels for boys and girls with modern amenities.",
-      },
-      {
-        particulars: "Campus Facilities",
-        [highlightKey]:
-          "Modern infrastructure with libraries, labs, and sports facilities.",
-      },
-      {
-        particulars: "Placement",
-        [highlightKey]: "Top recruiters include Amazon, TCS, and BYJU’s.",
-      },
-      {
-        particulars: "Scholarships",
-        [highlightKey]:
-          "Merit-based scholarships for exceptional academic achievements.",
-      },
+      // {
+      //   particulars: "Hostel Facilities",
+      //   [highlightKey]:
+      //     "Separate hostels for boys and girls with modern amenities.",
+      // },
+      // {
+      //   particulars: "Campus Facilities",
+      //   [highlightKey]:
+      //     "Modern infrastructure with libraries, labs, and sports facilities.",
+      // },
+      // {
+      //   particulars: "Placement",
+      //   [highlightKey]: "Top recruiters include Amazon, TCS, and BYJU’s.",
+      // },
+      // {
+      //   particulars: "Scholarships",
+      //   [highlightKey]:
+      //     "Merit-based scholarships for exceptional academic achievements.",
+      // },
     ];
 
     // Filter out rows with empty values in the highlight column
@@ -446,193 +446,231 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       rating: 4.3,
     },
   ];
+
   const collegeReviewCards = [
-    // Academics
+    // Academics Reviews
     {
-      img: "https://example.com/review1.jpg",
-      name: "Aman Kumar",
-      date: "12 March 2024",
-      time: "10:30 AM",
-      rating: 4.5,
-      category: "Academics",
-      desc: "The academic curriculum is well-structured and focuses on practical learning. The professors are supportive and knowledgeable.",
+        id: 1,
+        img: "https://example.com/review1.jpg",
+        name: "Aman Kumar",
+        date: "2024-03-12",
+        rating: 4.5,
+        category: "Academics",
+        branch: "Computer Science Engineering",
+        course: "B.Tech",
+        desc: "The academic curriculum is well-structured and focuses on practical learning. The professors are supportive and knowledgeable.",
     },
     {
-      img: "https://example.com/review2.jpg",
-      name: "Nidhi Sharma",
-      date: "10 March 2024",
-      time: "1:00 PM",
-      rating: 4.7,
-      category: "Academics",
-      desc: "Faculty members are highly experienced and provide ample resources for study. The labs are well-equipped.",
+        id: 2,
+        img: "https://example.com/review2.jpg",
+        name: "Nidhi Sharma",
+        date: "2024-03-10",
+        rating: 4.7,
+        category: "Academics",
+        branch: "Electronics and Communication",
+        course: "B.Tech",
+        desc: "Faculty members are highly experienced and provide ample resources for study. The labs are well-equipped.",
     },
     {
-      img: "https://example.com/review3.jpg",
-      name: "Ravi Verma",
-      date: "08 March 2024",
-      time: "4:00 PM",
-      rating: 4.3,
-      category: "Academics",
-      desc: "Regular seminars and workshops help in gaining industry insights. Great focus on conceptual clarity.",
+        id: 3,
+        img: "https://example.com/review3.jpg",
+        name: "Ravi Verma",
+        date: "2024-03-08",
+        rating: 4.3,
+        category: "Academics",
+        branch: "Mechanical Engineering",
+        course: "B.Tech",
+        desc: "Regular seminars and workshops help in gaining industry insights. Great focus on conceptual clarity.",
     },
     {
-      img: "https://example.com/review4.jpg",
-      name: "Simran Gupta",
-      date: "05 March 2024",
-      time: "11:30 AM",
-      rating: 4.6,
-      category: "Academics",
-      desc: "Curriculum includes the latest advancements in technology and provides a strong foundation for research.",
+        id: 4,
+        img: "https://example.com/review4.jpg",
+        name: "Simran Gupta",
+        date: "2024-03-05",
+        rating: 4.6,
+        category: "Academics",
+        branch: "Civil Engineering",
+        course: "B.Tech",
+        desc: "Curriculum includes the latest advancements in technology and provides a strong foundation for research.",
     },
     {
-      img: "https://example.com/review5.jpg",
-      name: "Rajesh Mehta",
-      date: "02 March 2024",
-      time: "9:00 AM",
-      rating: 4.2,
-      category: "Academics",
-      desc: "The college conducts frequent exams and assessments, which keep students on track and focused.",
-    },
-    {
-      img: "https://example.com/review6.jpg",
-      name: "Kriti Singh",
-      date: "28 February 2024",
-      time: "2:30 PM",
-      rating: 4.4,
-      category: "Academics",
-      desc: "Updated course material and collaborative projects enhance learning. The workload is balanced well.",
-    },
-    {
-      img: "https://example.com/review7.jpg",
-      name: "Aditi Tiwari",
-      date: "24 February 2024",
-      time: "5:00 PM",
-      rating: 4.5,
-      category: "Academics",
-      desc: "Group discussions and class participation are highly encouraged, making classes interactive and engaging.",
-    },
-    {
-      img: "https://example.com/review8.jpg",
-      name: "Rahul Yadav",
-      date: "20 February 2024",
-      time: "1:15 PM",
-      rating: 4.7,
-      category: "Academics",
-      desc: "The professors are approachable and take extra effort to ensure students understand complex topics.",
-    },
-    {
-      img: "https://example.com/review9.jpg",
-      name: "Megha Patel",
-      date: "15 February 2024",
-      time: "3:45 PM",
-      rating: 4.8,
-      category: "Academics",
-      desc: "Teaching methods include real-life case studies and practical applications, which are very beneficial.",
-    },
-    {
-      img: "https://example.com/review10.jpg",
-      name: "Siddharth Anand",
-      date: "12 February 2024",
-      time: "12:00 PM",
-      rating: 4.6,
-      category: "Academics",
-      desc: "Focus on research opportunities and a well-designed curriculum make learning enriching.",
+        id: 5,
+        img: "https://example.com/review5.jpg",
+        name: "Rajesh Mehta",
+        date: "2024-03-02",
+        rating: 4.2,
+        category: "Academics",
+        branch: "Information Technology",
+        course: "B.Tech",
+        desc: "The college conducts frequent exams and assessments, which keep students on track and focused.",
     },
 
-    // Placements
+    // Placements Reviews
     {
-      img: "https://example.com/review11.jpg",
-      name: "Priya Sharma",
-      date: "04 March 2024",
-      time: "2:15 PM",
-      rating: 4.8,
-      category: "Placements",
-      desc: "NIT Patna has excellent placement opportunities, with top recruiters visiting the campus. The placement cell is very active and helpful.",
+        id: 6,
+        img: "https://example.com/review6.jpg",
+        name: "Priya Sharma",
+        date: "2024-03-04",
+        rating: 4.8,
+        category: "Placements",
+        branch: "Computer Science Engineering",
+        course: "M.Tech",
+        desc: "NIT Patna has excellent placement opportunities, with top recruiters visiting the campus. The placement cell is very active and helpful.",
     },
     {
-      img: "https://example.com/review12.jpg",
-      name: "Ankit Singh",
-      date: "02 March 2024",
-      time: "3:00 PM",
-      rating: 4.6,
-      category: "Placements",
-      desc: "The college ensures good placement training and mock interviews. Most students are placed in top companies.",
+        id: 7,
+        img: "https://example.com/review7.jpg",
+        name: "Ankit Singh",
+        date: "2024-03-02",
+        rating: 4.6,
+        category: "Placements",
+        branch: "Mechanical Engineering",
+        course: "B.Tech",
+        desc: "The college ensures good placement training and mock interviews. Most students are placed in top companies.",
     },
     {
-      img: "https://example.com/review13.jpg",
-      name: "Neha Jha",
-      date: "28 February 2024",
-      time: "1:30 PM",
-      rating: 4.4,
-      category: "Placements",
-      desc: "The placement percentage is consistently high, and companies from various industries come for hiring.",
+        id: 8,
+        img: "https://example.com/review8.jpg",
+        name: "Neha Jha",
+        date: "2024-02-28",
+        rating: 4.4,
+        category: "Placements",
+        branch: "Civil Engineering",
+        course: "B.Tech",
+        desc: "The placement percentage is consistently high, and companies from various industries come for hiring.",
     },
     {
-      img: "https://example.com/review14.jpg",
-      name: "Ravi Kumar",
-      date: "25 February 2024",
-      time: "10:45 AM",
-      rating: 4.7,
-      category: "Placements",
-      desc: "The college provides internships in reputed companies, which later convert into full-time offers.",
+        id: 9,
+        img: "https://example.com/review9.jpg",
+        name: "Ravi Kumar",
+        date: "2024-02-25",
+        rating: 4.7,
+        category: "Placements",
+        branch: "Electronics and Communication",
+        course: "B.Tech",
+        desc: "The college provides internships in reputed companies, which later convert into full-time offers.",
     },
     {
-      img: "https://example.com/review15.jpg",
-      name: "Sneha Roy",
-      date: "20 February 2024",
-      time: "9:00 AM",
-      rating: 4.5,
-      category: "Placements",
-      desc: "The alumni network is strong, which helps in connecting with companies for job opportunities.",
-    },
-    {
-      img: "https://example.com/review16.jpg",
-      name: "Vikash Yadav",
-      date: "15 February 2024",
-      time: "4:30 PM",
-      rating: 4.6,
-      category: "Placements",
-      desc: "The placement process is seamless, and students are well-prepared for technical and HR interviews.",
-    },
-    {
-      img: "https://example.com/review17.jpg",
-      name: "Shivam Gupta",
-      date: "10 February 2024",
-      time: "11:15 AM",
-      rating: 4.8,
-      category: "Placements",
-      desc: "Top companies like Google, Microsoft, and Infosys visit the campus regularly for placements.",
-    },
-    {
-      img: "https://example.com/review18.jpg",
-      name: "Preeti Kumari",
-      date: "08 February 2024",
-      time: "2:45 PM",
-      rating: 4.4,
-      category: "Placements",
-      desc: "Specialized training sessions and soft-skills workshops improve employability among students.",
-    },
-    {
-      img: "https://example.com/review19.jpg",
-      name: "Ajay Mehta",
-      date: "05 February 2024",
-      time: "6:00 PM",
-      rating: 4.9,
-      category: "Placements",
-      desc: "Campus recruitment is top-notch, with a diverse range of companies offering attractive packages.",
-    },
-    {
-      img: "https://example.com/review20.jpg",
-      name: "Ritu Verma",
-      date: "01 February 2024",
-      time: "12:30 PM",
-      rating: 4.6,
-      category: "Placements",
-      desc: "Students get placed in core and non-core fields, depending on their preferences and skills.",
+        id: 10,
+        img: "https://example.com/review10.jpg",
+        name: "Sneha Roy",
+        date: "2024-02-20",
+        rating: 4.5,
+        category: "Placements",
+        branch: "Information Technology",
+        course: "B.Tech",
+        desc: "The alumni network is strong, which helps in connecting with companies for job opportunities.",
     },
 
-    // Repeat similar blocks for Infrastructure, Hostel Life, Events, Scholarships, Research, Collaborations, Rankings, and Extracurricular Activities...
-  ];
+    // Infrastructure Reviews
+    {
+        id: 11,
+        img: "https://example.com/review11.jpg",
+        name: "Vikash Yadav",
+        date: "2024-02-15",
+        rating: 4.6,
+        category: "Infrastructure",
+        branch: "Computer Science Engineering",
+        course: "B.Tech",
+        desc: "The campus is well-maintained with modern facilities and high-speed internet access across all buildings.",
+    },
+    {
+        id: 12,
+        img: "https://example.com/review12.jpg",
+        name: "Shivam Gupta",
+        date: "2024-02-10",
+        rating: 4.8,
+        category: "Infrastructure",
+        branch: "Mechanical Engineering",
+        course: "M.Tech",
+        desc: "Hostels are spacious, and the mess food quality is decent. The library is well-stocked with academic resources.",
+    },
+    {
+        id: 13,
+        img: "https://example.com/review13.jpg",
+        name: "Preeti Kumari",
+        date: "2024-02-08",
+        rating: 4.4,
+        category: "Infrastructure",
+        branch: "Civil Engineering",
+        course: "B.Tech",
+        desc: "The college has state-of-the-art labs, sports facilities, and clean surroundings, making it a great place to study.",
+    },
+
+    // Extracurricular Activities
+    {
+        id: 14,
+        img: "https://example.com/review14.jpg",
+        name: "Ajay Mehta",
+        date: "2024-02-05",
+        rating: 4.9,
+        category: "Extracurricular",
+        branch: "Electronics and Communication",
+        course: "B.Tech",
+        desc: "There are numerous clubs for cultural, technical, and sports activities, making campus life vibrant and engaging.",
+    },
+    {
+        id: 15,
+        img: "https://example.com/review15.jpg",
+        name: "Ritu Verma",
+        date: "2024-02-01",
+        rating: 4.6,
+        category: "Extracurricular",
+        branch: "Information Technology",
+        course: "B.Tech",
+        desc: "Hackathons and fests are organized regularly, which help in networking with peers and industry experts.",
+    },
+
+    // Research & Collaborations
+    {
+        id: 16,
+        img: "https://example.com/review16.jpg",
+        name: "Siddharth Anand",
+        date: "2024-01-30",
+        rating: 4.7,
+        category: "Research",
+        branch: "Computer Science Engineering",
+        course: "Ph.D.",
+        desc: "The research opportunities are excellent, with well-funded projects and access to the latest technologies.",
+    },
+    {
+        id: 17,
+        img: "https://example.com/review17.jpg",
+        name: "Megha Patel",
+        date: "2024-01-28",
+        rating: 4.8,
+        category: "Research",
+        branch: "Electronics and Communication",
+        course: "M.Tech",
+        desc: "Professors actively encourage research, and there are strong collaborations with top universities worldwide.",
+    },
+    {
+        id: 18,
+        img: "https://example.com/review18.jpg",
+        name: "Rahul Yadav",
+        date: "2024-01-24",
+        rating: 4.7,
+        category: "Research",
+        branch: "Mechanical Engineering",
+        course: "B.Tech",
+        desc: "Good exposure to real-world projects and support for research publications in international journals.",
+    },
+    {
+        id: 19,
+        img: "https://example.com/review19.jpg",
+        name: "Aditi Tiwari",
+        date: "2024-01-20",
+        rating: 4.5,
+        category: "Research",
+        branch: "Civil Engineering",
+        course: "B.Tech",
+        desc: "The college provides grants for innovative research, making it easier for students to work on groundbreaking ideas.",
+    },
+];
+
+
+  
+  
   const dummyArray = [
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
@@ -940,10 +978,13 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           {tabActiveTab === "Info" && (
             <>
               <div className="relative rounded-md overflow-hidden bg-white p-2">
-                <button onClick={()=>window.print()} title="Print Page" className=" flex items-center gap-1 text-xs absolute top-0 right-0 px-3 bg-[#000000c2] hover:bg-black  transition-all duration-150 ease-in-out rounded-bl-md   py-1 text-white">
-                Print  <IoPrint/>
+                <button
+                  onClick={() => window.print()}
+                  title="Print Page"
+                  className=" flex items-center gap-1 text-xs absolute top-0 right-0 px-3 bg-[#000000c2] hover:bg-black  transition-all duration-150 ease-in-out rounded-bl-md   py-1 text-white"
+                >
+                  Print <IoPrint />
                 </button>
-
 
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
                   About College/University
@@ -1564,13 +1605,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           <CollegeFeaturesCard key={index} object={feature} />
         ))}
       </div>
-
-      <div className="flex flex-col gap-5 my-5">
-        {collegeReviewCards.map((review, index) => (
-          <CollegeReviews key={index} object={review} />
-        ))}
-      </div>
-      {tabActiveTab === "Review" && <CommentForm />}
+      {tabActiveTab === "Review" && <div className="my-5">
+        <CommentForm />
+      </div> }
 
       <div className="py-3 px-2 mt-5 rounded-lg ">
         <h3 data-aos="fade-right" className="text-lg  mb-3 font-extrabold ">
@@ -1583,6 +1620,11 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             Know More
           </span>
         </p>
+      </div>
+      <div className="flex flex-col gap-5 my-5">
+        {(tabActiveTab !== "Review" ? collegeReviewCards.slice(0, 3) : collegeReviewCards).map((review, index) => (
+          <CollegeReviews key={index} object={review} />
+        ))}
       </div>
     </>
   );

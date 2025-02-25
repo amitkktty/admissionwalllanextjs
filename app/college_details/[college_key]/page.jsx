@@ -170,10 +170,16 @@ const CollegeDetails = async ({ params, searchParams }) => {
   ];
   return (
     <>
-      <div className="h-[250px] md:h-[351px] bg-[var(--active-color)] flex items-center md:flex-none md:items-start  relative">
-       
-        
-          <div className=" both-side-padding !container mx-auto flex justify-between text-white items-center">
+      <div className="h-[250px] md:h-[351px]  flex items-center md:flex-none md:items-start  relative">
+        <img
+          src={
+            image_url + removeDoubleQuotes(collegeData.collegeDetails.banner)
+          }
+          alt=""
+          className=" absolute top-0 left-0 size-full object-cover"
+        />
+        <div className=" bg-[#190e58ab] absolute top-0 left-0 size-full object-cover">
+          <div className=" both-side-padding !container mx-auto flex h-full justify-between text-white items-center">
             <div className=" ">
               <h1 className="md:text-5xl text-2xl  font-bold ">
                 {removeDoubleQuotes(
@@ -223,8 +229,9 @@ const CollegeDetails = async ({ params, searchParams }) => {
                 1352 reviews
               </p>
             </div>
-            <DetailsHeroSectionImageCollage className={'hidden md:block'} />
+            <DetailsHeroSectionImageCollage className={"hidden md:block"} />
           </div>
+        </div>
       </div>
       <DetailsTabs object={collegeDetailsTabs} active={active} />
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
@@ -232,20 +239,24 @@ const CollegeDetails = async ({ params, searchParams }) => {
           <CollegeDetailsTabContent collegeData={collegeData} />
         </div>
         <div className=" md:w-[35%] lg:w-[28%] no-print">
-        <div className="bg-white  p-2 pb-3 rounded-md mb-5">
-            <h3 className="text-lg font-semibold pb-3">Is this college the right fit for you?</h3>
+          <div className="bg-white  p-2 pb-3 rounded-md mb-5">
+            <h3 className="text-lg font-semibold pb-3">
+              Is this college the right fit for you?
+            </h3>
             <div className="flex gap-2 justify-between">
-            <button className="flex  gap-2 py-2 px-4 bg-[var(--active-color)] hover:ring-2 ring-[var(--active-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out"><Download className="size-5" /> Get Brochure</button>
-            <button className="flex gap-2 py-2 px-4 bg-[var(--dark-green-color)] hover:ring-2 ring-[var(--dark-green-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out">Apply Now <ExternalLink className="size-5" /></button>
+              <button className="flex gap-2 py-2 px-4 bg-[var(--dark-green-color)] hover:ring-2 ring-[var(--dark-green-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out">
+                Apply Now <ExternalLink className="size-5" />
+              </button>
+              <button className="flex  gap-2 py-2 px-4 bg-[var(--active-color)] hover:ring-2 ring-[var(--active-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out">
+                <Download className="size-5" /> Get Brochure
+              </button>
             </div>
           </div>
           <div className="bg-white py-3 px-2 rounded-md mb-5">
-            <h3 className="text-lg font-semibold pb-3">Share on Social Media</h3>
-            <SocialShare
-              
-              isBig={true}
-              text="Here is the college to see you"
-            />
+            <h3 className="text-lg font-semibold pb-3">
+              Share on Social Media
+            </h3>
+            <SocialShare isBig={true} text="Here is the college to see you" />
           </div>
           <div className=" md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
             <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">

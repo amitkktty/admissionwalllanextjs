@@ -3,22 +3,47 @@ import { FaStar } from "react-icons/fa";
 import { IoIosTimer } from "react-icons/io";
 
 const CollegeReviews = ({ object }) => {
+
+  function daysBetweenDates(startDate) {
+    const currentDate = new Date();
+    const start = new Date(startDate);
+    const timeDifference = currentDate - start;
+    const daysDifference = timeDifference / (1000 * 3600 * 24);
+    return Math.floor(daysDifference);
+  }
+
+  // {
+  //   id: 1,
+  //   img: "https://example.com/review1.jpg",
+  //   name: "Aman Kumar",
+  //   date: "12 March 2024",
+  //   time: "10:30 AM",
+  //   rating: 4.5,
+  //   category: "Academics",
+  //   branch: "Computer Science Engineering",
+  //   course: "B.Tech",
+  //   desc: "The academic curriculum is well-structured and focuses on practical learning. The professors are supportive and knowledgeable.",
+  // },
  
   return (
-    <div data-aos='fade-up' className="bg-white border p-2 overflow-hidden rounded-lg relative">
+    <div data-aos='fade-up' className="bg-white p-2 overflow-hidden rounded-md relative">
       <div className="flex justify-between items-center">
         <div className="flex gap-2 items-center">
           <img loading="lazy"
             src="/college-section/college-pic.png"
             alt="user"
-            className="h-12 w-12 rounded-lg"
+            className=" size-12 rounded-full"
           />
           <div>
-            <h3 className=" font-raleway font-bold">{object.name}</h3>
-            <p className="flex items-center whitespace-nowrap gap-1 text-sm text-[var(--muted-color)]">
+            <h3 className=" font-raleway font-bold"><Link href={`/write-review?id=${object.id+'-'+object.name}`} className="hover:underline">
+            {object.name}
+            </Link>
+              <Link href={`/write-review?branch=${object.branch}`} className="text-xs font-normal hover:underline ml-1 text-[var(--active-color)]">{object.branch}</Link>
+            </h3>
+            <p className="flex -mt-1 items-center whitespace-nowrap gap-1 text-sm text-[var(--muted-color)]">
               <IoIosTimer />{" "}
               <span>
-                {object.date} | {object.time}
+                {daysBetweenDates(object.date)+ ' days'}
               </span>
             </p>
           </div>
@@ -31,7 +56,7 @@ const CollegeReviews = ({ object }) => {
         </div>
       </div>
 
-      <div className={`mt-3 `}>
+      <div className={`mt-1 `}>
         <p className=" text-sm ">
           Lorem Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque,
           deserunt tempore. Similique numquam delectus debitis mollitia, quasi
@@ -39,7 +64,7 @@ const CollegeReviews = ({ object }) => {
           voluptatem praesentium rem laborum odit distinctio iusto molestias
           eum, adipisci ex sint ullam. Ut ab vero officiis, dolor voluptatum
           nesciunt odit perferendis suscipit quae? A praesentium sequi esse amet
-          ipsum<span>..... </span><Link href={`/review_details/${object.name}`} className="font-semibold text-sm underline text-[var(--active-color)]">Read More</Link>
+          ipsum<span>..... </span><Link href={`/write-review?id=${object.id+'-'+object.name}`} className="font-semibold text-sm underline text-[var(--active-color)]">Read More</Link>
         </p>
       
       </div>

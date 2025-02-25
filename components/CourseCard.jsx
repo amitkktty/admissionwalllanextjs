@@ -18,13 +18,18 @@ const CourseCard = ({ object }) => {
     fee = `${(fee / 100000).toFixed(1)} L`;
   }
   return (
-    <div data-aos='fade-up' className="w-full bg-white mt-3 py-1 pb-3 rounded-lg">
+    <div
+      data-aos="fade-up"
+      className="w-full bg-white mt-3 py-1 pb-3 rounded-lg"
+    >
       <div className="flex justify-between pb-3 px-2">
         <div>
           <div className="flex hover:underline justify-between">
             <Link
-              href={`/course_details/${object.id + "-" + removeDoubleQuotes(object.course_name)}`}
-              className="text-lg font-bold"
+              href={`/course_details/${
+                object.id + "-" + removeDoubleQuotes(object.course_name)
+              }`}
+              className="text-md font-semibold"
             >
               {removeDoubleQuotes(object.course_name)}
             </Link>
@@ -38,23 +43,20 @@ const CourseCard = ({ object }) => {
               </p>
             </div>
           </div>
-          <div className="flex justify-between gap-3 flex-wrap whitespace-nowrap mt-3 ">
-            <button className="bg-[var(--medium-light-color)] hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] rounded-full px-3 text-xs font-semibold  py-1">
+          <div className="flex justify-between gap-3 flex-wrap whitespace-nowrap mt-3">
+            <button className="bg-[var(--medium-light-color)] transition-all duration-200 ease-in rounded-full px-3 text-xs font-semibold py-1">
               Duration: {removeDoubleQuotes(object.course_duration)}
             </button>
-            <button className="bg-[var(--medium-light-color)]  hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] rounded-full px-3 text-xs font-semibold  py-1">
-              Duration: {removeDoubleQuotes(object.mode)}
+            <button className="bg-[var(--medium-light-color)] transition-all duration-200 ease-in rounded-full px-3 text-xs font-semibold py-1">
+              Mode: {removeDoubleQuotes(object.mode)}
             </button>
-            <button className="bg-[var(--medium-light-color)]  hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] rounded-full px-3 text-xs font-semibold  py-1">
+            <button className="bg-[var(--medium-light-color)] transition-all duration-200 ease-in rounded-full px-3 text-xs font-semibold py-1">
               {removeDoubleQuotes(object.placement_percentage) || "Coming"}%
               Placement
             </button>
-            <button className="bg-[var(--medium-light-color)]  hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] rounded-full px-3 text-xs font-semibold  py-1">
+            <button className="bg-[var(--medium-light-color)] transition-all duration-200 ease-in rounded-full px-3 text-xs font-semibold py-1">
               {removeDoubleQuotes(object.nirf_ranking) || "Coming"} Rank of 2022
             </button>
-            {/* <button className=" hover:bg-[var(--active-color)] hover:text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] rounded-full px-3 text-xs font-semibold  py-1">
-              Exam: {object.entranceExam}
-            </button> */}
           </div>
         </div>
         <div className="hidden md:block  ">

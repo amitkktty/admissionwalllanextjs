@@ -9,11 +9,10 @@ const CourseListingCard = ({object,gridMode}) => {
     return strInput;
   }
   return (
-    <div className={`bg-[var(--college-card-bg-color)] mb-3 p-2 border rounded-lg flex-col ${!gridMode && 'md:flex-row'} flex gap-2`}>
-      <div className={`flex select-none  items-center justify-center w-full rounded-lg h-[150px] ${!gridMode && 'md:w-[135px] md:aspect-square'} bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[var(--college-card-bg-color)] to-[var(--light-color)]`}>
+    <div className={`bg-white mb-3 p-2  rounded-lg flex-col ${!gridMode && 'md:flex-row'} flex gap-2`}>
+      <div className={`flex   items-center justify-center w-full rounded-lg h-[150px] ${!gridMode && 'md:w-[135px] md:aspect-square'} bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[var(--college-card-bg-color)] to-[var(--light-color)]`}>
         <h3 className={`text-[var(--active-color)] ${object.course_short_name.includes("+")?'text-lg':'text-2xl'} font-semibold`}>
-          {removeDoubleQuotes(object.course_short_name)}
-          
+          {removeDoubleQuotes(object.course_short_name)}  
         </h3>
       </div>
       <div className="flex-1">

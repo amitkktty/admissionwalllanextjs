@@ -439,13 +439,13 @@ const page = () => {
         <div className="flex flex-col md:flex-row gap-8 my-5 justify-between">
           <div
             data-aos="fade-right"
-            className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full"
+            className="w-full order-2 bg-white md:order-none  px-2 py-4 md:px-4 rounded-lg h-full"
           >
             <TrendingCourses />
           </div>
           <div
             data-aos="fade-left"
-            className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full"
+            className="w-full order-1 bg-white  px-2 py-4 md:px-4 rounded-lg h-full"
           >
             <TrendingExams />
           </div>

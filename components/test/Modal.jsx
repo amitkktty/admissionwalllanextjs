@@ -20,7 +20,7 @@ const Modal = () => {
     useAppStore();
   const [isPasswordShow, setIsPasswordShow] = useState(false);
   const [isConfirmPasswordShow, setIsConfirmPasswordShow] = useState(false);
-  const [isLoginPage, setIsLoginPage] = useState(false);
+  const [isLoginPage, setIsLoginPage] = useState(true);
   const [courses, setCourses] = useState([]);
   const [selectedOption, setSelectedOption] = useState(null);
 
@@ -84,15 +84,11 @@ const Modal = () => {
     }
     return () => clearTimeout(timeout);
   }, [isUserLoggedIn, isAuthModalOpen]);
-  const options = [
-    { value: "chocolate", label: "Chocolate" },
-    { value: "strawberry", label: "Strawberry" },
-    { value: "vanilla", label: "Vanilla" },
-  ];
 
   return (
     <Dialog
       open={isAuthModalOpen && !isUserLoggedIn}
+      // open={true}
       onOpenChange={setAuthModalOpen}
     >
       <DialogContent className="flex flex-col md:flex-row border-none outline-none rounded-lg w-[95dvw] overflow-hidden min-h-[80dvh] md:h-[80dvh]  max-h-[450px] max-w-[1002px] p-0">
@@ -135,12 +131,12 @@ const Modal = () => {
           </p>
 
           <form
-            className="px-3 overflow-y-auto max-h-[calc(80dvh-9rem)] mt-3 md:mt-10"
+            className="px-3 overflow-y-auto max-h-[calc(80dvh-9rem)] mt-2 md:mt-10"
             onSubmit={handleSubmit}
           >
             {!isLoginPage && (
               <>
-                <div className="w-full grid md:grid-cols-2 gap-4">
+                <div className="w-full grid md:grid-cols-2 gap-2 md:gap-4">
                   <div className="bg-[var(--lighter-bg-color)] rounded-md pl-2 flex gap-2 items-center">
                     <FaUser className="text-xl text-[var(--h-bg-color)]" />
                     <input

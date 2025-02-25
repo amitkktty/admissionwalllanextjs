@@ -1,6 +1,7 @@
 "use client";
 
 import CourseCard from "@/components/CourseCard";
+import CourseListingCard from "@/components/CourseListingCard";
 import MajorPagination from "@/components/MajorPagination";
 import { useEffect, useState } from "react";
 
@@ -24,11 +25,11 @@ const PopularCoursesWithPagination = ({ object }) => {
   return (
     <div>
       {object.slice(sIndex, eIndex).map((course, index) => (
-        <CourseCard key={index} object={course} />
+        <CourseListingCard key={index} object={course} />
       ))}
       {/* Pagination */}
-
-      {(object.length > pageShow) && (
+      {/* <CourseListingCard/> */}
+      {object.length > pageShow && (
         <div className="my-3">
           <MajorPagination
             totalPages={totalPage}
