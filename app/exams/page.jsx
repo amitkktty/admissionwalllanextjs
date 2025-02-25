@@ -1,8 +1,10 @@
 import ExamCardsFilled from "@/components/CombinedDetails/ExamCardsFilled";
 import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import PreviousExamPaperSlider from "@/components/MajorComponents/PreviousExamPaperSlider";
+import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
-import SmButton from "@/components/SmButton";
+import TrendingCourses from "@/components/TrendingCourses";
+import TrendingExams from "@/components/TrendingExams";
 
 const page = () => {
   const trendingExams = [
@@ -125,7 +127,12 @@ const page = () => {
               </h1>
             </div>
             <div className="hidden md:block">
-              <img loading="lazy" src="/Others/exam.png" alt="" className="h-[150px]" />
+              <img
+                loading="lazy"
+                src="/Others/exam.png"
+                alt=""
+                className="h-[150px]"
+              />
             </div>
           </div>
         </div>
@@ -141,39 +148,38 @@ const page = () => {
           <div className=" w-full pt-1 md:w-[75%]">
             <ExamCardsFilled />
 
-            <div className="px-2 py-3 my-3 border rounded-lg bg-[var(--college-card-bg-color)]">
-              <h2 className="text-lg text-[var(--active-color)] font-raleway font-bold capitalize ">
-                Trending Courses
-              </h2>
-              <p className="text-md">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Et,
-                adipisci.
-              </p>
-              <div className="mt-2 flex overflow-hidden overflow-x-auto hide-scroll gap-2  ">
-                {trendingCollegeDegrees.map((degree, index) => (
-                  <SmButton key={index} object={degree} />
-                ))}
+            <div>
+              <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
+                <div
+                  data-aos="fade-right"
+                  className="w-full order-2 bg-white md:order-none border px-2 py-4 md:px-4 rounded-lg h-full"
+                >
+                  <TrendingCourses />
+                </div>
+                <div
+                  data-aos="fade-left"
+                  className="w-full order-1 bg-white border px-2 py-4 md:px-4 rounded-lg h-full"
+                >
+                  <TrendingExams />
+                </div>
               </div>
             </div>
-            <div className="px-2 py-3 my-5 border rounded-lg ">
-              <h2 className="text-lg text-[var(--active-color)] font-raleway font-bold capitalize ">
-                Previous Year Questions Papers
+
+            <div className="my-5">
+              <h2
+                data-aos="fade-right"
+                data-aos-delay="100"
+                className="text-xl mb-3  font-bold"
+              >
+                <span className="">Previous Year Question Papers</span>
               </h2>
-              <p className="text-md">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Et,
-                adipisci.
-              </p>
-              <div className="mt-2 flex overflow-hidden overflow-x-auto hide-scroll gap-2  ">
-                {trendingExams.map((degree, index) => (
-                  <SmButton key={index} object={"#" + degree} />
-                ))}
-              </div>
-              <div>
-                <PreviousExamPaperSlider object={previousYearQuestionPapers} />
-              </div>
+              <PreviousExamPaperSlider object={previousYearQuestionPapers} />
             </div>
           </div>
         </div>
+      </div>
+      <div className="my-5">
+      <RecommendedColleges />
       </div>
     </>
   );

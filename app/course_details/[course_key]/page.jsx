@@ -1,4 +1,3 @@
-import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import CourseDetails from "@/components/MajorComponents/CourseDetails";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
@@ -9,8 +8,8 @@ import News from "@/components/MajorComponents/News";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
-import dummyColleges from "@/app/constant";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
+import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
 
 const Course = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -832,35 +831,35 @@ const Course = async ({ params, searchParams }) => {
             </button>
           </div>
           <div className=" hidden md:block relative">
-            <img loading="lazy"
+            <img
+              loading="lazy"
               src="/course-page/call-back-r-img.png"
               alt="course"
               className="h-[250px] object-contain"
             />
-            <img loading="lazy"
+            <img
+              loading="lazy"
               src="/course-page/Blob-b.png"
               alt=""
               className=" absolute -bottom-1 left-[-58%]"
             />
           </div>
         </div>
-        <img loading="lazy"
+        <img
+          loading="lazy"
           src="/course-page/Blob-l.png"
           alt=""
           className=" absolute top-3 h-[250px]"
         />
-        <img loading="lazy"
+        <img
+          loading="lazy"
           src="/course-page/Blob-t.png"
           alt=""
           className=" absolute hidden md:block top-0 right-0 h-[80px]"
         />
       </div>
-
+      <RecommendedColleges />
       <div className="both-side-padding !container mx-auto">
-        <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
-          <span className=" ">Recomended</span> Colleges
-        </h2>
-        <CollegeCardSlide object={dummyColleges} />
         <div className="p-3 pb-6 rounded-lg mt-5 bg-[var(--college-card-bg-color)]">
           <MajorTable tableData={bTechCourseHighlight} />
         </div>
@@ -881,24 +880,28 @@ const Course = async ({ params, searchParams }) => {
             </button>
           </div>
           <div className=" hidden md:block relative">
-            <img loading="lazy"
+            <img
+              loading="lazy"
               src="/course-page/call-back-r-img.png"
               alt="course"
               className="h-[250px] object-contain"
             />
-            <img loading="lazy"
+            <img
+              loading="lazy"
               src="/course-page/Blob-b.png"
               alt=""
               className=" absolute -bottom-1 left-[-58%]"
             />
           </div>
         </div>
-        <img loading="lazy"
+        <img
+          loading="lazy"
           src="/course-page/Blob-l.png"
           alt=""
           className=" absolute top-3 h-[250px]"
         />
-        <img loading="lazy"
+        <img
+          loading="lazy"
           src="/course-page/Blob-t.png"
           alt=""
           className=" absolute hidden md:block top-0 right-0 h-[80px]"
@@ -967,8 +970,8 @@ const Course = async ({ params, searchParams }) => {
       <div className="both-side-padding mt-5 !container mx-auto">
         <div className="bg-[var(--college-card-bg-color)] p-3 pb-6 rounded-lg">
           <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
-            <span className=" ">B.Tech Adimission</span>{" "}
-            Process {new Date().getFullYear()}{" "}
+            <span className=" ">B.Tech Adimission</span> Process{" "}
+            {new Date().getFullYear()}{" "}
           </h2>
           <p className="text-sm text-[var(--muted-color)] mt-3 ">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Adipisci
@@ -990,8 +993,7 @@ const Course = async ({ params, searchParams }) => {
 
         <div className="bg-[var(--college-card-bg-color)] p-3 pb-6 rounded-lg">
           <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
-            <span className=" ">B.Tech Admission </span>{" "}
-            Entarance{" "}
+            <span className=" ">B.Tech Admission </span> Entarance{" "}
           </h2>
           <p className="text-sm text-[var(--muted-color)] mt-3 ">
             Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eaque,
@@ -1011,8 +1013,7 @@ const Course = async ({ params, searchParams }) => {
 
         <div className="bg-[var(--college-card-bg-color)] mt-5 p-3 pb-6 rounded-lg">
           <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
-            <span className=" ">BTech Admission </span>{" "}
-            via Lateral Entry{" "}
+            <span className=" ">BTech Admission </span> via Lateral Entry{" "}
           </h2>
           <p className="text-sm text-[var(--muted-color)] mt-3 ">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Adipisci
@@ -1032,10 +1033,7 @@ const Course = async ({ params, searchParams }) => {
         </div>
         <div className="bg-[var(--college-card-bg-color)] mt-5 p-3 pb-6 rounded-lg">
           <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
-            <span className=" ">
-              B.Tech Eligibility{" "}
-            </span>{" "}
-            Criteria{" "}
+            <span className=" ">B.Tech Eligibility </span> Criteria{" "}
           </h2>
           <p className="text-sm mt-3 text-[var(--muted-color)]">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat
@@ -1059,7 +1057,7 @@ const Course = async ({ params, searchParams }) => {
         </div>
       </div>
 
-      <AskQuestionSection/>
+      <AskQuestionSection />
 
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 className="text-lg mb-5 font-raleway font-bold">
@@ -1082,8 +1080,7 @@ const Course = async ({ params, searchParams }) => {
       <div className="both-side-padding mb-5 !container mx-auto">
         <div className="py-3 mt-5 px-2 rounded-lg bg-[var(--college-card-bg-color)]">
           <h2 className="text-lg mb-5 font-raleway font-bold">
-            <span className="">FaQ&apos;S</span> About
-            B.Tech !
+            <span className="">FaQ&apos;S</span> About B.Tech !
           </h2>
           <MajorAccordion object={faQ} />
           <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">

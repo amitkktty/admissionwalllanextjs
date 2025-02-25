@@ -10,6 +10,7 @@ import TrendingExams from "@/components/TrendingExams";
 
 import dummyColleges from "@/app/constant";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
+import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
 
 const page = () => {
   const faQ = [
@@ -365,12 +366,7 @@ const page = () => {
         </div>
       </div>
       <AskQuestionSection/>
-      <div className="both-side-padding !container mx-auto">
-        <h2 className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize ">
-          <span className=" ">Recomended</span> Colleges
-        </h2>
-        <CollegeCardSlide object={dummyColleges} />
-      </div>
+      <RecommendedColleges/>
 
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 className="text-lg mb-5 font-raleway font-bold">

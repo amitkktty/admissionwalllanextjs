@@ -205,7 +205,7 @@ header li {
   z-index: 3;
   left: -35px;
   top: 10px;
-  background-color: var(--college-card-bg-color);
+  background-color: white;
 }
 
 /* Loader  */

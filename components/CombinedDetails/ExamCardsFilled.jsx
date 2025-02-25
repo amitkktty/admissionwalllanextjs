@@ -1,12 +1,12 @@
 "use client";
 
+import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
-import ExamListingCard from "../ExamListingCard";
 import { FaListUl } from "react-icons/fa6";
 import { IoGridOutline } from "react-icons/io5";
-import SearchDropdown from "../test/SearchDropdown";
+import ExamListingCard from "../ExamListingCard";
 import ShortFilter from "../MajorComponents/ShortFilter";
-import useAppStore from "@/Store/useAppStore";
+import SearchDropdown from "../test/SearchDropdown";
 
 const ExamCardsFilled = () => {
   const competitiveExams = [
@@ -124,8 +124,8 @@ const ExamCardsFilled = () => {
 
   return (
     <>
-      <div className="flex mb-3 sticky z-10 top-[93px] bg-white py-2 gap-2">
-        <div className="text-2xl hidden md:flex bg-slate-200 text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
+      <div className="flex mb-3 sticky z-10 top-[93px] bg-gradient-to-bl from-[#ececff] to-[#d7f7d7]  py-2 gap-2">
+        <div className="text-2xl hidden md:flex bg-white text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
           <div
             onClick={() => setIsGridMode(false)}
             className={`p-2 cursor-pointer ${
@@ -145,8 +145,8 @@ const ExamCardsFilled = () => {
         </div>
         <div className="flex-1">
           <SearchDropdown
-          //  items={indianColleges}
-          page={'exam'}
+            //  items={indianColleges}
+            page={"exam"}
           />
           {/* <div className="flex gap-2  text-xs font-semibold text-[var(--active-color)] mt-1 px-2 ">
             <button className="hover:underline">JeeMain</button>

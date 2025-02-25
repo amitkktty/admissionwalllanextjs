@@ -8,12 +8,13 @@ import Link from "next/link";
 
 const ExamListingCard = ({ object, gridMode = false }) => {
   return (
-    <div className="w-full border rounded-lg">
+    <div className="w-full bg-white rounded-lg">
       {/* <Badge className="mt-2 bg-[var(--active-color)] hover:bg-[var(--active-color)] mx-2 rounded-full text-[10px] px-2 float-end">
         {object.isOnline ? "Online" : "Offline"}
       </Badge> */}
       <div className="p-2 flex gap-3 pb-3">
-        <img loading="lazy"
+        <img
+          loading="lazy"
           src="/college-section/college logo.png"
           alt=""
           className=" size-10 rounded-lg"
@@ -25,7 +26,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
           >
             {object.exam_name}
           </Link>
-          <p className="text-sm line-clamp-3 mt-2 text-[var(--muted-color)] ">
+          <p className="text-sm line-clamp-3 mt-1 text-[var(--muted-color)] ">
             {object.short_description}
           </p>
         </div>
@@ -40,7 +41,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               <span>
                 Exam Date:{" "}
                 <span className="text-[var(--active-color)]">
-                  {object.examDate || 'Coming Soon'}
+                  {object.examDate || "Coming Soon"}
                 </span>
               </span>
             </div>
@@ -49,7 +50,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               <span>
                 Application Date:{" "}
                 <span className="text-[var(--active-color)]">
-                  {object.applicationDate || 'Coming Soon'}
+                  {object.applicationDate || "Coming Soon"}
                 </span>
               </span>
             </div>
@@ -91,12 +92,15 @@ const ExamListingCard = ({ object, gridMode = false }) => {
                 Previous Year Papers
               </Button>
             </Link>
-            <Button
-              variant="default"
-              className="w-full bg-[var(--active-color)] hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"
-            >
-              Apply Now
-            </Button>
+
+            <Link href={`/exam_details/${object.id + "-" + object.exam_name}`}>
+              <Button
+                variant="default"
+                className="w-full bg-[var(--active-color)] hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"
+              >
+                Explore
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowLeft, FaArrowRight, FaLongArrowAltRight } from "react-icons/fa";
 import useAppStore from "@/Store/useAppStore";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 const ExamPreParationSlide = () => {
   const { topExams } = useAppStore();
 
@@ -29,11 +30,11 @@ const ExamPreParationSlide = () => {
             spaceBetween: 20,
           },
           1080: {
-            slidesPerView: 3,
+            slidesPerView: 2.5,
             spaceBetween: 20,
           },
           1536: {
-            slidesPerView: 4,
+            slidesPerView: 3.5,
             spaceBetween: 30,
           },
         }}
@@ -42,24 +43,30 @@ const ExamPreParationSlide = () => {
         <div className="px-5  mx-5">
           {topExams.map((item, index) => (
             <SwiperSlide key={index}>
-              <div className="bg-[#11235a3d] min-h-[220px] h-full relative p-4 py-5 rounded-md ">
-                <h3 className=" uppercase text-2xl font-raleway font-bold text-[var(--active-color)]">
-                  {item.exam_name}
-                </h3>
-                <p className="text-sm line-clamp-6 font-sans">
-                  {item.long_description
-                    ? item.long_description
-                    : item.short_description}
-                </p>
+              <div className="bg-white flex items-center md:items-start  h-full relative p-2 pb-10 rounded-md ">
                 <div>
-                  <button className="flex  absolute bottom-2 items-center justify-center font-semibold gap-2 text-sm bg-[var(--h-bg-color)] text-white hover:bg-[var(--active-color)] hover:scale-95  transition-all duration-200 ease-in-out px-3 py-1 rounded-lg">
-                    Join Now <FaLongArrowAltRight />
-                  </button>
+                  <Link  href={`/exam_details/${item.id + "-" + item.exam_name}`} className="hover:underline uppercase text-2xl font-raleway font-bold text-[var(--active-color)]">
+                    {item.exam_name}
+                  </Link>
+                  <p className="text-sm line-clamp-6 font-sans">
+                    {item.long_description
+                      ? item.long_description
+                      : item.short_description}
+                  </p>
+                  <div>
+                    <Link
+                      href={`/exam_details/${item.id + "-" + item.exam_name}`}
+                      className="flex  absolute bottom-2 items-center justify-center font-semibold gap-2 text-sm bg-[var(--h-bg-color)] text-white hover:bg-[var(--active-color)] hover:scale-95  transition-all duration-200 ease-in-out px-3 py-1 rounded-lg"
+                    >
+                      Join Now <FaLongArrowAltRight />
+                    </Link>
+                  </div>
                 </div>
-                <img loading="lazy"
+                <img
                   src={`/exam-prep/${index % 2 === 0 ? "neet" : "aieee"}.png`}
                   alt="side img"
-                  className=" absolute  bottom-0 right-0 object-contain z-[-1] opacity-75 blur-[2px]"
+                  loading="lazy"
+                  className="  size-36 object-contain  bg-[#a09efc80]  md:bg-transparent  p-2 md:p-0 rounded-md"
                 />
               </div>
             </SwiperSlide>

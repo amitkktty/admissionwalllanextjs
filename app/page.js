@@ -6,159 +6,15 @@ import CountryFreeCounselling from "@/components/MajorComponents/CountryFreeCoun
 import ExamPreParationSlide from "@/components/MajorComponents/ExamPreParationSlide";
 import Hero from "@/components/MajorComponents/Hero";
 import KnowMoreSection from "@/components/MajorComponents/KnowMoreSection";
+import MajorVerticalTimeline from "@/components/MajorComponents/MajorVerticalTimeline";
 import News from "@/components/MajorComponents/News";
 import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
-import HeroTest from "@/components/test/HeroTest";
-import SelectTest from "@/components/test/SelectTest";
-import StoryTest from "@/components/test/StoryTest";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
 const page = () => {
-  const CourseName = [
-    "All",
-    "B.Tech",
-    "M. Tech",
-    "B.Arch",
-    "B.Tech+M.Tech",
-    "Diploma",
-    "B.Sc",
-    "MBA",
-    "BBA",
-    "MCA",
-    "B.Tech",
-    "M. Tech",
-    "B.Arch",
-    "B.Tech+M.Tech",
-    "Diploma",
-    "B.Sc",
-    "MBA",
-    "BBA",
-    "MCA",
-  ];
-  const popularColleges = [
-    {
-      name: "Indian Institute of Technology Bombay (IIT Bombay)",
-      logoUrl: "iit-bombay-logo.jpg",
-      rating: 9.8,
-      popularCourse: "Computer Science and Engineering",
-      courseFee: 250000,
-      reviewCount: 12500,
-      location: "Mumbai, Maharashtra",
-      approvedBy: "UGC, AICTE",
-      establishedIn: 1958,
-      collegeImg: "iit-bombay-campus.jpg",
-      description:
-        "A premier engineering institution in India known for its academic excellence and innovation.",
-    },
-    {
-      name: "St. Stephen's College",
-      logoUrl: "st-stephens-logo.jpg",
-      rating: 9.5,
-      popularCourse: "Economics (Hons.)",
-      courseFee: 50000,
-      reviewCount: 8500,
-      location: "Delhi",
-      approvedBy: "UGC",
-      establishedIn: 1881,
-      collegeImg: "st-stephens-campus.jpg",
-      description:
-        "A prestigious college offering world-class education in arts and sciences.",
-    },
-    {
-      name: "Indian School of Business (ISB)",
-      logoUrl: "isb-logo.jpg",
-      rating: 9.6,
-      popularCourse: "MBA",
-      courseFee: 3000000,
-      reviewCount: 6700,
-      location: "Hyderabad, Telangana",
-      approvedBy: "AACSB, EQUIS",
-      establishedIn: 2001,
-      collegeImg: "isb-campus.jpg",
-      description:
-        "A globally recognized business school offering cutting-edge management programs.",
-    },
-    {
-      name: "National Law School of India University (NLSIU)",
-      logoUrl: "nlsiu-logo.jpg",
-      rating: 9.4,
-      popularCourse: "BA LLB (Hons.)",
-      courseFee: 200000,
-      reviewCount: 9400,
-      location: "Bengaluru, Karnataka",
-      approvedBy: "UGC, BCI",
-      establishedIn: 1987,
-      collegeImg: "nlsiu-campus.jpg",
-      description:
-        "The premier institution for legal education in India with excellent placement opportunities.",
-    },
-    {
-      name: "Loyola College",
-      logoUrl: "loyola-logo.jpg",
-      rating: 9.2,
-      popularCourse: "B.Sc. Computer Science",
-      courseFee: 40000,
-      reviewCount: 7800,
-      location: "Chennai, Tamil Nadu",
-      approvedBy: "UGC, NAAC",
-      establishedIn: 1925,
-      collegeImg: "loyola-campus.jpg",
-      description:
-        "One of the best arts and science colleges in India with a focus on quality education.",
-    },
-  ];
-  const trendingExams = [
-    "GRE",
-    "GMAT",
-    "SAT",
-    "ACT",
-    "IELTS",
-    "TOEFL",
-    "JEE",
-    "NEET",
-    "CAT",
-    "GATE",
-    "CLAT",
-    "UPSC",
-    "SSC",
-    "IBPS",
-    "RRB",
-    "AWS",
-    "CCNA",
-    "CEH",
-    "CISSP",
-    "PMP",
-    "CPA",
-    "CFA",
-    "LSAT",
-    "MCAT",
-  ];
-  const trendingCollegeDegrees = [
-    "BTech",
-    "MTech",
-    "BEE",
-    "MEE",
-    "BCE",
-    "MCE",
-    "BME",
-    "MME",
-    "BCA",
-    "MCA",
-    "BTech-CS",
-    "MTech-CS",
-    "BSE",
-    "BBA",
-    "MBA",
-    "BCom",
-    "MCom",
-    "MBBS",
-    "BDS",
-    "BAMS",
-  ];
-
   const data = [
     {
       id: "1",
@@ -404,114 +260,33 @@ const page = () => {
     },
   ];
 
-  const indiaPopularCities = [
+  const timelineData = [
     {
-      name: "Mumbai",
-      img: "pune.png",
-      colleges: 125,
+      title: "Choose Your Major",
+      description:
+        "Explore different fields of study and select the one that aligns with your interests and career goals.",
     },
     {
-      name: "Delhi",
-      img: "delhi.png",
-      colleges: 150,
+      title: "Research Colleges",
+      description:
+        "Find universities that offer your preferred major and compare their courses, faculty, and rankings.",
     },
     {
-      name: "Bengaluru",
-      img: "bengaluru.png",
-      colleges: 140,
+      title: "Prepare for Exams",
+      description:
+        "Study for entrance exams such as SAT, ACT, or specific college entrance tests required for admission.",
     },
     {
-      name: "Chennai",
-      img: "chennai.png",
-      colleges: 110,
+      title: "Submit Applications",
+      description:
+        "Complete college applications, write essays, and submit all required documents before deadlines.",
     },
     {
-      name: "Kolkata",
-      img: "delhi.png",
-      colleges: 95,
-    },
-    {
-      name: "Hyderabad",
-      img: "hyderabad.png",
-      colleges: 130,
-    },
-    {
-      name: "Pune",
-      img: "pune.png",
-      colleges: 105,
-    },
-    {
-      name: "Ahmedabad",
-      img: "bengaluru.png",
-      colleges: 90,
-    },
-    {
-      name: "Jaipur",
-      img: "delhi.png",
-      colleges: 85,
-    },
-    {
-      name: "Lucknow",
-      img: "chennai.png",
-      colleges: 80,
+      title: "Get Admission & Enroll",
+      description:
+        "Once accepted, complete the enrollment process, pay tuition, and prepare for your academic journey.",
     },
   ];
-
-  const visualStory = {
-    title: "Journey Through College Life", // The main title of the story
-    description:
-      "Experience the milestones and memories of college life through this engaging visual story. From admission to graduation, explore every step of the journey.", // A brief description
-    sections: [
-      {
-        id: 1,
-        title: "Admission Day", // Section title
-        subtitle: "The Beginning of a New Chapter", // Optional subtitle
-        image: "https://example.com/images/admission-day.jpg", // URL for the section's main image
-        video: "https://example.com/videos/admission-day.mp4", // Optional video for this section
-        content:
-          "Starting college is an exciting journey. The first day is filled with emotions—meeting new friends, exploring the campus, and imagining the future ahead.",
-        animation: "fade-in", // Optional animation for how the section appears
-      },
-      {
-        id: 2,
-        title: "Campus Life",
-        subtitle: "Living the Dream",
-        image: "https://example.com/images/campus-life.jpg",
-        video: null, // No video for this section
-        content:
-          "From late-night group studies to cultural festivals, campus life is where memories are made. The friendships and experiences shape your personality forever.",
-        animation: "slide-up",
-      },
-      {
-        id: 3,
-        title: "Exams and Challenges",
-        subtitle: "Overcoming Obstacles",
-        image: "https://example.com/images/exams.jpg",
-        video: "https://example.com/videos/exams.mp4",
-        content:
-          "Every student faces challenges, from tough exams to balancing academics with extracurriculars. These moments test your resilience and determination.",
-        animation: "zoom-in",
-      },
-      {
-        id: 4,
-        title: "Graduation Day",
-        subtitle: "A Proud Moment",
-        image: "https://example.com/images/graduation.jpg",
-        video: null,
-        content:
-          "The culmination of years of hard work and dedication. Graduation is not just the end but a new beginning to a world of opportunities.",
-        animation: "fade-in-up",
-      },
-    ],
-    theme: {
-      primaryColor: "#11235A", // Customizable theme color
-      font: "Raleway, sans-serif", // Font for the story
-    },
-    callToAction: {
-      text: "Start Your Journey Now", // CTA text
-      link: "/apply", // Link to the next step (e.g., application or signup page)
-    },
-  };
 
   return (
     <>
@@ -565,14 +340,24 @@ const page = () => {
 
       <KnowMoreSection />
       <DetailsVIdeoIndex />
-      <div className="  mt-4 both-side-padding !container mx-auto">
-        {/* <Timeline/> */}
+      <div className="  my-5 both-side-padding !container mx-auto">
         <h2 data-aos="fade-right" className="text-xl mb-5  font-bold">
           <span className="">What</span> We Provide
         </h2>
         <WhatWeProvide />
       </div>
-
+      <div className="bg-white my-5 ">
+        <div className="both-side-padding  !container mx-auto py-5">
+          <h2
+            data-aos="fade-right"
+            data-aos-delay="100"
+            className="text-xl mb-5  font-bold"
+          >
+            <span className="">Admission Process</span>
+          </h2>
+          <MajorVerticalTimeline object={timelineData} />
+        </div>
+      </div>
       <div className="bg-[url('/Others/wave-effect.png')] w-full object-cover  pt-12 pb-5 ">
         <div
           data-aos="fade-up"
