@@ -6,7 +6,6 @@ import ShortFilter from "@/components/MajorComponents/ShortFilter";
 
 import dummyColleges from "@/app/constant";
 const CollegeList = ({ searchParams }) => {
-  console.log("searchParams", searchParams);
 
   const collegeNews = [
     {

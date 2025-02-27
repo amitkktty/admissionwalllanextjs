@@ -12,7 +12,6 @@ import CollegeDetailsTabContent from "@/app/college/CollegeDetailsTabContent";
 import UnivarsityDetailsTabContent from "../UnivarsityDetailsTabContent";
 
 const CollegeDetails = ({ params }) => {
-  console.log(params.university_key);
 
   const trendingNews = [
     {

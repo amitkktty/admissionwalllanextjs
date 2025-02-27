@@ -374,7 +374,6 @@ const Faq = ({ searchParams }) => {
   const questionID = questionWithId[0];
   const searchQuestion = questionWithId[1];
 
-  // console.log("myQuestionId", myQuestionId === undefined);
 
   const [search, setSearch] = useState(searchQuestion || "");
 

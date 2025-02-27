@@ -26,7 +26,6 @@ const PopularCollegesFilled = () => {
     if (activeCourseId) {
       setColleges(topCollegeBasedOnCourse);
     } else {
-      console.log("topColleges", topColleges);
       setColleges(topColleges);
     }
   }, [topCollegeBasedOnCourse, topColleges]);

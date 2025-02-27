@@ -125,9 +125,7 @@ const MajorFilter = ({ filterArray }) => {
   }, [selectedFilters]);
 
   useEffect(() => {
-    console.log("selectedFilters");
-
-    console.log(selectedFilters);
+   
   }, [selectedFilters]);
 
   useEffect(() => {
@@ -152,7 +150,6 @@ const MajorFilter = ({ filterArray }) => {
         );
 
         const data = await response.json();
-        console.log(data.data);
         setCollegeData(data.data);
       } catch (error) {
         console.error("Error fetching colleges:", error);
