@@ -4,6 +4,7 @@ import { FaStar } from "react-icons/fa";
 import MoreDropDownMenu from "./MoreDropDownMenu";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
 
 const CollegeCard = ({ object }) => {
   const image_base_url = process.env.NEXT_PUBLIC_IMAGE_URL;
@@ -14,13 +15,6 @@ const CollegeCard = ({ object }) => {
   // }else{
   //   fee = `${(fee / 100000).toFixed(1)} Lac`;
   // }
-
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
 
  
 
@@ -36,7 +30,7 @@ const CollegeCard = ({ object }) => {
         />
         <div className=" absolute flex items-end h-full bg-[#0000006e] z-[2] top-0 left-0 text-white w-full ">
           <Link
-            href={`/college_details/${object.id + "-" + object.popular_name}`}
+            href={`/college/${object.id + "-" + formatString(object.popular_name)}`}
           >
             <div className="flex gap-3 p-3  ">
               <img loading="lazy"
@@ -95,8 +89,8 @@ const CollegeCard = ({ object }) => {
                   {object.courses &&
                     object.courses.map((item, index) => (
                       <Link
-                        href={`/course_details/${
-                          item.id + "-" + removeDoubleQuotes(item.course_name)
+                        href={`/course/${
+                          item.id + "-" + formatString(item.course_name)
                         }`}
                         key={index}
                         className="hover:underline hover:font-semibold text-[var(--active-color)]"
@@ -135,8 +129,8 @@ const CollegeCard = ({ object }) => {
         {/* <p className="py-1 px-2 text-[var(--muted-color)] font-[500] text-xs line-clamp-1 font-sans">{object.description}</p> */}
         <hr />
         <Link
-          href={`/college_details/${
-            object.id + "-" + object.popular_name
+          href={`/college/${
+            object.id + "-" + formatString(object.popular_name)
           }?active=CourseFee`}
         >
           <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)]  text-xs cursor-pointer p-1 flex  justify-between">

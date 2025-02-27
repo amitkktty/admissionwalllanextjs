@@ -25,12 +25,7 @@ const ExamDetails = async ({ params, searchParams }) => {
     return text.replace(/([a-z])([A-Z])/g, "$1 $2");
   }
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+ 
 
   const exam_id = parseInt(params.exam_key.split("-")[0]); // Extract the dynamic route parameter
   const active = addSpacesBetweenWords(searchParams.active);

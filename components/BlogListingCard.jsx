@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Badge } from "./ui/badge";
+import { formatString } from "@/app/helperFuncions";
 
 const BlogListingCard = ({ object }) => {
   const formattedDate = object.date;
@@ -24,7 +25,7 @@ const BlogListingCard = ({ object }) => {
         <h2 className="font-bold text-lg mb-2 line-clamp-1 text-gray-800">{object.title}</h2>
         <p className="text-gray-600 text-sm mb-4 ">
           <span className="line-clamp-3">{object.desc}</span>
-          <Link href={`/blog_details/${object.id}`} className=" capitalize underline text-sm text-[var(--active-color)] font-semibold">
+          <Link href={`/blog/${object.id+'-'+formatString(object.title)}`} className=" capitalize underline text-sm text-[var(--active-color)] font-semibold">
             read more
           </Link>
         </p>

@@ -6,6 +6,7 @@ import { FaArrowLeft, FaArrowRight, FaLongArrowAltRight } from "react-icons/fa";
 import useAppStore from "@/Store/useAppStore";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { formatString } from "@/app/helperFuncions";
 const ExamPreParationSlide = () => {
   const { topExams } = useAppStore();
 
@@ -45,7 +46,7 @@ const ExamPreParationSlide = () => {
             <SwiperSlide key={index}>
               <div className="bg-white flex items-center md:items-start  h-full relative p-2 pb-10 rounded-md ">
                 <div>
-                  <Link  href={`/exam_details/${item.id + "-" + item.exam_name}`} className="hover:underline uppercase text-2xl font-raleway font-bold text-[var(--active-color)]">
+                  <Link  href={`/exam/${item.id + "-" + formatString(item.exam_name)}`} className="hover:underline uppercase text-2xl font-raleway font-bold text-[var(--active-color)]">
                     {item.exam_name}
                   </Link>
                   <p className="text-sm line-clamp-6 font-sans">
@@ -55,7 +56,7 @@ const ExamPreParationSlide = () => {
                   </p>
                   <div>
                     <Link
-                      href={`/exam_details/${item.id + "-" + item.exam_name}`}
+                      href={`/exam/${item.id + "-" + formatString(item.exam_name)}`}
                       className="flex  absolute bottom-2 items-center justify-center font-semibold gap-2 text-sm bg-[var(--h-bg-color)] text-white hover:bg-[var(--active-color)] hover:scale-95  transition-all duration-200 ease-in-out px-3 py-1 rounded-lg"
                     >
                       Join Now <FaLongArrowAltRight />

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatString } from "@/app/helperFuncions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CardTitle } from "@/components/ui/card";
@@ -21,7 +22,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
         />
         <div className="mt-1">
           <Link
-            href={`/exam_details/${object.id + "-" + object.exam_name}`}
+            href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}
             className=" font-semibold hover:underline"
           >
             {object.exam_name}
@@ -60,15 +61,15 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               gridMode ? "md:grid-cols-2" : "md:grid-cols-4 lg:grid-cols-5"
             } gap-2 w-full grid-cols-2 mt-5`}
           >
-            <Link href={`/exam_details/${object.id + "-" + object.exam_name}`}>
+            <Link href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}>
               <Button className="w-full hover:text-white bg-transparent  text-black border  hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs">
                 <FileText className="md:size-4 size-2" />
                 Application Process
               </Button>
             </Link>
             <Link
-              href={`/exam_details/${
-                object.id + "-" + object.exam_name
+              href={`/exam/${
+                object.id + "-" + formatString(object.exam_name)
               }?active=ExamPattern`}
             >
               <Button
@@ -80,8 +81,8 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               </Button>
             </Link>
             <Link
-              href={`/exam_details/${
-                object.id + "-" + object.exam_name
+              href={`/exam/${
+                object.id + "-" + formatString(object.exam_name)
               }?active=PreviousYearPapers`}
             >
               <Button
@@ -93,7 +94,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               </Button>
             </Link>
 
-            <Link href={`/exam_details/${object.id + "-" + object.exam_name}`}>
+            <Link href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}>
               <Button
                 variant="default"
                 className="w-full bg-[var(--active-color)] hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"

@@ -2,13 +2,9 @@ import { MdOutlineFileDownload as IoCloudDownloadOutline } from "react-icons/md"
 import { IoGitCompareSharp } from "react-icons/io5";
 import { FaRegShareSquare, FaStar } from "react-icons/fa";
 import Link from "next/link";
+import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
 const CourseCard = ({ object }) => {
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+ 
 
   let fee = parseInt(removeDoubleQuotes(object.fee));
 
@@ -26,8 +22,8 @@ const CourseCard = ({ object }) => {
         <div>
           <div className="flex hover:underline justify-between">
             <Link
-              href={`/course_details/${
-                object.id + "-" + removeDoubleQuotes(object.course_name)
+              href={`/course/${
+                object.id + "-" + formatString(object.course_name)
               }`}
               className="text-md font-semibold"
             >

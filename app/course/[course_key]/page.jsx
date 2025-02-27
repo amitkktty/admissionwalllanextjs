@@ -10,6 +10,7 @@ import TrendingExams from "@/components/TrendingExams";
 
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
 import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 
 const Course = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -19,12 +20,6 @@ const Course = async ({ params, searchParams }) => {
   const course_id = parseInt(params.course_key.split("-")[0]); // Extract the dynamic route parameter
   // const active = addSpacesBetweenWords(searchParams.active);
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
   async function fetchCourseData(key) {
     if (!key) {
       console.error("Invalid key: key is undefined or null.");

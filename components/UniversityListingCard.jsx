@@ -1,3 +1,4 @@
+import { formatString } from "@/app/helperFuncions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -67,7 +68,7 @@ const UniversityListingCard = ({
         </div>
       </CardContent>
       <CardFooter className="p-3">
-        <Link href={`/university_details/${id}`} className="w-full text-white flex items-center font-semibold rounded-md py-2 justify-center text-sm bg-[var(--active-color)] hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)]">
+        <Link href={`/university/${id+'-'+formatString(name)}`} className="w-full text-white flex items-center font-semibold rounded-md py-2 justify-center text-sm bg-[var(--active-color)] hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)]">
           Explore University
           <ChevronRight className="h-4 w-4 ml-2" />
         

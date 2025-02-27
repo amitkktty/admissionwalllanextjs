@@ -1,6 +1,7 @@
 'use client'
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
+import { formatString } from "../helperFuncions";
 
 const DropDownContent = ({object}) => {
   return (
@@ -10,7 +11,7 @@ const DropDownContent = ({object}) => {
           <p>{object[0].title}</p>
           <div className="flex flex-col">
             {object[0].items.map((item, index) => (
-              <Link href={`/exam_details/${item.id + '-'+item.name}`}
+              <Link href={`/exam/${item.id + '-'+formatString(item.name)}`}
                 key={index}
                 className="py-1 text-xs text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
               >
@@ -23,7 +24,7 @@ const DropDownContent = ({object}) => {
           <p>{object[1].title}</p>
           <div className="flex flex-col">
             {object[1].items.map((item, index) => (
-              <Link href={`/exam_details/${item.id + '-'+item.name}`}
+              <Link href={`/exam/${item.id + '-'+formatString(item.name)}`}
                 key={index}
                 className="py-1 text-xs text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
               >
@@ -51,7 +52,7 @@ const DropDownContent = ({object}) => {
           <p>{object[3].title}</p>
           <div className="flex flex-col">
             {object[3].items.map((item, index) => (
-              <Link href={`/course_details/${item.id + '-'+item.name}`}
+              <Link href={`/course/${item.id + '-'+formatString(item.name)}`}
                 key={index}
                 className="py-1 text-xs text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
               >
@@ -65,7 +66,7 @@ const DropDownContent = ({object}) => {
         <p>{object[4].title}</p>
         <div className="flex flex-col">
           {object[4].items.map((item, index) => (
-            <Link href={`/college_details/${item.id + '-'+item.name}`}
+            <Link href={`/college/${item.id + '-'+formatString(item.name)}`}
               key={index}
               className="py-1 text-xs text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
             >
@@ -78,7 +79,7 @@ const DropDownContent = ({object}) => {
         <p>{object[5].title}</p>
         <div className="flex flex-col">
           {object[5].items.map((item, index) => (
-            <Link href={`/college_details/${item.id + '-'+item.name}`}
+            <Link href={`/college/${item.id + '-'+formatString(item.name)}`}
               key={index}
               className="py-1 text-xs text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
             >

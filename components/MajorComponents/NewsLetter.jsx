@@ -1,4 +1,5 @@
 "use client";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 import { Input } from "@/components/ui/input";
 import useAppStore from "@/Store/useAppStore";
 import { useState } from "react";
@@ -10,12 +11,6 @@ const NewsLetter = () => {
     setSelectedCourse(e.target.value);
   };
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
 
   return (
     <>

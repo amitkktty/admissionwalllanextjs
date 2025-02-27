@@ -3,6 +3,7 @@ import Marquee from "../ui/marquee";
 import { IoTimerOutline } from "react-icons/io5";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import Link from "next/link";
+import { formatString } from "@/app/helperFuncions";
 
 function Testimonial() {
   const userTestimonials = [
@@ -155,7 +156,7 @@ function Testimonial() {
             data-aos ='fade-up' data-aos-delay='100'
           >
             {userTestimonials.map((testimonial, index) => (
-              <Link href={`/reviews?id=${testimonial.id+'-'+testimonial.title}`} key={index} className="p-4 border bg-white rounded-xl">
+              <Link href={`/reviews?id=${testimonial.id+'-'+formatString(testimonial.title)}`} key={index} className="p-4 border bg-white rounded-xl">
                 <p className="text-[var(--muted-color)] text-[15px]">
                   {testimonial.description}
                 </p>

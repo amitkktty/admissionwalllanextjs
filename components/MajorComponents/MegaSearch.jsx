@@ -1,5 +1,6 @@
 "use client";
 
+import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
 import {
   CommandDialog,
   CommandEmpty,
@@ -18,12 +19,7 @@ const MegaSearch = () => {
   const [query, setQuery] = useState(null); // State to hold input value
   const [searchResult, setSearchResult] = useState([]); // Holds search results
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+  
   // Update query when the input changes
   const handleInputChange = (e) => {
     setQuery(e.target.value);
@@ -55,8 +51,8 @@ const MegaSearch = () => {
       name: "Top Government Medical Colleges",
       url: "/colleges?stream=medical",
     },
-    { name: "Best MBA Colleges", url: "/colleges/mba" },
-    { name: "Top Law Colleges", url: "/colleges/law" },
+    { name: "Best MBA Colleges", url: "/colleges?stream=mba" },
+    { name: "Top Law Colleges", url: "/colleges?stream=law" },
     {
       name: "Best Colleges for AI & Data Science",
       url: "/colleges?stream=ai-data-science",
@@ -125,8 +121,8 @@ const MegaSearch = () => {
             <CommandGroup heading="Search Results">
               {searchResult.map((data, index) => (
                 <Link
-                  href={`/${data.source_table.split("_")[1]}_details/${
-                    data.id + "-" + removeDoubleQuotes(data.name)
+                  href={`/${data.source_table.split("_")[1]}/${
+                    data.id + "-" + formatString(data.name)
                   }`}
                   className="flex items-center group  justify-between text-sm mb-3 cursor-pointer text-[var(--active-color)]"
                   key={index}

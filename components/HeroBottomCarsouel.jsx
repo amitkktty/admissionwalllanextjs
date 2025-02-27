@@ -77,11 +77,11 @@ const HeroBottomCarsouel = ({ object }) => {
             },
             1024: {
               slidesPerView: 3,
-              spaceBetween: 20,
+              spaceBetween: 10,
             },
             1530: {
               slidesPerView: 4,
-              spaceBetween: 30,
+              spaceBetween: 20,
             },
           }}
           modules={[Autoplay, Navigation, Pagination]}

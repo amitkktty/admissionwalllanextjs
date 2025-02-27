@@ -7,8 +7,8 @@ import { FaLocationDot } from "react-icons/fa6";
 
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import { PiRankingLight } from "react-icons/pi";
-import CollegeDetailsBannerStar from "@/app/college_details/CollegeDetailsBannerStar";
-import CollegeDetailsTabContent from "@/app/college_details/CollegeDetailsTabContent";
+import CollegeDetailsBannerStar from "@/app/college/CollegeDetailsBannerStar";
+import CollegeDetailsTabContent from "@/app/college/CollegeDetailsTabContent";
 import UnivarsityDetailsTabContent from "../UnivarsityDetailsTabContent";
 
 const CollegeDetails = ({ params }) => {

@@ -7,7 +7,7 @@ export async function GET(req) {
 
   try {
     // Define API requests
-    const collegeDetailsRequest = fetch(`${server_url}/college-by-id`, {
+    const collegeDetailsRequest = fetch(`${server_url}/college-by-id?table_name=tbl_college`, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",

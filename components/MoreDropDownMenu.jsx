@@ -1,4 +1,5 @@
 'use client'
+import { removeDoubleQuotes } from "@/app/helperFuncions"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -9,12 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 const MoreDropDownMenu = ({object}) => {
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+ 
   return (
     <DropdownMenu >
     <DropdownMenuTrigger asChild>

@@ -14,6 +14,7 @@ import DetailsHeroSectionImageCollage from "@/components/MajorComponents/Details
 import SocialShare from "@/components/MajorComponents/SocialShare";
 import { notFound } from "next/navigation";
 import { Download, ExternalLink } from "lucide-react";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 
 const CollegeDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -28,12 +29,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
     return text.replace(/([a-z])([A-Z])/g, "$1 $2");
   }
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+  
 
   const college_id = parseInt(params.college_key.split("-")[0]); // Extract the dynamic route parameter
   const active = addSpacesBetweenWords(searchParams.active);

@@ -1,3 +1,4 @@
+import { formatString } from "@/app/helperFuncions";
 import BlogListingCard from "@/components/BlogListingCard";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import SmButton from "@/components/SmButton";
@@ -267,7 +268,7 @@ const page = ({ params }) => {
                   />
                   <div>
                     <Link
-                      href={`/blog_details/${item.id + "-" + item.title}`}
+                      href={`/blog/${item.id + "-" + formatString(item.title)}`}
                       className="text-sm font-semibold hover:underline"
                     >
                       {item.title}

@@ -10,6 +10,7 @@ import dummyColleges from "../constant";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import Marquee from "@/components/ui/marquee";
 import VisualStories from "@/components/MajorComponents/VisualStories";
+import { formatString } from "../helperFuncions";
 
 const newsUpdatesTabs = [
   "All News",
@@ -487,7 +488,7 @@ const page = () => {
           {collegeCounselingNews.map((news, index) => (
             <Link
               key={index}
-              href={`news_updates?category=${news.id + "-" + news.title}`}
+              href={`news_updates?category=${news.id + "-" + formatString(news.title)}`}
               className="text-[var(--active-color)] text-xs  hover:font-semibold"
             >
               {news.title}

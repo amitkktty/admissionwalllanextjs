@@ -1,3 +1,4 @@
+import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
 import Link from "next/link";
 import React from "react";
 import { FaLongArrowAltRight } from "react-icons/fa";
@@ -5,12 +6,7 @@ import { FaLongArrowAltRight } from "react-icons/fa";
 const CountryFreeCounselling = async () => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+  
 
   async function fetchCountyData(key) {
     try {
@@ -56,7 +52,7 @@ const CountryFreeCounselling = async () => {
         </p>
         <div className="mt-3">
           {data.slice(0,9).map((item, index) => (
-            <Link data-aos ='fade-up' href={`/country_details/${item.id + '-' + item.name}`} key={index} className="flex mt-2 hover:underline items-center gap-3">
+            <Link data-aos ='fade-up' href={`/country_details/${item.id + '-' + formatString(item.name)}`} key={index} className="flex mt-2 hover:underline items-center gap-3">
               <img loading="lazy"
                 src={`${image_url + "/" + removeDoubleQuotes(item.flag)}`}
                 alt={item.name}

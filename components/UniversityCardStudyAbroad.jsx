@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { MdOutlineArrowForwardIos } from "react-icons/md";
 import Link from "next/link";
+import { formatString } from "@/app/helperFuncions";
 
 const UniversityCardStudyAbroad = ({ object }) => {
   return (
@@ -29,7 +30,7 @@ const UniversityCardStudyAbroad = ({ object }) => {
           {object.description}
         </p>
         <div className="flex justify-center">
-        <Link href={`/university_details/${object.id+'-'+object.name}`} className=" my-3 capitalize flex items-center cursor-pointer hover:shadow-md hover:shadow-[var(--active-color)] gap-2 bg-[var(--active-color)] text-white text-sm py-2 px-4 rounded-sm">
+        <Link href={`/university/${object.id+'-'+formatString(object.name)}`} className=" my-3 capitalize flex items-center cursor-pointer hover:shadow-md hover:shadow-[var(--active-color)] gap-2 bg-[var(--active-color)] text-white text-sm py-2 px-4 rounded-sm">
           explore University <MdOutlineArrowForwardIos />
         </Link>
         </div>

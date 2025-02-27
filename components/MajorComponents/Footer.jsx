@@ -13,19 +13,14 @@ import { GrAndroid } from "react-icons/gr";
 import { FaXTwitter } from "react-icons/fa6";
 import useAppStore from "@/Store/useAppStore";
 import Link from "next/link";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 
 const Footer = () => {
   const { topColleges, topCourses, topExams, topCountries } = useAppStore();
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
   function topUrl(input, quoteType = '"') {
     if (input === null || input === undefined) return "";
-    const strInput = String(input);
+    const strInput = String(input).toLocaleLowerCase();
     const quoteRegex = new RegExp(quoteType, "g");
     const noQuotes = strInput.replace(quoteRegex, "");
     const withHyphens = noQuotes.replace(/\s+/g, "-");
@@ -129,7 +124,7 @@ const Footer = () => {
           <div className="mt-2">
             {topCourses.slice(0, 10).map((item, index) => (
               <Link
-                href={`/course_details/${
+                href={`/course/${
                   item.id + "-" + topUrl(item.course_short_name)
                 }`}
                 key={index}
@@ -145,7 +140,7 @@ const Footer = () => {
           <div className="mt-2">
             {topExams.slice(0, 10).map((item, index) => (
               <Link
-                href={`/exam_details/${item.id + "-" + topUrl(item.exam_name)}`}
+                href={`/exam/${item.id + "-" + topUrl(item.exam_name)}`}
                 key={index}
                 className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold  text-xs"
               >
@@ -206,7 +201,7 @@ const Footer = () => {
           <div className="mt-2">
             {topColleges.map((item, index) => (
               <Link
-                href={`/college_details/${
+                href={`/college/${
                   item.id + "-" + topUrl(item.popular_name)
                 }`}
                 key={index}
@@ -222,7 +217,7 @@ const Footer = () => {
           <div className="mt-2">
             {topUniversities.slice(0, 10).map((item, index) => (
               <Link
-                href={`/university_details/${
+                href={`/university/${
                   item.id + "-" + topUrl(item.name)
                 }`}
                 key={index}
@@ -240,7 +235,7 @@ const Footer = () => {
           <div className="mt-2">
             {maxPlacementsByCollege.slice(0, 10).map((item, index) => (
               <Link
-                href={`/college_details/${item.id + "-" + topUrl(item.name)}`}
+                href={`/college/${item.id + "-" + topUrl(item.name)}`}
                 key={index}
                 className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
               >

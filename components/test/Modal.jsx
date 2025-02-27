@@ -14,6 +14,7 @@ import { FaLocationDot } from "react-icons/fa6";
 import { MdCall, MdEmail } from "react-icons/md";
 import Select from 'react-select';
 import SelectTest from "./SelectTest";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 
 const Modal = () => {
   const { isAuthModalOpen, setAuthModalOpen, isUserLoggedIn, setUserLoggedIn } =
@@ -53,12 +54,7 @@ const Modal = () => {
       setUserLoggedIn(true);
     }
   };
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+
   const transfromForReactSelect = (arr) => {
     return arr.map((item) => ({
       value: `${item.id}-${removeDoubleQuotes(item.name)}`,

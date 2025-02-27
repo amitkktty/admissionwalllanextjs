@@ -25,6 +25,7 @@ import ReactPlayer from "react-player";
 import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
 import FacilitiesCard from "./FacilitiesCard";
 import { IoPrint } from "react-icons/io5";
+import { removeDoubleQuotes } from "../helperFuncions";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab } = useAppStore();
@@ -32,12 +33,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
 
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name

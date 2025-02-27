@@ -2,6 +2,7 @@
 import MajorPagination from "@/components/MajorPagination";
 import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
+import { formatString } from "../helperFuncions";
 
 const testimonials = [
   {
@@ -713,7 +714,7 @@ const TestimonialPage = () => {
                 <div className="flex items-center space-x-4">
                   <img src={t.img} alt={t.name} className="w-14 h-14 rounded-full" />
                   <div>
-                    <Link href={`/news_updates/author/${t.id + "-" + t.name}`}>
+                    <Link href={`/news_updates/author/${t.id + "-" + formatString(t.name)}`}>
                       <h3 className="font-semibold hover:underline">{highlightText(t.name)}</h3>
                     </Link>
                     <p className="text-sm text-gray-500">{highlightText(t.topic)}</p>
@@ -725,7 +726,7 @@ const TestimonialPage = () => {
                   dangerouslySetInnerHTML={{ __html: t.desc }}
                 />
                 <Link
-                  href={`/news_updates_details/${t.id + "-" + t.topic}`}
+                  href={`/news_updates_details/${t.id + "-" + formatString(t.topic)}`}
                   className="float-end text-sm mt-1 hover:underline text-[var(--active-color)] font-semibold"
                 >
                   Read More
@@ -749,13 +750,13 @@ const TestimonialPage = () => {
             {topTestimonials.map((t) => (
               <li key={t.id} className="hover:shadow-md rounded-md">
                 <Link
-                  href={`/news_updates_details/${t.id + "-" + t.topic}`}
+                  href={`/news_updates_details/${t.id + "-" + formatString(t.topic)}`}
                   className="mb-1 rounded-md flex items-center bg-white gap-2 p-1 px-2 relative"
                 >
                   <img className="w-14 h-14 rounded-sm" src={t.img} alt={t.name} />
                   <div>
                     <Link
-                      href={`/news_updates/author/${t.id + "-" + t.name}`}
+                      href={`/news_updates/author/${t.id + "-" + formatString(t.name)}`}
                       className="font-semibold hover:underline text-sm"
                     >
                       {t.name}

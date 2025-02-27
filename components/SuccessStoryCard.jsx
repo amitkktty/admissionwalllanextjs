@@ -1,3 +1,4 @@
+import { formatString } from "@/app/helperFuncions";
 import Link from "next/link";
 import React from "react";
 import { FaLongArrowAltRight } from "react-icons/fa";
@@ -16,7 +17,7 @@ const SuccessStoryCard = ({ object }) => {
       <div className="bg-[var(--lighter-bg-color)] p-1 ">
         <p className="text-[var(--active-color)] text-lg">{object.name}</p>
         <p className="text-xs">
-          <span>{object.description}</span> <Link href={`/blog_details/${object.id+'-'+object.name}`} className=" float-end flex items-center gap-1 text-[var(--active-color)] hover:font-semibold hover:underline mr-1 ml-auto cursor-pointer">Read More<FaLongArrowAltRight /></Link>
+          <span>{object.description}</span> <Link href={`/blog/${object.id+'-'+formatString(object.name)}`} className=" float-end flex items-center gap-1 text-[var(--active-color)] hover:font-semibold hover:underline mr-1 ml-auto cursor-pointer">Read More<FaLongArrowAltRight /></Link>
         </p>
       </div>
     </div>

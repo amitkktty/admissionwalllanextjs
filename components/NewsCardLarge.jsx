@@ -1,4 +1,5 @@
 // "use client";
+import { formatString } from "@/app/helperFuncions";
 import Link from "next/link";
 import ReactPlayer from "react-player";
 
@@ -59,7 +60,7 @@ const NewsCardLarge = ({ object }) => {
         <p className=" text-[var(--muted-color)] mt-3 mb-6">{object.desc}</p>
         <div className=" flex justify-center md:justify-normal">
           <Link
-            href={`/news_updates_details/${object.id + "-" + object.title}`}
+            href={`/news_updates_details/${object.id + "-" + formatString(object.title)}`}
             className=" text-[var(--active-color)] border border-[var(--active-color)] px-5 py-2 rounded-sm hover:text-white hover:bg-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Continue Reading

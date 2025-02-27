@@ -5,20 +5,15 @@ import { ChevronRight } from "lucide-react";
 import useAppStore from "@/Store/useAppStore";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 
 const TrendingExams = ({ object }) => {
   const router = useRouter();
   const { topExams } = useAppStore();
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
   const handleNavigate = (url) => {
     if (url) {
-      router.push(`exam_details/${url}`);
+      router.push(`exam/${url}`);
     }
   };
   return (

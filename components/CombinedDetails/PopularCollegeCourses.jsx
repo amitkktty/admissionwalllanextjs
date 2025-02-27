@@ -3,6 +3,7 @@ import useAppStore from "@/Store/useAppStore";
 import SmButton from "../SmButton";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 
 const PopularCollegeCourses = () => {
   const {
@@ -54,10 +55,7 @@ const PopularCollegeCourses = () => {
 
   if (courseNameList.length === 0) return null;
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    return String(input).replace(/"/g, "");
-  }
+ 
 
   function course(id) {
     if (!id) return "All";

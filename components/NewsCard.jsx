@@ -1,3 +1,4 @@
+import { formatString } from "@/app/helperFuncions";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
@@ -83,7 +84,7 @@ const NewsCard = ({ object,className }) => {
         </Link>
       </div>
       <div>
-        <Link href={`/news_updates_details/${object.id + "-" + object.title}`} className=" hover:underline">
+        <Link href={`/news_updates_details/${object.id + "-" + formatString(object.title)}`} className=" hover:underline">
           <h3 className="-mt-3 mb-1 text-sm font-semibold line-clamp-2 text-[var(--active-color)]">
             {object.title}
           </h3>
@@ -102,14 +103,14 @@ const NewsCard = ({ object,className }) => {
           <p className="text-xs">
             By:-{" "}
             <Link
-              href={`/news_updates/author/${object.author || "known"}`}
+              href={`/news_updates/author/${formatString(object.author) || "known"}`}
               className="text-[var(--light-color)]  hover:font-semibold hover:underline"
             >
               {object.author || "known"}
             </Link>
           </p>
           <Link
-            href={`/news_updates_details/${object.id + "-" + object.title}`}
+            href={`/news_updates_details/${object.id + "-" + formatString(object.title)}`}
             className="flex  max-w-fit items-center  gap-1 text-xs text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Read More <FaLongArrowAltRight />

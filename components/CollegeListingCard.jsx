@@ -4,17 +4,13 @@ import { GoStack } from "react-icons/go";
 import { CiLocationOn } from "react-icons/ci";
 import Link from "next/link";
 import { MdVerified } from "react-icons/md";
+import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
 
 const CollegeListingCard = ({ object, GridMode = false }) => {
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
 
   const coloredStars = 8 / 2;
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+ 
 
   return (
     <div data-aos='fade-up' className={`relative overflow-hidden mb-3 border bg-white rounded-lg p-1 ${!GridMode && 'md:p-3'}`}>
@@ -40,7 +36,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
         <div className="flex-1">
         <img loading="lazy" src={`/Others/verified.png`} alt="" className={`h-7 float-end ${!GridMode && 'md:-mr-2 md:-mt-2'}`} />
             <Link
-              href={`college_details/${object.id + "-" + object.college_name}`}
+              href={`college/${object.id + "-" + formatString(object.college_name)}`}
               className=" text-sm md:mr-[45px]  flex items-center gap-2 hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"
             >
               {removeDoubleQuotes(object.college_name)}{" "}

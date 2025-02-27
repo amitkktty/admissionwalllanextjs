@@ -1,3 +1,4 @@
+import { formatString } from "@/app/helperFuncions";
 import Link from "next/link";
 import { FaStar } from "react-icons/fa";
 import { IoIosTimer } from "react-icons/io";
@@ -35,7 +36,7 @@ const CollegeReviews = ({ object }) => {
             className=" size-12 rounded-full"
           />
           <div>
-            <h3 className=" font-raleway font-bold"><Link href={`/write-review?id=${object.id+'-'+object.name}`} className="hover:underline">
+            <h3 className=" font-raleway font-bold"><Link href={`/write-review?id=${object.id+'-'+formatString(object.name)}`} className="hover:underline">
             {object.name}
             </Link>
               <Link href={`/write-review?branch=${object.branch}`} className="text-xs font-normal hover:underline ml-1 text-[var(--active-color)]">{object.branch}</Link>
@@ -64,7 +65,7 @@ const CollegeReviews = ({ object }) => {
           voluptatem praesentium rem laborum odit distinctio iusto molestias
           eum, adipisci ex sint ullam. Ut ab vero officiis, dolor voluptatum
           nesciunt odit perferendis suscipit quae? A praesentium sequi esse amet
-          ipsum<span>..... </span><Link href={`/write-review?id=${object.id+'-'+object.name}`} className="font-semibold text-sm underline text-[var(--active-color)]">Read More</Link>
+          ipsum<span>..... </span><Link href={`/write-review?id=${object.id+'-'+formatString(object.name)}`} className="font-semibold text-sm underline text-[var(--active-color)]">Read More</Link>
         </p>
       
       </div>

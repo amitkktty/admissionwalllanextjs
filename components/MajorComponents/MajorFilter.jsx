@@ -7,6 +7,7 @@ import { VscGitStashApply } from "react-icons/vsc";
 import { Input } from "../ui/input";
 import { FiFilter } from "react-icons/fi";
 import ShortFilter from "./ShortFilter";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 
 const CollapsibleFilter = ({
   category,
@@ -33,12 +34,7 @@ const CollapsibleFilter = ({
     );
     handleSearchChange(category, event);
   };
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+ 
   return (
     <div className="mb-2 border overflow-hidden bg-white rounded-lg">
       <div

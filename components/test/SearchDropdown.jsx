@@ -1,4 +1,5 @@
 "use client";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 import useAppStore from "@/Store/useAppStore";
 import { Search } from "lucide-react";
 import Link from "next/link";
@@ -23,12 +24,7 @@ const SearchDropdown = ({ page }) => {
     setTimeout(() => setIsDropdownOpen(false), 100);
   };
 
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
+ 
 
   useEffect(() => {
      if (page === 'college') setTimeout(() => fetchCollegesByQuery(query), 300);
@@ -55,7 +51,7 @@ const SearchDropdown = ({ page }) => {
         <div className="absolute px-2 pt-1 w-full border border-gray-200 bg-white shadow-lg rounded-md mt-2 z-10 max-h-48 overflow-y-auto">
           {searchReasult.map((item, index) => (
             <Link
-              href={`/${page}_details/${
+              href={`/${page}/${
                 item.id +
                 "-" +
                 removeDoubleQuotes(

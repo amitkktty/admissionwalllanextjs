@@ -1,3 +1,4 @@
+import { formatString } from "@/app/helperFuncions";
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 import CommentAndReply from "@/components/MajorComponents/CommentAndReply";
 import CommentForm from "@/components/MajorComponents/CommentForm";
@@ -262,7 +263,7 @@ const page = () => {
           {collegeCounselingNews.map((news, index) => (
             <Link
               key={index}
-              href={`news_updates?category=${news.id + "-" + news.title}`}
+              href={`news_updates?category=${news.id + "-" + formatString(news.title)}`}
               className="text-[var(--active-color)] text-xs  hover:font-semibold"
             >
               {news.title}

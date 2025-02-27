@@ -1,3 +1,4 @@
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 import { FaEye } from "react-icons/fa";
 
 const MajorTable = ({ tableData, runSpan = false,isDownLoad = false }) => {
@@ -11,13 +12,6 @@ const MajorTable = ({ tableData, runSpan = false,isDownLoad = false }) => {
   //   }
   // };
 
-
-  function removeDoubleQuotes(input) {
-    if (!input) return "";
-    const strInput = String(input);
-    if (strInput.includes('"')) return strInput.replace(/"/g, "");
-    return strInput;
-  }
 
   const isValidUrl = (value) => {
     const urlRegex = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/[\w-./?%&=]*)?$/;
