@@ -1288,7 +1288,8 @@ const MenuAccordion = ({ data }) => {
                   {sub.details?.map((detail, detailIndex) => (
                     <Link
                       key={detailIndex}
-                      href={`${sub.url}${detail.id}-${detail.name}`}
+                      // href={`${sub.url}${detail.id}-${detail.name}`}
+                      href={'#'}
                       className="hover:underline cursor-pointer "
                     >
                       <CdropdownMenuItem className="cursor-pointer py-1 my-1 bg-white capitalize">
@@ -1438,14 +1439,14 @@ const Navbar = () => {
                 </div>
                 <div className="md:hidden flex items-center gap-2">
                   <ul className="flex gap-3 text-white">
-                    {/* <li
+                    <li
                       title="Ctrl + K"
                       className=" flex flex-col items-center justify-center text-center"
                       onClick={toggleSearch}
                     >
                       <IoSearchSharp className="text-lg  font-bold" />
                       <span className="text-xs font-normal">Search</span>
-                    </li> */}
+                    </li>
                     <li
                       title="Ask a Question"
                       onClick={()=>setAskQuestionOpen(true)}
@@ -1802,6 +1803,7 @@ const Navbar = () => {
                 <Link
                   key={index}
                   href={item.url}
+
                   className="hover:underline cursor-pointer"
                 >
                   <CdropdownMenuItem className="cursor-pointer">

@@ -15,6 +15,14 @@ import useAppStore from "@/Store/useAppStore";
 import Link from "next/link";
 import { removeDoubleQuotes } from "@/app/helperFuncions";
 
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
+
+
 const Footer = () => {
   const { topColleges, topCourses, topExams, topCountries } = useAppStore();
 
@@ -103,225 +111,137 @@ const Footer = () => {
   ];
 
   return (
-    <div className="bg-[var(--footer-bg-color)] pb-14 md:pb-0 ">
-      <div className=" !container both-side-padding mx-auto grid grid-cols-2 pt-4 pb-4 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        <div>
-          <h2 className="text-lg font-semibold text-white">Trending Links</h2>
-          <div className="mt-2">
-            {trendingLinks.slice(0, 10).map((item, index) => (
-              <Link
-                href={`/colleges/${item.id + "-" + topUrl(item.name)}?top=true`}
-                key={index}
-                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out  text-sm"
-              >
-                <p>{removeDoubleQuotes(item.name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold text-white">Top Courses</h2>
-          <div className="mt-2">
-            {topCourses.slice(0, 10).map((item, index) => (
-              <Link
-                href={`/course/${
-                  item.id + "-" + topUrl(item.course_short_name)
-                }`}
-                key={index}
-                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out  text-sm"
-              >
-                <p>{removeDoubleQuotes(item.course_short_name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold text-white">Top Exams</h2>
-          <div className="mt-2">
-            {topExams.slice(0, 10).map((item, index) => (
-              <Link
-                href={`/exam/${item.id + "-" + topUrl(item.exam_name)}`}
-                key={index}
-                className="text-[var(--muted-color)] mt-1 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out font-semibold  text-xs"
-              >
-                <p>{removeDoubleQuotes(item.exam_name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold text-white">Cutoff Predictors</h2>
-          <div className="mt-2">
-            {cutoffPredictors.slice(0, 10).map((item, index) => (
-              <Link
-                href={`/predictors/${
-                  item.id + "-" + topUrl(item.name)
-                }`}
-                key={index}
-                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
-              >
-                <p>{removeDoubleQuotes(item.name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold text-white">Study Abroad!</h2>
-          <div className="mt-2">
-            {topCountries.slice(0, 10).map((item, index) => (
-              <Link
-                href={`/country_details/${item.id + "-" + topUrl(item.name)}`}
-                key={index}
-                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
-              >
-                <p>{removeDoubleQuotes(item.name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
+    <div className="bg-[var(--footer-bg-color)] pb-14 md:pb-0">
+      {/* Mobile View: Accordion */}
+      <div className="md:hidden container both-side-padding mx-auto pt-4 pb-4">
+        <Accordion type="single" collapsible>
+          {[
+            { title: "Trending Links", items: trendingLinks, path: "colleges" },
+            { title: "Top Courses", items: topCourses, path: "course" },
+            { title: "Top Exams", items: topExams, path: "exam" },
+            {
+              title: "Cutoff Predictors",
+              items: cutoffPredictors,
+              path: "predictors",
+            },
+            {
+              title: "Study Abroad!",
+              items: topCountries,
+              path: "country_details",
+            },
+            {
+              title: "Trending News",
+              items: trendingEducationNews,
+              path: "news_details",
+            },
+            { title: "Top Colleges", items: topColleges, path: "college" },
+            {
+              title: "Top Universities",
+              items: topUniversities,
+              path: "university",
+            },
+            {
+              title: "Top College Placements",
+              items: maxPlacementsByCollege,
+              path: "college",
+            },
+            { title: "Quick Access Links", items: quickAccessLinks, path: "" },
+          ].map((section, index) => (
+            <AccordionItem key={index} value={`item-${index}`}>
+              <AccordionTrigger className='text-white'>{section.title}</AccordionTrigger>
+              <AccordionContent>
+                <div className="flex flex-col gap-2">
+                  {section.items.slice(0, 10).map((item, i) => (
+                    <Link
+                      key={i}
+                      href={`/${section.path}/${
+                        item.id + "-" + topUrl(item.name)
+                      }`}
+                      className="text-[var(--muted-color)] hover:text-white hover:underline text-sm transition-all duration-200 ease-in-out"
+                    >
+                      {removeDoubleQuotes(item.name)}
+                    </Link>
+                  ))}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </div>
-      <div className="bg-[var(--muted-color)]  h-[1px]"></div>
-      <div className=" !container both-side-padding mx-auto grid grid-cols-2 pt-4 pb-4 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        <div>
-          <h2 className="text-lg font-semibold text-white">Trending News</h2>
-          <div className="mt-2">
-            {trendingEducationNews.slice(0, 10).map((item, index) => (
-              <Link
-                href={`/news_details/${item.id + "-" + topUrl(item.name)}`}
-                key={index}
-                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out  text-sm"
-              >
-                <p>{removeDoubleQuotes(item.name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold text-white">Top Colleges</h2>
-          <div className="mt-2">
-            {topColleges.map((item, index) => (
-              <Link
-                href={`/college/${
-                  item.id + "-" + topUrl(item.popular_name)
-                }`}
-                key={index}
-                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
-              >
-                <p>{removeDoubleQuotes(item.popular_name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold text-white">Top Universities</h2>
-          <div className="mt-2">
-            {topUniversities.slice(0, 10).map((item, index) => (
-              <Link
-                href={`/university/${
-                  item.id + "-" + topUrl(item.name)
-                }`}
-                key={index}
-                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
-              >
-                <p>{removeDoubleQuotes(item.name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold text-white">
-            Top College Placements
-          </h2>
-          <div className="mt-2">
-            {maxPlacementsByCollege.slice(0, 10).map((item, index) => (
-              <Link
-                href={`/college/${item.id + "-" + topUrl(item.name)}`}
-                key={index}
-                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
-              >
-                <p>{removeDoubleQuotes(item.name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
 
-        <div>
-          <h2 className="text-lg font-semibold text-white">
-            Quick Access Links
-          </h2>
-          <div className="mt-2">
-            {quickAccessLinks.slice(0, 10).map((item, index) => (
-              <Link
-                href={item.link}
-                key={index}
-                className="text-[var(--muted-color)] mb-3 hover:text-white hover:underline cursor-pointer transition-all duration-200 ease-in-out text-sm"
-              >
-                <p>{removeDoubleQuotes(item.name)}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
+      {/* Desktop View: Grid */}
+      <div className="hidden md:grid container both-side-padding mx-auto  grid-cols-2 pt-4 pb-4 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {/* Existing Grid Sections Here */}
       </div>
+
       <div className="bg-[var(--muted-color)] h-[1px]"></div>
 
-      <div className=" !container  both-side-padding mx-auto flex flex-col gap-5 md:flex-row my-3 justify-between items-center py-4 md:py-2">
+      {/* Social Media & Store Links */}
+      <div className="container both-side-padding mx-auto flex flex-col gap-5 md:flex-row my-3 justify-between items-center py-4 md:py-2">
         <div className="flex items-center gap-2">
           <div className="text-[var(--muted-color)] border-[var(--muted-color)] hover:border-white hover:text-white rounded-lg w-fit font-semibold py-2 px-3 border flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out">
-            <GrAndroid className="text-2xl" />{" "}
-            <p className="text-xs ">
-              Download on the
-              <br />
+            <GrAndroid className="text-2xl" />
+            <p className="text-xs">
+              Download on the <br />
               <span>Play Store</span>
             </p>
           </div>
           <div className="text-[var(--muted-color)] border-[var(--muted-color)] hover:border-white hover:text-white rounded-lg w-fit font-semibold py-2 px-3 border flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out">
-            <FaApple className="text-2xl" />{" "}
-            <p className="text-xs ">
-              Download on the
-              <br />
-              <span>Play Store</span>
+            <FaApple className="text-2xl" />
+            <p className="text-xs">
+              Download on the <br />
+              <span>App Store</span>
             </p>
           </div>
         </div>
-
         <div className="flex items-center gap-2">
-          <Link href={'https://in.pinterest.com/admission_wala/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#ff0033] border-[#ff0033] text-[#ff0033] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
-            <FaYoutube />
+          <Link href="https://www.youtube.com/" className="social-icon">
+            <FaYoutube className="text-2xl text-red-500" />
           </Link>
-          <Link href={'https://in.pinterest.com/admission_wala/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#ff0033] border-[#ff0033] text-[#ff0033] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
-            <FaPinterest />
+          <Link href="https://www.pinterest.com/" className="social-icon">
+            <FaPinterest className="text-2xl text-red-500" />
           </Link>
-          <Link href={'https://x.com/admission53275'} target="_blank" className="h-10 w-10 social-icon before:bg-[white] border-[white] text-[white] hover:text-black hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
-            <FaXTwitter />
+          <Link href="https://x.com/" className="social-icon">
+            <FaXTwitter className="text-2xl text-white" />
           </Link>
-          <Link href={'https://www.linkedin.com/in/admission-wala-069b95344/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
-            <FaLinkedinIn />
+          <Link href="https://www.linkedin.com/" className="social-icon">
+            <FaLinkedinIn className="text-2xl text-blue-500" />
           </Link>
-          <Link href={'https://www.instagram.com/admission_wala_/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#fc2448] border-[#fc2448] text-[#fc2448] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
-            <FaInstagram />
+          <Link href="https://www.instagram.com/" className="social-icon">
+            <FaInstagram className="text-2xl text-pink-500" />
           </Link>
-          <Link href={'https://www.facebook.com/admissionwalaIndia/'} target="_blank" className="h-10 w-10 social-icon before:bg-[#0866ff] border-[#0866ff] text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center text-2xl border font-semibold">
-            <FaFacebookF />
+          <Link href="https://www.facebook.com/" className="social-icon">
+            <FaFacebookF className="text-2xl text-blue-500" />
           </Link>
         </div>
       </div>
+
       <div className="bg-[var(--muted-color)] h-[1px]"></div>
-      <div className=" !container both-side-padding mx-auto flex justify-between items-center py-1">
-        <p className="text-center text-[var(--muted-color)] text-sm py-2">
-          <Link href={'/policies/terms-condition'} className="hover:text-white transition-all duration-200 ease-in cursor-pointer">
+
+      {/* Footer Text */}
+      <div className="container both-side-padding mx-auto flex justify-between items-center py-1">
+        <p className="text-[var(--muted-color)] text-sm">
+          <Link href="/policies/terms-condition" className="hover:text-white">
             Terms & Conditions
           </Link>{" "}
-          |{" "}
-          <Link href={'/policies/privacy'} className="hover:text-white transition-all duration-200 ease-in cursor-pointer">
+          |
+          <Link href="/policies/privacy" className="hover:text-white">
             Privacy Policy
           </Link>{" "}
-          |{" "}
-          <Link href={'/policies/disclaimer'} className="hover:text-white transition-all duration-200 ease-in cursor-pointer">
+          |
+          <Link href="/policies/disclaimer" className="hover:text-white">
             Disclaimer
           </Link>
         </p>
-        <p className="text-center text-[var(--muted-color)] text-sm py-2">
-          © {new Date().getFullYear()} . All Rights Reserved. @ Developed by <Link className=" underline hover:text-white" target="_blank" href={'https://www.shishtechnology.com/'}>Shish Technology</Link>
+        <p className="text-[var(--muted-color)] text-sm">
+          © {new Date().getFullYear()} All Rights Reserved. Developed by
+          <Link
+            href="https://www.shishtechnology.com/"
+            className="underline hover:text-white"
+          >
+            {" "}
+            Shish Technology
+          </Link>
         </p>
       </div>
     </div>

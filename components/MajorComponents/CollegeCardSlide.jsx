@@ -3,11 +3,23 @@ import CollegeCard from "@/components/CollegeCard";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
 const CollegeCardSlide = ({ object }) => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth < 768); 
+    };
+
+    checkScreenSize();
+    window.addEventListener("resize", checkScreenSize);
+    return () => window.removeEventListener("resize", checkScreenSize);
+  }, []);
+
   return (
-    <div data-aos='fade-up' className="relative">
+    <div data-aos="fade-up" className="relative">
       <Swiper
         navigation={{
           nextEl: ".custom1-next",
@@ -15,10 +27,11 @@ const CollegeCardSlide = ({ object }) => {
         }}
         // pagination={{ type: "bullets", clickable: true }}
         speed={1200}
-        autoplay={{
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true, // Pauses autoplay on hover
-        }}
+        autoplay={
+          isMobile
+            ? false
+            : { disableOnInteraction: false, pauseOnMouseEnter: true }
+        }
         loop={true}
         spaceBetween={10}
         breakpoints={{
@@ -37,7 +50,7 @@ const CollegeCardSlide = ({ object }) => {
         }}
         modules={[Autoplay, Navigation, Pagination]}
       >
-        <div data-aos='fade-up' className="px-5 mx-5">
+        <div data-aos="fade-up" className="px-5 mx-5">
           {object.map((college, index) => (
             <SwiperSlide key={index}>
               <CollegeCard object={college} />

@@ -22,7 +22,8 @@ const DropDownContent = ({ object, menuOpen }) => {
             {object[0].details.slice(0,7).map((item, index) => (
               <Link
                 onClick={() => menuOpen(false)}
-                href={`${object[0].url + item.id + "-" + formatString(item.name)}`}
+                // href={`${object[0].url + item.id + "-" + formatString(item.name)}`}
+                href={'#'}
                 key={index}
                 className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
               >
@@ -44,7 +45,8 @@ const DropDownContent = ({ object, menuOpen }) => {
             {object[1].details.slice(0,7).map((item, index) => (
               <Link
                 onClick={() => menuOpen(false)}
-                href={`${object[1].url + item.id + "-" + formatString(item.name)}`}
+                // href={`${object[1].url + item.id + "-" + formatString(item.name)}`}
+                href={'#'}
                 key={index}
                 className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
               >
@@ -68,7 +70,8 @@ const DropDownContent = ({ object, menuOpen }) => {
             {object[2].details.slice(0,7).map((item, index) => (
               <Link
                 onClick={() => menuOpen(false)}
-                href={`${object[2].url + item.id + "-" + formatString(item.name)}`}
+                // href={`${object[2].url + item.id + "-" + formatString(item.name)}`}
+                href={'#'}
                 key={index}
                 className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
               >
@@ -90,7 +93,8 @@ const DropDownContent = ({ object, menuOpen }) => {
             {object[3].details.slice(0,7).map((item, index) => (
               <Link
                 onClick={() => menuOpen(false)}
-                href={`${object[3].url + item.id + "-" + formatString(item.name)}`}
+                // href={`${object[3].url + item.id + "-" + formatString(item.name)}`}
+                href={'#'}
                 key={index}
                 className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
               >
@@ -113,7 +117,8 @@ const DropDownContent = ({ object, menuOpen }) => {
           {object[4].details.slice(0,16).map((item, index) => (
             <Link
               onClick={() => menuOpen(false)}
-              href={`${object[4].url + item.id + "-" + formatString(item.name)}`}
+              // href={`${object[4].url + item.id + "-" + formatString(item.name)}`}
+              href={'#'}
               key={index}
               className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
             >
@@ -135,7 +140,8 @@ const DropDownContent = ({ object, menuOpen }) => {
           {object[5].details.slice(0,16).map((item, index) => (
             <Link
               onClick={() => menuOpen(false)}
-              href={`${object[5].url + item.id + "-" + formatString(item.name)}`}
+              // href={`${object[5].url + item.id + "-" + formatString(item.name)}`}
+              href={'#'}
               key={index}
               className="py-1 text-xs text-[var(--muted-color)] hover:text-[var(--active-color)] hover:font-semibold hover:underline  cursor-pointer"
             >
