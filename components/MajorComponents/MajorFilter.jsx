@@ -124,9 +124,10 @@ const MajorFilter = ({ filterArray }) => {
     }
   }, [selectedFilters]);
 
-  useEffect(() => {
+  // useEffect(() => {
+  //   console.log('selectedFilters',selectedFilters);
    
-  }, [selectedFilters]);
+  // }, [selectedFilters]);
 
   useEffect(() => {
     const fetchFilteredColleges = async () => {

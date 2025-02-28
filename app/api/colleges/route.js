@@ -26,10 +26,10 @@ export async function GET(req) {
     }
 
     // Parse the response data
-    const { data } = await response.json();
+    const {data,total_college_count}  = await response.json();
 
     // Return the fetched data as JSON
-    return NextResponse.json({ data }, { status: 200 });
+    return NextResponse.json({data,total_college_count}, { status: 200 });
   } catch (error) {
     // Log error and send a response with status 500
     console.error("Database query error:", error);

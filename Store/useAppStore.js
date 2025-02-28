@@ -16,6 +16,9 @@ const useAppStore = create((set) => ({
   courses: [],
   exams: [],
   collegeFilter: [],
+
+  filterResultCount: null,
+
   news: [],
   region: [],
   collegeNews: [],
@@ -28,7 +31,6 @@ const useAppStore = create((set) => ({
   filterData: [],
   isLoading: false,
   error: null,
-  
 
   // Action to toggle the search state
   activeCourseId: null, // Default state
@@ -36,23 +38,24 @@ const useAppStore = create((set) => ({
 
   isUserLoggedIn: true, // Default state
   setUserLoggedIn: (isOpen) => set({ isUserLoggedIn: isOpen }),
-  handleLogOut: () => set(() => ({ isUserLoggedIn:false, isAuthModalOpen:true })),
-
+  handleLogOut: () =>
+    set(() => ({ isUserLoggedIn: false, isAuthModalOpen: true })),
 
   isSearchOpen: false, // Default state
   toggleSearch: () => set((state) => ({ isSearchOpen: !state.isSearchOpen })),
   setSearchOpen: (isOpen) => set({ isSearchOpen: isOpen }),
 
   isAskQuestionOpen: false, // Default state
-  askedQuestion:'',
-  setAskQuestionOpen: (isOpen) => set({ isAskQuestionOpen: isOpen, askedQuestion:'' }),
+  askedQuestion: "",
+  setAskQuestionOpen: (isOpen) =>
+    set({ isAskQuestionOpen: isOpen, askedQuestion: "" }),
   setAskedQuestion: (q) => set({ askedQuestion: q }),
 
   isStoryOpen: false, // Default state
   toggleStoryOpen: () => set((state) => ({ isStoryOpen: !state.isStoryOpen })),
-   
-  storyCurrenIndex :null,
-  setStoryIndex:(index) => set({ storyCurrenIndex: index }),
+
+  storyCurrenIndex: null,
+  setStoryIndex: (index) => set({ storyCurrenIndex: index }),
 
   isShareMenuOpen: false, // Default state
   toggleShareMenu: () =>
@@ -60,7 +63,8 @@ const useAppStore = create((set) => ({
   setShareMenuOpen: (isOpen) => set({ isShareMenuOpen: isOpen }),
 
   isAuthModalOpen: false, // Default state
-  toggleAuthModal: () =>set((state) => ({ isAuthModalOpen: !state.isShareMenuOpen })),
+  toggleAuthModal: () =>
+    set((state) => ({ isAuthModalOpen: !state.isShareMenuOpen })),
   setAuthModalOpen: (isOpen) => set({ isAuthModalOpen: isOpen }),
 
   isFilterOpen: false, // Default state
@@ -139,10 +143,16 @@ const useAppStore = create((set) => ({
       if (!response.ok) {
         throw new Error("Failed to fetch colleges");
       }
-      // const data = await response.json();
-      const { data } = await response.json();
 
-      set({ colleges: data, isLoading: false });
+      let res = await response.json();
+
+      const { data, total_college_count } = res;
+
+      set({
+        colleges: data,
+        filterResultCount: total_college_count,
+        isLoading: false,
+      });
     } catch (error) {
       set({ error: error.message, isLoading: false });
     }
