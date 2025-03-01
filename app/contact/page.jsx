@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -54,17 +53,19 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <h2 class="text-lg font-semibold ">WE ARE LOCATED AT</h2>
-                  <p class="text-[var(--muted-color)] uppercase mt-2">
+                  <h2 className="text-lg font-semibold ">WE ARE LOCATED AT</h2>
+                  <p className="text-[var(--muted-color)] uppercase mt-2">
                     Admission wala PRIVATE LIMITED
                   </p>
-                  <p class="text-[var(--muted-color)] uppercase">
+                  <p className="text-[var(--muted-color)] uppercase">
                     Boring Road , Patna Near Jamuna Apartment 2nd floor
                   </p>
-                  <p class="text-[var(--muted-color)]">Patna, Bihar, 800001</p>
+                  <p className="text-[var(--muted-color)]">
+                    Patna, Bihar, 800001
+                  </p>
                 </div>
 
-                <div class="space-y-1 pt-3 text-[var(--active-color)]">
+                <div className="space-y-1 pt-3 text-[var(--active-color)]">
                   <div className="flex items-center hover:underline  space-x-3">
                     <Mail className="size-4" />
                     <Link href={"mailto:support@admissionwala.com"}>
@@ -121,8 +122,8 @@ export default function ContactPage() {
       </div>
       <div className="w-full mb-5 h-[350px] md:h-[400px] ">
         <iframe
-        width={'100%'}
-        height={'100%'}
+          width={"100%"}
+          height={"100%"}
           frameborder="0"
           src="https://www.google.com/maps/embed/v1/place?q=shish+technology&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
         ></iframe>

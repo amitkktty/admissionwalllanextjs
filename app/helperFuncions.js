@@ -1,12 +1,12 @@
 function formatString(input) {
-  input = String(input).toLowerCase();
-
-  if (/[ '"\s]/.test(input)) {
-    return input.replace(/['"]/g, "").replace(/\s+/g, "-");
-  }
+  input = String(input).toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
 
   return input;
 }
+
 
 function removeDoubleQuotes(input) {
   if (!input) return "";

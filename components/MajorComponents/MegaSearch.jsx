@@ -66,7 +66,7 @@ const MegaSearch = () => {
   return (
     <>
       <CommandDialog open={isSearchOpen} onOpenChange={toggleSearch}>
-        <div className="flex w-full mr-3 items-center border rounded-full px-3">
+        <div className="flex w-full mr-3 md:mt-5 items-center border rounded-full px-3">
           <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
           <input
             placeholder="Search College, Course, Exam..."

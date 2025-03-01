@@ -57,7 +57,7 @@ const CollegeApplyCard = ({ object }) => {
           alt={removeDoubleQuotes(object.college_name)}
         />
         <div className=" absolute top-0 left-0 size-full bg-[var(--banner-bg-color)]">
-          <Link href={`/college${object.id+'-'+formatString(removeDoubleQuotes(object.college_name))}`} className="flex p-2 gap-2 items-center">
+          <Link href={`/college${object.id+'-'+formatString(object.college_name)}`} className="flex p-2 gap-2 items-center">
             <img
               className="size-12 rounded-full object-contain "
               src={image_base_url + removeDoubleQuotes(object.logo)}
@@ -81,7 +81,7 @@ const CollegeApplyCard = ({ object }) => {
               href={`/college/${
                 object.id +
                 "-" +
-                formatString(removeDoubleQuotes(object.college_name)) +
+                formatString(object.college_name) +
                 "?active=CourseFee"
               }`}
               className="bg-[#ffffff52] transition-all duration-200 ease-in-out py-[2px] px-2 text-white ring-1 ring-white hover:bg-white hover:text-[var(--active-color)] rounded-full text-xs"
@@ -92,7 +92,7 @@ const CollegeApplyCard = ({ object }) => {
         </div>
       </div>
       <Link
-        href={`/apply?id=${object.id+'-'+formatString(removeDoubleQuotes(object.college_name))}`}
+        href={`/apply?id=${object.id+'-'+formatString(object.college_name)}`}
         className="bg-[var(--active-color)] mt-3 text-white hover:bg-white hover:text-[var(--active-color)] border hover:border-[var(--active-color)] block text-center py-2 rounded-md text-sm transition-all duration-200 ease-in-out"
       >
         Apply Now

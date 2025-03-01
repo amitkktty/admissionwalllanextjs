@@ -13,7 +13,7 @@ import { GrAndroid } from "react-icons/gr";
 import { FaXTwitter } from "react-icons/fa6";
 import useAppStore from "@/Store/useAppStore";
 import Link from "next/link";
-import { removeDoubleQuotes } from "@/app/helperFuncions";
+import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
 
 import {
   Accordion,
@@ -27,16 +27,7 @@ const Footer = () => {
   const [course, setCourse] = useState([]);
   const [colleges, setColleges] = useState([]);
   const [exams, setExams] = useState([]);
-  const [countries, setCountries] = useState([]);
-
-  function topUrl(input, quoteType = '"') {
-    if (input === null || input === undefined) return "";
-    const strInput = String(input).toLocaleLowerCase();
-    const quoteRegex = new RegExp(quoteType, "g");
-    const noQuotes = strInput.replace(quoteRegex, "");
-    const withHyphens = noQuotes.replace(/\s+/g, "-");
-    return withHyphens;
-  }
+  
 
   const topUniversities = [
     { id: 1, name: "IIT Bombay" },
@@ -128,12 +119,6 @@ const Footer = () => {
     if (exams.length <= 0) setExams(transformObjects(topExams, "exam_name"));
   }, [topCourses, topColleges, topExams]);
 
-  useEffect(() => {
-    console.log("college", colleges);
-    console.log("courses", course);
-    console.log("exam", exams);
-  }, [colleges]);
-
   const footerItems = [
     { title: "Trending Links", items: trendingLinks, path: "colleges" },
     { title: "Top Courses", items: course, path: "course" },
@@ -182,9 +167,9 @@ const Footer = () => {
                   {section.items.slice(0, 10).map((item, i) => (
                     <Link
                       key={i}
-                      href={`/${section.path}/${
-                        item.id + "-" + topUrl(item.name)
-                      }`}
+                      href={item.link || (`/${section.path}/${
+                        item.id + "-" + formatString(item.name)
+                      }`)}
                       className="text-[var(--muted-color)] hover:text-white hover:underline text-sm transition-all duration-200 ease-in-out"
                     >
                       {removeDoubleQuotes(item.name)}
@@ -207,9 +192,9 @@ const Footer = () => {
                 {section.items.slice(0, 8).map((item, i) => (
                   <Link
                     key={i}
-                    href={`/${section.path}/${
-                      item.id + "-" + topUrl(item.name)
-                    }`}
+                    href={item.link || (`/${section.path}/${
+                      item.id + "-" + formatString(item.name)
+                    }`)}
                     className="text-[var(--muted-color)] hover:text-white hover:underline text-xs transition-all duration-200 ease-in-out"
                   >
                     {removeDoubleQuotes(item.name)}

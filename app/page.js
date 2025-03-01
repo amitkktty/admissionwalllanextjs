@@ -2,6 +2,7 @@ import PopularCollegeCourses from "@/components/CombinedDetails/PopularCollegeCo
 import PopularCollegesFilled from "@/components/CombinedDetails/PopularCollegesFilled";
 import DetailsVIdeoIndex from "@/components/DetailsVIdeoIndex";
 import HeroBottomCarsouel from "@/components/HeroBottomCarsouel";
+import AdmissionProcessTimeLine from "@/components/MajorComponents/AdmissionProcessTimeLine";
 import CountryFreeCounselling from "@/components/MajorComponents/CountryFreeCounselling";
 import ExamPreParationSlide from "@/components/MajorComponents/ExamPreParationSlide";
 import Hero from "@/components/MajorComponents/Hero";
@@ -260,31 +261,31 @@ const page = () => {
     },
   ];
 
-  const timelineData = [
+  const admissionTimeLine = [
     {
-      title: "Choose Your Major",
+      title: "Register",
       description:
-        "Explore different fields of study and select the one that aligns with your interests and career goals.",
+        "Create an account on our platform to start your admission process. This helps you track your progress, receive important notifications, and manage your application efficiently.",
     },
     {
-      title: "Research Colleges",
+      title: "Fill Application Form",
       description:
-        "Find universities that offer your preferred major and compare their courses, faculty, and rankings.",
+        "Provide accurate personal, academic, and contact details in the application form. Ensure all information is correct to avoid any processing delays.",
     },
     {
-      title: "Prepare for Exams",
+      title: "Upload Documents",
       description:
-        "Study for entrance exams such as SAT, ACT, or specific college entrance tests required for admission.",
+        "Submit the necessary documents such as mark sheets, ID proof, and photographs. Ensure that all uploaded files meet the required format and size.",
     },
     {
-      title: "Submit Applications",
+      title: "Pay Application Fee",
       description:
-        "Complete college applications, write essays, and submit all required documents before deadlines.",
+        "Complete the payment for the application fee using secure online payment methods. Keep a copy of the receipt for future reference.",
     },
     {
-      title: "Get Admission & Enroll",
+      title: "Admission Confirmation",
       description:
-        "Once accepted, complete the enrollment process, pay tuition, and prepare for your academic journey.",
+        "Once your application is reviewed and accepted, you will receive an admission confirmation. Complete the remaining formalities to secure your seat.",
     },
   ];
 
@@ -355,7 +356,12 @@ const page = () => {
           >
             <span className="">Admission Process</span>
           </h2>
-          <MajorVerticalTimeline object={timelineData} />
+          <div className="hidden md:block">
+            <AdmissionProcessTimeLine object={admissionTimeLine} />
+          </div>
+          <div className=" md:hidden">
+            <MajorVerticalTimeline object={admissionTimeLine} />
+          </div>
         </div>
       </div>
       <div className="bg-[url('/Others/wave-effect.png')] w-full object-cover  pt-12 pb-5 ">
