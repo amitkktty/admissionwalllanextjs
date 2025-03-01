@@ -11,39 +11,35 @@ import { FaListUl } from "react-icons/fa6";
 import { IoGridOutline } from "react-icons/io5";
 
 const CollegeCardsFilled = () => {
-  const {
-    colleges,
-    fetchColleges,
-    filterResultCount,
-    isLoading,
-  } = useAppStore();
+  const { colleges, fetchColleges, filterResultCount, isLoading } =
+    useAppStore();
 
   const [collegesData, setCollegesData] = useState([]);
   const [start, setStart] = useState(0);
   const [end, setEnd] = useState(5);
   const [isGridMode, setIsGridMode] = useState(false);
 
-  // Fetch first 5 colleges initially
-  useEffect(() => {
-    fetchColleges(start, end);
-  }, []);
-
-  // Update collegesData when colleges update
+  // Append new data when colleges update
   useEffect(() => {
     if (colleges.length > 0) {
-      setCollegesData(colleges); // Set only fetched colleges
+      setCollegesData((prev) => [...prev, ...colleges]); // Append new colleges
     }
   }, [colleges]);
 
   // Load more colleges
   const handleLoadMore = () => {
-    const newStart = collegesData.length; // Start from the next college
-    const newEnd = newStart + 5;
 
-    fetchColleges(newStart, newEnd);
-    setStart(newStart);
-    setEnd(newEnd);
+    if((end + 5)<filterResultCount){
+      setStart(end);
+      setEnd(end + 5);
+    }else{
+      setEnd(filterResultCount)
+    }
   };
+  // Fetch first 5 colleges initially
+  useEffect(() => {
+    fetchColleges(start, end);
+  }, [end]);
 
   if (isLoading && collegesData.length === 0) return <CustomLoading />;
   if (!collegesData.length && !isLoading) return <NoResultFound />;
@@ -58,13 +54,17 @@ const CollegeCardsFilled = () => {
         <div className="text-2xl hidden md:flex bg-white text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
           <div
             onClick={() => setIsGridMode(false)}
-            className={`p-2 cursor-pointer ${!isGridMode && "bg-[var(--active-color)] text-white"} rounded-md`}
+            className={`p-2 cursor-pointer ${
+              !isGridMode && "bg-[var(--active-color)] text-white"
+            } rounded-md`}
           >
             <FaListUl />
           </div>
           <div
             onClick={() => setIsGridMode(true)}
-            className={`p-2 cursor-pointer ${isGridMode && "bg-[var(--active-color)] text-white"} rounded-md`}
+            className={`p-2 cursor-pointer ${
+              isGridMode && "bg-[var(--active-color)] text-white"
+            } rounded-md`}
           >
             <IoGridOutline />
           </div>
@@ -79,14 +79,23 @@ const CollegeCardsFilled = () => {
 
       {/* College count display */}
       <p className="text-md font-semibold">
-        Showing <span className="text-[var(--active-color)]">{collegesData.length}</span> out of{" "}
-        <span className="text-[var(--active-color)]">{filterResultCount}</span> Colleges
+        Showing{" "}
+        <span className="text-[var(--active-color)]">
+          {collegesData.length}
+        </span>{" "}
+        out of{" "}
+        <span className="text-[var(--active-color)]">{filterResultCount}</span>{" "}
+        Colleges
       </p>
 
       {/* College Cards */}
       <div className={`${isGridMode && "md:columns-2"}`}>
         {collegesData.map((college, index) => (
-          <CollegeListingCard key={index} object={college} GridMode={isGridMode} />
+          <CollegeListingCard
+            key={index}
+            object={college}
+            GridMode={isGridMode}
+          />
         ))}
       </div>
 

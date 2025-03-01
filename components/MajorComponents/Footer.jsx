@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   FaApple,
   FaFacebookF,
@@ -22,9 +22,12 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 
-
 const Footer = () => {
   const { topColleges, topCourses, topExams, topCountries } = useAppStore();
+  const [course, setCourse] = useState([]);
+  const [colleges, setColleges] = useState([]);
+  const [exams, setExams] = useState([]);
+  const [countries, setCountries] = useState([]);
 
   function topUrl(input, quoteType = '"') {
     if (input === null || input === undefined) return "";
@@ -110,45 +113,70 @@ const Footer = () => {
     { name: "News List", link: "/news" },
   ];
 
+  const transformObjects = (data, keyToTransform) => {
+    return data.map((item) => ({
+      id: item.id,
+      name: item[keyToTransform]?.replace(/"/g, ""), // Removes double quotes
+    }));
+  };
+
+  useEffect(() => {
+    if (course.length <= 0)
+      setCourse(transformObjects(topCourses, "course_short_name"));
+    if (colleges.length <= 0)
+      setColleges(transformObjects(topColleges, "college_name"));
+    if (exams.length <= 0) setExams(transformObjects(topExams, "exam_name"));
+  }, [topCourses, topColleges, topExams]);
+
+  useEffect(() => {
+    console.log("college", colleges);
+    console.log("courses", course);
+    console.log("exam", exams);
+  }, [colleges]);
+
+  const footerItems = [
+    { title: "Trending Links", items: trendingLinks, path: "colleges" },
+    { title: "Top Courses", items: course, path: "course" },
+    { title: "Top Exams", items: exams, path: "exam" },
+    {
+      title: "Cutoff Predictors",
+      items: cutoffPredictors,
+      path: "predictors",
+    },
+    {
+      title: "Study Abroad!",
+      items: topCountries,
+      path: "country_details",
+    },
+    {
+      title: "Trending News",
+      items: trendingEducationNews,
+      path: "news_details",
+    },
+    { title: "Top Colleges", items: colleges, path: "college" },
+    {
+      title: "Top Universities",
+      items: topUniversities,
+      path: "university",
+    },
+    {
+      title: "Top College Placements",
+      items: maxPlacementsByCollege,
+      path: "college",
+    },
+    { title: "Quick Access Links", items: quickAccessLinks, path: "" },
+  ];
+
   return (
     <div className="bg-[var(--footer-bg-color)] pb-14 md:pb-0">
       {/* Mobile View: Accordion */}
       <div className="md:hidden container both-side-padding mx-auto pt-4 pb-4">
         <Accordion type="single" collapsible>
-          {[
-            { title: "Trending Links", items: trendingLinks, path: "colleges" },
-            { title: "Top Courses", items: topCourses, path: "course" },
-            { title: "Top Exams", items: topExams, path: "exam" },
-            {
-              title: "Cutoff Predictors",
-              items: cutoffPredictors,
-              path: "predictors",
-            },
-            {
-              title: "Study Abroad!",
-              items: topCountries,
-              path: "country_details",
-            },
-            {
-              title: "Trending News",
-              items: trendingEducationNews,
-              path: "news_details",
-            },
-            { title: "Top Colleges", items: topColleges, path: "college" },
-            {
-              title: "Top Universities",
-              items: topUniversities,
-              path: "university",
-            },
-            {
-              title: "Top College Placements",
-              items: maxPlacementsByCollege,
-              path: "college",
-            },
-            { title: "Quick Access Links", items: quickAccessLinks, path: "" },
-          ].map((section, index) => (
+          {footerItems.map((section, index) => (
             <AccordionItem key={index} value={`item-${index}`}>
-              <AccordionTrigger className='text-white'>{section.title}</AccordionTrigger>
+              <AccordionTrigger className="text-white">
+                {section.title}
+              </AccordionTrigger>
               <AccordionContent>
                 <div className="flex flex-col gap-2">
                   {section.items.slice(0, 10).map((item, i) => (
@@ -171,14 +199,33 @@ const Footer = () => {
 
       {/* Desktop View: Grid */}
       <div className="hidden md:grid container both-side-padding mx-auto  grid-cols-2 pt-4 pb-4 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {/* Existing Grid Sections Here */}
+        {footerItems.map((section, index) => (
+          <div key={index} value={`item-${index}`}>
+            <h2 className="text-white">{section.title}</h2>
+            <ul className="mt-1">
+              <li className="flex flex-col gap-[2px]">
+                {section.items.slice(0, 8).map((item, i) => (
+                  <Link
+                    key={i}
+                    href={`/${section.path}/${
+                      item.id + "-" + topUrl(item.name)
+                    }`}
+                    className="text-[var(--muted-color)] hover:text-white hover:underline text-xs transition-all duration-200 ease-in-out"
+                  >
+                    {removeDoubleQuotes(item.name)}
+                  </Link>
+                ))}
+              </li>
+            </ul>
+          </div>
+        ))}
       </div>
 
       <div className="bg-[var(--muted-color)] h-[1px]"></div>
 
       {/* Social Media & Store Links */}
-      <div className="container both-side-padding mx-auto flex flex-col gap-5 md:flex-row my-3 justify-between items-center py-4 md:py-2">
-        <div className="flex items-center gap-2">
+      <div className="container both-side-padding mx-auto flex flex-col gap-3 md:gap-5 md:flex-row justify-between items-center py-4 md:py-2">
+        <div className="flex order-2 md:order-none items-center gap-2">
           <div className="text-[var(--muted-color)] border-[var(--muted-color)] hover:border-white hover:text-white rounded-lg w-fit font-semibold py-2 px-3 border flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out">
             <GrAndroid className="text-2xl" />
             <p className="text-xs">
@@ -194,24 +241,43 @@ const Footer = () => {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <Link href="https://www.youtube.com/" className="social-icon">
-            <FaYoutube className="text-2xl text-red-500" />
+        <div className="flex w-full md:w-fit justify-between md:justify-normal items-center gap-2">
+          <Link
+            href="https://www.youtube.com/"
+            className="social-icon size-10  bg-[#ff0033] text-white  social-icon md:bg-transparent md:before:bg-[#ff0033] border-[#ff0033] md:text-[#ff0033] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
+          >
+            <FaYoutube />
           </Link>
-          <Link href="https://www.pinterest.com/" className="social-icon">
-            <FaPinterest className="text-2xl text-red-500" />
+          <Link
+            href="https://www.instagram.com/admission_wala_/"
+            className="social-icon size-10  bg-[#fb2c79] text-white  social-icon md:bg-transparent md:before:bg-[#fb2c79] border-[#fb2c79] md:text-[#fb2c79] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
+          >
+            <FaInstagram />
           </Link>
-          <Link href="https://x.com/" className="social-icon">
-            <FaXTwitter className="text-2xl text-white" />
+          <Link
+            href="https://x.com/admission53275"
+            className="social-icon size-10  bg-[#fff] text-black  social-icon md:bg-transparent md:before:bg-[#fff] border-[#fff] md:text-[#fff] hover:text-black hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
+          >
+            <FaXTwitter />
           </Link>
-          <Link href="https://www.linkedin.com/" className="social-icon">
-            <FaLinkedinIn className="text-2xl text-blue-500" />
+          <Link
+            href="https://www.linkedin.com/in/admission-wala-069b95344/"
+            className="social-icon size-10  bg-[#0a66c2] text-white  social-icon md:bg-transparent md:before:bg-[#0a66c2] border-[#0a66c2] md:text-[#0a66c2] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
+          >
+            <FaLinkedinIn />
           </Link>
-          <Link href="https://www.instagram.com/" className="social-icon">
-            <FaInstagram className="text-2xl text-pink-500" />
+
+          <Link
+            href="https://in.pinterest.com/admission_wala/"
+            className="social-icon size-10  bg-[#e60023] text-white  social-icon md:bg-transparent md:before:bg-[#e60023] border-[#e60023] md:text-[#e60023] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
+          >
+            <FaPinterest />
           </Link>
-          <Link href="https://www.facebook.com/" className="social-icon">
-            <FaFacebookF className="text-2xl text-blue-500" />
+          <Link
+            href="https://www.facebook.com/admissionwalaIndia/"
+            className="social-icon size-10  bg-[#0866ff] text-white  social-icon md:bg-transparent md:before:bg-[#0866ff] border-[#0866ff] md:text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
+          >
+            <FaFacebookF />
           </Link>
         </div>
       </div>
@@ -219,25 +285,25 @@ const Footer = () => {
       <div className="bg-[var(--muted-color)] h-[1px]"></div>
 
       {/* Footer Text */}
-      <div className="container both-side-padding mx-auto flex justify-between items-center py-1">
-        <p className="text-[var(--muted-color)] text-sm">
+      <div className="container both-side-padding mx-auto flex flex-col md:flex-row md:justify-between items-center py-2">
+        <p className="text-[var(--muted-color)] flex gap-2  text-sm">
           <Link href="/policies/terms-condition" className="hover:text-white">
             Terms & Conditions
-          </Link>{" "}
+          </Link>{'  '}
           |
           <Link href="/policies/privacy" className="hover:text-white">
             Privacy Policy
-          </Link>{" "}
-          |
+          </Link>{' '}
+         |
           <Link href="/policies/disclaimer" className="hover:text-white">
             Disclaimer
           </Link>
         </p>
-        <p className="text-[var(--muted-color)] text-sm">
+        <p className="text-[var(--muted-color)] text-xs">
           © {new Date().getFullYear()} All Rights Reserved. Developed by
           <Link
             href="https://www.shishtechnology.com/"
-            className="underline hover:text-white"
+            className="underline whitespace-nowrap pl-1 text-sm text-white md:text-[var(--muted-color)] md:hover:text-white"
           >
             {" "}
             Shish Technology

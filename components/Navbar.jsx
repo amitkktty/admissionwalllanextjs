@@ -1241,12 +1241,12 @@ const moreMenuItems = [
   { label: "Testimonials", url: "/reviews" },
   { label: "Write Review", url: "/write-review" },
   { label: "Fill Form", url: "/application-form" },
-  { label: "Job Ready Courses", url: "#" },
-  { label: "Scholarships", url: "#" },
+  // { label: "Job Ready Courses", url: "#" },
+  // { label: "Scholarships", url: "#" },
   { label: "Visual Stories", url: "/news_updates#visualStory" },
   // { label: "Boards", url: "#" },
   { label: "Join Us", url: "#newsLetter" },
-  { label: "Contact Us", url: "#" },
+  { label: "Contact Us", url: "contact" },
   { label: "About Us", url: "/about" },
 ];
 const badge = [
