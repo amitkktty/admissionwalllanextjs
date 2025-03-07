@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import { GoHistory } from "react-icons/go";
 import Cookies from "js-cookie";
 import { MdSettingsSuggest } from "react-icons/md";
+import { button } from "@nextui-org/theme";
 
 const EXPIRATION_DAYS = 5;
 
@@ -43,7 +44,7 @@ const MegaSearch = () => {
     setSearchHistory(validHistory);
   };
 
-  const handleSearch = () => {
+  const handleSetSearchHistoryInCookies = () => {
     if (!query.trim()) return;
     const expiryTime =
       new Date().getTime() + EXPIRATION_DAYS * 24 * 60 * 60 * 1000;
@@ -57,6 +58,10 @@ const MegaSearch = () => {
     loadSearchHistory(); // Reload updated history
   };
 
+  const handleClose = () => {
+    setSearchOpen(false);
+    setQuery(null);
+  };
   // Update query when the input changes
   const handleInputChange = (e) => {
     setQuery(e.target.value);
@@ -106,7 +111,10 @@ const MegaSearch = () => {
 
   return (
     <>
+      
+
       <CommandDialog open={isSearchOpen} onOpenChange={toggleSearch}>
+      
         <div className="flex w-full mr-3 md:mt-5 items-center border rounded-full px-3">
           <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
           <input
@@ -116,24 +124,39 @@ const MegaSearch = () => {
             type="text"
             className="h-12 w-full placeholder:text-sm md:placeholder:text-[16px] border-none focus:outline-none bg-transparent py-3 mr-7 md:mr-0 text-sm"
           />
-          <span title="Close">
-            <X className=" hover:scale-110 size-5 text-red-600 cursor-pointer shrink-0" />
+          <span title={!query ? "Close" : "Clear"}>
+            {!query ? (
+              <X
+                onClick={handleClose}
+                className=" hover:scale-110 size-6 text-red-600 cursor-pointer shrink-0"
+              />
+            ) : (
+              <button
+                onClick={() => setQuery("")}
+                className=" py-1 px-2 rounded-full  text-xs text-white bg-red-600 "
+              >
+                Clear
+              </button>
+            )}
           </span>
         </div>
         <CommandList>
           {!query && (
             <>
               <CommandGroup heading="Recent Searches">
-                {searchHistory.slice().reverse().map((search, index) => (
-                  <p
-                    key={index}
-                    className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm  cursor-pointer text-[var(--active-color)]"
-                    onClick={() => setQuery(search)}
-                  >
-                    <GoHistory className="size-3" />
-                    <span className=" capitalize">{search}</span>
-                  </p>
-                ))}
+                {searchHistory
+                  .slice(-10)
+                  .reverse()
+                  .map((search, index) => (
+                    <p
+                      key={index}
+                      className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm cursor-pointer text-[var(--active-color)]"
+                      onClick={() => setQuery(search)}
+                    >
+                      <GoHistory className="size-3" />
+                      <span>{search}</span>
+                    </p>
+                  ))}
               </CommandGroup>
               <CommandGroup heading="Suggestions">
                 <Link
@@ -184,7 +207,7 @@ const MegaSearch = () => {
                   }`}
                   className="flex items-center group  justify-between text-sm mb-3 cursor-pointer text-[var(--active-color)]"
                   key={index}
-                  onClick={handleSearch}
+                  onClick={handleSetSearchHistoryInCookies}
                 >
                   <span className="flex group-hover:underline items-center gap-2">
                     {data.source_table.split("_")[1] === "college" && (
