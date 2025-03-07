@@ -9,17 +9,54 @@ import {
   CommandSeparator,
 } from "@/components/ui/searchCommand";
 import useAppStore from "@/Store/useAppStore";
-import { BookCheck, BookOpenCheck, School, Search } from "lucide-react";
+import { BookCheck, BookOpenCheck, School, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { GoHistory } from "react-icons/go";
+import Cookies from "js-cookie";
+import { MdSettingsSuggest } from "react-icons/md";
+
+const EXPIRATION_DAYS = 5;
 
 const MegaSearch = () => {
   const { isSearchOpen, setSearchOpen, toggleSearch } = useAppStore();
   const [query, setQuery] = useState(null); // State to hold input value
   const [searchResult, setSearchResult] = useState([]); // Holds search results
 
-  
+  const [searchHistory, setSearchHistory] = useState([]);
+
+  const loadSearchHistory = () => {
+    const cookies = Cookies.get();
+    const validHistory = [];
+
+    Object.keys(cookies).forEach((key) => {
+      if (key.startsWith("search_")) {
+        const data = JSON.parse(cookies[key]);
+        if (new Date().getTime() < data.expiry) {
+          validHistory.push(data.term);
+        } else {
+          Cookies.remove(key); // Remove expired cookies
+        }
+      }
+    });
+
+    setSearchHistory(validHistory);
+  };
+
+  const handleSearch = () => {
+    if (!query.trim()) return;
+    const expiryTime =
+      new Date().getTime() + EXPIRATION_DAYS * 24 * 60 * 60 * 1000;
+    Cookies.set(
+      `search_${query}`,
+      JSON.stringify({ term: query, expiry: expiryTime }),
+      { expires: EXPIRATION_DAYS }
+    );
+    setQuery("");
+    toggleSearch();
+    loadSearchHistory(); // Reload updated history
+  };
+
   // Update query when the input changes
   const handleInputChange = (e) => {
     setQuery(e.target.value);
@@ -63,6 +100,10 @@ const MegaSearch = () => {
     },
   ];
 
+  useEffect(() => {
+    loadSearchHistory();
+  }, []);
+
   return (
     <>
       <CommandDialog open={isSearchOpen} onOpenChange={toggleSearch}>
@@ -75,46 +116,63 @@ const MegaSearch = () => {
             type="text"
             className="h-12 w-full placeholder:text-sm md:placeholder:text-[16px] border-none focus:outline-none bg-transparent py-3 mr-7 md:mr-0 text-sm"
           />
+          <span title="Close">
+            <X className=" hover:scale-110 size-5 text-red-600 cursor-pointer shrink-0" />
+          </span>
         </div>
         <CommandList>
           {!query && (
-            <CommandGroup heading="Suggestions">
-              <Link
-                href={`/colleges`}
-                className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
-                onClick={toggleSearch}
-              >
-                <School className="size-4" />
-                <span>Top Colleges</span>
-              </Link>
-              <Link
-                href={`/courses`}
-                className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
-                onClick={toggleSearch}
-              >
-                <BookCheck className="size-4" />
-                <span>Top Courses</span>
-              </Link>
-              <Link
-                href={`/exams`}
-                className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
-                onClick={toggleSearch}
-              >
-                <BookOpenCheck className="size-4" />
-                <span>Top Exams</span>
-              </Link>
-              {searchSuggestions.map((suggestion, index) => (
+            <>
+              <CommandGroup heading="Recent Searches">
+                {searchHistory.slice().reverse().map((search, index) => (
+                  <p
+                    key={index}
+                    className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm  cursor-pointer text-[var(--active-color)]"
+                    onClick={() => setQuery(search)}
+                  >
+                    <GoHistory className="size-3" />
+                    <span className=" capitalize">{search}</span>
+                  </p>
+                ))}
+              </CommandGroup>
+              <CommandGroup heading="Suggestions">
                 <Link
-                  key={index}
-                  href={suggestion.url}
-                  className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm  cursor-pointer text-[var(--active-color)]"
+                  href={`/colleges`}
+                  className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
                   onClick={toggleSearch}
                 >
-                  <GoHistory className="size-3" />
-                  <span>{suggestion.name}</span>
+                  <School className="size-4" />
+                  <span>Top Colleges</span>
                 </Link>
-              ))}
-            </CommandGroup>
+                <Link
+                  href={`/courses`}
+                  className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
+                  onClick={toggleSearch}
+                >
+                  <BookCheck className="size-4" />
+                  <span>Top Courses</span>
+                </Link>
+                <Link
+                  href={`/exams`}
+                  className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
+                  onClick={toggleSearch}
+                >
+                  <BookOpenCheck className="size-4" />
+                  <span>Top Exams</span>
+                </Link>
+                {searchSuggestions.map((suggestion, index) => (
+                  <Link
+                    key={index}
+                    href={suggestion.url}
+                    className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm  cursor-pointer text-[var(--active-color)]"
+                    onClick={toggleSearch}
+                  >
+                    <MdSettingsSuggest className="size-3" />
+                    <span>{suggestion.name}</span>
+                  </Link>
+                ))}
+              </CommandGroup>
+            </>
           )}
 
           {searchResult.length > 0 ? (
@@ -126,7 +184,7 @@ const MegaSearch = () => {
                   }`}
                   className="flex items-center group  justify-between text-sm mb-3 cursor-pointer text-[var(--active-color)]"
                   key={index}
-                  onClick={toggleSearch}
+                  onClick={handleSearch}
                 >
                   <span className="flex group-hover:underline items-center gap-2">
                     {data.source_table.split("_")[1] === "college" && (
@@ -150,7 +208,7 @@ const MegaSearch = () => {
                 </Link>
               ))}
             </CommandGroup>
-          ) : query === null ? (
+          ) : !query ? (
             ""
           ) : (
             <CommandEmpty>No results found.</CommandEmpty>
