@@ -198,7 +198,7 @@ const MegaSearch = () => {
             </>
           )}
 
-          {searchResult.length > 0 ? (
+          {searchResult.length > 0 && query ? (
             <CommandGroup heading="Search Results">
               {searchResult.map((data, index) => (
                 <Link
