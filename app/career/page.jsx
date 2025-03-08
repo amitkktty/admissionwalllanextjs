@@ -1,15 +1,104 @@
+import CareerJobCard from "@/components/CareerJobCard";
+
+const jobListings = [
+  {
+    id: 1,
+    title: "Software Engineer",
+    companyLogo: "/career/company-logo.png",
+    description:
+      "We are looking for a passionate software engineer with experience in JavaScript, React, and Node.js to join our team.",
+    location: "Patna, Bihar 800001",
+    datePosted: "12/04/25",
+    salary: "₹15,000 - ₹20,000",
+    tags: ["Featured", "FULL_TIME", "Hybrid Work", "2 applicants"],
+  },
+  {
+    id: 2,
+    title: "Frontend Developer",
+    companyLogo: "/career/company-logo2.png",
+    description:
+      "Join our frontend team to build amazing UI experiences using React, Tailwind CSS, and Next.js.",
+    location: "Delhi, India",
+    datePosted: "10/03/25",
+    salary: "₹20,000 - ₹30,000",
+    tags: ["Remote", "Contract", "Urgent Hiring"],
+  },
+  {
+    id: 3,
+    title: "Backend Developer",
+    companyLogo: "/career/company-logo3.png",
+    description:
+      "Seeking a skilled backend developer proficient in Node.js, Express, and MongoDB.",
+    location: "Bangalore, Karnataka",
+    datePosted: "08/03/25",
+    salary: "₹35,000 - ₹50,000",
+    tags: ["FULL_TIME", "Work From Office"],
+  },
+  {
+    id: 4,
+    title: "UI/UX Designer",
+    companyLogo: "/career/company-logo4.png",
+    description:
+      "Looking for a creative UI/UX designer with experience in Figma, Adobe XD, and Tailwind CSS.",
+    location: "Mumbai, Maharashtra",
+    datePosted: "05/03/25",
+    salary: "₹25,000 - ₹40,000",
+    tags: ["Part-Time", "Remote"],
+  },
+  {
+    id: 5,
+    title: "Digital Marketing Specialist",
+    companyLogo: "/career/company-logo5.png",
+    description:
+      "We need an expert in SEO, Google Ads, and Social Media Marketing.",
+    location: "Kolkata, West Bengal",
+    datePosted: "02/03/25",
+    salary: "₹30,000 - ₹45,000",
+    tags: ["FULL_TIME", "Hybrid Work"],
+  },
+];
+
 const page = () => {
   return (
-    <div className="both-side-padding !container mx-auto">
-      <div>
-        <h1 className="text-4xl font-bold text-center">About Us</h1>
-        <p className="text-lg text-gray-600">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel est at
-          urna sagittis viverra. Donec in ipsum id ipsum semper laoreet vel sit amet
-          arcu. Sed condimentum est id justo sagittis, ac malesuada neque mattis.
-        </p>
+    <>
+      <div className="h-fit py-5 md:h-[70dvh] md:max-h-[500px] bg-white ">
+        <div className="both-side-padding !container mx-auto h-full flex justify-between gap-14 items-center">
+          <div className="text-[var(--muted-color)]">
+            <h1 className=" text-3xl md:text-4xl text-[var(--active-color)]  lg:text-5xl font-extrabold">
+              Job Openings
+            </h1>
+            <p className="my-1 md:my-2 text-sm md:mt-3 ">
+              We are always looking for talented individuals to join our team
+              and contribute to our mission. If you're interested in a
+              challenging, creative, and innovative career, please don't
+              hesitate to reach out.
+            </p>
+            <p className="text-sm">
+              Our current openings are listed below, and we encourage you to
+              apply early. We are committed to providing a comprehensive and
+              thoughtful interview process to help you secure a successful job.
+              Please feel free to reach out if you have any questions or need
+              more information.
+            </p>
+          </div>
+          <img
+            src="/career/hero.png"
+            alt="hero"
+            className=" hidden md:block object-contain max-h-[80%]"
+          />
+        </div>
       </div>
-    </div>
+      <div className="both-side-padding !container my-5 mx-auto">
+        <h2 className=" text-2xl md:text-4xl text-[var(--active-color)] font-bold">
+          <span className=" font-extrabold">Featured</span> Jobs
+        </h2>
+        <div className=" flex my-5 flex-col gap-5">
+          {jobListings.map((job, index) => (
+            <CareerJobCard key={index} object={job} />
+          ))}
+        </div>
+      </div>
+    </>
   );
 };
 
