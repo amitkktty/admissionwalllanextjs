@@ -143,7 +143,7 @@ const MegaSearch = () => {
         <CommandList>
           {!query && (
             <>
-              <CommandGroup heading="Recent Searches">
+              {searchHistory && <CommandGroup heading="Recent Searches">
                 {searchHistory
                   .slice(-10)
                   .reverse()
@@ -157,7 +157,7 @@ const MegaSearch = () => {
                       <span>{search}</span>
                     </p>
                   ))}
-              </CommandGroup>
+              </CommandGroup>}
               <CommandGroup heading="Suggestions">
                 <Link
                   href={`/colleges`}
