@@ -61,7 +61,7 @@ const colleges = [
           { id: 4, name: "COMED-K" },
           { id: 5, name: "BCECE" },
           { id: 6, name: "CUET" },
-          { id: 7, name: "GATE" }
+          { id: 7, name: "GATE" },
         ],
       },
       {
@@ -90,7 +90,7 @@ const colleges = [
           { id: 5, name: "Popular College in Bhubaneshwar" },
           { id: 6, name: "Popular College in Chennai" },
           { id: 7, name: "Popular College in Punjab" },
-          { id: 8, name: "Popular College in Haryana" }
+          { id: 8, name: "Popular College in Haryana" },
         ],
       },
       {
@@ -102,7 +102,7 @@ const colleges = [
           { id: 3, name: "Diploma Engineering" },
           { id: 4, name: "B.Tech/ B.E. + M.Tech/ M.E." },
           { id: 5, name: "B.Tech/ B.E. + MBA" },
-          { id: 6, name: "B.Tech Lateral Entry" }
+          { id: 6, name: "B.Tech Lateral Entry" },
         ],
       },
       {
@@ -124,13 +124,13 @@ const colleges = [
           { id: 13, name: "MAIT - Delhi" },
           { id: 14, name: "MSIT - Delhi" },
           { id: 15, name: "RVCOE - Bangalore" },
-          { id: 16, name: "DTU - Delhi" }
+          { id: 16, name: "DTU - Delhi" },
         ],
       },
       {
         name: "Our Recommended Colleges",
         url: "/college/",
-        details:[
+        details: [
           { id: 1, name: "GLBITM - Gr Noida" },
           { id: 2, name: "IEM - Kolkata" },
           { id: 3, name: "HIT - Haldia" },
@@ -146,7 +146,7 @@ const colleges = [
           { id: 13, name: "SMVIT - Bangalore" },
           { id: 14, name: "GNIT - Gr. Noida" },
           { id: 15, name: "MIT Group - Pune" },
-          { id: 16, name: "JIIT - Noida" }
+          { id: 16, name: "JIIT - Noida" },
         ],
       },
     ],
@@ -157,7 +157,7 @@ const colleges = [
       {
         name: "Popular Exams",
         url: "/exam/",
-        details:  [
+        details: [
           { id: 1, name: "NEET- UG" },
           { id: 2, name: "NEET- PG" },
           { id: 3, name: "AIAPGET" },
@@ -165,23 +165,23 @@ const colleges = [
           { id: 5, name: "FMGE" },
           { id: 6, name: "INI CET" },
           { id: 7, name: "AIIMS" },
-          { id: 8, name: "CUET" }
+          { id: 8, name: "CUET" },
         ],
       },
       {
         name: "University Exams",
         url: "/exam/",
-        details:[
+        details: [
           { id: 1, name: "KEAM" },
           { id: 2, name: "BCECE" },
           { id: 3, name: "DCECE" },
-          { id: 4, name: "JK-CET" }
-        ]
+          { id: 4, name: "JK-CET" },
+        ],
       },
       {
         name: "Popular Location",
         url: "/colleges?city_id=",
-        details:[
+        details: [
           { id: 1, name: "Popular College in Bihar" },
           { id: 2, name: "Popular College in Uttar Pradesh" },
           { id: 3, name: "Popular College in Uttrakhand" },
@@ -189,8 +189,8 @@ const colleges = [
           { id: 5, name: "Popular College in Chhattisgarh" },
           { id: 6, name: "Popular College in Telangana" },
           { id: 7, name: "Popular College in Punjab" },
-          { id: 8, name: "Popular College in Haryana" }
-        ]
+          { id: 8, name: "Popular College in Haryana" },
+        ],
       },
       {
         name: "Popular Courses",
@@ -205,13 +205,13 @@ const colleges = [
           { id: 7, name: "B.V.Sc. & A.H." },
           { id: 8, name: "M.D." },
           { id: 9, name: "M.S." },
-          { id: 10, name: "M.D.S." }
+          { id: 10, name: "M.D.S." },
         ],
       },
       {
         name: "Popular Colleges",
         url: "/college/",
-        details:[
+        details: [
           { id: 1, name: "AIIMS" },
           { id: 2, name: "JIPMER" },
           { id: 3, name: "BJMC, Ahmedabad" },
@@ -227,13 +227,13 @@ const colleges = [
           { id: 13, name: "KIMS - Bhubaneswar" },
           { id: 14, name: "BVMC - Pune" },
           { id: 15, name: "DY Patil SOM - Navi Mumbai" },
-          { id: 16, name: "SMSR, Sharda University - Gr. Noida" }
+          { id: 16, name: "SMSR, Sharda University - Gr. Noida" },
         ],
       },
       {
         name: "Our Recommended Colleges",
         url: "/college/",
-        details:[
+        details: [
           { id: 1, name: "KMC - Katihar" },
           { id: 2, name: "MGM, Kishanganj" },
           { id: 3, name: "IIMSAR - Midnapore" },
@@ -249,7 +249,7 @@ const colleges = [
           { id: 13, name: "EPCMS, Bangalore" },
           { id: 14, name: "LBKMCH - Saharsa" },
           { id: 15, name: "HIMS - Dehradun" },
-          { id: 16, name: "NMCH - Sasaram" }
+          { id: 16, name: "NMCH - Sasaram" },
         ],
       },
     ],
@@ -260,15 +260,15 @@ const colleges = [
       {
         name: "Popular Exams",
         url: "/exam/",
-        details:[
+        details: [
           { id: 1, name: "CMAT" },
           { id: 2, name: "CAT" },
           { id: 3, name: "XAT" },
           { id: 4, name: "MAT" },
           { id: 5, name: "GMAT" },
           { id: 6, name: "ATMA" },
-          { id: 7, name: "IBSAT" }
-        ]
+          { id: 7, name: "IBSAT" },
+        ],
       },
       {
         name: "Other Exams",
@@ -279,8 +279,8 @@ const colleges = [
           { id: 3, name: "BUMAT/B-MAT" },
           { id: 4, name: "SNAP" },
           { id: 5, name: "MAH-BBA/MBA-CET" },
-          { id: 6, name: "NMAT/NPAT" }
-        ]
+          { id: 6, name: "NMAT/NPAT" },
+        ],
       },
       {
         name: "Popular Location",
@@ -292,7 +292,7 @@ const colleges = [
           { id: 4, name: "Popular College in Pune" },
           { id: 5, name: "Popular College in Bhubaneshwar" },
           { id: 6, name: "Popular College in Chennai" },
-          { id: 7, name: "Popular College in Jaipur" }
+          { id: 7, name: "Popular College in Jaipur" },
         ],
       },
       {
@@ -305,13 +305,13 @@ const colleges = [
           { id: 4, name: "P.G.D.M." },
           { id: 5, name: "Executive M.B.A." },
           { id: 6, name: "M.M.S." },
-          { id: 7, name: "B.B.A. + M.B.A." }
+          { id: 7, name: "B.B.A. + M.B.A." },
         ],
       },
       {
         name: "Popular Colleges",
         url: "/college/",
-        details:  [
+        details: [
           { id: 1, name: "IIM" },
           { id: 2, name: "NMIMS - Mumbai" },
           { id: 3, name: "SIBM - Pune" },
@@ -327,13 +327,13 @@ const colleges = [
           { id: 13, name: "XLRI - Jamshedpur" },
           { id: 14, name: "MICA - Ahmedabad" },
           { id: 15, name: "BIMTECH - Gr. Noida" },
-          { id: 16, name: "KJSIM - Mumbai" }
+          { id: 16, name: "KJSIM - Mumbai" },
         ],
       },
       {
         name: "Our Recommended Colleges",
         url: "/college/",
-        details:[
+        details: [
           { id: 1, name: "IBI - Gr. Noida" },
           { id: 2, name: "PIBM - Pune" },
           { id: 3, name: "ISMS - Pune" },
@@ -349,7 +349,7 @@ const colleges = [
           { id: 13, name: "Alliance University - Bangalore" },
           { id: 14, name: "KIM - Pune" },
           { id: 15, name: "GIBS - Bangalore" },
-          { id: 16, name: "ISME - Mumbai" }
+          { id: 16, name: "ISME - Mumbai" },
         ],
       },
     ],
@@ -431,7 +431,7 @@ const colleges = [
           { id: 13, name: "GNLU - Gandhinagar" },
           { id: 14, name: "BBAU - Lucknow" },
           { id: 15, name: "RGNUL - Patiala" },
-          { id: 16, name: "MNLU - Mumbai" }
+          { id: 16, name: "MNLU - Mumbai" },
         ],
       },
       {
@@ -453,7 +453,7 @@ const colleges = [
           { id: 13, name: "PCU - Pune" },
           { id: 14, name: "UBS Law College - Lucknow" },
           { id: 15, name: "PES University - Bangalore" },
-          { id: 16, name: "Alliance School of Law - Bengaluru" }
+          { id: 16, name: "Alliance School of Law - Bengaluru" },
         ],
       },
     ],
@@ -472,17 +472,17 @@ const colleges = [
           { id: 5, name: "WBJEEB - ANM & GNM" },
           { id: 6, name: "JENPAS - UG" },
           { id: 7, name: "MH CET Nursing" },
-          { id: 8, name: "CUET" }
+          { id: 8, name: "CUET" },
         ],
       },
       {
         name: "University Exams",
         url: "/exam/",
-        details:[
+        details: [
           { id: 1, name: "AMUEEE" },
           { id: 2, name: "BV - BSc Nursing" },
           { id: 3, name: "BV - MSc Nursing" },
-          { id: 4, name: "KIITEEE" }
+          { id: 4, name: "KIITEEE" },
         ],
       },
       {
@@ -496,7 +496,7 @@ const colleges = [
           { id: 5, name: "Popular College in Bhubaneshwar" },
           { id: 6, name: "Popular College in Chennai" },
           { id: 7, name: "Popular College in Punjab" },
-          { id: 8, name: "Popular College in Haryana" }
+          { id: 8, name: "Popular College in Haryana" },
         ],
       },
       {
@@ -509,7 +509,7 @@ const colleges = [
           { id: 4, name: "Diploma Nursing" },
           { id: 5, name: "Post B.Sc. Nursing" },
           { id: 6, name: "M.Sc. Nursing" },
-          { id: 7, name: "Ph.D Nursing" }
+          { id: 7, name: "Ph.D Nursing" },
         ],
       },
       {
@@ -531,7 +531,7 @@ const colleges = [
           { id: 13, name: "CON, CMC - Vellore" },
           { id: 14, name: "St. Stephen's Hospital CON - Delhi" },
           { id: 15, name: "SDM INS - Dharwad" },
-          { id: 16, name: "JSS CON - Mysuru" }
+          { id: 16, name: "JSS CON - Mysuru" },
         ],
       },
       {
@@ -553,7 +553,7 @@ const colleges = [
           { id: 13, name: "Bangalore City, CON - Bangalore" },
           { id: 14, name: "Himalaya Institute - Patna" },
           { id: 15, name: "RITEE - Raipur" },
-          { id: 16, name: "NNI - Ludhiana" }
+          { id: 16, name: "NNI - Ludhiana" },
         ],
       },
     ],
@@ -570,20 +570,18 @@ const colleges = [
           { id: 3, name: "BCECE" },
           { id: 4, name: "KEAM" },
           { id: 5, name: "SHUATS - SOET" },
-          { id: 6, name: "MHT CET" }
-        ]
+          { id: 6, name: "MHT CET" },
+        ],
       },
       {
         name: "University Exams",
         url: "/exam/",
-        details: [
-        
-        ],
+        details: [],
       },
       {
         name: "Popular Location",
         url: "/colleges?city_id=",
-        details:[
+        details: [
           { id: 1, name: "Popular College in Bihar" },
           { id: 2, name: "Popular College in Delhi NCR" },
           { id: 3, name: "Popular College in Dehradun" },
@@ -591,13 +589,13 @@ const colleges = [
           { id: 5, name: "Popular College in Bhubaneshwar" },
           { id: 6, name: "Popular College in Chennai" },
           { id: 7, name: "Popular College in Punjab" },
-          { id: 8, name: "Popular College in Haryana" }
+          { id: 8, name: "Popular College in Haryana" },
         ],
       },
       {
         name: "Popular Courses",
         url: "/course/",
-        details:[
+        details: [
           { id: 1, name: "B.Sc. Agriculture" },
           { id: 2, name: "B.Tech. Agriculture" },
           { id: 3, name: "B.Sc. Horticulture" },
@@ -607,13 +605,13 @@ const colleges = [
           { id: 7, name: "B.Sc. Fisheries" },
           { id: 8, name: "B.Sc. Agribusiness Management" },
           { id: 9, name: "M.Sc./M.Tech. Agriculture" },
-          { id: 10, name: "M.Phil./Ph.D. Agriculture" }
+          { id: 10, name: "M.Phil./Ph.D. Agriculture" },
         ],
       },
       {
         name: "Popular Colleges",
         url: "/college/",
-        details:[
+        details: [
           { id: 1, name: "ICAR-IARI - New Delhi" },
           { id: 2, name: "PAU - Ludhiana" },
           { id: 3, name: "BHU - Varanasi" },
@@ -629,13 +627,13 @@ const colleges = [
           { id: 13, name: "LUVAS - Hisar" },
           { id: 14, name: "KUFOS - Kochi" },
           { id: 15, name: "TNJFU - Nagapattinam" },
-          { id: 16, name: "SVVU - Tirupati" }
+          { id: 16, name: "SVVU - Tirupati" },
         ],
       },
       {
         name: "Our Recommended Colleges",
         url: "/college/",
-        details:[
+        details: [
           { id: 1, name: "RPCAU - Samastipur" },
           { id: 2, name: "BAU - Bhagalpur" },
           { id: 3, name: "Annamalai University - Annamalainagar" },
@@ -651,7 +649,7 @@ const colleges = [
           { id: 13, name: "HIT - Dehradun" },
           { id: 14, name: "Mangalayatan University - Aligarh" },
           { id: 15, name: "JNU - Jaipur" },
-          { id: 16, name: "VGU - Jaipur" }
+          { id: 16, name: "VGU - Jaipur" },
         ],
       },
     ],
@@ -670,15 +668,15 @@ const colleges = [
           { id: 5, name: "SEED" },
           { id: 6, name: "NID Entrance Exam" },
           { id: 7, name: "AIEED" },
-          { id: 8, name: "KALSEE" }
+          { id: 8, name: "KALSEE" },
         ],
       },
       {
         name: "University Exams",
         url: "/exam/",
-        details:[
+        details: [
           { id: 1, name: "NMIMS DAT" },
-          { id: 2, name: "MITID DAT" }
+          { id: 2, name: "MITID DAT" },
         ],
       },
       {
@@ -692,7 +690,7 @@ const colleges = [
           { id: 5, name: "Popular College in Dehradun" },
           { id: 6, name: "Popular College in Bhubaneshwar" },
           { id: 7, name: "Popular College in Chennai" },
-          { id: 8, name: "Popular College in Jaipur" }
+          { id: 8, name: "Popular College in Jaipur" },
         ],
       },
       {
@@ -702,13 +700,13 @@ const colleges = [
           { id: 1, name: "B.Des." },
           { id: 2, name: "M.Des." },
           { id: 3, name: "M.Phil/Ph.D in Design" },
-          { id: 4, name: "Bachelor of Animation" }
+          { id: 4, name: "Bachelor of Animation" },
         ],
       },
       {
         name: "Popular Colleges",
         url: "/college/",
-        details:  [
+        details: [
           { id: 1, name: "NID - Ahmedabad" },
           { id: 2, name: "NID - Bengaluru" },
           { id: 3, name: "IIT - New Delhi" },
@@ -724,13 +722,13 @@ const colleges = [
           { id: 13, name: "NIFT - Chennai" },
           { id: 14, name: "NIFT - Navi Mumbai" },
           { id: 15, name: "IPU - New Delhi" },
-          { id: 16, name: "NIFT - Patna" }
+          { id: 16, name: "NIFT - Patna" },
         ],
       },
       {
         name: "Our Recommended Colleges",
         url: "/college/",
-        details:  [
+        details: [
           { id: 1, name: "SID - Pune" },
           { id: 2, name: "NMIMS SOD - Mumbai" },
           { id: 3, name: "KIIT - Bhubaneshwar" },
@@ -746,7 +744,7 @@ const colleges = [
           { id: 13, name: "Galgotias University - Greater Noida" },
           { id: 14, name: "MSRUAS - Bangalore" },
           { id: 15, name: "DRIEMS University - Cuttack" },
-          { id: 16, name: "Pearl Academy - Mumbai" }
+          { id: 16, name: "Pearl Academy - Mumbai" },
         ],
       },
     ],
@@ -757,19 +755,17 @@ const colleges = [
       {
         name: "Popular Exams",
         url: "/exam/",
-        details:  [
+        details: [
           { id: 1, name: "CUET UG" },
           { id: 2, name: "CUET PG" },
           { id: 3, name: "JAM" },
-          { id: 4, name: "GAT-B" }
+          { id: 4, name: "GAT-B" },
         ],
       },
       {
         name: "University Exams",
         url: "/exam/",
-        details: [
-          
-        ],
+        details: [],
       },
       {
         name: "Popular Locations",
@@ -782,13 +778,13 @@ const colleges = [
           { id: 5, name: "Popular College in Dehradun" },
           { id: 6, name: "Popular College in Bhubaneshwar" },
           { id: 7, name: "Popular College in Chennai" },
-          { id: 8, name: "Popular College in Jaipur" }
+          { id: 8, name: "Popular College in Jaipur" },
         ],
       },
       {
         name: "Popular Courses",
         url: "/course/",
-        details:[
+        details: [
           { id: 1, name: "BA" },
           { id: 2, name: "B.Sc." },
           { id: 3, name: "BCom" },
@@ -797,7 +793,7 @@ const colleges = [
           { id: 6, name: "MA" },
           { id: 7, name: "MSc" },
           { id: 8, name: "MCom" },
-          { id: 9, name: "M.Phil." }
+          { id: 9, name: "M.Phil." },
         ],
       },
       {
@@ -819,13 +815,13 @@ const colleges = [
           { id: 13, name: "St Xavier's College - Ahmedabad" },
           { id: 14, name: "DCAC - New Delhi" },
           { id: 15, name: "St Andrew's College - Mumbai" },
-          { id: 16, name: "Kamla Nehru College - Delhi" }
+          { id: 16, name: "Kamla Nehru College - Delhi" },
         ],
       },
       {
         name: "Our Recommended Colleges",
         url: "/college/",
-        details:[
+        details: [
           { id: 1, name: "University of Delhi - Delhi" },
           { id: 2, name: "Uttranchal University - Dehradun" },
           { id: 3, name: "Panjab University - Chandigarh" },
@@ -841,59 +837,59 @@ const colleges = [
           { id: 13, name: "Maharaja Agrasen College - New Delhi" },
           { id: 14, name: "SGTB Khalsa College - New Delhi" },
           { id: 15, name: "SRMIST - Chennai" },
-          { id: 16, name: "KIIT - Bhubaneswar" }
+          { id: 16, name: "KIIT - Bhubaneswar" },
         ],
       },
     ],
   },
   {
-    "name": "Architecture and Planning",
-    "subCategory": [
+    name: "Architecture and Planning",
+    subCategory: [
       {
-        "name": "Popular Exams",
-        "url": "exam/",
-        "details": [
+        name: "Popular Exams",
+        url: "exam/",
+        details: [
           { id: 1, name: "JEE MAIN" },
           { id: 2, name: "NATA" },
           { id: 3, name: "AAT" },
           { id: 4, name: "CUET" },
           { id: 5, name: "GATE" },
           { id: 6, name: "MAH CET" },
-          { id: 7, name: "COMEDK" }
-        ]
+          { id: 7, name: "COMEDK" },
+        ],
       },
       {
-        "name": "University Exams",
-        "url": "exam/",
-        "details": []
+        name: "University Exams",
+        url: "exam/",
+        details: [],
       },
       {
-        "name": "Popular Location",
-        "url": "colleges?city_id=",
-        "details":[
+        name: "Popular Location",
+        url: "colleges?city_id=",
+        details: [
           { id: 1, name: "Popular College in Bangalore" },
           { id: 2, name: "Popular College in Delhi NCR" },
           { id: 3, name: "Popular College in Kolkata" },
           { id: 4, name: "Popular College in Pune" },
           { id: 5, name: "Popular College in Dehradun" },
           { id: 6, name: "Popular College in Jaipur" },
-          { id: 7, name: "Popular College in Chennai" }
-        ]
+          { id: 7, name: "Popular College in Chennai" },
+        ],
       },
       {
-        "name": "Popular Courses",
-        "url": "course/",
-        "details":  [
+        name: "Popular Courses",
+        url: "course/",
+        details: [
           { id: 1, name: "B.Arch." },
           { id: 2, name: "M.Arch." },
           { id: 3, name: "B.Plan." },
-          { id: 4, name: "M.Plan." }
-        ]
+          { id: 4, name: "M.Plan." },
+        ],
       },
       {
-        "name": "Popular Colleges",
-        "url": "college/",
-        "details":[
+        name: "Popular Colleges",
+        url: "college/",
+        details: [
           { id: 1, name: "IIT - Roorkee, Kharagpur" },
           { id: 2, name: "NIT - Calicut, Tiruchirappalli" },
           { id: 3, name: "IIEST - Shibpur" },
@@ -909,13 +905,13 @@ const colleges = [
           { id: 13, name: "SPA - Vijayawada" },
           { id: 14, name: "Dr. MGR Institute - Chennai" },
           { id: 15, name: "CCA - Chandigarh" },
-          { id: 16, name: "MSAP, MAHE - Udupi" }
-        ]
+          { id: 16, name: "MSAP, MAHE - Udupi" },
+        ],
       },
       {
-        "name": "Our Recommended Colleges",
-        "url": "college/",
-        "details": [
+        name: "Our Recommended Colleges",
+        url: "college/",
+        details: [
           { id: 1, name: "RIT - Bengaluru" },
           { id: 2, name: "BMS COA - Bengaluru" },
           { id: 3, name: "VIT - Chennai" },
@@ -931,67 +927,67 @@ const colleges = [
           { id: 13, name: "UVCE - Bangalore" },
           { id: 14, name: "RV COA - Bangalore" },
           { id: 15, name: "Techno India University - Salt Lake" },
-          { id: 16, name: "Chandigarh University - Chandigarh" }
-        ]
-      }
-    ]
+          { id: 16, name: "Chandigarh University - Chandigarh" },
+        ],
+      },
+    ],
   },
   {
-    "name": "Computer Application and IT",
-    "subCategory": [
+    name: "Computer Application and IT",
+    subCategory: [
       {
-        "name": "Popular Exams",
-        "url": "exam/",
-        "details": [
+        name: "Popular Exams",
+        url: "exam/",
+        details: [
           { id: 1, name: "CUET UG" },
           { id: 2, name: "CUET PG" },
           { id: 3, name: "OJEE" },
           { id: 4, name: "MAH BCA CET" },
           { id: 5, name: "MAH MCA CET" },
           { id: 6, name: "NIMCET" },
-          { id: 7, name: "IPU CET" }
-        ]
+          { id: 7, name: "IPU CET" },
+        ],
       },
       {
-        "name": "University Exams",
-        "url": "exam/",
-        "details": [
+        name: "University Exams",
+        url: "exam/",
+        details: [
           { id: 1, name: "BVP - BUMAT" },
           { id: 2, name: "BVP - BMAT" },
           { id: 3, name: "KITEEE" },
-          { id: 4, name: "SET" }
-        ]
+          { id: 4, name: "SET" },
+        ],
       },
       {
-        "name": "Popular Location",
-        "url": "colleges?city_id=",
-        "details": [
+        name: "Popular Location",
+        url: "colleges?city_id=",
+        details: [
           { id: 1, name: "Popular College in Bangalore" },
           { id: 2, name: "Popular College in Delhi NCR" },
           { id: 3, name: "Popular College in Kolkata" },
           { id: 4, name: "Popular College in Pune" },
           { id: 5, name: "Popular College in Dehradun" },
           { id: 6, name: "Popular College in Jaipur" },
-          { id: 7, name: "Popular College in Chennai" }
-        ]
+          { id: 7, name: "Popular College in Chennai" },
+        ],
       },
       {
-        "name": "Popular Courses",
-        "url": "course/",
-        "details": [
+        name: "Popular Courses",
+        url: "course/",
+        details: [
           { id: 1, name: "B.C.A." },
           { id: 2, name: "M.C.A." },
           { id: 3, name: "D.C.A." },
           { id: 4, name: "B.Sc. IT" },
           { id: 5, name: "P.G.D.C.A." },
           { id: 6, name: "Ph.D in Computer Applications" },
-          { id: 7, name: "M.Sc in Computer Applications" }
-        ]
+          { id: 7, name: "M.Sc in Computer Applications" },
+        ],
       },
       {
-        "name": "Popular Colleges",
-        "url": "college/",
-        "details": [
+        name: "Popular Colleges",
+        url: "college/",
+        details: [
           { id: 1, name: "University of Rajasthan - Jaipur" },
           { id: 2, name: "University of Lucknow - Lucknow" },
           { id: 3, name: "University of Kerala - Thiruvananthapuram" },
@@ -1007,13 +1003,13 @@ const colleges = [
           { id: 13, name: "NIMS University - Jaipur" },
           { id: 14, name: "NIM - Mumbai" },
           { id: 15, name: "GLS ICA - Ahmedabad" },
-          { id: 16, name: "Xavier's ICA - Ahmedabad" }
-        ]
+          { id: 16, name: "Xavier's ICA - Ahmedabad" },
+        ],
       },
       {
-        "name": "Our Recommended Colleges",
-        "url": "college/",
-        "details": [
+        name: "Our Recommended Colleges",
+        url: "college/",
+        details: [
           { id: 1, name: "BVP University - Pune" },
           { id: 2, name: "SICSR - Pune" },
           { id: 3, name: "IMS - Noida" },
@@ -1029,68 +1025,68 @@ const colleges = [
           { id: 13, name: "Galgotias University - Gr. Noida" },
           { id: 14, name: "Tula's Institute - Dehradun" },
           { id: 15, name: "RIT - Roorkee" },
-          { id: 16, name: "VIPS - New Delhi" }
-        ]
-      }
-    ]
+          { id: 16, name: "VIPS - New Delhi" },
+        ],
+      },
+    ],
   },
   {
-    "name": "Pharmacy",
-    "subCategory": [
+    name: "Pharmacy",
+    subCategory: [
       {
-        "name": "Popular Exams",
-        "url": "exam/",
-        "details": [
+        name: "Popular Exams",
+        url: "exam/",
+        details: [
           { id: 1, name: "GPAT" },
           { id: 2, name: "NIPER JEE" },
           { id: 3, name: "CUET" },
           { id: 4, name: "BCECE / BCECE-LE" },
           { id: 5, name: "DCECE" },
           { id: 6, name: "MHTCET" },
-          { id: 7, name: "WBJEE Pharmacy" }
-        ]
+          { id: 7, name: "WBJEE Pharmacy" },
+        ],
       },
       {
-        "name": "University Exams",
-        "url": "exam/",
-        "details":  [
+        name: "University Exams",
+        url: "exam/",
+        details: [
           { id: 1, name: "BV-BPharm" },
           { id: 2, name: "BV-PharmPG" },
           { id: 3, name: "SAAT" },
           { id: 4, name: "UPESPAT" },
           { id: 5, name: "MHTCET" },
-          { id: 6, name: "SRMJEEE" }
-        ]
+          { id: 6, name: "SRMJEEE" },
+        ],
       },
       {
-        "name": "Popular Location",
-        "url": "colleges?city_id=",
-        "details": [
+        name: "Popular Location",
+        url: "colleges?city_id=",
+        details: [
           { id: 1, name: "Popular College in Bihar" },
           { id: 2, name: "Popular College in Uttar Pradesh" },
           { id: 3, name: "Popular College in Uttarakhand" },
           { id: 4, name: "Popular College in Karnataka" },
           { id: 5, name: "Popular College in Chhattisgarh" },
           { id: 6, name: "Popular College in Telangana" },
-          { id: 7, name: "Popular College in Punjab" }
-        ]
+          { id: 7, name: "Popular College in Punjab" },
+        ],
       },
       {
-        "name": "Popular Courses",
-        "url": "course/",
-        "details": [
+        name: "Popular Courses",
+        url: "course/",
+        details: [
           { id: 1, name: "D.Pharm" },
           { id: 2, name: "B.Pharm / B.Pharm (L.E.)" },
           { id: 3, name: "PharmD" },
           { id: 4, name: "M.Pharm" },
           { id: 5, name: "Ph.D in Pharmacy" },
-          { id: 6, name: "B.Sc. in Pharmaceutical Science" }
-        ]
+          { id: 6, name: "B.Sc. in Pharmaceutical Science" },
+        ],
       },
       {
-        "name": "Popular Colleges",
-        "url": "college/",
-        "details": [
+        name: "Popular Colleges",
+        url: "college/",
+        details: [
           { id: 1, name: "Jamia Hamdard - New Delhi" },
           { id: 2, name: "NIPER - Hyderabad" },
           { id: 3, name: "BITS - Pilani" },
@@ -1106,13 +1102,13 @@ const colleges = [
           { id: 13, name: "NIPER - Ahmedabad" },
           { id: 14, name: "BIT - Mesra" },
           { id: 15, name: "Dr. D Y Patil IPSR - Pune" },
-          { id: 16, name: "Annamalai University - Annamalainagar" }
-        ]
+          { id: 16, name: "Annamalai University - Annamalainagar" },
+        ],
       },
       {
-        "name": "Our Recommended Colleges",
-        "url": "college/",
-        "details": [
+        name: "Our Recommended Colleges",
+        url: "college/",
+        details: [
           { id: 1, name: "NMIMS - Mumbai" },
           { id: 2, name: "BVP University - Pune" },
           { id: 3, name: "KIIT SOP - Bhubaneswar" },
@@ -1128,52 +1124,52 @@ const colleges = [
           { id: 13, name: "GLA University - Mathura" },
           { id: 14, name: "ACCOP - B G Nagar" },
           { id: 15, name: "AKU - Patna" },
-          { id: 16, name: "MIT - Muzaffarpur" }
-        ]
-      }
-    ]
+          { id: 16, name: "MIT - Muzaffarpur" },
+        ],
+      },
+    ],
   },
   {
-    "name": "Paramedical",
-    "subCategory": [
+    name: "Paramedical",
+    subCategory: [
       {
-        "name": "Popular Exams",
-        "url": "exam/",
-        "details": [
+        name: "Popular Exams",
+        url: "exam/",
+        details: [
           { id: 1, name: "AIIMS Paramedical" },
           { id: 2, name: "PGIMER Paramedical" },
           { id: 3, name: "JIPMER Paramedical" },
           { id: 4, name: "CUET" },
           { id: 5, name: "MHT CET" },
           { id: 6, name: "KEAM" },
-          { id: 7, name: "BCECE / DCECE Paramedical" }
-        ]
+          { id: 7, name: "BCECE / DCECE Paramedical" },
+        ],
       },
       {
-        "name": "University Exams",
-        "url": "exam/",
-        "details":  [
+        name: "University Exams",
+        url: "exam/",
+        details: [
           { id: 1, name: "SRMJEEE" },
-          { id: 2, name: "Manipal MET" }
-        ]
+          { id: 2, name: "Manipal MET" },
+        ],
       },
       {
-        "name": "Popular Location",
-        "url": "colleges?city_id=",
-        "details":  [
+        name: "Popular Location",
+        url: "colleges?city_id=",
+        details: [
           { id: 1, name: "Popular College in Bihar" },
           { id: 2, name: "Popular College in Uttar Pradesh" },
           { id: 3, name: "Popular College in Uttarakhand" },
           { id: 4, name: "Popular College in Karnataka" },
           { id: 5, name: "Popular College in Chhattisgarh" },
           { id: 6, name: "Popular College in Telangana" },
-          { id: 7, name: "Popular College in Punjab" }
-        ]
+          { id: 7, name: "Popular College in Punjab" },
+        ],
       },
       {
-        "name": "Popular Courses",
-        "url": "course/",
-        "details": [
+        name: "Popular Courses",
+        url: "course/",
+        details: [
           { id: 1, name: "B.Sc. / M.Sc. Paramedical" },
           { id: 2, name: "D.M.L.T. / B.M.L.T. / M.M.L.T." },
           { id: 3, name: "B.M.R.I.T. / M.R.I.T." },
@@ -1182,13 +1178,13 @@ const colleges = [
           { id: 6, name: "Optometry Technician" },
           { id: 7, name: "D.P.T. / B.P.T. / M.P.T." },
           { id: 8, name: "B.O.T. / M.O.T." },
-          { id: 9, name: "B.O.T.T. / M.O.T.T." }
-        ]
+          { id: 9, name: "B.O.T.T. / M.O.T.T." },
+        ],
       },
       {
-        "name": "Popular Colleges",
-        "url": "college/",
-        "details": [
+        name: "Popular Colleges",
+        url: "college/",
+        details: [
           { id: 1, name: "AIIMS" },
           { id: 2, name: "PGIMER" },
           { id: 3, name: "JIPMER" },
@@ -1204,13 +1200,13 @@ const colleges = [
           { id: 13, name: "Manipal University - Manipal" },
           { id: 14, name: "HIMSR - New Delhi" },
           { id: 15, name: "MMC - Mysuru" },
-          { id: 16, name: "DYPU - Mumbai" }
-        ]
+          { id: 16, name: "DYPU - Mumbai" },
+        ],
       },
       {
-        "name": "Our Recommended Colleges",
-        "url": "college/",
-        "details": [
+        name: "Our Recommended Colleges",
+        url: "college/",
+        details: [
           { id: 1, name: "SIHS - Pune" },
           { id: 2, name: "BVP UMC - Pune" },
           { id: 3, name: "KLE University AHS - Belagavi" },
@@ -1226,14 +1222,11 @@ const colleges = [
           { id: 13, name: "VMMC - New Delhi" },
           { id: 14, name: "DMIHER - Wardha" },
           { id: 15, name: "Bundelkhand University - Jhansi" },
-          { id: 16, name: "Galgotias University - Gr. Noida" }
-        ]
-      }
-    ]
+          { id: 16, name: "Galgotias University - Gr. Noida" },
+        ],
+      },
+    ],
   },
-  
-  
-  
 ];
 const moreMenuItems = [
   { label: "Blogs", url: "/blogs" },
@@ -1244,7 +1237,7 @@ const moreMenuItems = [
   // { label: "Job Ready Courses", url: "#" },
   // { label: "Scholarships", url: "#" },
   { label: "Visual Stories", url: "/news_updates#visualStory" },
-  // { label: "Boards", url: "#" },
+  { label: "Career", url: "/career" },
   { label: "Join Us", url: "#newsLetter" },
   { label: "Contact Us", url: "contact" },
   { label: "About Us", url: "/about" },
@@ -1289,7 +1282,7 @@ const MenuAccordion = ({ data }) => {
                     <Link
                       key={detailIndex}
                       // href={`${sub.url}${detail.id}-${detail.name}`}
-                      href={'#'}
+                      href={"#"}
                       className="hover:underline cursor-pointer "
                     >
                       <CdropdownMenuItem className="cursor-pointer py-1 my-1 bg-white capitalize">
@@ -1449,7 +1442,7 @@ const Navbar = () => {
                     </li>
                     <li
                       title="Ask a Question"
-                      onClick={()=>setAskQuestionOpen(true)}
+                      onClick={() => setAskQuestionOpen(true)}
                       className=" flex-col mt-1 items-center justify-center text-center"
                     >
                       <TbMessage2Question className="text-lg -mb-2 font-bold" />
@@ -1587,7 +1580,7 @@ const Navbar = () => {
                   </li>
 
                   <li
-                    className=" group "
+                    className=" group relative "
                     onClick={() => handleMegaMenu("more")}
                     onMouseEnter={() => handleMegaMenu("more")}
                   >
@@ -1662,7 +1655,7 @@ const Navbar = () => {
 
                   <li
                     title="Ask a Question"
-                    onClick={()=>setAskQuestionOpen(true)}
+                    onClick={() => setAskQuestionOpen(true)}
                     className=" md:flex hidden flex-col items-center justify-center text-center"
                   >
                     <TbMessage2Question className="text-lg  font-bold" />
@@ -1803,7 +1796,6 @@ const Navbar = () => {
                 <Link
                   key={index}
                   href={item.url}
-
                   className="hover:underline cursor-pointer"
                 >
                   <CdropdownMenuItem className="cursor-pointer">

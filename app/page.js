@@ -293,6 +293,7 @@ const page = () => {
     <>
       <Hero />
       {/* <HeroSlider/> */}
+      <div className="h-10 bg-[var(--h-bg-color)] w-screen"></div>
       <div
         data-aos="fade-up"
         className="  md:-mt-10 z-10 -mt-8  both-side-padding !container mx-auto"

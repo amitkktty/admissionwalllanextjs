@@ -57,9 +57,9 @@ const colleges = [
 
 const Hero = () => {
   return (
-    <div className=" md:py-10 py-1 pb-12 flex flex-col justify-between relative  w-full h-[53vh] md:h-[73dvh] md:max-h-[641px]  text-white">
+    <div className="  py-1 pb-12 md:pb-0 flex flex-col justify-between relative  w-full h-[53vh] md:h-[70dvh] md:max-h-[570px]  text-white">
       <div className=" absolute top-0 left-0  bg-[var(--h-bg-color)]  size-full "></div>
-      <div className=" absolute top-[10%] left-0  h-[80%] hidden md:block  bg-[#ffffff15]  w-[51%] rounded-r-full">
+      <div className=" absolute top-[10%] left-0  h-[80%] hidden md:block  bg-[#ffffff15]  w-[50%] rounded-r-full">
         {/* <BorderBeam
           colorFrom="#fff"
           colorTo="#6f61e9"
@@ -93,8 +93,8 @@ const Hero = () => {
               <HeroSectionNumberShow />
             </div>
           </div>
-          <div className="hidden md:block -mr-[2rem] -mb-4">
-            <div className=" flex w-fit min-w-[16rem] mr-[9rem]   min-h-[19rem]  flex-col items-center justify-center ">
+          <div className="hidden md:block -mb-4">
+            <div className=" flex w-fit min-w-[16rem] mr-[7rem] 2xl:mr-[9rem]  min-h-[19rem]  flex-col items-center justify-center ">
               <div className="relative">
                 <div className="relative group flex size-52 rotate-45 transform items-center justify-center overflow-hidden rounded-md bg-blue-500 shadow-lg">
                   <div className="absolute top-0 left-0 scale-[1.39] -rotate-45 size-full">
