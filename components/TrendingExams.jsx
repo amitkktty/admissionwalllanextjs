@@ -6,8 +6,9 @@ import useAppStore from "@/Store/useAppStore";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { removeDoubleQuotes } from "@/app/helperFuncions";
+import { useEffect } from "react";
 
-const TrendingExams = ({ object }) => {
+const TrendingExams = () => {
   const router = useRouter();
   const { topExams } = useAppStore();
 
@@ -16,6 +17,14 @@ const TrendingExams = ({ object }) => {
       router.push(`exam/${url}`);
     }
   };
+
+  // useEffect(()=>{
+  //   console.log('topExams',topExams)
+  // },[topExams])
+  // useEffect(()=>{
+  //   console.log('topExams1',topExams)
+  // },[])
+
   return (
     <>
       <div className="flex gap-3 justify-center md:items-center ">
@@ -38,7 +47,7 @@ const TrendingExams = ({ object }) => {
             id={exam.id}
             isMerge = {true}
             object={
-              removeDoubleQuotes(exam.exam_name)
+              removeDoubleQuotes(exam.short_name)
             }
           />
         ))}

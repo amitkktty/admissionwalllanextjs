@@ -9,6 +9,7 @@ import SearchDropdown from "../test/SearchDropdown";
 import ShortFilter from "../MajorComponents/ShortFilter";
 import { FaListUl } from "react-icons/fa6";
 import { IoGridOutline } from "react-icons/io5";
+import SearchResults from "../MajorComponents/SearchResults";
 
 const CollegeCardsFilled = () => {
   const { colleges, fetchColleges, filterResultCount, isLoading } =
@@ -28,12 +29,11 @@ const CollegeCardsFilled = () => {
 
   // Load more colleges
   const handleLoadMore = () => {
-
-    if((end + 5)<filterResultCount){
+    if (end + 5 < filterResultCount) {
       setStart(end);
       setEnd(end + 5);
-    }else{
-      setEnd(filterResultCount)
+    } else {
+      setEnd(filterResultCount);
     }
   };
   // Fetch first 5 colleges initially
@@ -69,12 +69,13 @@ const CollegeCardsFilled = () => {
             <IoGridOutline />
           </div>
         </div>
-        <div className="flex-1">
+        <div className="flex-1 relative">
           <SearchDropdown page="college" />
+          <SearchResults />
         </div>
-        <span className="hidden md:block">
+        {/* <span className="hidden md:block">
           <ShortFilter />
-        </span>
+        </span> */}
       </div>
 
       {/* College count display */}

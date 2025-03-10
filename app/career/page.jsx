@@ -1,4 +1,5 @@
 import CareerJobCard from "@/components/CareerJobCard";
+import SignUpCard from "./SignUpCard";
 
 const jobListings = [
   {
@@ -69,8 +70,8 @@ const page = () => {
             </h1>
             <p className="my-1 md:my-2 text-sm md:mt-3 ">
               We are always looking for talented individuals to join our team
-              and contribute to our mission. If you're interested in a
-              challenging, creative, and innovative career, please don't
+              and contribute to our mission. If you&apos;re interested in a
+              challenging, creative, and innovative career, please don&apos;t
               hesitate to reach out.
             </p>
             <p className="text-sm">
@@ -96,6 +97,75 @@ const page = () => {
           {jobListings.map((job, index) => (
             <CareerJobCard key={index} object={job} />
           ))}
+        </div>
+      </div>
+      <div className="my-5 py-5 bg-white">
+        <div className="both-side-padding !container mx-auto flex justify-between gap-8 items-start">
+          <div>
+            <h2 className=" text-2xl  md:text-4xl text-[var(--active-color)] font-bold">
+              <span className=" font-extrabold">Work Culture</span> at Admission
+              Wala
+            </h2>
+            <div className=" text-sm text-[var(--muted-color)] mt-3 space-y-2">
+              <p>
+                At <span className="font-bold">Admission Wala</span>, we are
+                pioneers in college counseling, career guidance, and student
+                mentorship, helping students make informed decisions about their
+                education and future.
+              </p>
+              <p>
+                We are a team of passionate professionals dedicated to providing
+                top-notch guidance in college admissions, career planning, and
+                educational opportunities. Our work culture is built on
+                collaboration, continuous learning, and a commitment to
+                excellence.
+              </p>
+              <p>
+                At <span className="font-bold">Admission Wala</span>, we believe
+                that every team member brings unique skills and perspectives,
+                contributing to a positive and dynamic work environment. Whether
+                you&apos;re working in counseling, content creation, digital
+                marketing, or student support, we encourage innovation and
+                creativity to make education more accessible for students across
+                the country.
+              </p>
+              <p>
+                Join us in shaping the future of student success while working
+                in a friendly, growth-oriented, and flexible environment! 🚀
+              </p>
+            </div>
+          </div>
+          <img
+            src="/career/up.png"
+            className="w-[500px] hidden md:block object-cover"
+            alt="work"
+          />
+        </div>
+      </div>
+      <div className="both-side-padding !container mx-auto">
+        <div className="my-5">
+          <h2 className=" text-2xl md:text-4xl text-[var(--active-color)] font-bold">
+            How <span className=" font-extrabold">Admission Wala Works</span>{" "}
+            for you
+          </h2>
+          <div className=" grid md:grid-cols-3 gap-5 md:gap-8 mt-5">
+            <SignUpCard />
+
+            <div className=" bg-white rounded-md">
+              <img
+                src="/career/expert.png"
+                className=" size-full object-contain"
+                alt="expert"
+              />
+            </div>
+            <div className="bg-white rounded-md">
+              <img
+                src="/career/success.png"
+                className=" size-full object-contain"
+                alt="success"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </>

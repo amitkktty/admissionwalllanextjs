@@ -10,8 +10,6 @@ const useAppStore = create((set) => ({
   tabActiveTab: "",
   setTabActiveTab: (tab) => set({ tabActiveTab: tab }),
 
-  searchReasult: [],
-
   colleges: [],
   courses: [],
   exams: [],
@@ -160,9 +158,19 @@ const useAppStore = create((set) => ({
   toggleEmptyColleges: () => set(() => ({ colleges: [] })),
   setCollegeData: (data) => set({ colleges: data, isLoading: false }),
 
+  isResultDropdownOpen: false,
+  filterSearchPageName :'',
+  searchQuery: '',
+  setSearchQuery: (q) => set({ searchQuery: q }),
+  setFilterSearchPageName: (page) => set({ filterSearchPageName: page }),
+  setResultDropdownOpen: (isOpen) => set({ isResultDropdownOpen: isOpen }),
+  
+  searchReasult:[],
+  toggleSearchReasultEmpty: () =>set(() => ({ searchReasult: [] })),
+  
   fetchCollegesByQuery: async (q) => {
     try {
-      let fullUrl = `/api/colleges/search?query=${q}`;
+      let fullUrl = `https://admissioninnepal.in/api/search-college-course-exam-listing?table_name=college&search_query=${q}`;
       const response = await fetch(fullUrl, { method: "GET" });
       if (!response.ok) {
         throw new Error("Failed to fetch colleges");
@@ -177,7 +185,7 @@ const useAppStore = create((set) => ({
   },
   fetchCoursesByQuery: async (q) => {
     try {
-      let fullUrl = `/api/courses/search?query=${q}`;
+      let fullUrl = `https://admissioninnepal.in/api/search-college-course-exam-listing?table_name=course&search_query=${q}`;
       const response = await fetch(fullUrl, { method: "GET" });
       if (!response.ok) {
         throw new Error("Failed to fetch courses");
@@ -192,7 +200,7 @@ const useAppStore = create((set) => ({
   },
   fetchExamsByQuery: async (q) => {
     try {
-      let fullUrl = `/api/exams/search?query=${q}`;
+      let fullUrl = `https://admissioninnepal.in/api/search-college-course-exam-listing?table_name=exam&search_query=${q}`;
       const response = await fetch(fullUrl, { method: "GET" });
       if (!response.ok) {
         throw new Error("Failed to fetch exams");
@@ -205,6 +213,8 @@ const useAppStore = create((set) => ({
       set({ error: error.message });
     }
   },
+
+
 
   fetchCourses: async (start, end) => {
     try {

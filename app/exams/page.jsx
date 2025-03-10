@@ -7,52 +7,7 @@ import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
 const page = () => {
-  const trendingExams = [
-    "GRE",
-    "GMAT",
-    "SAT",
-    "ACT",
-    "IELTS",
-    "TOEFL",
-    "JEE",
-    "NEET",
-    "CAT",
-    "GATE",
-    "CLAT",
-    "UPSC",
-    "SSC",
-    "IBPS",
-    "RRB",
-    "AWS",
-    "CCNA",
-    "CEH",
-    "CISSP",
-    "PMP",
-    "CPA",
-    "CFA",
-  ];
-  const trendingCollegeDegrees = [
-    "BTech",
-    "MTech",
-    "BEE",
-    "MEE",
-    "BCE",
-    "MCE",
-    "BME",
-    "MME",
-    "BCA",
-    "MCA",
-    "BTech-CS",
-    "MTech-CS",
-    "BSE",
-    "BBA",
-    "MBA",
-    "BCom",
-    "MCom",
-    "MBBS",
-    "BDS",
-    "BAMS",
-  ];
+
   const previousYearQuestionPapers = [
     {
       id: 1,
@@ -160,7 +115,7 @@ const page = () => {
                   data-aos="fade-left"
                   className="w-full order-1 bg-white border px-2 py-4 md:px-4 rounded-lg h-full"
                 >
-                  <TrendingExams />
+                  {/* <TrendingExams /> */}
                 </div>
               </div>
             </div>

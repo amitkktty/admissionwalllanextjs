@@ -5,7 +5,7 @@ export async function GET(req) {
   const query = req.nextUrl.searchParams.get("query");
 
   try {
-    const fullUrl = `https://admissioninnepal.in/api/test-filter-data-lisiting?table_name=tbl_exam&columns=exam_title,id,exam_name&search_query=${query}`;
+    const fullUrl = `https://admissioninnepal.in/api/test-filter-data-lisiting?table_name=tbl_exam&columns=short_name,id,exam_name&search_query=${query}`;
     const response = await fetch(fullUrl, {
         method: "GET",
         headers: {

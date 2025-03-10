@@ -116,7 +116,7 @@ const Footer = () => {
       setCourse(transformObjects(topCourses, "course_short_name"));
     if (colleges.length <= 0)
       setColleges(transformObjects(topColleges, "college_name"));
-    if (exams.length <= 0) setExams(transformObjects(topExams, "exam_name"));
+    if (exams.length <= 0) setExams(transformObjects(topExams, "short_name"));
   }, [topCourses, topColleges, topExams]);
 
   const footerItems = [

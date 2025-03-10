@@ -26,6 +26,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
             className=" font-semibold hover:underline"
           >
             {object.exam_name}
+            {` [${object.short_name}]`}
           </Link>
           <p className="text-sm line-clamp-3 mt-1 text-[var(--muted-color)] ">
             {object.short_description}
@@ -61,7 +62,9 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               gridMode ? "md:grid-cols-2" : "md:grid-cols-4 lg:grid-cols-5"
             } gap-2 w-full grid-cols-2 mt-5`}
           >
-            <Link href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}>
+            <Link
+              href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}
+            >
               <Button className="w-full hover:text-white bg-transparent  text-black border  hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs">
                 <FileText className="md:size-4 size-2" />
                 Application Process
@@ -94,7 +97,9 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               </Button>
             </Link>
 
-            <Link href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}>
+            <Link
+              href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}
+            >
               <Button
                 variant="default"
                 className="w-full bg-[var(--active-color)] hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs"

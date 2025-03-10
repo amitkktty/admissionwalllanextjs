@@ -9,6 +9,7 @@ import SearchDropdown from "../test/SearchDropdown";
 import { IoGridOutline } from "react-icons/io5";
 import { FaListUl } from "react-icons/fa";
 import ShortFilter from "../MajorComponents/ShortFilter";
+import SearchResults from "../MajorComponents/SearchResults";
 
 const CourseCardsFilled = () => {
   const { courses, fetchCourses, courseCount, toggleEmptyCourses, isLoading } =
@@ -43,8 +44,8 @@ const CourseCardsFilled = () => {
 
   return (
     <>
-      <div className="flex mb-3 sticky z-10 top-[93px] bg-white py-2 gap-2">
-        <div className="text-2xl hidden md:flex bg-slate-200 text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
+      <div className="flex mb-3 sticky z-10 top-[93px] py-2 gap-2">
+        <div className="text-2xl hidden md:flex bg-white text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
           <div
             onClick={() => setIsGridMode(false)}
             className={`p-2 cursor-pointer ${
@@ -62,23 +63,14 @@ const CourseCardsFilled = () => {
             <IoGridOutline />
           </div>
         </div>
-        <div className="flex-1">
-          <SearchDropdown 
-          page={'course'}
-          //  items={indianColleges}
-          />
-          {/* <div className="flex gap-2  text-xs font-semibold text-[var(--active-color)] mt-1 px-2 ">
-            <button className="hover:underline">JeeMain</button>
-            <button className="hover:underline">NEET</button>
-            <button className="hover:underline">CAT</button>
-            <button className="hover:underline">GATE</button>
-            <button className="hover:underline">JEE Advanced</button>
-          </div> */}
+        <div className="flex-1 relative">
+          <SearchDropdown page="course" />
+          <SearchResults />
         </div>
 
-        <span className=" hidden md:block">
+        {/* <span className=" hidden md:block">
           <ShortFilter />
-        </span>
+        </span> */}
       </div>
 
       <div className={`${isGridMode && 'columns-2'} `}>
