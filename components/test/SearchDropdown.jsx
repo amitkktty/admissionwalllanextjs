@@ -70,7 +70,7 @@ const SearchDropdown = ({ page }) => {
           onFocus={handleFocus}
           onBlur={handleBlur}
           type="search"
-          placeholder="Search..."
+          placeholder={`Search ${page}s...`}
           className="h-10 w-full border-none focus:outline-none bg-transparent py-3 text-sm rounded-md"
         />
       </div>

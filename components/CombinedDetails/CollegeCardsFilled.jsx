@@ -22,10 +22,15 @@ const CollegeCardsFilled = () => {
 
   // Append new data when colleges update
   useEffect(() => {
-    if (colleges.length > 0) {
-      setCollegesData((prev) => [...prev, ...colleges]); // Append new colleges
-    }
-  }, [colleges]);
+  if (colleges.length > 0) {
+    setCollegesData((prev) => {
+      const existingIds = new Set(prev.map((college) => college.id)); // Store existing college IDs
+      const newColleges = colleges.filter((college) => !existingIds.has(college.id)); // Filter out duplicates
+      return [...prev, ...newColleges]; // Append only new colleges
+    });
+  }
+}, [colleges]);
+
 
   // Load more colleges
   const handleLoadMore = () => {
@@ -49,7 +54,7 @@ const CollegeCardsFilled = () => {
       {/* Top filters and controls */}
       <div
         data-aos="fade-up"
-        className="md:flex mb-3 sticky z-10 hidden top-[93px] py-2 gap-2 bg-gradient-to-bl from-[#ececff] to-[#d7f7d7]"
+        className="flex mb-3  z-10  py-2 gap-2 bg-gradient-to-bl from-[#ececff] to-[#d7f7d7]"
       >
         <div className="text-2xl hidden md:flex bg-white text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
           <div
@@ -79,7 +84,7 @@ const CollegeCardsFilled = () => {
       </div>
 
       {/* College count display */}
-      <p className="text-md font-semibold">
+      <p className="text-md -mt-3 mb-3 font-semibold">
         Showing{" "}
         <span className="text-[var(--active-color)]">
           {collegesData.length}
