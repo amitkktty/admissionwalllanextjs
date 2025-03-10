@@ -1,7 +1,18 @@
 "use client";
-import useAppStore from "@/Store/useAppStore";
+import { useEffect, useState, useRef } from "react";
 import { Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import useAppStore from "@/Store/useAppStore";
+
+const useDebounce = (value, delay) => {
+  const [debouncedValue, setDebouncedValue] = useState(value);
+
+  useEffect(() => {
+    const handler = setTimeout(() => setDebouncedValue(value), delay);
+    return () => clearTimeout(handler);
+  }, [value, delay]);
+
+  return debouncedValue;
+};
 
 const SearchDropdown = ({ page }) => {
   const {
@@ -15,12 +26,19 @@ const SearchDropdown = ({ page }) => {
     toggleSearchReasultEmpty,
   } = useAppStore();
 
-  const handleFocus = () => {
-    setResultDropdownOpen(true);
-  };
+  const inputRef = useRef(null);
+  const blurTimeout = useRef(null);
+  const debouncedSearchQuery = useDebounce(searchQuery, 300);
+
+  const handleFocus = () => setResultDropdownOpen(true);
 
   const handleBlur = () => {
-    setTimeout(() => setResultDropdownOpen(false), 100);
+    blurTimeout.current = setTimeout(() => setResultDropdownOpen(false), 300);
+  };
+
+  const handleInputChange = (e) => {
+    setSearchQuery(e.target.value);
+    clearTimeout(blurTimeout.current);
   };
 
   useEffect(() => {
@@ -30,28 +48,30 @@ const SearchDropdown = ({ page }) => {
   }, [page]);
 
   useEffect(() => {
-    if (searchQuery) {
-      if (page === "college")
-        setTimeout(() => fetchCollegesByQuery(searchQuery), 300);
-      if (page === "course")
-        setTimeout(() => fetchCoursesByQuery(searchQuery), 300);
-      if (page === "exam")
-        setTimeout(() => fetchExamsByQuery(searchQuery), 300);
-    }
-  }, [searchQuery]);
+    if (!debouncedSearchQuery) return;
+
+    const fetchResults = {
+      college: fetchCollegesByQuery,
+      course: fetchCoursesByQuery,
+      exam: fetchExamsByQuery,
+    }[page];
+
+    fetchResults?.(debouncedSearchQuery);
+  }, [debouncedSearchQuery]);
 
   return (
-    <div className="w-full relative bg-white rounded-lg  overflow-hidden">
-      <div className="flex items-center border  px-3 w-full">
-        <Search className="mr-2 h-4 w-4 shrink-0 rounded-md opacity-50" />
+    <div className="relative w-full bg-white rounded-lg">
+      <div className="flex items-center border px-3 w-full">
+        <Search className="mr-2 h-4 w-4 opacity-50" />
         <input
+          ref={inputRef}
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onChange={handleInputChange}
           onFocus={handleFocus}
           onBlur={handleBlur}
           type="search"
           placeholder="Search..."
-          className="h-10 w-full border-none focus:outline-none rounded-md bg-transparent py-3 text-sm"
+          className="h-10 w-full border-none focus:outline-none bg-transparent py-3 text-sm rounded-md"
         />
       </div>
     </div>
