@@ -5,11 +5,11 @@ import { IoIosCloseCircleOutline } from "react-icons/io";
 const NormalDropDown = ({ object, menuOpen, refEle }) => {
   return (
     <div
-      ref={refEle}
+      
       className="fixed top-[85px] text-white text-sm     w-full  "
     >
       <div className="  both-side-padding !container mx-auto flex justify-end">
-        <div className=" w-fit bg-[var(--active-color)] p-2 rounded-lg mr-28">
+        <div ref={refEle} className=" w-fit bg-[var(--active-color)] p-2 rounded-lg mr-28">
           <div className="flex  justify-end">
             <button
               className=" text-[white]   top-0 right-0  md:hidden text-5xl  "
