@@ -13,7 +13,7 @@ import { useState } from "react";
 import { BiSliderAlt } from "react-icons/bi";
 import { VscGitStashApply } from "react-icons/vsc";
 
-const blogPage = () => {
+const BlogPage = () => {
   const [isFilterOpen, setFilterOpen] = useState(false);
   const indianColleges = [
     "Indian Institute of Technology Bombay (IIT Bombay)",
@@ -630,4 +630,4 @@ const blogPage = () => {
   );
 };
 
-export default blogPage;
+export default BlogPage;
