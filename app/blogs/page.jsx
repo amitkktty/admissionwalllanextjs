@@ -9,29 +9,12 @@ import SmButton from "@/components/SmButton";
 import SearchDropdown from "@/components/test/SearchDropdown";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/shortSelect";
 import { useState } from "react";
-import { BiSliderAlt, BiSortAlt2 } from "react-icons/bi";
+import { BiSliderAlt } from "react-icons/bi";
 import { VscGitStashApply } from "react-icons/vsc";
 
-const page = () => {
+const blogPage = () => {
   const [isFilterOpen, setFilterOpen] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedValue, setSelectedValue] = useState("");
-
-  const handleSelectChange = (value) => {
-    setSelectedValue(value);
-    setIsOpen(false); // Close the dropdown after selection
-  };
-
   const indianColleges = [
     "Indian Institute of Technology Bombay (IIT Bombay)",
     "Indian Institute of Technology Delhi (IIT Delhi)",
@@ -647,4 +630,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default blogPage;
