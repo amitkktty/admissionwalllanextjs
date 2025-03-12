@@ -62,7 +62,7 @@ const CareerJobCard = ({ object }) => {
         </div>
       </div>
       <div className=" flex w-full mt-3 md:mt-0 md:flex-col gap-2">
-        <button className=" w-fit md:flex-1 flex items-center justify-center md:gap-3 gap-1 transition-all ease-in-out duration-200 p-2 md:w-full px-6 rounded-full text-white bg-green-200 text-[var(--dark-green-color)] hover:bg-[var(--dark-green-color)] hover:text-white">
+        <button className=" w-fit md:flex-1 flex items-center justify-center md:gap-3 gap-1 transition-all ease-in-out duration-200 p-2 md:w-full px-6 rounded-full bg-green-200 text-[var(--dark-green-color)] hover:bg-[var(--dark-green-color)] hover:text-white">
           <Bookmark className="size-5" />
           <span className=" hidden md:inline">Save for Later</span>
         </button>

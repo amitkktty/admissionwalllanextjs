@@ -1,3 +1,4 @@
+"use client";
 import BlogListingCard from "@/components/BlogListingCard";
 import RenderPagination from "@/components/CombinedDetails/RenderPagination";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
@@ -8,8 +9,29 @@ import SmButton from "@/components/SmButton";
 import SearchDropdown from "@/components/test/SearchDropdown";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/shortSelect";
+import { useState } from "react";
+import { BiSliderAlt, BiSortAlt2 } from "react-icons/bi";
+import { VscGitStashApply } from "react-icons/vsc";
 
 const page = () => {
+  const [isFilterOpen, setFilterOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedValue, setSelectedValue] = useState("");
+
+  const handleSelectChange = (value) => {
+    setSelectedValue(value);
+    setIsOpen(false); // Close the dropdown after selection
+  };
+
   const indianColleges = [
     "Indian Institute of Technology Bombay (IIT Bombay)",
     "Indian Institute of Technology Delhi (IIT Delhi)",
@@ -464,6 +486,12 @@ const page = () => {
 
   const tags = getAllTags(blogs);
 
+  const filterArray = [
+    "Relevence",
+    "Price (Low to High)",
+    "Price (High to Low)",
+    "Top Rated",
+  ];
   return (
     <>
       <div className="bg-[var(--active-color)] ">
@@ -473,7 +501,12 @@ const page = () => {
               Our Blogs
             </h1>
             <div className="hidden md:block">
-              <img loading="lazy" src="/Others/exam.png" alt="" className="h-[150px]" />
+              <img
+                loading="lazy"
+                src="/Others/exam.png"
+                alt=""
+                className="h-[150px]"
+              />
             </div>
           </div>
         </div>
@@ -481,7 +514,13 @@ const page = () => {
 
       <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
-          <div className=" h-full max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
+          <div
+            className={`${
+              isFilterOpen
+                ? "fixed bg-white  top-0 left-0 h-screen w-screen z-50"
+                : "hidden"
+            } md:h-full md:bg-transparent md:block md:max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 md:sticky md:top-[93px] md:z-10 md:w-[30%]  lg:w-[25%]`}
+          >
             <div className="bg-[var(--college-card-bg-color)] py-2 rounded-lg">
               <h2 className="font-bold text-xl px-2">Filters</h2>
               <div className=" flex flex-wrap gap-1 mt-3 px-2">
@@ -512,18 +551,43 @@ const page = () => {
                 ))}
               </div>
             </div>
-          </div>
-          <div className=" w-full pt-3 md:w-[75%]">
-            <SearchDropdown items={indianColleges} />
-            <div className="flex gap-2 text-xs font-semibold text-[var(--active-color)] mt-1 px-2 ">
-              {tags.map((item, index) => (
-                <button key={index} className="hover:underline">
-                  {item}
+
+            {isFilterOpen && (
+              <div
+                data-aos="fade-right"
+                className="flex justify-between fixed md:static w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 md:mb-2"
+              >
+                <button
+                  onClick={() => setFilterOpen(false)}
+                  className="flex md:hidden py-4 border bg-red-600 hover:bg-red-700 text-white my-2 w-full justify-center rounded-lg items-center gap-2"
+                >
+                  Close
                 </button>
-              ))}
+
+                <button
+                  onClick={() => setFilterOpen(false)}
+                  className="flex md:hidden py-4 border bg-[var(--active-color)] text-white my-2 w-full justify-center rounded-lg items-center gap-2"
+                >
+                  <VscGitStashApply /> Apply all
+                </button>
+              </div>
+            )}
+          </div>
+          <div className=" w-full pt-3 md:w-[70%] lg:w-[75%]">
+            <div className="flex gap-1 items-center">
+              <SearchDropdown page={"blog"} />
+              <div className="bg-white h-10 rounded-sm px-2 text-sm w-fit md:hidden flex justify-center">
+                <button
+                  onClick={() => setFilterOpen(true)}
+                  className="flex items-center h-full py-2 gap-2 font-semibold"
+                >
+                  <span>Filter</span> <BiSliderAlt className="size-3" />
+                </button>
+              </div>
             </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2  gap-6  mt-3">
-              {blogs.slice(0, 4).map((item, index) => (
+              {blogs.map((item, index) => (
                 <BlogListingCard key={index} object={item} />
               ))}
             </div>
@@ -545,7 +609,7 @@ const page = () => {
           </button>
         </div>
       </div>
-      <AskQuestionSection/>
+      <AskQuestionSection />
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 className="text-lg mb-5 font-raleway font-bold">
           <span className="">College</span> Related News
@@ -567,8 +631,7 @@ const page = () => {
       <div className="both-side-padding mb-5 !container mx-auto">
         <div className="py-3 mt-5 px-2 rounded-lg bg-[var(--college-card-bg-color)]">
           <h2 className="text-lg mb-5 font-raleway font-bold">
-            <span className="">FaQ&apos;S</span> About
-            Blogs
+            <span className="">FaQ&apos;S</span> About Blogs
           </h2>
           <MajorAccordion object={faQ} />
           <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">
