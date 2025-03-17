@@ -252,7 +252,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
             <h3 className="text-lg font-semibold pb-3">
               Share on Social Media
             </h3>
-            <SocialShare isBig={true} text="Here is the college to see you" />
+            <SocialShare  text="Here is the college to see you" />
           </div>
           <div className=" md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
             <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
