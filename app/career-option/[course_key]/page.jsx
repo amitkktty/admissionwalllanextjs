@@ -1,6 +1,8 @@
 import SignUpCard from "@/app/career/SignUpCard";
+import dummyColleges from "@/app/constant";
 import CareerJobCard from "@/components/CareerJobCard";
 import CareerOptionCard from "@/components/CareerOptionCard";
+import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 
 const careerOptions = [
   {
@@ -66,7 +68,7 @@ const page = ({ params }) => {
           <span className=" font-extrabold">Featured</span> Jobs
         </h2>
 
-        <div className=" flex my-5 flex-col gap-5">
+        <div className=" grid md:grid-cols-3 2xl:grid-cols-4 my-5 f gap-5">
           {careerOptions.map((option, index) => (
             <CareerOptionCard key={index} object={option} />
           ))}
@@ -140,6 +142,13 @@ const page = ({ params }) => {
             </div>
           </div>
         </div>
+        <h2
+          data-aos="fade-right"
+          className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize "
+        >
+          <span className=" ">Recommend Colleges for you</span>
+        </h2>
+        <CollegeCardSlide object={dummyColleges} />
       </div>
     </>
   );
