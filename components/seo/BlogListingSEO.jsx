@@ -1,8 +1,7 @@
-import Head from "next/head";
 
 const BlogListingSEO = () => {
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>Latest Education Blogs & Updates - Admission Wala</title>
       <meta
@@ -71,7 +70,7 @@ const BlogListingSEO = () => {
           }
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

@@ -1,8 +1,7 @@
-import Head from "next/head";
 
 const ExamsListingSEO = () => {
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>Upcoming Entrance Exams & Eligibility - Admission Wala</title>
       <meta
@@ -71,7 +70,7 @@ const ExamsListingSEO = () => {
           }
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

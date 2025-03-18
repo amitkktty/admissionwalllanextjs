@@ -1,4 +1,3 @@
-import Head from "next/head";
 
 const UniversityListingSEO = ({ title, description, image }) => {
   // ✅ Default Values if Not Provided
@@ -10,7 +9,7 @@ const UniversityListingSEO = ({ title, description, image }) => {
   const pageUrl = "https://www.admissionwala.com/universities";
 
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO */}
       <title>{defaultTitle}</title>
       <meta name="description" content={defaultDescription} />
@@ -32,7 +31,7 @@ const UniversityListingSEO = ({ title, description, image }) => {
 
       {/* ✅ Canonical URL */}
       <link rel="canonical" href={pageUrl} />
-    </Head>
+    </>
   );
 };
 

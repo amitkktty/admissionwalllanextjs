@@ -1,8 +1,7 @@
-import Head from "next/head";
 
 const PrivacyPolicySEO = () => {
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>Privacy Policy - Admission Wala</title>
       <meta
@@ -68,7 +67,7 @@ const PrivacyPolicySEO = () => {
           }
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

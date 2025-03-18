@@ -1,4 +1,3 @@
-import Head from "next/head";
 
 const WriteReviewSEO = () => {
   const siteName = "Admission Wala";
@@ -9,7 +8,7 @@ const WriteReviewSEO = () => {
   const pageImage = "https://www.admissionwala.com/images/write-review-banner.jpg";
 
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>{pageTitle}</title>
       <meta name="description" content={pageDescription} />
@@ -70,7 +69,7 @@ const WriteReviewSEO = () => {
           ]
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

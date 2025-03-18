@@ -1,4 +1,3 @@
-import Head from "next/head";
 
 const CollegeSEO = () => {
   const siteName = "Admission Wala";
@@ -9,7 +8,7 @@ const CollegeSEO = () => {
   const pageImage = "https://www.admissionwala.com/images/college-banner.jpg";
 
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>{pageTitle}</title>
       <meta name="description" content={1} />
@@ -62,7 +61,7 @@ const CollegeSEO = () => {
           ]
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

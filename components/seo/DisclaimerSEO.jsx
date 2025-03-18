@@ -1,8 +1,7 @@
-import Head from "next/head";
 
 const DisclaimerSEO = () => {
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>Disclaimer - Admission Wala</title>
       <meta
@@ -68,7 +67,7 @@ const DisclaimerSEO = () => {
           }
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

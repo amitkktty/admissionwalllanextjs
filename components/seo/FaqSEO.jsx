@@ -1,4 +1,3 @@
-import Head from "next/head";
 
 const FaqSEO = () => {
   const siteName = "Admission Wala";
@@ -29,7 +28,7 @@ const FaqSEO = () => {
   ];
 
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>{pageTitle}</title>
       <meta name="description" content={pageDescription} />
@@ -81,7 +80,7 @@ const FaqSEO = () => {
           ]
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

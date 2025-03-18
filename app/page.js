@@ -13,8 +13,10 @@ import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
 import IndexSeo from "@/components/seo/IndexSeo";
+import TestSeo from "@/components/seo/TestSeo";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
+
 
 const page = () => {
   const data = [

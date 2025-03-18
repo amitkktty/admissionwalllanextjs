@@ -1,11 +1,10 @@
-import Head from "next/head";
 
 const NewsAuthorSEO = ({ authorName, authorBio, authorImage, authorUrl }) => {
   const siteName = "Admission Wala";
   const defaultImage = "https://www.admissionwala.com/default-author.jpg";
 
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>{authorName} - News Author at Admission Wala</title>
       <meta name="description" content={`${authorBio}`} />
@@ -47,7 +46,7 @@ const NewsAuthorSEO = ({ authorName, authorBio, authorImage, authorUrl }) => {
           "description": authorBio,
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

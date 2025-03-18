@@ -1,4 +1,3 @@
-import Head from "next/head";
 
 const DefaultSEO = ({
   title = "Admission Wala - Best College Counseling & Admission Guidance",
@@ -10,7 +9,7 @@ const DefaultSEO = ({
   const siteName = "Admission Wala";
 
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>{title}</title>
       <meta name="description" content={description} />
@@ -54,7 +53,7 @@ const DefaultSEO = ({
           }
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

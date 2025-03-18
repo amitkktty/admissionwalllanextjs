@@ -22,7 +22,7 @@ import DefaultSEO from "@/components/seo/DefaultSEO";
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <DefaultSEO/>
+      
       <body className={`antialiased !overflow-x-hidden relative select-none bg-gradient-to-bl from-[#ececff] to-[#d7f7d7] `}>
         <TypeWritterLoader/>
         <Navbar />

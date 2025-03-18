@@ -1,4 +1,3 @@
-import Head from "next/head";
 
 const NewsSEO = () => {
   const siteName = "Admission Wala";
@@ -12,7 +11,7 @@ const NewsSEO = () => {
   const publishedDate = "2025-03-17T08:00:00+00:00";
 
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>{title}</title>
       <meta name="description" content={description} />
@@ -80,7 +79,7 @@ const NewsSEO = () => {
           ],
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

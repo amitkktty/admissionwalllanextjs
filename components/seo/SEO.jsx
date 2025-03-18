@@ -1,11 +1,10 @@
-import Head from "next/head";
 
 const SEO = ({ title, description, url, image, type = "website", breadcrumbs }) => {
   const siteName = "Admission Wala";
   const defaultImage = "https://www.admissionwala.com/default-og-image.jpg";
 
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>{title}</title>
       <meta name="description" content={description} />
@@ -65,7 +64,7 @@ const SEO = ({ title, description, url, image, type = "website", breadcrumbs }) 
           })}
         </script>
       )}
-    </Head>
+    </>
   );
 };
 

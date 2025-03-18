@@ -1,8 +1,7 @@
-import Head from "next/head";
 
 const CollegesListingSEO = () => {
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>Top Colleges in India - Explore Best Universities & Institutes</title>
       <meta
@@ -74,7 +73,7 @@ const CollegesListingSEO = () => {
           }
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

@@ -1,8 +1,7 @@
-import Head from "next/head";
 
 const StudyAbroadSEO = () => {
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO Meta Tags */}
       <title>Study Abroad - Top Destinations for Higher Education</title>
       <meta
@@ -74,7 +73,7 @@ const StudyAbroadSEO = () => {
           }
         })}
       </script>
-    </Head>
+    </>
   );
 };
 

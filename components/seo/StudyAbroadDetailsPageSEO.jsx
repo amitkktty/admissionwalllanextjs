@@ -1,4 +1,3 @@
-import Head from "next/head";
 
 const StudyAbroadDetailsPageSEO = ({ name, slug, description, image }) => {
   // ✅ Default Values if Not Provided
@@ -11,7 +10,7 @@ const StudyAbroadDetailsPageSEO = ({ name, slug, description, image }) => {
   const pageUrl = `https://www.admissionwala.com/study-abroad/${defaultSlug}`;
 
   return (
-    <Head>
+    <>
       {/* ✅ Essential SEO */}
       <title>Study in {defaultName} - Universities, Visa & Scholarships</title>
       <meta name="description" content={defaultDescription} />
@@ -33,7 +32,7 @@ const StudyAbroadDetailsPageSEO = ({ name, slug, description, image }) => {
 
       {/* ✅ Canonical URL */}
       <link rel="canonical" href={pageUrl} />
-    </Head>
+    </>
   );
 };
 
