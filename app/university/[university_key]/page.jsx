@@ -10,6 +10,7 @@ import { PiRankingLight } from "react-icons/pi";
 import CollegeDetailsBannerStar from "@/app/college/CollegeDetailsBannerStar";
 import CollegeDetailsTabContent from "@/app/college/CollegeDetailsTabContent";
 import UnivarsityDetailsTabContent from "../UnivarsityDetailsTabContent";
+import UniversitySEO from "@/components/seo/UniversitySEO";
 
 const CollegeDetails = ({ params }) => {
 
@@ -148,6 +149,7 @@ const CollegeDetails = ({ params }) => {
   ];
   return (
     <>
+    <UniversitySEO/>
       <div className="h-[250px] md:h-[351px] relative">
         <img loading="lazy"
           src="/Banner-img/college-details.png"

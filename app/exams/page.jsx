@@ -3,6 +3,7 @@ import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import PreviousExamPaperSlider from "@/components/MajorComponents/PreviousExamPaperSlider";
 import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
+import ExamsListingSEO from "@/components/seo/ExamsListingSEO";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
@@ -73,6 +74,7 @@ const page = () => {
 
   return (
     <>
+    <ExamsListingSEO/>
       <div className="bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col py-5 md:py-0 md:flex-row md:justify-between h-full items-center text-white gap-3">

@@ -3,6 +3,7 @@ import dummyColleges from "@/app/constant";
 import CareerJobCard from "@/components/CareerJobCard";
 import CareerOptionCard from "@/components/CareerOptionCard";
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
+import CareerOptionsSEO from "@/components/seo/CareerOptionsSEO";
 
 const careerOptions = [
   {
@@ -36,6 +37,7 @@ const page = ({ params }) => {
 
   return (
     <>
+    <CareerOptionsSEO/>
       <div className="h-fit py-5 md:h-[70dvh] md:max-h-[500px] bg-white ">
         <div className="both-side-padding !container mx-auto h-full flex justify-between gap-14 items-center">
           <div className="text-[var(--muted-color)]">

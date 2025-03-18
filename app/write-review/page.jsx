@@ -7,6 +7,7 @@ import TrendingExams from "@/components/TrendingExams";
 import { IoIosArrowForward } from "react-icons/io";
 import dummyColleges from "../constant";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
+import WriteReviewSEO from "@/components/seo/WriteReviewSEO";
 
 const keyPoints = [
   "Help Future Students",
@@ -351,6 +352,7 @@ const faqData = [
 const page = () => {
   return (
     <>
+    <WriteReviewSEO/>
       <div className="both-side-padding py-5 md:py-0 !container mx-auto">
         <div className="flex gap-10 justify-between items-center">
           <img loading="lazy"

@@ -15,6 +15,7 @@ import SocialShare from "@/components/MajorComponents/SocialShare";
 import { notFound } from "next/navigation";
 import { Download, ExternalLink } from "lucide-react";
 import { removeDoubleQuotes } from "@/app/helperFuncions";
+import CollegeSEO from "@/components/seo/CollegeSEO";
 
 const CollegeDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -166,6 +167,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
   ];
   return (
     <>
+    <CollegeSEO/>
       <div className="h-[250px] md:h-[351px]  flex items-center md:flex-none md:items-start  relative">
         <img
           src={

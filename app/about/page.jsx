@@ -1,6 +1,7 @@
 import AboutCounterAndVideoSection from "@/components/MajorComponents/AboutCounterAndVideoSection";
 import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
+import AboutSEO from "@/components/seo/AboutSEO";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import Link from "next/link";
@@ -52,6 +53,7 @@ const faq = [
 const page = () => {
   return (
     <>
+    <AboutSEO/>
       <div className="bg-[var(--college-card-bg-color)] py-5">
         <div className="both-side-padding !container mx-auto flex gap-10 justify-between items-center ">
           <div

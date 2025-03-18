@@ -4,6 +4,7 @@ import CommentAndReply from "@/components/MajorComponents/CommentAndReply";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import SocialShare from "@/components/MajorComponents/SocialShare";
+import NewsSEO from "@/components/seo/NewsSEO";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import Marquee from "@/components/ui/marquee";
@@ -245,6 +246,7 @@ const page = () => {
   }
   return (
     <>
+    <NewsSEO/>
       {/* <VisualStories/> */}
       <div className="flex bg-white mb-3 justify-center">
         <div className="md:max-w-[700px] w-full px-2 md:px-0 pb-1  mx-auto">

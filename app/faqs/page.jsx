@@ -10,6 +10,7 @@ import Link from "next/link";
 import { FaSearch } from "react-icons/fa";
 import { useState } from "react";
 import useAppStore from "@/Store/useAppStore";
+import FaqSEO from "@/components/seo/FaqSEO";
 
 const faquestionsAnwer = [
   {
@@ -374,7 +375,6 @@ const Faq = ({ searchParams }) => {
   const questionID = questionWithId[0];
   const searchQuestion = questionWithId[1];
 
-
   const [search, setSearch] = useState(searchQuestion || "");
 
   // Function to highlight the matched search text
@@ -394,6 +394,7 @@ const Faq = ({ searchParams }) => {
 
   return (
     <>
+    <FaqSEO/>
       <div
         className={
           !search && "w-full h-[43vh] md:h-[73dvh] md:max-h-[641px] relative"
@@ -454,11 +455,15 @@ const Faq = ({ searchParams }) => {
             </h3>
 
             <div className="px-4 mt-2">
-              <p className=" font-semibold capitalize ">{<span
-                      dangerouslySetInnerHTML={{
-                        __html: highlightText(searchQuestion),
-                      }}
-                    />}</p>
+              <p className=" font-semibold capitalize ">
+                {
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightText(searchQuestion),
+                    }}
+                  />
+                }
+              </p>
               <p className=" text-sm text-[var(--muted-color)]">2025-02-20</p>
             </div>
           </div>
@@ -466,9 +471,7 @@ const Faq = ({ searchParams }) => {
 
         {!search && (
           <>
-          <h2 className="text-2xl font-bold my-5">
-              How Can We Help You?
-            </h2>
+            <h2 className="text-2xl font-bold my-5">How Can We Help You?</h2>
             <div
               data-aos="fade-up"
               className="grid grid-cols-2 my-5 bg-white rounded-md overflow-hidden md:grid-cols-4 border divide-y divide-x"
@@ -657,11 +660,3 @@ const Faq = ({ searchParams }) => {
 };
 
 export default Faq;
-
-
-
-
-
-
-
-

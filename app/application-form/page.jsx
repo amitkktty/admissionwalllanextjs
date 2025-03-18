@@ -5,10 +5,12 @@ import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
 import HowToFill from "./HowToFill";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
+import ApplicationFormSEO from "@/components/seo/ApplicationFormSEO";
 
 const page = () => {
   return (
     <>
+    <ApplicationFormSEO/>
       <div className="bg-white">
         <div className="both-side-padding py-5  !container mx-auto">
           <div className="flex flex-row-reverse gap-10 justify-between items-center">

@@ -5,6 +5,7 @@ import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection"
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import News from "@/components/MajorComponents/News";
+import BlogListingSEO from "@/components/seo/BlogListingSEO";
 import SmButton from "@/components/SmButton";
 import SearchDropdown from "@/components/test/SearchDropdown";
 import TrendingCourses from "@/components/TrendingCourses";
@@ -498,6 +499,7 @@ const BlogPage = () => {
   ];
   return (
     <>
+    <BlogListingSEO/>
       <div className="bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col py-5 md:py-0 md:flex-row md:justify-between h-full items-center text-white gap-3">

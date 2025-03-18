@@ -11,6 +11,7 @@ import TrendingExams from "@/components/TrendingExams";
 import dummyColleges from "@/app/constant";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
 import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
+import CoursesListingSEO from "@/components/seo/CoursesListingSEO";
 
 const page = () => {
   const faQ = [
@@ -332,6 +333,7 @@ const page = () => {
 
   return (
     <>
+    <CoursesListingSEO/>
       <div className="md:py-8 pb-5 pt-3 bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col md:flex-row md:justify-between h-full items-center text-white gap-3">

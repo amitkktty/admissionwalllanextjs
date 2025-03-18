@@ -11,6 +11,7 @@ import TrendingExams from "@/components/TrendingExams";
 import { FaCheck } from "react-icons/fa";
 import ExamDetailsTabContent from "../ExamDetailsTabContent";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
+import ExamSEO from "@/components/seo/ExamSEO";
 
 const ExamDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -536,6 +537,7 @@ const ExamDetails = async ({ params, searchParams }) => {
 
   return (
     <>
+    <ExamSEO/>
       <div className="bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col py-7 md:flex-row md:justify-between h-full items-center text-white gap-3">

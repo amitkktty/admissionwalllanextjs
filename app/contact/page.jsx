@@ -1,5 +1,6 @@
 "use client";
 
+import ContactSEO from "@/components/seo/ContactSEO";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone } from "lucide-react";
@@ -25,6 +26,7 @@ export default function ContactPage() {
 
   return (
     <>
+    <ContactSEO/>
       <div className="both-side-padding !container mx-auto">
         <div className=" mx-auto pb-5 pt-10  md:py-10 relative">
           <img

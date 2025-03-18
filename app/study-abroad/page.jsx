@@ -4,6 +4,7 @@ import HeroAbroad from "@/components/MajorComponents/HeroAbroad";
 import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
 import SuccessStorySlide from "@/components/MajorComponents/SuccessStorySlide";
 import UniversityAbroadSlide from "@/components/MajorComponents/UniversityAbroadSlide";
+import StudyAbroadSEO from "@/components/seo/StudyAbroadSEO";
 import { MdOutlineArrowForwardIos } from "react-icons/md";
 
 const process = [
@@ -215,6 +216,7 @@ const page = () => {
 
   return (
     <>
+    <StudyAbroadSEO/>
       <HeroAbroad />
       <CountryListAbroad />
       <section className=" bg-[var(--ask-question-bg-color)] py-4 md:py-2">

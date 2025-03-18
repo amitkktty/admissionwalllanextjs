@@ -1,5 +1,6 @@
 import CareerJobCard from "@/components/CareerJobCard";
 import SignUpCard from "./SignUpCard";
+import CareerSEO from "@/components/seo/CareerSEO";
 
 const jobListings = [
   {
@@ -62,6 +63,7 @@ const jobListings = [
 const page = () => {
   return (
     <>
+    <CareerSEO/>
       <div className="h-fit py-5 md:h-[70dvh] md:max-h-[500px] bg-white ">
         <div className="both-side-padding !container mx-auto h-full flex justify-between gap-14 items-center">
           <div className="text-[var(--muted-color)]">

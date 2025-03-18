@@ -5,6 +5,7 @@ import News from "@/components/MajorComponents/News";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
 
 import dummyColleges from "@/app/constant";
+import CollegesListingSEO from "@/components/seo/CollegesListingSEO";
 const CollegeList = ({ searchParams }) => {
 
   const collegeNews = [
@@ -279,6 +280,7 @@ const CollegeList = ({ searchParams }) => {
 
   return (
     <>
+    <CollegesListingSEO/>
       {/* Banner */}
       <div className="h-[200px] md:h-[250px] relative">
         <img loading="lazy"

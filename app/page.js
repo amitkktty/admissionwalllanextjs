@@ -12,6 +12,7 @@ import News from "@/components/MajorComponents/News";
 import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
+import IndexSeo from "@/components/seo/IndexSeo";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
@@ -291,6 +292,7 @@ const page = () => {
 
   return (
     <>
+      <IndexSeo />
       <Hero />
       {/* <HeroSlider/> */}
       <div className="h-10 bg-[var(--h-bg-color)] w-screen"></div>

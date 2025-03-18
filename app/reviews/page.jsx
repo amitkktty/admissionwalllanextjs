@@ -3,6 +3,7 @@ import MajorPagination from "@/components/MajorPagination";
 import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
 import { formatString } from "../helperFuncions";
+import ReviewsSEO from "@/components/seo/ReviewsSEO";
 
 const testimonials = [
   {
@@ -675,6 +676,7 @@ const TestimonialPage = () => {
 
   return (
     <>
+    <ReviewsSEO/>
       <div className="both-side-padding mt-3 mb-5 !container mx-auto grid grid-cols-1 md:grid-cols-4 gap-6">
         {/* Main Content */}
         <main className="md:col-span-3">

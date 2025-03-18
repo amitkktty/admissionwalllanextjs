@@ -1,6 +1,7 @@
 import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import PreviousExamPaperSlider from "@/components/MajorComponents/PreviousExamPaperSlider";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
+import UniversityListingSEO from "@/components/seo/UniversityListingSEO";
 import SmButton from "@/components/SmButton";
 import UniversityListingCard from "@/components/UniversityListingCard";
 import { Search } from "lucide-react";
@@ -249,6 +250,7 @@ const page = () => {
 
   return (
     <>
+      <UniversityListingSEO />
       <div className="bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col py-5 md:py-0 md:flex-row md:justify-between h-full items-center text-white gap-3">
@@ -258,7 +260,12 @@ const page = () => {
               </h1>
             </div>
             <div className="hidden md:block">
-              <img loading="lazy" src="/Others/exam.png" alt="" className="h-[150px]" />
+              <img
+                loading="lazy"
+                src="/Others/exam.png"
+                alt=""
+                className="h-[150px]"
+              />
             </div>
           </div>
         </div>

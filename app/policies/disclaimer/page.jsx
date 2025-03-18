@@ -1,8 +1,10 @@
+import DisclaimerSEO from "@/components/seo/DisclaimerSEO";
 import Link from "next/link";
 
 const page = () => {
   return (
     <>
+    <DisclaimerSEO/>
       <div className="bg-[var(--active-color)] h-[170px]">
         <div className="both-side-padding !container mx-auto">
           <img

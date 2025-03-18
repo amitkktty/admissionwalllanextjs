@@ -11,6 +11,7 @@ import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import Marquee from "@/components/ui/marquee";
 import VisualStories from "@/components/MajorComponents/VisualStories";
 import { formatString } from "../helperFuncions";
+import NewsListingSEO from "@/components/seo/NewsListingSEO";
 
 const newsUpdatesTabs = [
   "All News",
@@ -471,6 +472,7 @@ const page = () => {
 
   return (
     <>
+    <NewsListingSEO/>
       <div className="flex bg-white mb-3 justify-center">
         <div className="md:max-w-[700px] w-full px-2 md:px-0 pb-1  mx-auto">
           <DetailsTabs isZero object={newsUpdatesTabs} />

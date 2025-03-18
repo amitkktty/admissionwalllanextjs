@@ -1,8 +1,10 @@
 import AuthorPageArticles from "@/components/MajorComponents/AuthorPageArticles";
+import NewsAuthorSEO from "@/components/seo/NewsAuthorSEO";
 
 const page = () => {
   return (
     <>
+    <NewsAuthorSEO/>
       <div className="bg-[var(--college-card-bg-color)] py-3">
         <div className="both-side-padding !container mx-auto flex flex-col md:flex-row gap-5 ">
           <img loading="lazy"
