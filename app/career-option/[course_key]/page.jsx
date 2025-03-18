@@ -50,7 +50,7 @@ const page = ({ params }) => {
             </p>
             <p className="text-sm">
               Many industries actively seek professionals with these skills,
-              offering excellent career growth and stability. Whether you're
+              offering excellent career growth and stability. Whether you&apos;re
               looking for a full-time job, freelance work, or further
               specialization, this course equips you with the right foundation.
               Need career guidance or job search support? We are here to help!
