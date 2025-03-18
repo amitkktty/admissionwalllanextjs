@@ -8,7 +8,7 @@ const TypeWritterLoader = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setProgress((oldProgress) => Math.min(oldProgress + 2, 100));
+      setProgress((oldProgress) => Math.min(oldProgress + 2, 95));
     }, 100);
 
     const onLoad = () => {
