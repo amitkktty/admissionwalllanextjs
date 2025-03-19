@@ -1,5 +1,5 @@
 import Head from "next/head";
-import Script from "next/script";
+// import Script from "next/script";
 
 const AboutSEO = () => {
   const siteName = "Admission Wala";
@@ -62,7 +62,7 @@ const AboutSEO = () => {
       </Script> */}
 
       {/* ✅ Breadcrumb Schema for SEO */}
-      <Script type="application/ld+json" strategy="afterInteractive">
+      {/* <Script type="application/ld+json" strategy="afterInteractive">
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -71,7 +71,7 @@ const AboutSEO = () => {
             { "@type": "ListItem", "position": 2, "name": "About Us", "item": pageURL }
           ]
         })}
-      </Script>
+      </Script> */}
     </>
   );
 };
