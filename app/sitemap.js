@@ -214,8 +214,7 @@ export default function sitemap() {
  const basePath = 'https://admission-wala.netlify.app'
  const priority = 1
 
-
- const fullUrls = urls.map(url => `${basePath}${url}`);
+const fullUrls = urls.map(url => `${basePath}${url}`);
   return fullUrls.map((url) => ({
     url,
     lastModified: new Date(),

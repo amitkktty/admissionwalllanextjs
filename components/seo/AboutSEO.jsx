@@ -38,7 +38,7 @@ const AboutSEO = () => {
       </Head>
 
       {/* ✅ Organization Schema (Google Structured Data) */}
-      <Script type="application/ld+json" strategy="afterInteractive">
+      {/* <Script type="application/ld+json" strategy="afterInteractive">
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
@@ -59,7 +59,7 @@ const AboutSEO = () => {
             "availableLanguage": "English, Hindi"
           }
         })}
-      </Script>
+      </Script> */}
 
       {/* ✅ Breadcrumb Schema for SEO */}
       <Script type="application/ld+json" strategy="afterInteractive">
