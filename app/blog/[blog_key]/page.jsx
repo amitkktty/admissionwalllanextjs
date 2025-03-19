@@ -5,6 +5,46 @@ import BlogSEO from "@/components/seo/BlogSEO";
 import SmButton from "@/components/SmButton";
 import Link from "next/link";
 
+// export async function metadata({ params }) {
+//   // Fetch blog data based on the dynamic ID
+//   // const blog = await fetchBlogData(params.id);
+
+//   // Return metadata dynamically based on the fetched blog data
+
+//   const blog = {}
+
+//   return {
+//     title: `${blog.title} | Admission Wala`,
+//     description: blog.excerpt || 'Explore expert education blogs and career guidance.',
+//     robots: 'index, follow',
+//     openGraph: {
+//       title: `${blog.title} | Admission Wala`,
+//       description: blog.excerpt || 'Explore expert education blogs and career guidance.',
+//       url: `https://www.admissionwala.com/blogs/${blog.id}`,
+//       siteName: 'Admission Wala',
+//       images: [
+//         {
+//           url: blog.image || 'https://www.admissionwala.com/images/default-blog-banner.jpg',
+//           width: 1200,
+//           height: 630,
+//           alt: blog.title || 'Education Blog Banner',
+//         },
+//       ],
+//       type: 'website',
+//     },
+//     twitter: {
+//       card: 'summary_large_image',
+//       title: `${blog.title} | Admission Wala`,
+//       description: blog.excerpt || 'Explore expert education blogs and career guidance.',
+//       images: [blog.image || 'https://www.admissionwala.com/images/default-blog-banner.jpg'],
+//     },
+//     alternates: {
+//       canonical: `https://www.admissionwala.com/blogs/${blog.id}`,
+//     },
+//   };
+// }
+
+
 const blogPosts = [
   {
     id: 1,

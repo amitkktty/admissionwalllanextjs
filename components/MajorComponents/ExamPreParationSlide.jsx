@@ -47,7 +47,7 @@ const ExamPreParationSlide = () => {
               <div className="bg-white flex items-center md:items-start  h-full relative p-2 pb-10 rounded-md ">
                 <div>
                   <Link  href={`/exam/${item.id + "-" + formatString(item.exam_name)}`} className="hover:underline uppercase text-2xl font-raleway font-bold text-[var(--active-color)]">
-                    {item.exam_name}
+                    {item.short_name}
                   </Link>
                   <p className="text-sm line-clamp-6 font-sans">
                     {item.long_description

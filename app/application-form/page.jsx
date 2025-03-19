@@ -7,10 +7,53 @@ import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import ApplicationFormSEO from "@/components/seo/ApplicationFormSEO";
 
+// export const metadata = {
+//   title: "College Admission Application Form | Admission Wala",
+//   description:
+//     "Apply for top colleges and universities easily with our online admission application form. Secure your future by submitting your application today.",
+//   keywords: [
+//     "college admission form",
+//     "university application",
+//     "online application",
+//     "apply for admission",
+//     "college admission process",
+//     "study abroad",
+//     "student application",
+//   ],
+//   authors: [{ name: "Admission Wala" }],
+//   robots: "index, follow",
+//   openGraph: {
+//     title: "College Admission Application Form | Admission Wala",
+//     description:
+//       "Apply for top colleges and universities easily with our online admission application form. Secure your future by submitting your application today.",
+//     url: "https://www.admissionwala.com/application-form",
+//     siteName: "Admission Wala",
+//     images: [
+//       {
+//         url: "https://www.admissionwala.com/images/application-form-banner.jpg",
+//         width: 1200,
+//         height: 630,
+//         alt: "College Admission Application Form Banner",
+//       },
+//     ],
+//     type: "website",
+//   },
+//   twitter: {
+//     card: "summary_large_image",
+//     title: "College Admission Application Form | Admission Wala",
+//     description:
+//       "Apply for top colleges and universities easily with our online admission application form. Secure your future by submitting your application today.",
+//     images: ["https://www.admissionwala.com/images/application-form-banner.jpg"],
+//   },
+//   alternates: {
+//     canonical: "https://www.admissionwala.com/application-form",
+//   },
+// };
+
 const page = () => {
   return (
     <>
-    <ApplicationFormSEO/>
+<ApplicationFormSEO/>
       <div className="bg-white">
         <div className="both-side-padding py-5  !container mx-auto">
           <div className="flex flex-row-reverse gap-10 justify-between items-center">

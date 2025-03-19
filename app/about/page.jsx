@@ -7,6 +7,47 @@ import TrendingExams from "@/components/TrendingExams";
 import Link from "next/link";
 
 
+// export const metadata = {
+//   title: "About Us | Admission Wala - Best College Admission Guidance",
+//   description:
+//     "Admission Wala is India's leading college admission guidance platform, providing expert counseling for students to choose the best universities, courses, and career paths.",
+//   keywords: [
+//     "about Admission Wala",
+//     "college admission guidance",
+//     "university counseling",
+//     "career advisory",
+//     "education consultancy",
+//   ],
+//   authors: [{ name: "Admission Wala" }],
+//   robots: "index, follow",
+//   openGraph: {
+//     title: "About Us | Admission Wala - Best College Admission Guidance",
+//     description:
+//       "Admission Wala is India's leading college admission guidance platform, providing expert counseling for students to choose the best universities, courses, and career paths.",
+//     url: "https://www.admissionwala.com/about",
+//     siteName: "Admission Wala",
+//     images: [
+//       {
+//         url: "https://www.admissionwala.com/images/about-banner.jpg",
+//         width: 1200,
+//         height: 630,
+//         alt: "Admission Wala About Us Banner",
+//       },
+//     ],
+//     type: "website",
+//   },
+//   twitter: {
+//     card: "summary_large_image",
+//     title: "About Us | Admission Wala - Best College Admission Guidance",
+//     description:
+//       "Admission Wala is India's leading college admission guidance platform, providing expert counseling for students to choose the best universities, courses, and career paths.",
+//     images: ["https://www.admissionwala.com/images/about-banner.jpg"],
+//   },
+//   alternates: {
+//     canonical: "https://www.admissionwala.com/about",
+//   },
+// };
+
 const faq = [
   {
     title: "What services does your college counseling website offer?",
@@ -53,7 +94,7 @@ const faq = [
 const page = () => {
   return (
     <>
-    <AboutSEO/>
+      <AboutSEO />
       <div className="bg-[var(--college-card-bg-color)] py-5">
         <div className="both-side-padding !container mx-auto flex gap-10 justify-between items-center ">
           <div
