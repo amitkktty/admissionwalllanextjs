@@ -1,3 +1,13 @@
+import { fetchApi } from "./helperFuncions";
+
+const basePath = process.env.NEXT_PUBLIC_FRONTEND_URL;
+ const priority = 1.0;
+
+// const colleges = fetchApi()
+
+
+
+
 export default function sitemap() {
   
   const urls = [
@@ -210,10 +220,6 @@ export default function sitemap() {
     "/news_updates_details/7-the-role-of-renewable-energy-in-indias-growth",
     "/news_updates_details/8-mental-health-awareness-in-the-workplace",
   ];
-
- const basePath = 'https://admission-wala.netlify.app'
- const priority = 1
-
 const fullUrls = urls.map(url => `${basePath}${url}`);
   return fullUrls.map((url) => ({
     url,

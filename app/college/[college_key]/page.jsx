@@ -58,7 +58,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
   }
   const collegeData = await fetchCollegeData(college_id);
 
-  if (!collegeData.collegeCourseDetails.length) notFound();
+  // if (!collegeData.collegeCourseDetails.length) notFound();
 
   const trendingNews = [
     {

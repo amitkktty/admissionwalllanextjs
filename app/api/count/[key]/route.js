@@ -6,7 +6,11 @@ export async function GET(req,{params}) {
   try {
     // Ensure the table name is passed correctly
     // const tableQueryFrom = req.nextUrl.searchParams.get("table"); 
-    const queryTableName = `tbl_${params.key}`;
+    let queryTableName = `tbl_${params.key}`;
+
+    if (params.key === 'college ') {
+      queryTableName = 'tbl_college_test';
+    }
     
 
     // Fetch all data from the database
