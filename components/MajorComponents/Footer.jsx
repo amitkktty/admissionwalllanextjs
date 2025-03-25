@@ -228,24 +228,28 @@ const Footer = () => {
         </div>
         <div className="flex w-full md:w-fit justify-between md:justify-normal items-center gap-2">
           <Link
+          target="_blank"
             href="https://www.youtube.com/"
             className="social-icon size-10  bg-[#ff0033] text-white  social-icon md:bg-transparent md:before:bg-[#ff0033] border-[#ff0033] md:text-[#ff0033] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
           >
             <FaYoutube />
           </Link>
           <Link
+          target="_blank"
             href="https://www.instagram.com/admission_wala_/"
             className="social-icon size-10  bg-[#fb2c79] text-white  social-icon md:bg-transparent md:before:bg-[#fb2c79] border-[#fb2c79] md:text-[#fb2c79] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
           >
             <FaInstagram />
           </Link>
           <Link
+          target="_blank"
             href="https://x.com/admission53275"
             className="social-icon size-10  bg-[#fff] text-black  social-icon md:bg-transparent md:before:bg-[#fff] border-[#fff] md:text-[#fff] hover:text-black hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
           >
             <FaXTwitter />
           </Link>
           <Link
+          target="_blank"
             href="https://www.linkedin.com/in/admission-wala-069b95344/"
             className="social-icon size-10  bg-[#0a66c2] text-white  social-icon md:bg-transparent md:before:bg-[#0a66c2] border-[#0a66c2] md:text-[#0a66c2] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
           >
@@ -253,12 +257,14 @@ const Footer = () => {
           </Link>
 
           <Link
+          target="_blank"
             href="https://in.pinterest.com/admission_wala/"
             className="social-icon size-10  bg-[#e60023] text-white  social-icon md:bg-transparent md:before:bg-[#e60023] border-[#e60023] md:text-[#e60023] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
           >
             <FaPinterest />
           </Link>
           <Link
+          target="_blank"
             href="https://www.facebook.com/admissionwalaIndia/"
             className="social-icon size-10  bg-[#0866ff] text-white  social-icon md:bg-transparent md:before:bg-[#0866ff] border-[#0866ff] md:text-[#0866ff] hover:text-white hover:border-none transition-all duration-200 ease-in rounded-full flex justify-center items-center  text-xl border font-semibold"
           >
