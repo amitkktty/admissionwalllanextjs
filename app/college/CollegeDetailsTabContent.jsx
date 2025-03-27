@@ -1548,7 +1548,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       </div>
 
       <h3 data-aos="fade-right" className="text-lg my-3  font-bold px-2">
-        NIT Patna Review & Rating
+        {removeDoubleQuotes(collegeDetails.college_name)} Review & Rating
       </h3>
       <div className="flex flex-col gap-3 md:flex-row md:gap-5">
         <div

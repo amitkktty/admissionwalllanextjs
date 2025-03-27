@@ -229,7 +229,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
                 {removeDoubleQuotes(collegeData.collegeDetails.reviews?.length)} reviews
               </p>}
             </div>
-            <DetailsHeroSectionImageCollage className={"hidden md:block"} />
+            <DetailsHeroSectionImageCollage data={collegeData.collegeDetails.gallery} className={"hidden md:block"} />
           </div>
         </div>
       </div>
