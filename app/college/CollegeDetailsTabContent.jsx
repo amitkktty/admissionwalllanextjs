@@ -105,7 +105,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       },
       {
         particulars: "For more info. Contact US",
-        [highlightKey]: '+91-9117000077',
+        [highlightKey]: "+91-9117000077",
       },
       // { particulars: "WhatsApp Number", [highlightKey]: "N/A" }, // Placeholder for WhatsApp number
       {
@@ -150,7 +150,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
     // Return the structured data with headings and rows
     return {
-      heading: `${universityData.college_name} Highlights: ${new Date().getFullYear()}`,
+      heading: `${
+        universityData.college_name
+      } Highlights: ${new Date().getFullYear()}`,
       description: `A comprehensive overview of ${universityData.college_name}'s key features and highlights to assist prospective students in making informed decisions.`,
       columns: ["Particulars", `${universityData.college_name} Highlights`],
       rows: filteredRows,
@@ -1035,15 +1037,11 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
               <div className="py-3 px-2 my-5 rounded-md">
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
-                  <span className=" text-[var(--active-color)] ">Facility</span>
+                  <span className=" text-[var(--active-color)] ">Facility</span>{" "}
                   of College
                 </h3>
 
-                <div className=" grid grid-cols-2  md:grid-cols-5  gap-2 gap-x-2 mt-3">
-                  {collegeFacilities.map((item, index) => (
-                    <FacilitiesCard key={index} object={item} />
-                  ))}
-                </div>
+                <FacilitiesCard object={collegeFacilities} />
               </div>
 
               <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
@@ -1210,8 +1208,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             />
           </div>
 
-          
-
           {/* <div
             // className={`prose prose-p:text-sm text-sm mb-2 ${
             //   !viewAll && "line-clamp-6"
@@ -1226,57 +1222,59 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           /> */}
           {tabActiveTab === "Info" && (
             <>
-              {removeDoubleQuotes(collegeDetails.eligibility) &&  <div className="mb-5 rounded-md bg-white p-2">
-                <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  <span className=" text-[var(--active-color)] ">
-                    Eligibility
-                  </span>{" "}
-                  Criteria
-                </h3>
-               <div 
-                dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(collegeDetails.eligibility).replace(
-                    /\n/g,
-                    "</br>"
-                  ),
-                }}
-                />
-               
-              </div>}
-              {removeDoubleQuotes(collegeDetails.document_required) && <div className="mb-5 rounded-md bg-white p-2">
-                <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  <span className=" text-[var(--active-color)] ">
-                    Documents
-                  </span>{" "}
-                  Required For Admission
-                </h3>
-                
-                <div 
-                dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(collegeDetails.document_required).replace(
-                    /\n/g,
-                    "</br>"
-                  ),
-                }}
-                />
-              </div>}
-              {removeDoubleQuotes(collegeDetails.facility) && <div className="mb-5 rounded-md bg-white p-2">
-                <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  Hostel & Mess {" "}
-                  <span className=" text-[var(--active-color)] ">
-                    Facilities
-                  </span>{" "}
-                  For Students
-                </h3>
-                <div 
-                dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(collegeDetails.facility).replace(
-                    /\n/g,
-                    "</br>"
-                  ),
-                }}
-                />
-              </div>}
+              {removeDoubleQuotes(collegeDetails.eligibility) && (
+                <div className="mb-5 rounded-md bg-white p-2">
+                  <h3 data-aos="fade-right" className="text-lg  font-bold ">
+                    <span className=" text-[var(--active-color)] ">
+                      Eligibility
+                    </span>{" "}
+                    Criteria
+                  </h3>
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: removeDoubleQuotes(
+                        collegeDetails.eligibility
+                      ).replace(/\n/g, "</br>"),
+                    }}
+                  />
+                </div>
+              )}
+              {removeDoubleQuotes(collegeDetails.document_required) && (
+                <div className="mb-5 rounded-md bg-white p-2">
+                  <h3 data-aos="fade-right" className="text-lg  font-bold ">
+                    <span className=" text-[var(--active-color)] ">
+                      Documents
+                    </span>{" "}
+                    Required For Admission
+                  </h3>
+
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: removeDoubleQuotes(
+                        collegeDetails.document_required
+                      ).replace(/\n/g, "</br>"),
+                    }}
+                  />
+                </div>
+              )}
+              {removeDoubleQuotes(collegeDetails.facility) && (
+                <div className="mb-5 rounded-md bg-white p-2">
+                  <h3 data-aos="fade-right" className="text-lg  font-bold ">
+                    Hostel & Mess{" "}
+                    <span className=" text-[var(--active-color)] ">
+                      Facilities
+                    </span>{" "}
+                    For Students
+                  </h3>
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: removeDoubleQuotes(
+                        collegeDetails.facility
+                      ).replace(/\n/g, "</br>"),
+                    }}
+                  />
+                </div>
+              )}
               <div className="mb-5 rounded-md bg-white p-2">
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
                   <span className=" text-[var(--active-color)] ">
@@ -1284,12 +1282,15 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   </span>{" "}
                   Process
                 </h3>
-                {removeDoubleQuotes(collegeDetails.admission_process) && <p
-                  data-aos="fade-up"
-                  className="text-[var(--muted-color)] mb-3 text-sm"
-                >
-                  {removeDoubleQuotes(collegeDetails.admission_process)}
-                </p>}
+                {removeDoubleQuotes(collegeDetails.admission_process) && (
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: removeDoubleQuotes(
+                        collegeDetails.admission_process
+                      ).replace(/\n/g, "</br>"),
+                    }}
+                  />
+                )}
                 <MajorTimeLine object={admissionProcess} />
               </div>
               {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
@@ -1320,20 +1321,22 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
               </div>
-         
-              {removeDoubleQuotes(collegeDetails.why_study_this_college) && <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
-                <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  Why Study in {removeDoubleQuotes(collegeData.college_name)} ?
-                </h3>
-                <div 
-                dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(collegeDetails.why_study_this_college).replace(
-                    /\n/g,
-                    "</br>"
-                  ),
-                }}
-                />
-              </div>}
+
+              {removeDoubleQuotes(collegeDetails.why_study_this_college) && (
+                <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
+                  <h3 data-aos="fade-right" className="text-lg  font-bold ">
+                    Why Study in{" "}
+                    {removeDoubleQuotes(collegeDetails.college_name)} ?
+                  </h3>
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: removeDoubleQuotes(
+                        collegeDetails.why_study_this_college
+                      ).replace(/\n/g, "</br>"),
+                    }}
+                  />
+                </div>
+              )}
               {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Student life : Hostel & Facilities !
@@ -1358,51 +1361,53 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
       {tabActiveTab === "Admissions" && (
         <>
-          {removeDoubleQuotes(collegeDetails.eligibility) &&  <div className="mb-5 rounded-md bg-white p-2">
-                <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  <span className=" text-[var(--active-color)] ">
-                    Eligibility
-                  </span>{" "}
-                  Criteria
-                </h3>
-               <div 
+          {removeDoubleQuotes(collegeDetails.eligibility) && (
+            <div className="mb-5 rounded-md bg-white p-2">
+              <h3 data-aos="fade-right" className="text-lg  font-bold ">
+                <span className=" text-[var(--active-color)] ">
+                  Eligibility
+                </span>{" "}
+                Criteria
+              </h3>
+              <div
                 dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(collegeDetails.eligibility).replace(
-                    /\n/g,
-                    "</br>"
-                  ),
+                  __html: removeDoubleQuotes(
+                    collegeDetails.eligibility
+                  ).replace(/\n/g, "</br>"),
                 }}
-                />
-               
-              </div>}
-              {removeDoubleQuotes(collegeDetails.document_required) && <div className="mb-5 rounded-md bg-white p-2">
-                <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  <span className=" text-[var(--active-color)] ">
-                    Documents
-                  </span>{" "}
-                  Required For Admission
-                </h3>
-                
-                <div 
+              />
+            </div>
+          )}
+          {removeDoubleQuotes(collegeDetails.document_required) && (
+            <div className="mb-5 rounded-md bg-white p-2">
+              <h3 data-aos="fade-right" className="text-lg  font-bold ">
+                <span className=" text-[var(--active-color)] ">Documents</span>{" "}
+                Required For Admission
+              </h3>
+
+              <div
                 dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(collegeDetails.document_required).replace(
-                    /\n/g,
-                    "</br>"
-                  ),
+                  __html: removeDoubleQuotes(
+                    collegeDetails.document_required
+                  ).replace(/\n/g, "</br>"),
                 }}
-                />
-              </div>}
+              />
+            </div>
+          )}
           <div className="rounded-md bg-white p-2">
             <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
               <span className=" text-[var(--active-color)] ">Admission</span>{" "}
               Process
             </h3>
-            {removeDoubleQuotes(collegeDetails.admission_process) && <p
-                  data-aos="fade-up"
-                  className="text-[var(--muted-color)] mb-3 text-sm"
-                >
-                  {removeDoubleQuotes(collegeDetails.admission_process)}
-                </p>}
+            {removeDoubleQuotes(collegeDetails.admission_process) && (
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(
+                    collegeDetails.admission_process
+                  ).replace(/\n/g, "</br>"),
+                }}
+              />
+            )}
             <MajorTimeLine object={admissionProcess} />
           </div>
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
@@ -1439,10 +1444,25 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       {tabActiveTab === "Placement" && (
         <>
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <MajorTable tableData={placementHighlight} />
+            <MajorTable tableData={universityDetails} />
           </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <MajorTable tableData={branchWisePackage} />
+          <div className="py-3 px-2 my-5 rounded-lg custom-table bg-white">
+            <div
+              className=" prose-p:text-lg prose-p:font-semibold prose-table:mt-3"
+              dangerouslySetInnerHTML={{
+                __html: removeDoubleQuotes(collegeDetails.placement).replace(
+                  /\n/g,
+                  "</br>"
+                ),
+              }}
+            /></div>
+            <div className="py-3 px-2 my-5 rounded-lg bg-white">
+            <div className="custom-table">
+              <div
+              dangerouslySetInnerHTML={{
+                __html: collegeDetails.placements}}
+              />
+            </div>
           </div>
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={placementComparison} />
@@ -1475,7 +1495,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           <MajorTable tableData={nitPatnaScholarships} />
         </div>
       )}
-      {tabActiveTab === "News" && (
+      {/* {tabActiveTab === "News" && (
         <div
           data-aos="fade-up"
           className="grid grid-cols-1 md:grid-cols-2 w-full mb-3 gap-6"
@@ -1484,7 +1504,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             <NewsCard key={index} object={news} className={"h-[320px]"} />
           ))}
         </div>
-      )}
+      )} */}
 
       {tabActiveTab !== "Review" && (
         <>

@@ -163,7 +163,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
     "Faculty",
     "Hostel & Campus",
     "Scholarship",
-    "News",
+
   ];
   return (
     <>

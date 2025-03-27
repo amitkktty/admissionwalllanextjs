@@ -830,3 +830,37 @@ header li {
     --radius: 0.5rem;
   }
 }
+
+
+
+.custom-table table {
+  @apply w-full overflow-auto border-collapse border border-gray-300;
+}
+
+.custom-table table thead tr,.custom-table th {
+  @apply bg-[var(--active-color)] text-white;
+}
+
+.custom-table table th {
+  @apply border border-gray-300 px-4 py-2 text-left font-bold  text-sm;
+}
+
+.custom-table table tbody tr {
+  @apply text-sm text-[var(--active-color)];
+}
+
+.custom-table table tbody tr:nth-child(odd) {
+  @apply bg-white;
+}
+
+.custom-table table tbody tr:nth-child(even) {
+  @apply bg-gray-50;
+}
+.custom-table table td {
+  @apply border border-gray-300 px-4 py-1;
+}
+
+.custom-table table a {
+  @apply text-blue-500 underline;
+}
+

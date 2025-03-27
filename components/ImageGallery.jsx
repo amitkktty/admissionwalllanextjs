@@ -1,10 +1,9 @@
 import { removeDoubleQuotes } from "@/app/helperFuncions";
 
 const ImageGallery = ({data}) => {
-  console.log('galleryData', data)
+
   let images = Array.isArray(data) ? data : [];
 
-  console.log('galleryData85', images)
   return (
     <div data-aos='fade-up' class="md:columns-3 ">
       {
