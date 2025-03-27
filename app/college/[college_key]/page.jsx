@@ -167,14 +167,16 @@ const CollegeDetails = async ({ params, searchParams }) => {
   ];
   return (
     <>
-    <CollegeSEO/>
+    {/* <CollegeSEO/> */}
       <div className="h-[250px] md:h-[351px]  flex items-center md:flex-none md:items-start  relative">
         <img
           src={
-            image_url + removeDoubleQuotes(collegeData.collegeDetails.banner)
+            // image_url + removeDoubleQuotes(collegeData.collegeDetails.banner)
+           removeDoubleQuotes(collegeData.collegeDetails.banner)
           }
-          alt=""
+          alt="banner"
           className=" absolute top-0 left-0 size-full object-cover"
+          loading="lazy"
         />
         <div className=" bg-[#190e58ab] absolute top-0 left-0 size-full object-cover">
           <div className=" both-side-padding !container mx-auto flex h-full justify-between text-white items-center">
@@ -213,19 +215,19 @@ const CollegeDetails = async ({ params, searchParams }) => {
                 <span className="flex gap-1 items-center">
                   <PiRankingLight /> Ranked{" "}
                   {removeDoubleQuotes(
-                    collegeData.collegeDetails.display_rank || "coming soon"
+                    collegeData.collegeDetails.display_rank
                   )}{" "}
                   B. Tech by The Teek 2025
                 </span>
               </p>
 
-              <CollegeDetailsBannerStar
-                object={parseInt(collegeData.collegeDetails.rating || 4.5)}
-              />
+              {removeDoubleQuotes(collegeData.collegeDetails.rating) && <CollegeDetailsBannerStar
+                object={parseInt(collegeData.collegeDetails.rating)}
+              />}
 
-              <p className=" capitalize font-semibold text-md mt-1">
-                1352 reviews
-              </p>
+              {removeDoubleQuotes(collegeData.collegeDetails.reviews?.length >0) &&<p className=" capitalize font-semibold text-md mt-1">
+                {removeDoubleQuotes(collegeData.collegeDetails.reviews?.length)} reviews
+              </p>}
             </div>
             <DetailsHeroSectionImageCollage className={"hidden md:block"} />
           </div>

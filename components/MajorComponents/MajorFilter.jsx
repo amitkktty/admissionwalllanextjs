@@ -34,37 +34,41 @@ const CollapsibleFilter = ({
     );
     handleSearchChange(category, event);
   };
- 
+
   return (
     <div className="mb-2 border overflow-hidden bg-white rounded-lg">
       <div
         className="flex justify-between items-center px-2 pr-4 py-1 bg-gray-100 md:bg-white cursor-pointer"
-        onClick={() => onOpen(category)}
+        // onClick={() => onOpen(category)}
       >
-        <h2 className="text-md capitalize font-semibold">{category}</h2>
+        <h2 className="text-md capitalize font-semibold">
+          {category.includes("_") ? category.replace(/_/g, " ") : category}
+        </h2>
         <button>{isOpen ? "−" : "+"}</button>
       </div>
 
       <div
         ref={contentRef}
-        className={`overflow-hidden transition-[max-height] duration-300 ease-in-out ${
-          isOpen ? "!h-full max-h-[400px]" : "max-h-0"
+        className={`overflow-hidden  transition-[height] duration-300 ease-in-out ${
+          isOpen ? "!h-[270px]" : "!h-0"
         }`}
-        style={{
-          maxHeight: isOpen ? contentRef.current?.scrollHeight : 0,
-        }}
+        // style={{
+        //   maxHeight: isOpen ? contentRef.current?.scrollHeight : 0,
+        // }}
       >
         <div className="p-3">
           <Input
-            placeholder="Search..."
+            placeholder={`Search ${category}s...`}
+            type="search"
             value={searchQuery}
             onChange={handleSearchInputChange}
             className="w-full mb-2"
           />
-          <div className="max-h-[200px] overflow-y-auto">
+          <div className="max-h-[200px] pr-1 overflow-y-auto">
             {filteredItems.map((item, index) => (
               <div
                 key={index}
+                // onClick={() => handleCheckboxChange(category, item.id)}
                 className="flex justify-between items-center gap-2 px-1 pb-[2px] hover:bg-blue-100"
               >
                 <input
@@ -73,12 +77,13 @@ const CollapsibleFilter = ({
                   className="size-4 cursor-pointer"
                   checked={selectedFilters[category] === item.id} // Check if the category has this item.id
                   onChange={() => handleCheckboxChange(category, item.id)} // Handle single click
-                  onDoubleClick={(e) =>
-                    handleCheckboxChange(category, e.target.value)
-                  } // Handle double click
+                  // onDoubleClick={(e) =>
+                  //   handleCheckboxChange(category, e.target.value)
+                  // } // Handle double click
                   value={selectedFilters[category] === item.id ? "" : item.id} // Toggle value for double click
                 />
                 <label
+                  onClick={() => handleCheckboxChange(category, item.id)}
                   htmlFor={`${category}-${index}`}
                   className="flex justify-between text-sm w-full pt-[2px] cursor-pointer"
                 >
@@ -94,90 +99,71 @@ const CollapsibleFilter = ({
   );
 };
 
-const MajorFilter = ({ filterArray }) => {
+const MajorFilter = () => {
   const {
     loadFilterData,
-    filterData,
+    filterData = {}, // Ensure filterData is always an object
     isFilterOpen,
     setFilterOpen,
     setCollegeFilter,
     setCollegeData,
     colleges,
+    setIsFilterChange,
+    filterPageName,
+    setCollegeSelectedFilters,
+    collegeSelectedFilters
   } = useAppStore();
 
   const [selectedFilters, setSelectedFilters] = useState({});
   const [searchQueries, setSearchQueries] = useState({});
-  const [openCategory, setOpenCategory] = useState("stream"); // Default to no open category initially
+  const [openCategory, setOpenCategory] = useState("stream"); // Default open category
 
-  // Fetch data for all tables in a single API call
+  // Load filter data once when the component mounts
   useEffect(() => {
-    if (typeof filterData == "undefined" || filterData.length == 0) {
-      const tables = ["tbl_stream", "tbl_course", "tbl_state", "tbl_city"];
-      loadFilterData(tables); // Assuming loadFilterData can handle an array of table names
+    if (!filterData || Object.keys(filterData).length === 0) {
+      loadFilterData(["tbl_stream", "tbl_course", "tbl_state", "tbl_city"]);
     }
-  }, []);
+  }, [loadFilterData, filterData]);
 
-  // Update selectedFilters in the store when changes are made
   useEffect(() => {
-    if (filterArray === "college") {
-      setCollegeFilter(selectedFilters);
-    }
-  }, [selectedFilters]);
+    setIsFilterChange(true);
 
-  // useEffect(() => {
-  //   console.log('selectedFilters',selectedFilters);
+    setCollegeSelectedFilters(selectedFilters)
+    // if (filterPageName === "college") {
+    //   const url = new URL(collegeListingApi); // Always get the latest API URL
+
+    //   if (Object.keys(selectedFilters).length > 0) {
+    //     // Apply filters only if selectedFilters is not empty
+    //     Object.entries(selectedFilters).forEach(([key, value]) => {
+    //       if (value) {
+    //         url.searchParams.append(`filter[${key}]`, value);
+    //       }
+    //     });
+    //   } else {
+    //     // Remove all search parameters if no filters are selected
+    //     url.search = ""; // Clears all query parameters
+    //   }
+
+    //   const apiUrl = url.toString();
    
-  // }, [selectedFilters]);
+    // }
+  }, [selectedFilters, filterPageName]);
 
-  useEffect(() => {
-    const fetchFilteredColleges = async () => {
-      try {
-        const params = new URLSearchParams();
-        Object.entries(selectedFilters).forEach(([key, value]) => {
-          if (value) {
-            params.append(`filter[${key}]`, value);
-          }
-        });
 
-        const response = await fetch(
-          `https://admissioninnepal.in/api/test-college-by-filter?${params.toString()}`,
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "x-www-form-urlencoded",
-              Authorization: "Bearer 12321",
-            },
-          }
-        );
-
-        const data = await response.json();
-        setCollegeData(data.data);
-      } catch (error) {
-        console.error("Error fetching colleges:", error);
-      }
-    };
-
-    fetchFilteredColleges();
-  }, [selectedFilters]);
+  useEffect(()=>{
+    console.log('collegeSelectedFilters',collegeSelectedFilters);
+  },[collegeSelectedFilters])
 
   const handleCheckboxChange = (category, itemId) => {
-    if (!category) return; // Safeguard against invalid category
+    if (!category) return;
 
-    setSelectedFilters((prev) => {
-      const updatedFilters = { ...prev };
-
-      // If itemId is empty (double-click), clear the category
-      if (!itemId) {
-        updatedFilters[category] = "";
-        return updatedFilters;
-      }
-
-      // Toggle the itemId for the category
-      updatedFilters[category] = prev[category] === itemId ? "" : itemId;
-      return updatedFilters;
-    });
+    setSelectedFilters((prev) => ({
+      ...prev,
+      [category]: prev[category] === itemId ? "" : itemId,
+    }));
   };
 
+  // Handle search changes
   const handleSearchChange = (category, event) => {
     setSearchQueries((prev) => ({
       ...prev,
@@ -185,32 +171,36 @@ const MajorFilter = ({ filterArray }) => {
     }));
   };
 
+  // Toggle category visibility
   const handleOpen = (category) => {
-    setOpenCategory((prevCategory) =>
-      prevCategory === category ? null : category
-    );
+    setOpenCategory((prev) => (prev === category ? null : category));
   };
 
-  const handleFilterClose = () => {
-    setFilterOpen(false);
+  // Close filters
+  const handleFilterClear = () => {
     setSelectedFilters({});
     setSearchQueries({});
     setOpenCategory(null);
+    // setFilterOpen(false);
+  };
+  const handleFilterClose = () => {
+    setFilterOpen(false);
   };
 
   return (
     <div
       className={`fixed ${
         isFilterOpen
-          ? " bg-white h-full min-w-[100vw] min-h-screen  w-full overflow-y-auto md:overflow-hidden"
+          ? " bg-white h-full min-w-[100vw] min-h-screen w-full overflow-y-auto"
           : "hidden"
-      } md:block md:static  top-0 z-[11111] md:z-0  left-0 px-2 md:px-0 md:size-full`}
+      } md:block md:static top-0 z-[11111] md:z-0 left-0 px-2 md:px-0 md:size-full`}
     >
-      <p className="font-bold md:hidden  py-2 items-center text-2xl flex gap-1">
-          <FiFilter className=" text-[var(--active-color)]" />
-          Filters
-        </p>
-      <div data-aos='fade-right' className="flex justify-between fixed md:static w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 md:mb-2">
+      <p className="font-bold md:hidden py-2 items-center text-2xl flex gap-1">
+        <FiFilter className=" text-[var(--active-color)]" />
+        Filters
+      </p>
+
+      <div className="flex justify-between fixed md:static w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 md:mb-2">
         <button
           onClick={handleFilterClose}
           className="flex md:hidden py-4 border bg-red-600 hover:bg-red-700 text-white my-2 w-full justify-center rounded-lg items-center gap-2"
@@ -223,7 +213,7 @@ const MajorFilter = ({ filterArray }) => {
         </p>
         {Object.keys(selectedFilters).length !== 0 && (
           <button
-            onClick={() => setSelectedFilters({})}
+            onClick={handleFilterClear}
             className="flex md:hover:underline py-4 md:py-0 border md:border-none md:text-red-500 md:font-semibold bg-slate-200 my-2 md:my-0 hover:bg-slate-100 md:bg-transparent md:hover:bg-transparent w-full justify-center md:justify-end rounded-lg items-center gap-2 text-[var(--active-color)]"
           >
             <AiOutlineClear /> Clear all
@@ -236,7 +226,8 @@ const MajorFilter = ({ filterArray }) => {
           <VscGitStashApply /> Apply all
         </button>
       </div>
-      <div className="  overflow-y-auto">
+
+      <div className="overflow-y-auto max-h-[calc(100vh-140px)]">
         {Object.entries(filterData).map(([category, items]) => (
           <CollapsibleFilter
             key={category}
@@ -246,7 +237,7 @@ const MajorFilter = ({ filterArray }) => {
             selectedFilters={selectedFilters}
             handleSearchChange={handleSearchChange}
             handleCheckboxChange={handleCheckboxChange}
-            isOpen={openCategory === category}
+            isOpen={true} // Always open for now, update logic if needed
             onOpen={handleOpen}
           />
         ))}

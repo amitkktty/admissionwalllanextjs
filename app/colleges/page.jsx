@@ -7,7 +7,6 @@ import ShortFilter from "@/components/MajorComponents/ShortFilter";
 import dummyColleges from "@/app/constant";
 import CollegesListingSEO from "@/components/seo/CollegesListingSEO";
 const CollegeList = ({ searchParams }) => {
-
   const collegeNews = [
     {
       id: 1,
@@ -280,10 +279,11 @@ const CollegeList = ({ searchParams }) => {
 
   return (
     <>
-    <CollegesListingSEO/>
+      <CollegesListingSEO />
       {/* Banner */}
       <div className="h-[200px] md:h-[250px] relative">
-        <img loading="lazy"
+        <img
+          loading="lazy"
           src="/Banner-img/college-list.png"
           alt=""
           className="w-full h-full object-cover absolute top-0 left-0  "
@@ -294,24 +294,23 @@ const CollegeList = ({ searchParams }) => {
               data-aos="fade-up"
               className=" text-[27px] font-raleway font-bold"
             >
-              All College in India
+              All Colleges Here
             </h1>
             <p
               data-aos="fade-up"
               className="text-sm leading-4 md:mt-3 line-clamp-5 md:line-clamp-none "
             >
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi
-              neque molestiae dicta nesciunt officia tempore excepturi atque
-              aliquam? Porro voluptates provident mollitia nam laborum
-              distinctio vel non eaque quisquam. Architecto nisi sapiente,
-              facere eius voluptas molestiae dignissimos nam quidem, possimus
-              veniam quis maxime at quod illo! Obcaecati ipsum nemo iure tempora
-              ullam veniam odit officia nobis eius accusantium tempore,
-              explicabo itaque veritatis nostrum ab corporis excepturi
-              laudantium esse illo tenetur qui? Ratione, dicta laudantium! Quam
-              hic possimus repellat eveniet nemo consequatur, natus ad fugit
-              harum explicabo ipsam vel facere reprehenderit voluptatibus
-              asperiores nulla pariatur aliquid, nobis non obcaecati ab? At.
+              Finding the right college is an important step in shaping your
+              future, and Admission Wala makes it easy by providing detailed
+              insights into top colleges across India. Whether you’re looking
+              for engineering, medical, management, or arts colleges, we offer
+              information on rankings, courses, fees, placements, and admission
+              criteria. Compare institutions, explore scholarships, check
+              eligibility, and evaluate career prospects with up-to-date
+              placement records. With advanced filters to refine your search by
+              location, fees, and specialization, Admission Wala ensures you
+              find the perfect college that matches your goals. Start your
+              journey today and take a step toward a brighter future!
             </p>
           </div>
         </div>
@@ -325,7 +324,7 @@ const CollegeList = ({ searchParams }) => {
       <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
           <div className=" h-full md:max-h-[calc(100vh-93px)] overflow-hidden  pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
-            <MajorFilter filterArray={"college"} />
+            <MajorFilter />
           </div>
           <div className="pt-1 flex-1">
             <CollegeCardsFilled />
@@ -336,8 +335,7 @@ const CollegeList = ({ searchParams }) => {
           data-aos="fade-right"
           className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize "
         >
-          <span className=" ">College Under 100</span> km
-          around your search
+          <span className=" ">College Under 100</span> km around your search
         </h2>
         <CollegeCardSlide object={dummyColleges} />
       </div>

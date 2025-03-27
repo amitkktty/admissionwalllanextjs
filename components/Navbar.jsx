@@ -1242,6 +1242,7 @@ const moreMenuItems = [
   { label: "Contact Us", url: "contact" },
   { label: "About Us", url: "/about" },
 ];
+
 const badge = [
   "counselling",
   "scholorship",

@@ -26,13 +26,15 @@ import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
 import FacilitiesCard from "./FacilitiesCard";
 import { IoPrint } from "react-icons/io5";
 import { removeDoubleQuotes } from "../helperFuncions";
+import CourseListingCard from "@/components/CourseListingCard";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
-  const { tabActiveTab } = useAppStore();
+  const { tabActiveTab, setTabActiveTab } = useAppStore();
   const [viewAll, setViewAll] = useState(false);
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
 
+  console.log("collegeData352253253", collegeData);
 
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name
@@ -54,6 +56,10 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
     // Define the rows with particulars and dynamic values
     const rows = [
       {
+        particulars: "Popular Name",
+        [highlightKey]: cleanValue(universityData.popular_name),
+      },
+      {
         particulars: "Established Year",
         [highlightKey]: cleanValue(universityData.established_year),
       },
@@ -64,6 +70,14 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       {
         particulars: "Popular Courses",
         [highlightKey]: cleanValue(universityData.popular_courses),
+      },
+      {
+        particulars: "Average Placement Packages",
+        [highlightKey]: cleanValue(universityData.avg_placement_package),
+      },
+      {
+        particulars: "Average Placement Packages",
+        [highlightKey]: cleanValue(universityData.highest_placement_package),
       },
       {
         particulars: "Campus Size",
@@ -81,17 +95,17 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         particulars: "Fee Range",
         [highlightKey]: cleanValue(universityData.fee_range),
       },
-      {
-        particulars: "Website",
-        [highlightKey]: cleanValue(universityData.website),
-      },
+      // {
+      //   particulars: "Website",
+      //   [highlightKey]: cleanValue(universityData.website),
+      // },
       {
         particulars: "College Locality",
         [highlightKey]: cleanValue(universityData.college_locality),
       },
       {
-        particulars: "Contact Number",
-        [highlightKey]: cleanValue(universityData.contact_number),
+        particulars: "For more info. Contact US",
+        [highlightKey]: '+91-9117000077',
       },
       // { particulars: "WhatsApp Number", [highlightKey]: "N/A" }, // Placeholder for WhatsApp number
       {
@@ -102,10 +116,10 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         particulars: "Affiliated With",
         [highlightKey]: cleanValue(universityData.affiliated_with),
       },
-      {
-        particulars: "Display Rank",
-        [highlightKey]: cleanValue(universityData.display_rank),
-      },
+      // {
+      //   particulars: "Display Rank",
+      //   [highlightKey]: cleanValue(universityData.display_rank),
+      // },
       {
         particulars: "Title",
         [highlightKey]: cleanValue(universityData.title),
@@ -136,7 +150,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
     // Return the structured data with headings and rows
     return {
-      heading: `${universityData.college_name} Highlights: 2025`,
+      heading: `${universityData.college_name} Highlights: ${new Date().getFullYear()}`,
       description: `A comprehensive overview of ${universityData.college_name}'s key features and highlights to assist prospective students in making informed decisions.`,
       columns: ["Particulars", `${universityData.college_name} Highlights`],
       rows: filteredRows,
@@ -445,227 +459,224 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
   const collegeReviewCards = [
     // Academics Reviews
     {
-        id: 1,
-        img: "https://example.com/review1.jpg",
-        name: "Aman Kumar",
-        date: "2024-03-12",
-        rating: 4.5,
-        category: "Academics",
-        branch: "Computer Science Engineering",
-        course: "B.Tech",
-        desc: "The academic curriculum is well-structured and focuses on practical learning. The professors are supportive and knowledgeable.",
+      id: 1,
+      img: "https://example.com/review1.jpg",
+      name: "Aman Kumar",
+      date: "2024-03-12",
+      rating: 4.5,
+      category: "Academics",
+      branch: "Computer Science Engineering",
+      course: "B.Tech",
+      desc: "The academic curriculum is well-structured and focuses on practical learning. The professors are supportive and knowledgeable.",
     },
     {
-        id: 2,
-        img: "https://example.com/review2.jpg",
-        name: "Nidhi Sharma",
-        date: "2024-03-10",
-        rating: 4.7,
-        category: "Academics",
-        branch: "Electronics and Communication",
-        course: "B.Tech",
-        desc: "Faculty members are highly experienced and provide ample resources for study. The labs are well-equipped.",
+      id: 2,
+      img: "https://example.com/review2.jpg",
+      name: "Nidhi Sharma",
+      date: "2024-03-10",
+      rating: 4.7,
+      category: "Academics",
+      branch: "Electronics and Communication",
+      course: "B.Tech",
+      desc: "Faculty members are highly experienced and provide ample resources for study. The labs are well-equipped.",
     },
     {
-        id: 3,
-        img: "https://example.com/review3.jpg",
-        name: "Ravi Verma",
-        date: "2024-03-08",
-        rating: 4.3,
-        category: "Academics",
-        branch: "Mechanical Engineering",
-        course: "B.Tech",
-        desc: "Regular seminars and workshops help in gaining industry insights. Great focus on conceptual clarity.",
+      id: 3,
+      img: "https://example.com/review3.jpg",
+      name: "Ravi Verma",
+      date: "2024-03-08",
+      rating: 4.3,
+      category: "Academics",
+      branch: "Mechanical Engineering",
+      course: "B.Tech",
+      desc: "Regular seminars and workshops help in gaining industry insights. Great focus on conceptual clarity.",
     },
     {
-        id: 4,
-        img: "https://example.com/review4.jpg",
-        name: "Simran Gupta",
-        date: "2024-03-05",
-        rating: 4.6,
-        category: "Academics",
-        branch: "Civil Engineering",
-        course: "B.Tech",
-        desc: "Curriculum includes the latest advancements in technology and provides a strong foundation for research.",
+      id: 4,
+      img: "https://example.com/review4.jpg",
+      name: "Simran Gupta",
+      date: "2024-03-05",
+      rating: 4.6,
+      category: "Academics",
+      branch: "Civil Engineering",
+      course: "B.Tech",
+      desc: "Curriculum includes the latest advancements in technology and provides a strong foundation for research.",
     },
     {
-        id: 5,
-        img: "https://example.com/review5.jpg",
-        name: "Rajesh Mehta",
-        date: "2024-03-02",
-        rating: 4.2,
-        category: "Academics",
-        branch: "Information Technology",
-        course: "B.Tech",
-        desc: "The college conducts frequent exams and assessments, which keep students on track and focused.",
+      id: 5,
+      img: "https://example.com/review5.jpg",
+      name: "Rajesh Mehta",
+      date: "2024-03-02",
+      rating: 4.2,
+      category: "Academics",
+      branch: "Information Technology",
+      course: "B.Tech",
+      desc: "The college conducts frequent exams and assessments, which keep students on track and focused.",
     },
 
     // Placements Reviews
     {
-        id: 6,
-        img: "https://example.com/review6.jpg",
-        name: "Priya Sharma",
-        date: "2024-03-04",
-        rating: 4.8,
-        category: "Placements",
-        branch: "Computer Science Engineering",
-        course: "M.Tech",
-        desc: "NIT Patna has excellent placement opportunities, with top recruiters visiting the campus. The placement cell is very active and helpful.",
+      id: 6,
+      img: "https://example.com/review6.jpg",
+      name: "Priya Sharma",
+      date: "2024-03-04",
+      rating: 4.8,
+      category: "Placements",
+      branch: "Computer Science Engineering",
+      course: "M.Tech",
+      desc: "NIT Patna has excellent placement opportunities, with top recruiters visiting the campus. The placement cell is very active and helpful.",
     },
     {
-        id: 7,
-        img: "https://example.com/review7.jpg",
-        name: "Ankit Singh",
-        date: "2024-03-02",
-        rating: 4.6,
-        category: "Placements",
-        branch: "Mechanical Engineering",
-        course: "B.Tech",
-        desc: "The college ensures good placement training and mock interviews. Most students are placed in top companies.",
+      id: 7,
+      img: "https://example.com/review7.jpg",
+      name: "Ankit Singh",
+      date: "2024-03-02",
+      rating: 4.6,
+      category: "Placements",
+      branch: "Mechanical Engineering",
+      course: "B.Tech",
+      desc: "The college ensures good placement training and mock interviews. Most students are placed in top companies.",
     },
     {
-        id: 8,
-        img: "https://example.com/review8.jpg",
-        name: "Neha Jha",
-        date: "2024-02-28",
-        rating: 4.4,
-        category: "Placements",
-        branch: "Civil Engineering",
-        course: "B.Tech",
-        desc: "The placement percentage is consistently high, and companies from various industries come for hiring.",
+      id: 8,
+      img: "https://example.com/review8.jpg",
+      name: "Neha Jha",
+      date: "2024-02-28",
+      rating: 4.4,
+      category: "Placements",
+      branch: "Civil Engineering",
+      course: "B.Tech",
+      desc: "The placement percentage is consistently high, and companies from various industries come for hiring.",
     },
     {
-        id: 9,
-        img: "https://example.com/review9.jpg",
-        name: "Ravi Kumar",
-        date: "2024-02-25",
-        rating: 4.7,
-        category: "Placements",
-        branch: "Electronics and Communication",
-        course: "B.Tech",
-        desc: "The college provides internships in reputed companies, which later convert into full-time offers.",
+      id: 9,
+      img: "https://example.com/review9.jpg",
+      name: "Ravi Kumar",
+      date: "2024-02-25",
+      rating: 4.7,
+      category: "Placements",
+      branch: "Electronics and Communication",
+      course: "B.Tech",
+      desc: "The college provides internships in reputed companies, which later convert into full-time offers.",
     },
     {
-        id: 10,
-        img: "https://example.com/review10.jpg",
-        name: "Sneha Roy",
-        date: "2024-02-20",
-        rating: 4.5,
-        category: "Placements",
-        branch: "Information Technology",
-        course: "B.Tech",
-        desc: "The alumni network is strong, which helps in connecting with companies for job opportunities.",
+      id: 10,
+      img: "https://example.com/review10.jpg",
+      name: "Sneha Roy",
+      date: "2024-02-20",
+      rating: 4.5,
+      category: "Placements",
+      branch: "Information Technology",
+      course: "B.Tech",
+      desc: "The alumni network is strong, which helps in connecting with companies for job opportunities.",
     },
 
     // Infrastructure Reviews
     {
-        id: 11,
-        img: "https://example.com/review11.jpg",
-        name: "Vikash Yadav",
-        date: "2024-02-15",
-        rating: 4.6,
-        category: "Infrastructure",
-        branch: "Computer Science Engineering",
-        course: "B.Tech",
-        desc: "The campus is well-maintained with modern facilities and high-speed internet access across all buildings.",
+      id: 11,
+      img: "https://example.com/review11.jpg",
+      name: "Vikash Yadav",
+      date: "2024-02-15",
+      rating: 4.6,
+      category: "Infrastructure",
+      branch: "Computer Science Engineering",
+      course: "B.Tech",
+      desc: "The campus is well-maintained with modern facilities and high-speed internet access across all buildings.",
     },
     {
-        id: 12,
-        img: "https://example.com/review12.jpg",
-        name: "Shivam Gupta",
-        date: "2024-02-10",
-        rating: 4.8,
-        category: "Infrastructure",
-        branch: "Mechanical Engineering",
-        course: "M.Tech",
-        desc: "Hostels are spacious, and the mess food quality is decent. The library is well-stocked with academic resources.",
+      id: 12,
+      img: "https://example.com/review12.jpg",
+      name: "Shivam Gupta",
+      date: "2024-02-10",
+      rating: 4.8,
+      category: "Infrastructure",
+      branch: "Mechanical Engineering",
+      course: "M.Tech",
+      desc: "Hostels are spacious, and the mess food quality is decent. The library is well-stocked with academic resources.",
     },
     {
-        id: 13,
-        img: "https://example.com/review13.jpg",
-        name: "Preeti Kumari",
-        date: "2024-02-08",
-        rating: 4.4,
-        category: "Infrastructure",
-        branch: "Civil Engineering",
-        course: "B.Tech",
-        desc: "The college has state-of-the-art labs, sports facilities, and clean surroundings, making it a great place to study.",
+      id: 13,
+      img: "https://example.com/review13.jpg",
+      name: "Preeti Kumari",
+      date: "2024-02-08",
+      rating: 4.4,
+      category: "Infrastructure",
+      branch: "Civil Engineering",
+      course: "B.Tech",
+      desc: "The college has state-of-the-art labs, sports facilities, and clean surroundings, making it a great place to study.",
     },
 
     // Extracurricular Activities
     {
-        id: 14,
-        img: "https://example.com/review14.jpg",
-        name: "Ajay Mehta",
-        date: "2024-02-05",
-        rating: 4.9,
-        category: "Extracurricular",
-        branch: "Electronics and Communication",
-        course: "B.Tech",
-        desc: "There are numerous clubs for cultural, technical, and sports activities, making campus life vibrant and engaging.",
+      id: 14,
+      img: "https://example.com/review14.jpg",
+      name: "Ajay Mehta",
+      date: "2024-02-05",
+      rating: 4.9,
+      category: "Extracurricular",
+      branch: "Electronics and Communication",
+      course: "B.Tech",
+      desc: "There are numerous clubs for cultural, technical, and sports activities, making campus life vibrant and engaging.",
     },
     {
-        id: 15,
-        img: "https://example.com/review15.jpg",
-        name: "Ritu Verma",
-        date: "2024-02-01",
-        rating: 4.6,
-        category: "Extracurricular",
-        branch: "Information Technology",
-        course: "B.Tech",
-        desc: "Hackathons and fests are organized regularly, which help in networking with peers and industry experts.",
+      id: 15,
+      img: "https://example.com/review15.jpg",
+      name: "Ritu Verma",
+      date: "2024-02-01",
+      rating: 4.6,
+      category: "Extracurricular",
+      branch: "Information Technology",
+      course: "B.Tech",
+      desc: "Hackathons and fests are organized regularly, which help in networking with peers and industry experts.",
     },
 
     // Research & Collaborations
     {
-        id: 16,
-        img: "https://example.com/review16.jpg",
-        name: "Siddharth Anand",
-        date: "2024-01-30",
-        rating: 4.7,
-        category: "Research",
-        branch: "Computer Science Engineering",
-        course: "Ph.D.",
-        desc: "The research opportunities are excellent, with well-funded projects and access to the latest technologies.",
+      id: 16,
+      img: "https://example.com/review16.jpg",
+      name: "Siddharth Anand",
+      date: "2024-01-30",
+      rating: 4.7,
+      category: "Research",
+      branch: "Computer Science Engineering",
+      course: "Ph.D.",
+      desc: "The research opportunities are excellent, with well-funded projects and access to the latest technologies.",
     },
     {
-        id: 17,
-        img: "https://example.com/review17.jpg",
-        name: "Megha Patel",
-        date: "2024-01-28",
-        rating: 4.8,
-        category: "Research",
-        branch: "Electronics and Communication",
-        course: "M.Tech",
-        desc: "Professors actively encourage research, and there are strong collaborations with top universities worldwide.",
+      id: 17,
+      img: "https://example.com/review17.jpg",
+      name: "Megha Patel",
+      date: "2024-01-28",
+      rating: 4.8,
+      category: "Research",
+      branch: "Electronics and Communication",
+      course: "M.Tech",
+      desc: "Professors actively encourage research, and there are strong collaborations with top universities worldwide.",
     },
     {
-        id: 18,
-        img: "https://example.com/review18.jpg",
-        name: "Rahul Yadav",
-        date: "2024-01-24",
-        rating: 4.7,
-        category: "Research",
-        branch: "Mechanical Engineering",
-        course: "B.Tech",
-        desc: "Good exposure to real-world projects and support for research publications in international journals.",
+      id: 18,
+      img: "https://example.com/review18.jpg",
+      name: "Rahul Yadav",
+      date: "2024-01-24",
+      rating: 4.7,
+      category: "Research",
+      branch: "Mechanical Engineering",
+      course: "B.Tech",
+      desc: "Good exposure to real-world projects and support for research publications in international journals.",
     },
     {
-        id: 19,
-        img: "https://example.com/review19.jpg",
-        name: "Aditi Tiwari",
-        date: "2024-01-20",
-        rating: 4.5,
-        category: "Research",
-        branch: "Civil Engineering",
-        course: "B.Tech",
-        desc: "The college provides grants for innovative research, making it easier for students to work on groundbreaking ideas.",
+      id: 19,
+      img: "https://example.com/review19.jpg",
+      name: "Aditi Tiwari",
+      date: "2024-01-20",
+      rating: 4.5,
+      category: "Research",
+      branch: "Civil Engineering",
+      course: "B.Tech",
+      desc: "The college provides grants for innovative research, making it easier for students to work on groundbreaking ideas.",
     },
-];
+  ];
 
-
-  
-  
   const dummyArray = [
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
@@ -982,7 +993,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 </button>
 
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
-                  About College/University
+                  About {removeDoubleQuotes(collegeData.college_name)}
                 </h3>
                 <div className=" mt-1   overflow-hidden">
                   <div
@@ -1048,6 +1059,17 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 data-aos="fade-up"
                 className="h-[250px] bg-[var(--muted-color)] my-5 rounded-lg overflow-hidden"
               ></div>
+              {collegeCourseDetails.slice(0, 3).map((course, index) => (
+                <CourseListingCard key={index} object={course} />
+              ))}
+              <div className="flex justify-center items-center">
+                <button
+                  onClick={() => setTabActiveTab("Course & Fee")}
+                  className="py-2 px-3 text-sm border hover:border-[var(--active-color)] text-[var(--active-color)] bg-white hover:text-white hover:bg-[var(--active-color)] shadow-lg  hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"
+                >
+                  View All Courses
+                </button>
+              </div>
             </>
           )}
           {tabActiveTab === "Course & Fee" && (
@@ -1067,7 +1089,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             </>
           )}
 
-          <div className="bg-white mt-5 rounded-lg py-3">
+          {/* <div className="bg-white mt-5 rounded-lg py-3">
             <h3 data-aos="fade-right" className="text-lg  font-bold  px-2">
               Similar{" "}
               <span className=" text-[var(--active-color)] ">Colleges</span>{" "}
@@ -1089,8 +1111,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 </span>
               </Link>
             </div>
-          </div>
-          {tabActiveTab === "Info" && (
+          </div> */}
+          {tabActiveTab === "Info" && false && (
             <>
               <div
                 data-aos="fade-up"
@@ -1176,7 +1198,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 Get Free Counselling
               </button>
             </div>
-            <div>
+
+            <div className=" hidden md:block">
               <img loading="lazy" src="/Others/confused.png" alt="" />
             </div>
             <img
@@ -1186,75 +1209,74 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               className=" absolute bottom-0 right-2"
             />
           </div>
+
+          
+
+          {/* <div
+            // className={`prose prose-p:text-sm text-sm mb-2 ${
+            //   !viewAll && "line-clamp-6"
+            // } max-w-none `}
+            className="bg-white p-1"
+            dangerouslySetInnerHTML={{
+              __html: removeDoubleQuotes(collegeDetails.facility).replace(
+                /\n/g,
+                "</br>"
+              ),
+            }}
+          /> */}
           {tabActiveTab === "Info" && (
             <>
-              <div className="mb-5 rounded-md bg-white p-2">
+              {removeDoubleQuotes(collegeDetails.eligibility) &&  <div className="mb-5 rounded-md bg-white p-2">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   <span className=" text-[var(--active-color)] ">
                     Eligibility
                   </span>{" "}
                   Criteria
                 </h3>
-                <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
-                  <ListMap object={dummyArray} />
-                </ul>
-              </div>
-              <div className="mb-5 rounded-md bg-white p-2">
+               <div 
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(collegeDetails.eligibility).replace(
+                    /\n/g,
+                    "</br>"
+                  ),
+                }}
+                />
+               
+              </div>}
+              {removeDoubleQuotes(collegeDetails.document_required) && <div className="mb-5 rounded-md bg-white p-2">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   <span className=" text-[var(--active-color)] ">
                     Documents
                   </span>{" "}
                   Required For Admission
                 </h3>
-                <p
-                  data-aos="fade-up"
-                  className="text-[var(--muted-color)] mb-3 text-sm"
-                >
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Accusamus minus officiis quis esse facilis corporis eos autem
-                  quos tenetur, sunt culpa dolorem eveniet asperiores eius
-                  eligendi, enim maiores cupiditate magnam.
-                </p>
-                <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
-                  <ListMap object={dummyArray} />
-                </ul>
-              </div>
-              <div className="mb-5 rounded-md bg-white p-2">
+                
+                <div 
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(collegeDetails.document_required).replace(
+                    /\n/g,
+                    "</br>"
+                  ),
+                }}
+                />
+              </div>}
+              {removeDoubleQuotes(collegeDetails.facility) && <div className="mb-5 rounded-md bg-white p-2">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  Hostel & Mess{" "}
+                  Hostel & Mess {" "}
                   <span className=" text-[var(--active-color)] ">
                     Facilities
                   </span>{" "}
                   For Students
                 </h3>
-                <p
-                  data-aos="fade-up"
-                  className="text-[var(--muted-color)] mb-3 text-sm"
-                >
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Accusamus minus officiis quis esse facilis corporis eos autem
-                  quos tenetur, sunt culpa dolorem eveniet asperiores eius
-                  eligendi, enim maiores cupiditate magnam.
-                </p>
-                <p data-aos="fade-up" className=" mb-3 text-sm">
-                  1. Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Accusamus minus officiis quis esse facilis corporis eos autem
-                  quos tenetur, sunt culpa dolorem eveniet asperiores eius
-                  eligendi, enim maiores cupiditate magnam.
-                </p>
-                <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
-                  <ListMap object={dummyArray} />
-                </ul>
-                <p data-aos="fade-up" className=" mb-3 text-sm">
-                  2. Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Accusamus minus officiis quis esse facilis corporis eos autem
-                  quos tenetur, sunt culpa dolorem eveniet asperiores eius
-                  eligendi, enim maiores cupiditate magnam.
-                </p>
-                <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
-                  <ListMap object={dummyArray} />
-                </ul>
-              </div>
+                <div 
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(collegeDetails.facility).replace(
+                    /\n/g,
+                    "</br>"
+                  ),
+                }}
+                />
+              </div>}
               <div className="mb-5 rounded-md bg-white p-2">
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
                   <span className=" text-[var(--active-color)] ">
@@ -1262,18 +1284,15 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   </span>{" "}
                   Process
                 </h3>
-                <p
+                {removeDoubleQuotes(collegeDetails.admission_process) && <p
                   data-aos="fade-up"
                   className="text-[var(--muted-color)] mb-3 text-sm"
                 >
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Accusamus minus officiis quis esse facilis corporis eos autem
-                  quos tenetur, sunt culpa dolorem eveniet asperiores eius
-                  eligendi, enim maiores cupiditate magnam.
-                </p>
+                  {removeDoubleQuotes(collegeDetails.admission_process)}
+                </p>}
                 <MajorTimeLine object={admissionProcess} />
               </div>
-              <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
+              {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   College/University{" "}
                   <span className=" text-[var(--active-color)] ">
@@ -1292,7 +1311,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
                   <ListMap object={dummyArray} />
                 </ul>
-              </div>
+              </div> */}
               <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
                 <img
                   loading="lazy"
@@ -1301,41 +1320,21 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
               </div>
-              <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
+         
+              {removeDoubleQuotes(collegeDetails.why_study_this_college) && <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  Why This College/University Best ?
+                  Why Study in {removeDoubleQuotes(collegeData.college_name)} ?
                 </h3>
-                <p
-                  data-aos="fade-up"
-                  className="text-[var(--muted-color)] mb-3 text-sm"
-                >
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Accusamus minus officiis quis esse facilis corporis eos autem
-                  quos tenetur, sunt culpa dolorem eveniet asperiores eius
-                  eligendi, enim maiores cupiditate magnam.
-                </p>
-                <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
-                  <ListMap object={dummyArray} />
-                </ul>
-              </div>
-              <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
-                <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  Why Study in National Institute of Technology,Petna ?
-                </h3>
-                <p
-                  data-aos="fade-up"
-                  className="text-[var(--muted-color)] mb-3 text-sm"
-                >
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Accusamus minus officiis quis esse facilis corporis eos autem
-                  quos tenetur, sunt culpa dolorem eveniet asperiores eius
-                  eligendi, enim maiores cupiditate magnam.
-                </p>
-                <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
-                  <ListMap object={dummyArray} />
-                </ul>
-              </div>
-              <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
+                <div 
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(collegeDetails.why_study_this_college).replace(
+                    /\n/g,
+                    "</br>"
+                  ),
+                }}
+                />
+              </div>}
+              {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Student life : Hostel & Facilities !
                 </h3>
@@ -1351,7 +1350,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
                   <ListMap object={dummyArray} />
                 </ul>
-              </div>
+              </div> */}
             </>
           )}
         </div>
@@ -1359,51 +1358,55 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
       {tabActiveTab === "Admissions" && (
         <>
-          <div className="mb-5 rounded-md bg-white p-2">
-            <h3 data-aos="fade-right" className="text-lg  font-bold ">
-              <span className=" text-[var(--active-color)] ">Eligibility</span>{" "}
-              Criteria
-            </h3>
-            <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
-              <ListMap object={dummyArray} />
-            </ul>
-          </div>
-          <div className="mb-5 rounded-md bg-white p-2">
-            <h3 data-aos="fade-right" className="text-lg  font-bold">
-              <span className=" text-[var(--active-color)] ">Documents</span>{" "}
-              Required For Admission
-            </h3>
-            <p
-              data-aos="fade-up"
-              className="text-[var(--muted-color)] mb-3 text-sm"
-            >
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus
-              minus officiis quis esse facilis corporis eos autem quos tenetur,
-              sunt culpa dolorem eveniet asperiores eius eligendi, enim maiores
-              cupiditate magnam.
-            </p>
-            <ul className="list-disc text-[var(--muted-color)] pl-6 text-sm">
-              <ListMap object={dummyArray} />
-            </ul>
-          </div>
+          {removeDoubleQuotes(collegeDetails.eligibility) &&  <div className="mb-5 rounded-md bg-white p-2">
+                <h3 data-aos="fade-right" className="text-lg  font-bold ">
+                  <span className=" text-[var(--active-color)] ">
+                    Eligibility
+                  </span>{" "}
+                  Criteria
+                </h3>
+               <div 
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(collegeDetails.eligibility).replace(
+                    /\n/g,
+                    "</br>"
+                  ),
+                }}
+                />
+               
+              </div>}
+              {removeDoubleQuotes(collegeDetails.document_required) && <div className="mb-5 rounded-md bg-white p-2">
+                <h3 data-aos="fade-right" className="text-lg  font-bold ">
+                  <span className=" text-[var(--active-color)] ">
+                    Documents
+                  </span>{" "}
+                  Required For Admission
+                </h3>
+                
+                <div 
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(collegeDetails.document_required).replace(
+                    /\n/g,
+                    "</br>"
+                  ),
+                }}
+                />
+              </div>}
           <div className="rounded-md bg-white p-2">
             <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
               <span className=" text-[var(--active-color)] ">Admission</span>{" "}
               Process
             </h3>
-            <p
-              data-aos="fade-up"
-              className="text-[var(--muted-color)] mb-3 text-sm"
-            >
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus
-              minus officiis quis esse facilis corporis eos autem quos tenetur,
-              sunt culpa dolorem eveniet asperiores eius eligendi, enim maiores
-              cupiditate magnam.
-            </p>
+            {removeDoubleQuotes(collegeDetails.admission_process) && <p
+                  data-aos="fade-up"
+                  className="text-[var(--muted-color)] mb-3 text-sm"
+                >
+                  {removeDoubleQuotes(collegeDetails.admission_process)}
+                </p>}
             <MajorTimeLine object={admissionProcess} />
           </div>
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <MajorTable tableData={nitPatnaDetails} />
+            <MajorTable tableData={universityDetails} />
           </div>
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={eligibleByCourse} />
@@ -1489,7 +1492,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             <ReactPlayer
               width="100%"
               height="100%"
-              url={`https://youtu.be/UTky8eipUhA?si=JIkmwyLhQzUcbbIc`}
+              url={removeDoubleQuotes(collegeDetails.college_video_url)}
               config={{
                 youtube: {
                   playerVars: { showinfo: 1 },
@@ -1498,9 +1501,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               }}
               light={
                 <img
-                  src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29sbGVnZXxlbnwwfHwwfHx8MA%3D%3D"
+                  src={removeDoubleQuotes(collegeDetails.banner)}
                   className="size-full object-cover"
-                  alt="Thumbnail"
+                  alt={removeDoubleQuotes(collegeDetails.college_name)}
                 />
               }
               controls
@@ -1508,7 +1511,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </div>
 
           <div className=" my-5">
-            <ImageGallery />
+            <ImageGallery data={removeDoubleQuotes(collegeDetails.gallery)} />
           </div>
         </>
       )}
@@ -1600,9 +1603,11 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           <CollegeFeaturesCard key={index} object={feature} />
         ))}
       </div>
-      {tabActiveTab === "Review" && <div className="my-5">
-        <CommentForm />
-      </div> }
+      {tabActiveTab === "Review" && (
+        <div className="my-5">
+          <CommentForm />
+        </div>
+      )}
 
       <div className="py-3 px-2 mt-5 rounded-lg ">
         <h3 data-aos="fade-right" className="text-lg  mb-3 font-extrabold ">
@@ -1617,7 +1622,10 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         </p>
       </div>
       <div className="flex flex-col gap-5 my-5">
-        {(tabActiveTab !== "Review" ? collegeReviewCards.slice(0, 3) : collegeReviewCards).map((review, index) => (
+        {(tabActiveTab !== "Review"
+          ? collegeReviewCards.slice(0, 3)
+          : collegeReviewCards
+        ).map((review, index) => (
           <CollegeReviews key={index} object={review} />
         ))}
       </div>

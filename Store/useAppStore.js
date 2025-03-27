@@ -43,6 +43,9 @@ const useAppStore = create((set) => ({
   toggleSearch: () => set((state) => ({ isSearchOpen: !state.isSearchOpen })),
   setSearchOpen: (isOpen) => set({ isSearchOpen: isOpen }),
 
+  isFilterChange: false, // Default state
+  setIsFilterChange: (state) => set({ isFilterChange: state }),
+
   isAskQuestionOpen: false, // Default state
   askedQuestion: "",
   setAskQuestionOpen: (isOpen) =>
@@ -127,47 +130,61 @@ const useAppStore = create((set) => ({
     }
   },
 
-  fetchColleges: async (start, end) => {
+  // filter Releated
+
+  filterPageName:'',
+  setFilterPageName: (name) => set({ filterPageName: name }),
+
+  collegeSelectedFilters:{},
+  setCollegeSelectedFilters: (filters) => set({ collegeSelectedFilters: filters }),
+
+  fetchColleges: async (apiUrl,start= 0, end = 10) => {
     try {
       set({ isLoading: true });
-      let fullUrl = `/api/colleges`;
-      if (start) {
-        fullUrl += `?start=${start}`;
-        if (end) {
-          fullUrl += `&end=${end}`;
-        }
-      }
-      const response = await fetch(fullUrl, { method: "GET" });
+
+      let fullUrl = apiUrl.includes("?") ? apiUrl+ "&" : apiUrl + "?";
+
+      fullUrl += 'start='+ start + '&end=' + end
+
+      console.log('fullUrl', fullUrl);
+      const response = await fetch(fullUrl, {
+        method: "GET",
+        headers: {
+          "Content-Type": "x-www-form-urlencoded",
+          Authorization: "Bearer 12321",
+        },
+      });
+
       if (!response.ok) {
         throw new Error("Failed to fetch colleges");
       }
 
       let res = await response.json();
-
-      const { data, total_college_count } = res;
-
+      const { data, totalCollegeCount } = res;
+      
       set({
         colleges: data,
-        filterResultCount: total_college_count,
+        filterResultCount: totalCollegeCount,
         isLoading: false,
       });
     } catch (error) {
       set({ error: error.message, isLoading: false });
     }
   },
+
   toggleEmptyColleges: () => set(() => ({ colleges: [] })),
   setCollegeData: (data) => set({ colleges: data, isLoading: false }),
 
   isResultDropdownOpen: false,
-  filterSearchPageName :'',
-  searchQuery: '',
+  filterSearchPageName: "",
+  searchQuery: "",
   setSearchQuery: (q) => set({ searchQuery: q }),
   setFilterSearchPageName: (page) => set({ filterSearchPageName: page }),
   setResultDropdownOpen: (isOpen) => set({ isResultDropdownOpen: isOpen }),
-  
-  searchReasult:[],
-  toggleSearchReasultEmpty: () =>set(() => ({ searchReasult: [] })),
-  
+
+  searchReasult: [],
+  toggleSearchReasultEmpty: () => set(() => ({ searchReasult: [] })),
+
   fetchCollegesByQuery: async (q) => {
     try {
       let fullUrl = `https://admissioninnepal.in/api/search-college-course-exam-listing?table_name=college&search_query=${q}`;
@@ -213,8 +230,6 @@ const useAppStore = create((set) => ({
       set({ error: error.message });
     }
   },
-
-
 
   fetchCourses: async (start, end) => {
     try {

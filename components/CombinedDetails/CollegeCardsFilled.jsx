@@ -12,25 +12,85 @@ import { IoGridOutline } from "react-icons/io5";
 import SearchResults from "../MajorComponents/SearchResults";
 
 const CollegeCardsFilled = () => {
-  const { colleges, fetchColleges, filterResultCount, isLoading } =
-    useAppStore();
+  const {
+    colleges,
+    fetchColleges,
+    filterResultCount,
+    isLoading,
+    isFilterChange,
+    setIsFilterChange,
+    setFilterPageName,
+    filterPageName,
+    collegeSelectedFilters,
+  } = useAppStore();
+
+  const defaultApi = "https://admissioninnepal.in/api/test-college-by-filter";
 
   const [collegesData, setCollegesData] = useState([]);
+  const [api, setApi] = useState(defaultApi);
   const [start, setStart] = useState(0);
-  const [end, setEnd] = useState(5);
+  const [end, setEnd] = useState(10);
   const [isGridMode, setIsGridMode] = useState(false);
 
-  // Append new data when colleges update
-  useEffect(() => {
-  if (colleges.length > 0) {
-    setCollegesData((prev) => {
-      const existingIds = new Set(prev.map((college) => college.id)); // Store existing college IDs
-      const newColleges = colleges.filter((college) => !existingIds.has(college.id)); // Filter out duplicates
-      return [...prev, ...newColleges]; // Append only new colleges
-    });
-  }
-}, [colleges]);
+  // useEffect(() => {
+  //   if (!filterPageName || filterPageName !== "college") {
+  //     setFilterPageName("college");
+  //   }
+  //   fetchColleges(collegeListingApi);
+  //   console.log('startFetching')
+  // }, []);
 
+  useEffect(() => {
+    let url = new URL(defaultApi);
+    if (Object.keys(collegeSelectedFilters).length > 0) {
+      Object.entries(collegeSelectedFilters).forEach(([key, value]) => {
+        if (value) {
+          url.searchParams.append(`filter[${key}]`, value);
+        }
+      });
+    }
+    setApi(url.toString());
+    setStart(0);
+    setEnd(10);
+  }, [collegeSelectedFilters]);
+
+  // ✅ Fetch default API on mount
+  // useEffect(() => {
+  //   const url = defaultApi + '?';
+  //   fetchColleges(url, start, end);
+  //   console.log('fetchApiCalldcfghfvdcsx',filterResultCount)
+  // }, []);
+
+  useEffect(() => {
+    if (colleges.length > 0 && !isFilterChange) {
+      setCollegesData((prev) => {
+        const existingIds = new Set(prev.map((college) => college.id));
+        const newColleges = colleges.filter(
+          (college) => !existingIds.has(college.id)
+        );
+        return [...prev, ...newColleges];
+      });
+    }
+    if (isFilterChange) {
+      setStart(colleges.length);
+      setEnd(colleges.length + 5);
+      setCollegesData(colleges);
+      setIsFilterChange(false);
+    }
+  }, [colleges]);
+
+  useEffect(() => {
+    console.log("filterResultCount", filterResultCount);
+    console.log("fetchColleges", colleges);
+    console.log("fetchColleges1", collegesData);
+  }, [colleges]);
+
+  // ✅ Ensure fetch is triggered on relevant state updates
+  useEffect(() => {
+    if (api) {
+      fetchColleges(api, start, end);
+    }
+  }, [end, start, api]);
 
   // Load more colleges
   const handleLoadMore = () => {
@@ -41,13 +101,8 @@ const CollegeCardsFilled = () => {
       setEnd(filterResultCount);
     }
   };
-  // Fetch first 5 colleges initially
-  useEffect(() => {
-    fetchColleges(start, end);
-  }, [end]);
 
   if (isLoading && collegesData.length === 0) return <CustomLoading />;
-  if (!collegesData.length && !isLoading) return <NoResultFound />;
 
   return (
     <>
@@ -82,17 +137,21 @@ const CollegeCardsFilled = () => {
           <ShortFilter />
         </span> */}
       </div>
-
+      {!collegesData.length && !isLoading && <NoResultFound />}
       {/* College count display */}
-      <p className="text-md -mt-3 mb-3 font-semibold">
-        Showing{" "}
-        <span className="text-[var(--active-color)]">
-          {collegesData.length}
-        </span>{" "}
-        out of{" "}
-        <span className="text-[var(--active-color)]">{filterResultCount}</span>{" "}
-        Colleges
-      </p>
+      {collegesData.length > 0 && !isLoading && (
+        <p className="text-md -mt-3 mb-3 font-semibold">
+          Showing{" "}
+          <span className="text-[var(--active-color)]">
+            {collegesData.length}
+          </span>{" "}
+          out of{" "}
+          <span className="text-[var(--active-color)]">
+            {filterResultCount}
+          </span>{" "}
+          Colleges
+        </p>
+      )}
 
       {/* College Cards */}
       <div className={`${isGridMode && "md:columns-2"}`}>
@@ -107,16 +166,18 @@ const CollegeCardsFilled = () => {
 
       {/* Load More Button */}
       <div className="flex justify-center mt-5 my-4">
-        {collegesData.length < filterResultCount ? (
-          <button
-            onClick={handleLoadMore}
-            className="py-2 px-3 text-xs border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"
-          >
-            Load More Colleges
-          </button>
-        ) : (
-          <p className="text-sm text-gray-500">No more colleges to show.</p>
-        )}
+        {collegesData.length > 0 &&
+          collegesData.length < filterResultCount &&
+          (isLoading ? (
+            <CustomLoading />
+          ) : (
+            <button
+              onClick={handleLoadMore}
+              className="py-2 px-3 text-xs border bg-white hover:border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"
+            >
+              Load More Colleges
+            </button>
+          ))}
       </div>
     </>
   );

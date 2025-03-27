@@ -1,6 +1,7 @@
 import React from "react";
 
-const ImageGallery = () => {
+const ImageGallery = ({data =[]}) => {
+  console.log('imageArray', data);
 
   return (
     <div data-aos='fade-up' class="md:columns-3 ">

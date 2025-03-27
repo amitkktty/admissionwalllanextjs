@@ -1,4 +1,4 @@
-import { formatString } from "@/app/helperFuncions";
+import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
@@ -60,9 +60,11 @@ const NewsCard = ({ object,className }) => {
   }
 
   const formattedDate = days + "days ago";
-
+  const hasMoreThanFourWords = (text) => {
+    return text.trim().split(/\s+/).length > 4;
+  };
   return (
-    <div className={cn("flex bg-white relative group border rounded-lg h-[260px]  p-2 pb-7 md:pb-0  border-b-4 border-b-[var(--active-color)]   mb-3  flex-col  gap-5 items-center",className)}>
+    <div className={cn(`flex bg-white relative group border rounded-lg h-[260px] ${hasMoreThanFourWords(removeDoubleQuotes(object.title)) && 'h-[270px]'}  p-2 pb-7 md:pb-0  border-b-4 border-b-[var(--active-color)]   mb-3  flex-col  gap-5 items-center`,className)}>
       <div className="w-full overflow-hidden rounded-md aspect-[2/1] ">
         <img
           loading="lazy"

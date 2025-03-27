@@ -1,23 +1,18 @@
-import localFont from "next/font/local";
+import FetchApiCallClientSide from "@/components/FetchApiCallClientSide";
+import Footer from "@/components/MajorComponents/Footer";
+import MegaSearch from "@/components/MajorComponents/MegaSearch";
+import NewsLetter from "@/components/MajorComponents/NewsLetter";
+import ShareDiv from "@/components/MajorComponents/ShareDiv";
+import Navbar from "@/components/Navbar";
+import Modal from "@/components/test/Modal";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./globals.css";
-import Footer from "@/components/MajorComponents/Footer";
-import Navbar from "@/components/Navbar";
-import NewsLetter from "@/components/MajorComponents/NewsLetter";
-import MegaSearch from "@/components/MajorComponents/MegaSearch";
-import FetchApiCallClientSide from "@/components/FetchApiCallClientSide";
-import ScrollProgress from "@/components/ui/scroll-progress";
-import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
-import ShareDiv from "@/components/MajorComponents/ShareDiv";
-import Modal from "@/components/test/Modal";
 
-import TypeWritterLoader from "@/components/TypeWritterLoader";
 import AskQuestion from "@/components/MajorComponents/AskQuestion";
 import MajorFilter from "@/components/MajorComponents/MajorFilter";
-import FixedIcon from "@/components/FixedIcon";
-import DefaultSEO from "@/components/seo/DefaultSEO";
+import TypeWritterLoader from "@/components/TypeWritterLoader";
 
 export default function RootLayout({ children }) {
   return (
