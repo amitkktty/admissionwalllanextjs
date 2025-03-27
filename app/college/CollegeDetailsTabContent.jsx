@@ -1511,7 +1511,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </div>
 
           <div className=" my-5">
-            <ImageGallery data={removeDoubleQuotes(collegeDetails.gallery)} />
+            <ImageGallery data={collegeDetails.gallery} />
           </div>
         </>
       )}

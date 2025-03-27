@@ -1,13 +1,15 @@
-import React from "react";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 
-const ImageGallery = ({data =[]}) => {
-  console.log('imageArray', data);
+const ImageGallery = ({data}) => {
+  console.log('galleryData', data)
+  let images = Array.isArray(data) ? data : [];
+
 
   return (
     <div data-aos='fade-up' class="md:columns-3 ">
       {
-        Array(9).fill(0).map((_, i) => (
-            <img loading="lazy"  key={i} src={`/Others/Gallery/${i}.jfif`} alt={'gallery'+i} className="w-full mb-4 shadow-lg rounded-lg" />
+        images.map((item,index) => (
+            <img loading="lazy"  key={index} src={removeDoubleQuotes(item)} alt={'gallery'+index} className="w-full mb-4 shadow-lg rounded-lg" />
         ))
       }
     </div>
