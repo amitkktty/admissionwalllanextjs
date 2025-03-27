@@ -1207,6 +1207,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               className=" absolute bottom-0 right-2"
             />
           </div>
+          
 
           {/* <div
             // className={`prose prose-p:text-sm text-sm mb-2 ${
@@ -1455,12 +1456,17 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   "</br>"
                 ),
               }}
-            /></div>
-            <div className="py-3 px-2 my-5 rounded-lg bg-white">
+            />
+          </div>
+          <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <div className="custom-table">
               <div
-              dangerouslySetInnerHTML={{
-                __html: collegeDetails.placements}}
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(collegeDetails.placements).replace(
+                    /\n/g,
+                    "</br>"
+                  ),
+                }}
               />
             </div>
           </div>
@@ -1492,7 +1498,15 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       {/* {tabActiveTab === "Hostel & Campus" && <div>Hostel & Campus</div>} */}
       {tabActiveTab === "Scholarship" && (
         <div className="py-3 px-2 mb-5 rounded-lg bg-white">
-          <MajorTable tableData={nitPatnaScholarships} />
+          <div
+          className="custom-table prose-p:text-sm"
+            dangerouslySetInnerHTML={{
+              __html: removeDoubleQuotes(collegeDetails.scholarship).replace(
+                /\n/g,
+                "</br>"
+              ),
+            }}
+          />
         </div>
       )}
       {/* {tabActiveTab === "News" && (
