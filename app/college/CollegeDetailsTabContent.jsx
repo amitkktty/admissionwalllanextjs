@@ -981,6 +981,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
   return (
     <>
+    
+    
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
         <div>
           {tabActiveTab === "Info" && (
@@ -1052,11 +1054,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
               </div>
-
-              <div
-                data-aos="fade-up"
-                className="h-[250px] bg-[var(--muted-color)] my-5 rounded-lg overflow-hidden"
-              ></div>
               {collegeCourseDetails.slice(0, 3).map((course, index) => (
                 <CourseListingCard key={index} object={course} />
               ))}
@@ -1207,7 +1204,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               className=" absolute bottom-0 right-2"
             />
           </div>
-          
 
           {/* <div
             // className={`prose prose-p:text-sm text-sm mb-2 ${
@@ -1483,23 +1479,46 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           <Chart />
         </div>
       )}
-      {tabActiveTab === "Faculty" && (
-        <div>
-          <h1 data-aos="fade-right" className="text-xl font-bold  mb-2 ">
-            NIT Patna Faculty
-          </h1>
-          <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-6">
+      {tabActiveTab === "Faculty" &&
+        removeDoubleQuotes(collegeDetails.faculty_details) && (
+          <div>
+            <h1 data-aos="fade-right" className="text-xl font-bold  mb-2 ">
+              {removeDoubleQuotes(collegeDetails.college_name)} Faculties
+            </h1>
+            {/* <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-6">
             {facultyData.map((faculty, index) => (
               <FacalityCard key={index} {...faculty} />
             ))}
+          </div> */}
+            <div className="custom-table bg-white py-3 px-2 rounded-md">
+              <div
+                className=" prose-p:text-sm "
+                dangerouslySetInnerHTML={{
+                  __html: removeDoubleQuotes(
+                    collegeDetails.faculty_details
+                  ).replace(/\n/g, "</br>"),
+                }}
+              />
+            </div>
           </div>
-        </div>
-      )}
-      {/* {tabActiveTab === "Hostel & Campus" && <div>Hostel & Campus</div>} */}
+        )}
+      {tabActiveTab === "Hostel & Campus" &&
+        removeDoubleQuotes(collegeDetails.hotel_details) && (
+          <div className="custom-table bg-white py-3 px-2 rounded-md mb-5">
+            <div
+              className=" prose-p:text-sm"
+              dangerouslySetInnerHTML={{
+                __html: removeDoubleQuotes(
+                  collegeDetails.hotel_details
+                ).replace(/\n/g, "</br>"),
+              }}
+            />
+          </div>
+        )}
       {tabActiveTab === "Scholarship" && (
         <div className="py-3 px-2 mb-5 rounded-lg bg-white">
           <div
-          className="custom-table prose-p:text-sm"
+            className="custom-table prose-p:text-sm"
             dangerouslySetInnerHTML={{
               __html: removeDoubleQuotes(collegeDetails.scholarship).replace(
                 /\n/g,

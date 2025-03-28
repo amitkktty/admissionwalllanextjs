@@ -21,6 +21,14 @@ const FetchApiCallClientSide = () => {
     examCount,
     setSearchOpen,
     isSearchOpen,
+
+    newsCategory,
+    defaultNews,
+    newsByCategory,
+
+    fetchNewsCategory,
+    fetchNewsByCategory,
+    setDefaultNews,
   } = useAppStore();
   const router = useRouter();
 
@@ -87,7 +95,19 @@ const FetchApiCallClientSide = () => {
     if (topCountries.length === 0) {
       fetchTopCountries();
     }
+    if (newsCategory.length === 0) {
+      fetchNewsCategory();
+    }
+    // if (defaultNews.length === 0) {
+    //   fetchNewsByCategory('12');
+
+    //   setDefaultNews(newsByCategory);
+    // }
   }, []);
+
+  useEffect(() => {
+    console.log("defaultNews", defaultNews);
+  }, [defaultNews]);
 };
 
 export default FetchApiCallClientSide;

@@ -30,13 +30,10 @@ const CollegeDetails = async ({ params, searchParams }) => {
     return text.replace(/([a-z])([A-Z])/g, "$1 $2");
   }
 
-  
-
   const college_id = parseInt(params.college_key.split("-")[0]); // Extract the dynamic route parameter
   const active = addSpacesBetweenWords(searchParams.active);
-
+  if (!college_id) notFound();
   async function fetchCollegeData(key) {
-    if (!key) notFound();
     try {
       const full_url = `${frontend_url}/api/colleges/single_college?id=${key}`;
 
@@ -56,8 +53,33 @@ const CollegeDetails = async ({ params, searchParams }) => {
       return null;
     }
   }
-  const collegeData = await fetchCollegeData(college_id);
+  
 
+  async function fetchNewsData(key) {
+    try {
+      const full_url = `https://admissioninnepal.in/api/college-course-exam-category-news?college_id=${key}`;
+
+      const response = await fetch(full_url, { method: "GET" });
+
+      if (!response.ok) {
+        console.error(
+          `Failed to fetch college news. Status: ${response.status}`
+        );
+        throw new Error("Failed to fetch college data");
+      }
+
+      const data = await response.json();
+      return data.data;
+    } catch (error) {
+      console.error("Error fetching data:", error.message);
+      return null;
+    }
+  }
+
+  const collegeData = await fetchCollegeData(college_id);
+  const newsData = await fetchNewsData(college_id);
+
+  console.log('newsData', newsData);
   // if (!collegeData.collegeCourseDetails.length) notFound();
 
   const trendingNews = [
@@ -163,16 +185,16 @@ const CollegeDetails = async ({ params, searchParams }) => {
     "Faculty",
     "Hostel & Campus",
     "Scholarship",
-
   ];
+  const id = "collegeDisplayPage";
   return (
     <>
-    {/* <CollegeSEO/> */}
+      {/* <CollegeSEO/> */}
       <div className="h-[250px] md:h-[351px]  flex items-center md:flex-none md:items-start  relative">
         <img
           src={
             // image_url + removeDoubleQuotes(collegeData.collegeDetails.banner)
-           removeDoubleQuotes(collegeData.collegeDetails.banner)
+            removeDoubleQuotes(collegeData.collegeDetails.banner)
           }
           alt="banner"
           className=" absolute top-0 left-0 size-full object-cover"
@@ -214,26 +236,38 @@ const CollegeDetails = async ({ params, searchParams }) => {
                 </span>
                 <span className="flex gap-1 items-center">
                   <PiRankingLight /> Ranked{" "}
-                  {removeDoubleQuotes(
-                    collegeData.collegeDetails.display_rank
-                  )}{" "}
+                  {removeDoubleQuotes(collegeData.collegeDetails.display_rank)}{" "}
                   B. Tech by The Teek 2025
                 </span>
               </p>
 
-              {removeDoubleQuotes(collegeData.collegeDetails.rating) && <CollegeDetailsBannerStar
-                object={parseInt(collegeData.collegeDetails.rating)}
-              />}
+              {removeDoubleQuotes(collegeData.collegeDetails.rating) && (
+                <CollegeDetailsBannerStar
+                  object={parseInt(collegeData.collegeDetails.rating)}
+                />
+              )}
 
-              {removeDoubleQuotes(collegeData.collegeDetails.reviews?.length >0) &&<p className=" capitalize font-semibold text-md mt-1">
-                {removeDoubleQuotes(collegeData.collegeDetails.reviews?.length)} reviews
-              </p>}
+              {removeDoubleQuotes(
+                collegeData.collegeDetails.reviews?.length > 0
+              ) && (
+                <p className=" capitalize font-semibold text-md mt-1">
+                  {removeDoubleQuotes(
+                    collegeData.collegeDetails.reviews?.length
+                  )}{" "}
+                  reviews
+                </p>
+              )}
             </div>
-            <DetailsHeroSectionImageCollage data={collegeData.collegeDetails.gallery} className={"hidden md:block"} />
+            <DetailsHeroSectionImageCollage
+              data={collegeData.collegeDetails.gallery}
+              className={"hidden md:block"}
+            />
           </div>
         </div>
       </div>
-      <DetailsTabs object={collegeDetailsTabs} active={active} />
+      <div id={id}></div>
+      <DetailsTabs object={collegeDetailsTabs} active={active} id={id} />
+
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className="flex-1 md:max-w-[65%] lg:max-w-[72%] pb-6  rounded-lg">
           <CollegeDetailsTabContent collegeData={collegeData} />
@@ -256,17 +290,28 @@ const CollegeDetails = async ({ params, searchParams }) => {
             <h3 className="text-lg font-semibold pb-3">
               Share on Social Media
             </h3>
-            <SocialShare  text="Here is the college to see you" />
+            <SocialShare text="Here is the college to see you" />
           </div>
           <div className=" md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
-            <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+            {
+             newsData?.latest.length > 0 && <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Latest News</h3>
+              <CollegeDetailsNews object={newsData.latest} />
+            </div>
+            }
+            {
+             newsData?.trending.length > 0 && <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
               <h3 className="text-lg  font-bold px-2">Trending News</h3>
-              <CollegeDetailsNews object={trendingNews} />
+              <CollegeDetailsNews object={newsData.trending} />
             </div>
-            <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
+            }
+            {
+             newsData?.popular.length > 0 && <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
               <h3 className="text-lg  font-bold px-2">Popular News</h3>
-              <CollegeDetailsNews object={popularNews} />
+              <CollegeDetailsNews object={newsData.popular} />
             </div>
+            }
+            
             <div className=" py-3 mt-5 rounded-lg bg-[var(--college-card-bg-color)]">
               <h3 className="text-lg  font-bold px-2">Categories</h3>
               <div

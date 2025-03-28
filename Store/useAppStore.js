@@ -405,6 +405,51 @@ const useAppStore = create((set) => ({
       set({ error: error.message, isLoading: false }); // Set error if fetching fails
     }
   },
+
+  newsCategory : [],
+  defaultNews:[],
+  newsByCategory : [],
+
+  setDefaultNews: (data) => set({ defaultNews: data }),
+
+
+  fetchNewsCategory: async () => {
+    try {
+      set({ isLoading: true });
+      const response = await fetch(
+        "https://admissioninnepal.in/api/fetch-data-by-column?key=12321&table_name=tbl_news_category&columns=id,news_category as name"
+      );
+      if (!response.ok) {
+        throw new Error("Failed to fetch news category");
+      }
+      const data = await response.json();
+      set({ newsCategory: data, isLoading: false });
+    } catch (error) {
+      set({ error: error.message, isLoading: false });
+    }
+  },
+  fetchNewsByCategory: async (id) => {
+
+    let url = 'https://admissioninnepal.in/api/college-course-exam-category-news?category_id='
+   
+    try {
+      set({ isLoading: true });
+      if (id) {
+        url += id;  
+      }
+ 
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error("Failed to fetch news");
+      }
+      const data = await response.json();
+ 
+      set({ newsByCategory: data, isLoading: false });
+    } catch (error) {
+      set({ error: error.message, isLoading: false });
+    }
+  },
 }));
 
 export default useAppStore;

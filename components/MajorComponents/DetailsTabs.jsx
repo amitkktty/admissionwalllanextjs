@@ -4,7 +4,7 @@ import useAppStore from "@/Store/useAppStore";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const DetailsTabs = ({ object, active ,isZero=false}) => {
+const DetailsTabs = ({ object, active ,isZero=false,id}) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
   const scrollContainerRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -56,7 +56,7 @@ const DetailsTabs = ({ object, active ,isZero=false}) => {
   };
 
   return (
-    <div data-aos='fade-up' className={`${!isZero && 'bg-[var(--college-card-bg-color)]'} sticky top-[58px] md:top-[93px] z-[11] pt-2`}>
+    <div  data-aos='fade-up' className={`${!isZero && 'bg-[var(--college-card-bg-color)]'} sticky top-[58px] md:top-[93px] z-[11] pt-2`}>
       <div className={`${!isZero && 'both-side-padding !container mx-auto'}  flex items-center gap-2`}>
         {/* Left Scroll Button */}
         {canScrollLeft && (
@@ -75,7 +75,9 @@ const DetailsTabs = ({ object, active ,isZero=false}) => {
             className="flex overflow-x-auto hide-scroll gap-3 scroll-smooth"
           >
             {object.map((tab, index) => (
-              <li
+              <li>
+                <a
+                href={id?'#'+id :'#'}
                 onClick={() => setTabActiveTab(tab)}
                 key={index}
                 className={`cursor-pointer px-1 whitespace-nowrap relative before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)] before:w-0 before:transition-all before:duration-300 before:ease-in-out text-sm ${
@@ -85,6 +87,7 @@ const DetailsTabs = ({ object, active ,isZero=false}) => {
                 }`}
               >
                 {tab}
+              </a>
               </li>
             ))}
           </ul>

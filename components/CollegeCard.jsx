@@ -24,7 +24,7 @@ const CollegeCard = ({ object }) => {
     >
       <div className="top-section aspect-[2/1]  w-full overflow-hidden relative">
         <img loading="lazy"
-          src={`${image_base_url + object.banner}`}
+          src={`${removeDoubleQuotes(object.banner)}`}
           alt={object.college_name}
           className="absolute object-cover group-hover:scale-110 transition-all duration-200 ease-in-out top-0 left-0 h-full w-full z-[1]"
         />
@@ -34,7 +34,7 @@ const CollegeCard = ({ object }) => {
           >
             <div className="flex gap-3 p-3  ">
               <img loading="lazy"
-                src={`${image_base_url + object.logo}`}
+                src={`${removeDoubleQuotes(object.logo)}`}
                 alt={object.college_name + "logo"}
                 className=" aspect-square size-[45px] object-cover  rounded-xl"
               />
