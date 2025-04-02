@@ -54,8 +54,28 @@ const ExamDetails = async ({ params, searchParams }) => {
       return null;
     }
   }
+  async function fetchNewsData(key) {
+      try {
+        const full_url = `https://admissioninnepal.in/api/college-course-exam-category-news?exam_id=${key}`;
+  
+        const response = await fetch(full_url, { method: "GET" });
+  
+        if (!response.ok) {
+          console.error(
+            `Failed to fetch college news. Status: ${response.status}`
+          );
+          throw new Error("Failed to fetch college data");
+        }
+  
+        const data = await response.json();
+        return data.data;
+      } catch (error) {
+        console.error("Error fetching data:", error.message);
+        return null;
+      }
+    }
   const examData = await fetchExamData(exam_id);
-
+  const newsData = await fetchNewsData(exam_id);
   const examDetailsTabs = [
     "Overview",
     "Eligibility",
@@ -560,12 +580,24 @@ const ExamDetails = async ({ params, searchParams }) => {
           />
         </div>
         <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
-          <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 className="text-lg font-raleway font-bold px-2">
-              Similar exams
-            </h3>
-            <CollegeDetailsNews object={examNews} />
-          </div>
+        {
+             newsData?.latest.length > 0 && <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Latest News</h3>
+              <CollegeDetailsNews object={newsData.latest} />
+            </div>
+            }
+            {
+             newsData?.trending.length > 0 && <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Trending News</h3>
+              <CollegeDetailsNews object={newsData.trending} />
+            </div>
+            }
+            {
+             newsData?.popular.length > 0 && <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Popular News</h3>
+              <CollegeDetailsNews object={newsData.popular} />
+            </div>
+            }
         </div>
       </div>
       <div className="bg-[var(--active-color)] my-3">

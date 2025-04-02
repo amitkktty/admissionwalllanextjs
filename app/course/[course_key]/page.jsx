@@ -12,6 +12,7 @@ import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection"
 import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
 import { removeDoubleQuotes } from "@/app/helperFuncions";
 import CourseSEO from "@/components/seo/CourseSEO";
+import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 
 const Course = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -44,8 +45,28 @@ const Course = async ({ params, searchParams }) => {
       return null;
     }
   }
-  const courseData = await fetchCourseData(course_id);
+  async function fetchNewsData(key) {
+    try {
+      const full_url = `https://admissioninnepal.in/api/college-course-exam-category-news?course_id=${key}`;
 
+      const response = await fetch(full_url, { method: "GET" });
+
+      if (!response.ok) {
+        console.error(
+          `Failed to fetch college news. Status: ${response.status}`
+        );
+        throw new Error("Failed to fetch college data");
+      }
+
+      const data = await response.json();
+      return data.data;
+    } catch (error) {
+      console.error("Error fetching data:", error.message);
+      return null;
+    }
+  }
+  const courseData = await fetchCourseData(course_id);
+  const newsData = await fetchNewsData(course_id);
   const bTechCourseHighlight = {
     heading: "B.Tech Course Highlight",
     description:
@@ -762,7 +783,7 @@ const Course = async ({ params, searchParams }) => {
 
   return (
     <>
-    <CourseSEO />
+      <CourseSEO />
       <div className="md:py-8 md:pb-12 pb-5 pt-3 bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col md:flex-row md:justify-between h-full items-center text-white gap-3">
@@ -792,25 +813,24 @@ const Course = async ({ params, searchParams }) => {
           <CourseDetails />
         </div>
         <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
-          <div className=" py-3 pb-3 rounded-lg bg-[var(--college-card-bg-color)]">
-            <h3 className="text-md px-3 mb-3 font-semibold capitalize ">
-              Others Course Related
-            </h3>
-            <hr />
-            <div className="divide-y">
-              {btechNews.map((news, index) => (
-                <div key={index} className="px-3 hover:bg-white py-2">
-                  <h4 className="text-sm font-semibold">{news.title}</h4>
-                  <p className="text-sm text-[var(--muted-color)] leading-4 px-1 ">
-                    {news.summary}
-                  </p>
-                  <p className="text-xs text-[var(--muted-color)] leading-4 text-right ">
-                    {news.dateTime}
-                  </p>
-                </div>
-              ))}
+          {newsData?.latest.length > 0 && (
+            <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Latest News</h3>
+              <CollegeDetailsNews object={newsData.latest} />
             </div>
-          </div>
+          )}
+          {newsData?.trending.length > 0 && (
+            <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Trending News</h3>
+              <CollegeDetailsNews object={newsData.trending} />
+            </div>
+          )}
+          {newsData?.popular.length > 0 && (
+            <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
+              <h3 className="text-lg  font-bold px-2">Popular News</h3>
+              <CollegeDetailsNews object={newsData.popular} />
+            </div>
+          )}
         </div>
       </div>
 
