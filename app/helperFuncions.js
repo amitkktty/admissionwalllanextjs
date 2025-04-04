@@ -20,6 +20,9 @@ function parseStringIntoArray(string) {
       if (Array.isArray(string)) {
           return string;
       }
+      if(string === null || string === undefined|| string === '') {
+          return []; 
+      }
       try {
           const parsed = JSON.parse(string);
           if (Array.isArray(parsed)) {
@@ -37,7 +40,7 @@ function parseStringIntoArray(string) {
       return JSON.parse(cleanedString);
   } catch (error) {
       console.error("Error parsing gallery string:", error);
-      return null;
+      return [];
   }
 }
 
@@ -59,7 +62,7 @@ function parseArrayFromString(professorString) {
       return JSON.parse(cleanedString);
   } catch (error) {
       console.error("Error parsing professor data:", error);
-      return null;
+      return [];
   }
 }
 

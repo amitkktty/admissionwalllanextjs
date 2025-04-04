@@ -180,7 +180,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
     "Review",
     "Admissions",
     "Placement",
-    "Cutoff",
+    // "Cutoff",
     "Faculty",
     "Hostel & Campus",
     "Scholarship",

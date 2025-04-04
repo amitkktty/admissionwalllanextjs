@@ -8,7 +8,7 @@ const FacalityCard = ({ object }) => {
   return (
     <Card
       data-aos="fade-right"
-      className="w-full overflow-hidden aspect-[16/11] md:aspect-auto relative pb-8 shadow-md hover:shadow-lg transition-shadow duration-300 bg-white dark:bg-gray-800"
+      className="w-full overflow-hidden aspect-[16/11] md:aspect-auto relative pb-8 shadow-none border-none hover:shadow-lg  bg-white dark:bg-gray-800 transition-all ease-in-out duration-200"
     >
       <CardHeader className="bg-[var(--active-color)] flex-row justify-between items-center text-white p-4 pt-2">
         <p className="text-lg text-white">{object.designation}</p>

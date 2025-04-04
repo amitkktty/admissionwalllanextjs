@@ -21,6 +21,7 @@ import { parseArrayFromString, parseStringIntoArray, removeDoubleQuotes } from "
 import FacilitiesCard from "./FacilitiesCard";
 import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
 import FacalityCard from "@/components/FacalityCard";
+import Confused from "@/components/Confused";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
@@ -949,48 +950,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             </>
           )}
 
-          <div
-            data-aos="fade-up"
-            className="bg-[var(--ask-question-bg-color)] my-5 relative flex justify-between rounded-lg p-3"
-          >
-            <div>
-              <h4 data-aos="fade-up" className="font-bold  text-lg">
-                Are you confused into selecting College or Courses ?
-              </h4>
-              <ul data-aos="fade-up" className="list-disc pl-6 mt-2 text-sm">
-                <ListMap object={dummyArray} />
-              </ul>
-              <button
-                data-aos="fade-up"
-                className="shadow-md mt-3 bg-[var(--active-color)] text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-4 text-sm font-semibold border py-2"
-              >
-                Get Free Counselling
-              </button>
-            </div>
+         <Confused/>
 
-            <div className=" hidden md:block">
-              <img loading="lazy" src="/Others/confused.png" alt="" />
-            </div>
-            <img
-              loading="lazy"
-              src="/Others/confused-b.png"
-              alt=""
-              className=" absolute bottom-0 right-2"
-            />
-          </div>
-
-          {/* <div
-            // className={`prose prose-p:text-sm text-sm mb-2 ${
-            //   !viewAll && "line-clamp-6"
-            // } max-w-none `}
-            className="bg-white p-1"
-            dangerouslySetInnerHTML={{
-              __html: removeDoubleQuotes(collegeDetails.facility).replace(
-                /\n/g,
-                "</br>"
-              ),
-            }}
-          /> */}
           {tabActiveTab === "Info" && (
             <>
               {removeDoubleQuotes(collegeDetails.eligibility) && (
@@ -1259,7 +1220,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             <h1 data-aos="fade-right" className="text-xl font-bold  mb-3 ">
               {removeDoubleQuotes(collegeDetails.college_name)} Faculties
             </h1>
-           <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-6">
+           <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-3">
             {parseArrayFromString(collegeDetails.faculty_details).map((faculty, index) => (
               <FacalityCard key={index} object={faculty} />
             ))}
