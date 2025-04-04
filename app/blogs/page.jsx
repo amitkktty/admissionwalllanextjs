@@ -14,6 +14,9 @@ import { useState } from "react";
 import { AiOutlineClear } from "react-icons/ai";
 import { BiSliderAlt } from "react-icons/bi";
 import { VscGitStashApply } from "react-icons/vsc";
+import { useEffect } from "react";
+import useAppStore from "@/Store/useAppStore";
+import { button } from "@nextui-org/theme";
 
 const BlogPage = () => {
   const [isFilterOpen, setFilterOpen] = useState(false);
@@ -22,9 +25,10 @@ const BlogPage = () => {
     shortBy: "",
     exams: [],
     tags: [],
+    stream:[],
   });
 
-  const clearFilters = ()=>{
+  const clearFilters = () => {
     setSelectedFilters({
       shortBy: "",
       exams: [],
@@ -32,10 +36,16 @@ const BlogPage = () => {
     })
   }
 
+  useEffect(() => {
+    console.log("selectedFilters")
+
+    console.log(selectedFilters)
+  }, [selectedFilters])
+
   const isAnyFilterSelected =
-  selectedFilters.shortBy !== "" ||
-  selectedFilters.exams.length > 0 ||
-  selectedFilters.tags.length > 0;
+    selectedFilters.shortBy !== "" ||
+    selectedFilters.exams.length > 0 ||
+    selectedFilters.tags.length > 0;
 
   const indianColleges = [
     "Indian Institute of Technology Bombay (IIT Bombay)",
@@ -450,18 +460,18 @@ const BlogPage = () => {
     },
   ];
 
-  const blogCategories = [
-    "Technology",
-    "Financial Aid",
-    "Education",
-    "Wellness",
-    "Study Tips",
-    "Mental Health",
-    "Online Learning",
-    "Scholarships",
-    "Career Advice",
-    "College Life",
-  ];
+  // const blogCategories = [
+  //   "Technology",
+  //   "Financial Aid",
+  //   "Education",
+  //   "Wellness",
+  //   "Study Tips",
+  //   "Mental Health",
+  //   "Online Learning",
+  //   "Scholarships",
+  //   "Career Advice",
+  //   "College Life",
+  // ];
   const filterNames = [
     "All",
     "Most Popular",
@@ -484,6 +494,8 @@ const BlogPage = () => {
     "AIIMS PG",
   ];
 
+  const [selectedBlogCategory, setSelectedBlogCategory] = useState()
+
   const getAllTags = (blogs) => {
     const tags = blogs.map((blog) => blog.tag);
     return [...new Set(tags)];
@@ -497,9 +509,77 @@ const BlogPage = () => {
     "Price (High to Low)",
     "Top Rated",
   ];
+
+  const { fetchBlogCategory, blogCategories, fetchExams, exams,fetchBlogFilter,blogFilter,fetchStream,stream } = useAppStore();
+
+  // const [blogCategories, setBlogCategories] = useState([]);
+
+  // fetch stream data
+  useEffect(() => {
+    if (stream.length === 0) {
+      fetchStream();
+    }
+  },[stream, stream.length])
+
+  // fetch blog category
+  useEffect(() => {
+    if (blogCategories.length === 0) {
+      fetchBlogCategory();
+    }
+  }, [fetchBlogCategory, blogCategories.length]); // Re-run only if blogCategories is empty
+
+  // fetch blog filter
+  useEffect(() => {
+    if (blogFilter.length === 0) {
+      fetchBlogFilter();
+    }
+  }, [blogFilter, blogFilter.length]); 
+
+  // fetch exams list.
+  useEffect(() => {
+    if (exams.length === 0) {
+      fetchExams();
+    }
+  }, [exams, exams.length]); // Re-run only if blogCategories is empty
+
+
+  // pass blog category and get that blog to display on page.
+  // useEffect(() => {
+  //   fetch('')
+  // },[selectedBlogCategory])
+
+
+  function handleBlogCategoryChange(id) {
+    console.log(id)
+    setSelectedBlogCategory(id)
+
+  }
+
+  const [examId, setExamId] = useState();
+  // update state and call api to fetch 5 blog based on exam category
+  function handleBlogExamChange(id) {
+    console.log(id)
+    setExamId(id);
+  }
+
+  const [streamId, setStreamId] = useState();
+
+  function handleStreamChange(id) {
+    console.log(id)
+    setStreamId(id);
+  }
+
+  const [blogFilterId, setBlogFilterId] = useState();
+
+  function handleBlogFilterChange(id) {
+    console.log(id)
+    setBlogFilterId(id);
+  }
+  
+
   return (
     <>
-    <BlogListingSEO/>
+      <BlogListingSEO />
       <div className="bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col py-5 md:py-0 md:flex-row md:justify-between h-full items-center text-white gap-3">
@@ -521,84 +601,129 @@ const BlogPage = () => {
       <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
           <div
-            className={`${
-              isFilterOpen
-                ? "fixed bg-white  top-0 left-0 h-screen w-screen z-50"
-                : "hidden"
-            } md:h-full md:bg-transparent md:block md:max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 md:sticky md:top-[93px] md:z-10 md:w-[30%]  lg:w-[25%]`}
+            className={`${isFilterOpen
+              ? "fixed bg-white  top-0 left-0 h-screen w-screen z-50"
+              : "hidden"
+              } md:h-full md:bg-transparent md:block md:max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 md:sticky md:top-[93px] md:z-10 md:w-[30%]  lg:w-[25%]`}
           >
+
+
             <div className="bg-[var(--college-card-bg-color)] py-2 rounded-lg">
               <h2 className="font-bold text-xl px-2">Filters</h2>
               <div className=" flex flex-wrap gap-1 mt-3 px-2">
-                {filterNames.map((item, index) => (
+                {blogFilter.map((item, index) => (
                   <span key={index}>
                     <SmButton
-                      object={item}
+                      object={item.blog_filter_name}
                       isreturn
-                      onClickC={(v) =>
-                        setSelectedFilters((prev) => ({ ...prev, shortBy: v }))
+                      onClickC={() => handleBlogFilterChange(item.id)
                       }
-                      className={`hover:bg-[var(--bg-light-color)] ${
-                        selectedFilters.shortBy === item &&
+                      // onClickC={(v) =>
+                      //   setSelectedFilters((prev) => ({ ...prev, shortBy: v }))
+                      // }
+                      className={`hover:bg-[var(--bg-light-color)] ${selectedFilters.shortBy === item &&
                         "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
-                      }`}
+                        }`}
                     />
                   </span>
                 ))}
               </div>
             </div>
-            <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
+
+
+            {/* <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
               <h2 className="font-bold text-xl px-2">Exams</h2>
+              {console.log(exams)}
               <div className=" flex flex-wrap gap-1 mt-3 px-2">
-                {topExamsIndia.map((item, index) => (
+                {exams.map((item, index) => (
                   <span key={index}>
                     <SmButton
-                      object={"#" + item}
+                      object={item.exam_name}
                       isreturn
-                      onClickC={() =>
-                        setSelectedFilters((prev) => {
-                          const value = "#" + item; // Ensure consistent value
-                          return {
-                            ...prev,
-                            exams: prev.exams.includes(value)
-                              ? prev.exams.filter((exam) => exam !== value) // Remove if already selected
-                              : [...prev.exams, value], // Add if not selected
-                          };
-                        })
+                      onClickC={() => handleBlogExamChange(item.id)
                       }
-                      className={`hover:bg-[var(--bg-light-color)] ${
-                        selectedFilters.exams.includes("#" + item)
-                          ? "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
-                          : ""
-                      }`}
+                      // onClickC={() =>
+                      //   setSelectedFilters((prev) => {
+                      //     const value = "#" + item; // Ensure consistent value
+                      //     return {
+                      //       ...prev,
+                      //       exams: prev.exams.includes(value)
+                      //         ? prev.exams.filter((exam) => exam !== value) // Remove if already selected
+                      //         : [...prev.exams, value], // Add if not selected
+                      //     };
+                      //   })
+                      // }
+                      className={`hover:bg-[var(--bg-light-color)] ${selectedFilters.exams.includes("#" + item)
+                        ? "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
+                        : ""
+                        }`}
                     />
                   </span>
                 ))}
               </div>
-            </div>
+            </div> */}
+
+
             <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
-              <h2 className="font-bold text-xl px-2">Tags</h2>
+              <h2 className="font-bold text-xl px-2">Category</h2>
               <div className=" flex flex-wrap gap-1 mt-3 px-2">
-                {blogCategories.map((item, index) => (
-                  <span key={index}>
-                    <SmButton
-                      object={item}
-                      isreturn
-                      onClickC={() =>
-                        setSelectedFilters((prev) => {
-                          return {
-                            ...prev,
-                            tags: prev.tags.includes(item)
-                              ? prev.tags.filter((tag) => tag !== item) // Remove if already selected
-                              : [...prev.tags, item], // Add if not selected
-                          };
-                        })
-                      }
-                      className={`hover:bg-[var(--bg-light-color)] ${
-                        selectedFilters.tags.includes(item)
+
+                {blogCategories.length > 0 ? (
+                  blogCategories.map((item) => (
+                    <span key={item.id}>
+                      <SmButton
+                        object={item.name}
+                        isreturn
+
+                        onClickC={() => handleBlogCategoryChange(item.id)
+                          // setSelectedBlogCategory(item.id)
+
+                        }
+
+
+                        // onClickC={() =>
+                        //   setSelectedFilters((prev) => ({
+                        //     ...prev,
+                        //     tags: prev.tags.includes(item.id)
+                        //       ? prev.tags.filter((tag) => tag !== item.id) // Remove if already selected
+                        //       : [...prev.tags, item.id], // Add if not selected
+                        //   }))
+                        // }
+                        className={`hover:bg-[var(--bg-light-color)] ${selectedFilters.tags.includes(item.id)
                           ? "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
                           : ""
-                      }`}
+                          }`}
+                      >
+
+                      </SmButton>
+                    </span>
+                  ))
+                ) : (
+                  <p>Loading categories...</p>
+                )}
+
+
+              </div>
+            </div>
+
+            {/* stream wise filter */}
+
+            <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
+              <h2 className="font-bold text-xl px-2">Stream</h2>
+              {console.log(exams)}
+              <div className=" flex flex-wrap gap-1 mt-3 px-2">
+                {stream.map((item, index) => (
+                  <span key={index}>
+                    <SmButton
+                      object={item.stream_name}
+                      isreturn
+                      onClickC={() => handleStreamChange(item.id)
+                      }
+                   
+                      className={`hover:bg-[var(--bg-light-color)] ${selectedFilters.stream.includes(item.stream_name)
+                        ? "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
+                        : ""
+                        }`}
                     />
                   </span>
                 ))}

@@ -14,6 +14,7 @@ const useAppStore = create((set) => ({
   courses: [],
   exams: [],
   collegeFilter: [],
+  stream:[],
 
   filterResultCount: null,
 
@@ -29,6 +30,8 @@ const useAppStore = create((set) => ({
   filterData: [],
   isLoading: false,
   error: null,
+  blogCategories: [],
+  blogFilter: [],
 
   // Action to toggle the search state
   activeCourseId: null, // Default state
@@ -74,7 +77,111 @@ const useAppStore = create((set) => ({
 
   setCollegeFilter: (data) => set({ collegeFilter: data }),
 
-  // Actions
+  // fetch blog category
+
+  fetchBlogCategory: async () => {
+    try {
+      set({ isLoading: true });
+
+      const response = await fetch("/api/blog/category", {
+        method: "GET",
+        headers: {
+          "Accept": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+
+
+      const newsCategory = await response.json();
+
+      set((state) => ({
+        ...state,
+        blogCategories: newsCategory, // Update Zustand state
+      }));
+
+      return newsCategory;
+
+    } catch (error) {
+      console.error("Error fetching news categories:", error);
+      return null; // Ensures calling function knows an error occurred
+    } finally {
+      set({ isLoading: false }); // Ensures loading state resets
+    }
+  },
+
+// fetch stream  
+  fetchStream: async () => {
+    try {
+      set({ isLoading: true });
+
+      const response = await fetch("/api/blog/stream", {
+        method: "GET",
+        headers: {
+          "Accept": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+
+
+      const stream = await response.json();
+
+      set((state) => ({
+        ...state,
+        stream: stream, // Update Zustand state
+      }));
+
+      return stream;
+
+    } catch (error) {
+      console.error("Error fetching news categories:", error);
+      return null; // Ensures calling function knows an error occurred
+    } finally {
+      set({ isLoading: false }); // Ensures loading state resets
+    }
+  },
+
+  // fetch blog filter
+  fetchBlogFilter: async () => {
+    try {
+      set({ isLoading: true });
+
+      const response = await fetch("/api/blog/filter", {
+        method: "GET",
+        headers: {
+          "Accept": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+
+
+      const blogFilter = await response.json();
+
+      set((state) => ({
+        ...state,
+        blogFilter: blogFilter, // Update Zustand state
+      }));
+
+      return blogFilter;
+
+    } catch (error) {
+      console.error("Error fetching news categories:", error);
+      return null; // Ensures calling function knows an error occurred
+    } finally {
+      set({ isLoading: false }); // Ensures loading state resets
+    }
+  },
+
+  
+
 
   // Fetch Api for specific table
   fetchTableCount: async (tableName) => {
@@ -93,6 +200,7 @@ const useAppStore = create((set) => ({
       set({ error: error.message, isLoading: false });
     }
   },
+
   fetchCount: async () => {
     try {
       set({ isLoading: true });
@@ -132,19 +240,19 @@ const useAppStore = create((set) => ({
 
   // filter Releated
 
-  filterPageName:'',
+  filterPageName: '',
   setFilterPageName: (name) => set({ filterPageName: name }),
 
-  collegeSelectedFilters:{},
+  collegeSelectedFilters: {},
   setCollegeSelectedFilters: (filters) => set({ collegeSelectedFilters: filters }),
 
-  fetchColleges: async (apiUrl,start= 0, end = 10) => {
+  fetchColleges: async (apiUrl, start = 0, end = 10) => {
     try {
       set({ isLoading: true });
 
-      let fullUrl = apiUrl.includes("?") ? apiUrl+ "&" : apiUrl + "?";
+      let fullUrl = apiUrl.includes("?") ? apiUrl + "&" : apiUrl + "?";
 
-      fullUrl += 'start='+ start + '&end=' + end
+      fullUrl += 'start=' + start + '&end=' + end
 
       console.log('fullUrl', fullUrl);
       const response = await fetch(fullUrl, {
@@ -161,7 +269,7 @@ const useAppStore = create((set) => ({
 
       let res = await response.json();
       const { data, totalCollegeCount } = res;
-      
+
       set({
         colleges: data,
         filterResultCount: totalCollegeCount,
@@ -406,9 +514,9 @@ const useAppStore = create((set) => ({
     }
   },
 
-  newsCategory : [],
-  defaultNews:[],
-  newsByCategory : [],
+  newsCategory: [],
+  defaultNews: [],
+  newsByCategory: [],
 
   setDefaultNews: (data) => set({ defaultNews: data }),
 
@@ -431,20 +539,20 @@ const useAppStore = create((set) => ({
   fetchNewsByCategory: async (id) => {
 
     let url = 'https://admissioninnepal.in/api/college-course-exam-category-news?category_id='
-   
+
     try {
       set({ isLoading: true });
       if (id) {
-        url += id;  
+        url += id;
       }
- 
+
 
       const response = await fetch(url);
       if (!response.ok) {
         throw new Error("Failed to fetch news");
       }
       const data = await response.json();
- 
+
       set({ newsByCategory: data, isLoading: false });
     } catch (error) {
       set({ error: error.message, isLoading: false });

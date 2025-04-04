@@ -15,6 +15,33 @@ function removeDoubleQuotes(input) {
   return strInput;
 }
 
+function parseStringIntoArray(string) {
+  try {
+      if (Array.isArray(string)) {
+          return string;
+      }
+      try {
+          const parsed = JSON.parse(string);
+          if (Array.isArray(parsed)) {
+              return parsed;
+          }
+      } catch (error) {
+          console.error("Invalid JSON string:", error);
+      }
+
+      const cleanedString = string
+          .replace(/^'|'$/g, '')  
+          .replace(/'/g, '"'); 
+
+      
+      return JSON.parse(cleanedString);
+  } catch (error) {
+      console.error("Error parsing gallery string:", error);
+      return null;
+  }
+}
+
+
 async function fetchApi(url) {
   try {
     const response = await fetch(url);
@@ -32,4 +59,4 @@ async function fetchApi(url) {
 }
 
 
-export { formatString, removeDoubleQuotes,fetchApi };
+export { formatString, removeDoubleQuotes,fetchApi,parseStringIntoArray, };

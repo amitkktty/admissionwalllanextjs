@@ -1,9 +1,7 @@
 "use client";
 import CollegeFeaturesCard from "@/components/CollegeFeaturesCard";
 import CollegeReviews from "@/components/CollegeReviews";
-import RenderPagination from "@/components/CombinedDetails/RenderPagination";
-import CourseCard from "@/components/CourseCard";
-import FacalityCard from "@/components/FacalityCard";
+import CourseListingCard from "@/components/CourseListingCard";
 import ImageGallery from "@/components/ImageGallery";
 import ListMap from "@/components/ListMap";
 import Chart from "@/components/MajorComponents/Chart";
@@ -11,22 +9,17 @@ import CommentForm from "@/components/MajorComponents/CommentForm";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import MajorTable from "@/components/MajorComponents/MajorTable";
 import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
-import NewsCard from "@/components/NewsCard";
-import PopularCollegeCard from "@/components/PopularCollegeCard";
-import RecentPlacedCard from "@/components/RecentPlacedCard";
 import { Progress } from "@/components/ui/progress";
 import useAppStore from "@/Store/useAppStore";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
+import { IoPrint } from "react-icons/io5";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
-import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
-import FacilitiesCard from "./FacilitiesCard";
-import { IoPrint } from "react-icons/io5";
 import { removeDoubleQuotes } from "../helperFuncions";
-import CourseListingCard from "@/components/CourseListingCard";
+import FacilitiesCard from "./FacilitiesCard";
+import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
@@ -161,59 +154,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
   const universityDetails = generateUniversityDetails(collegeDetails);
 
-  const nitPatnaDetails = {
-    heading: "NIT Patna Highlight : 2024",
-    description:
-      "A comprehensive overview of NIT Patna's key features and highlights to assist prospective students in making informed decisions.",
-    columns: ["Particulars", "NIT Patna Admission Highlight"],
-    rows: [
-      {
-        particulars: "Courses Offered",
-        "nit patna admission highlight": "B.Tech, M.Tech, MBA, Ph.D.",
-      },
-      {
-        particulars: "Campus Facilities",
-        "nit patna admission highlight": "Library, Hostel, Gym, Wi-Fi.",
-      },
-      {
-        particulars: "Admission Process",
-        "nit patna admission highlight": "JEE, GATE, CAT-based admissions.",
-      },
-      {
-        particulars: "Scholarships",
-        "nit patna admission highlight":
-          "Merit, Need, Government scholarships.",
-      },
-      {
-        particulars: "Placement",
-        "nit patna admission highlight": "Highest: 43 LPA, Avg: 8.2.",
-      },
-      {
-        particulars: "Faculty",
-        "nit patna admission highlight": "Experienced Ph.D. professors.",
-      },
-      {
-        particulars: "Hostel & Campus Life",
-        "nit patna admission highlight": "Secure hostels, vibrant campus.",
-      },
-      {
-        particulars: "Research & Development",
-        "nit patna admission highlight": "Advanced labs, funded projects.",
-      },
-      {
-        particulars: "Cutoff",
-        "nit patna admission highlight": "High ranks for CSE, ECE.",
-      },
-      {
-        particulars: "Accreditation",
-        "nit patna admission highlight": "NAAC A, AICTE approved.",
-      },
-      {
-        particulars: "Location & Accessibility",
-        "nit patna admission highlight": "Central Patna, well-connected.",
-      },
-    ],
-  };
+
   const eligibleByCourse = {
     heading: "NIT Patna Eligibility and Fee Structure : 2024",
     description:
@@ -1569,7 +1510,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         </>
       )}
 
-      {tabActiveTab === "Placement" && <RecentPlacedCard />}
+ 
 
       <div className="bg-gradient-to-r from-[var(--color1)] to-[var(--color2)] my-5 relative flex justify-between rounded-lg p-3">
         <div
