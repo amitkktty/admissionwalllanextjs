@@ -75,11 +75,11 @@ const DetailsTabs = ({ object, active ,isZero=false,id}) => {
             className="flex overflow-x-auto hide-scroll gap-3 scroll-smooth"
           >
             {object.map((tab, index) => (
-              <li>
+              <li key={index}>
                 <a
                 href={id?'#'+id :'#'}
                 onClick={() => setTabActiveTab(tab)}
-                key={index}
+                
                 className={`cursor-pointer px-1 whitespace-nowrap relative before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)] before:w-0 before:transition-all before:duration-300 before:ease-in-out text-sm ${
                   tabActiveTab === tab
                     ? "text-[var(--active-color)] font-semibold border-b-[3px] border-[var(--active-color)]"

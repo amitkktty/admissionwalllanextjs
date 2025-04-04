@@ -1,4 +1,14 @@
+import ListMap from "./ListMap";
+
 const Confused = () => {
+    const dummyArray = [
+        "College Selection",
+        "Course Selection",
+        "Career Guidance",
+        "Scholarship Guidance",
+        "Admission Process",
+        "Financial Aid",
+      ];
     return(
         <div
             data-aos="fade-up"
