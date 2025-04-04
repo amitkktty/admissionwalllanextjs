@@ -2,6 +2,7 @@
 import CollegeFeaturesCard from "@/components/CollegeFeaturesCard";
 import CollegeReviews from "@/components/CollegeReviews";
 import RenderPagination from "@/components/CombinedDetails/RenderPagination";
+import Confused from "@/components/Confused";
 import CourseCard from "@/components/CourseCard";
 import ImageGallery from "@/components/ImageGallery";
 import ListMap from "@/components/ListMap";
@@ -964,28 +965,7 @@ const UnivarsityDetailsTabContent = () => {
             </div>
           </div>
 
-          <div className="bg-[var(--ask-question-bg-color)] my-5 relative flex justify-between rounded-lg p-3">
-            <div>
-              <h4 className="font-bold font-raleway text-lg">
-                Are you confused into selecting College or Courses ?
-              </h4>
-              <ul className="list-disc pl-6 mt-2 text-sm">
-                <ListMap object={dummyArray} />
-              </ul>
-              <button className="shadow-md mt-3 bg-[var(--active-color)] text-white transition-all duration-200 ease-in hover:shadow-lg hover:shadow-[var(--active-color)] flex gap-2 items-center rounded-full px-4 text-sm font-semibold border py-2">
-                Get Free Counselling
-              </button>
-            </div>
-            <div>
-              <img loading="lazy" src="/Others/confused.png" alt="" />
-            </div>
-            <img
-              loading="lazy"
-              src="/Others/confused-b.png"
-              alt=""
-              className=" absolute bottom-0 right-2"
-            />
-          </div>
+          <Confused/>
           {tabActiveTab === "Info" && (
             <>
               <div className="mb-5">

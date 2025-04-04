@@ -812,7 +812,7 @@ const Course = async ({ params, searchParams }) => {
         <div className=" md:flex-1 pb-6  rounded-lg bg-white">
           <CourseDetails />
         </div>
-        <div className=" md:w-[35%] lg:w-[28%] md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
+        <div className=" md:w-[35%] lg:w-[28%] space-y-5 md:h-full md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
           {newsData?.latest.length > 0 && (
             <div className=" py-3 rounded-lg bg-[var(--college-card-bg-color)]">
               <h3 className="text-lg  font-bold px-2">Latest News</h3>
