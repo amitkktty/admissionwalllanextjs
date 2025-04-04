@@ -181,41 +181,40 @@ const Modal = () => {
                 </div>
                 <div className="bg-[var(--lighter-bg-color)] mt-4 mb-2 md:mb-7 h-10 pr-2 rounded-md pl-2 flex gap-2 items-center">
                   <FaUserGraduate className="text-xl text-[var(--h-bg-color)]" />
-                  {/* <select
+                  <select
                     name="selectedCourse"
-                    value={formData.selectedCourse}
-                    onChange={handleInputChange}
+                    value={selectedOption}
+                    onChange={setSelectedOption}
                     className="max-h-24 flex-1 bg-[var(--lighter-bg-color)] focus:outline-none border-none outline-none"
                   >
                     <option value="" disabled>
                       Select course, you are interested in
                     </option>
-                    {courses &&
+                    {/* {courses &&
                       courses.map(
                         (course, index) =>
-                          removeDoubleQuotes(course.name) && (
+                          removeDoubleQuotes(label) && (
                             <option
                               key={index}
                               value={
-                                course.id +
-                                "-" +
-                                removeDoubleQuotes(course.name)
+                                value
                               }
                               className="bg-[var(--lighter-bg-color)] px-2"
                             >
-                              {removeDoubleQuotes(course.name)}
+                              {removeDoubleQuotes(label)}
                             </option>
                           )
-                      )}
-                  </select> */}
-                  <Select
+                      )} */}
+                  </select>
+                  <SelectTest/>
+                  {/* <Select
                     defaultValue={selectedOption}
                     onChange={setSelectedOption}
                     options={courses}
                     className="max-h-24 flex-1 bg-[var(--lighter-bg-color)] focus:outline-none border-none outline-none"
-                  />
+                  /> */}
                 </div>
-                {/* <SelectTest/> */}
+               
               </>
             )}
 
