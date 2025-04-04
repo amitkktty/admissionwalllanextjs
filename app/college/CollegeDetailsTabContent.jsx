@@ -17,9 +17,10 @@ import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
 import { IoPrint } from "react-icons/io5";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
-import { removeDoubleQuotes } from "../helperFuncions";
+import { parseArrayFromString, parseStringIntoArray, removeDoubleQuotes } from "../helperFuncions";
 import FacilitiesCard from "./FacilitiesCard";
 import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
+import FacalityCard from "@/components/FacalityCard";
 
 const CollegeDetailsTabContent = ({ collegeData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
@@ -27,7 +28,8 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
 
-  console.log("collegeData352253253", collegeData);
+
+  console.log("collegeData352253254", (collegeDetails));
 
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name
@@ -627,80 +629,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
     "Lorem ipsum dolor sit amet consectetur adipisicing elit",
   ];
 
-  const placementHighlight = {
-    heading: "NIT Patna Placement Highlights : 2025",
-    description:
-      "An overview of placement statistics for NIT Patna, including key highlights of the 2025 placement season.",
-    columns: ["Particulars", "Placement Statics (2025)"],
-    rows: [
-      {
-        particulars: "Highest Package",
-        "placement statics (2025)": "₹50 LPA",
-      },
-      {
-        particulars: "Average Package",
-        "placement statics (2025)": "₹8.2 LPA",
-      },
-      {
-        particulars: "Top Recruiters",
-        "placement statics (2025)": "Google, Amazon, Microsoft, TCS",
-      },
-      {
-        particulars: "Placement Percentage",
-        "placement statics (2025)": "90%",
-      },
-      {
-        particulars: "Number of Offers",
-        "placement statics (2025)": "800+",
-      },
-      {
-        particulars: "Top Branch",
-        "placement statics (2025)": "CSE (Highest Average Package)",
-      },
-      {
-        particulars: "Internship Opportunities",
-        "placement statics (2025)": "Pre-placement offers via internships",
-      },
-    ],
-  };
-  const branchWisePackage = {
-    heading: "NIT Patna Branch-wise Placement Packages : 2025",
-    description:
-      "A detailed overview of the highest and average placement packages offered for each branch at NIT Patna during the 2025 placement season.",
-    columns: ["Branch", "Highest Package", "Average Package"],
-    rows: [
-      {
-        branch: "Computer Science and Engineering (CSE)",
-        "highest package": "₹50 LPA",
-        "average package": "₹15 LPA",
-      },
-      {
-        branch: "Electronics and Communication Engineering (ECE)",
-        "highest package": "₹30 LPA",
-        "average package": "₹10 LPA",
-      },
-      {
-        branch: "Electrical Engineering (EE)",
-        "highest package": "₹25 LPA",
-        "average package": "₹8 LPA",
-      },
-      {
-        branch: "Mechanical Engineering (ME)",
-        "highest package": "₹20 LPA",
-        "average package": "₹7 LPA",
-      },
-      {
-        branch: "Civil Engineering (CE)",
-        "highest package": "₹18 LPA",
-        "average package": "₹6 LPA",
-      },
-      {
-        branch: "Architecture",
-        "highest package": "₹15 LPA",
-        "average package": "₹5.5 LPA",
-      },
-    ],
-  };
   const placementComparison = {
     heading: "Placement Comparison: NIT Patna vs Other Top Colleges (2025)",
     description:
@@ -815,102 +743,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       },
     ],
   };
-  const facultyData = [
-    {
-      name: "Dr. Jane Doe",
-      designation: "Associate Professor",
-      department: "Computer Science and Engineering",
-      expertise: ["AI", "Machine Learning", "Data Mining"],
-    },
-    {
-      name: "Dr. John Smith",
-      designation: "Professor",
-      department: "Electrical Engineering",
-      expertise: ["Power Systems", "Renewable Energy", "Smart Grids"],
-    },
-    {
-      name: "Dr. Emily Brown",
-      designation: "Assistant Professor",
-      department: "Mechanical Engineering",
-      expertise: ["Robotics", "Automation", "Control Systems"],
-    },
-  ];
-  const nitPatnaScholarships = {
-    heading: "NIT Patna Scholarships : 2025",
-    description:
-      "An overview of the scholarships available at NIT Patna for the academic year 2025, detailing eligibility and amount.",
-    columns: ["Scholarship Type", "Eligibility", "Amount"],
-    rows: [
-      {
-        "scholarship type": "Merit-based Scholarship",
-        eligibility: "Top performers in entrance exams and academics",
-        amount: "₹50,000 to ₹1,00,000 per annum",
-      },
-      {
-        "scholarship type": "Need-based Financial Aid",
-        eligibility: "Students from economically weaker sections",
-        amount: "Up to ₹1,00,000 per annum",
-      },
-      {
-        "scholarship type": "Government Scholarships",
-        eligibility:
-          "Students eligible under government schemes (e.g., SC/ST/OBC)",
-        amount: "Varies as per government norms",
-      },
-      {
-        "scholarship type": "Sports Scholarship",
-        eligibility: "Students with outstanding achievements in sports",
-        amount: "Up to ₹50,000 per annum",
-      },
-      {
-        "scholarship type": "Differently-abled Scholarship",
-        eligibility: "Students with disabilities (as per government norms)",
-        amount: "Varies, typically ₹25,000 to ₹50,000 per annum",
-      },
-      {
-        "scholarship type": "Alumni Scholarship",
-        eligibility: "Top students nominated by alumni association",
-        amount: "₹30,000 per annum",
-      },
-    ],
-  };
-  const nitPatnaNews = [
-    {
-      title: "NIT Patna Annual TechFest 2025: Innovations Unleashed",
-      date: "2024-03-15",
-      imgUrl: "images/techfest_2025.jpg",
-      description:
-        "Join us for the Annual TechFest 2025, showcasing cutting-edge tech innovations and student projects.",
-    },
-    {
-      title: "NIT Patna Hosts National Conference on AI",
-      date: "2024-01-20",
-      imgUrl: "images/ai_conference_2025.jpg",
-      description:
-        "A national conference on Artificial Intelligence, bringing together experts, researchers, and students.",
-    },
-    {
-      title: "NIT Patna Cultural Fest 2024: A Grand Celebration",
-      date: "2024-12-13",
-      imgUrl: "images/cultural_fest_2024.jpg",
-      description:
-        "A grand event celebrating culture, music, and art, with performances from top artists.",
-    },
-    {
-      title: "NIT Patna Alumni Meet 2024: Connecting the Past and Future",
-      date: "2024-11-25",
-      imgUrl: "images/alumni_meet_2024.jpg",
-      description:
-        "Alumni meet to reconnect, share experiences, and inspire current students for future endeavors.",
-    },
-    {
-      title: "NIT Patna Research Symposium 2025: Future of Engineering",
-      date: "2025-01-10",
-      imgUrl: "images/research_symposium_2025.jpg",
-      description:
-        "A symposium focused on the latest advancements in engineering research and innovation.",
-    },
-  ];
+ 
 
   const collegeFacilities = [
     "Library",
@@ -1421,26 +1254,16 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         </div>
       )}
       {tabActiveTab === "Faculty" &&
-        removeDoubleQuotes(collegeDetails.faculty_details) && (
+        parseArrayFromString(collegeDetails.faculty_details) && (
           <div>
-            <h1 data-aos="fade-right" className="text-xl font-bold  mb-2 ">
+            <h1 data-aos="fade-right" className="text-xl font-bold  mb-3 ">
               {removeDoubleQuotes(collegeDetails.college_name)} Faculties
             </h1>
-            {/* <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-6">
-            {facultyData.map((faculty, index) => (
-              <FacalityCard key={index} {...faculty} />
+           <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-6">
+            {parseArrayFromString(collegeDetails.faculty_details).map((faculty, index) => (
+              <FacalityCard key={index} object={faculty} />
             ))}
-          </div> */}
-            <div className="custom-table bg-white py-3 px-2 rounded-md">
-              <div
-                className=" prose-p:text-sm "
-                dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(
-                    collegeDetails.faculty_details
-                  ).replace(/\n/g, "</br>"),
-                }}
-              />
-            </div>
+          </div> 
           </div>
         )}
       {tabActiveTab === "Hostel & Campus" &&

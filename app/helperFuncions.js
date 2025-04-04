@@ -41,6 +41,28 @@ function parseStringIntoArray(string) {
   }
 }
 
+function parseArrayFromString(professorString) {
+  try {
+      // Step 1: Remove outer quotes if present
+      let cleanedString = professorString.trim().replace(/^"|"$/g, '');
+
+      // Step 2: Replace escaped newlines, carriage returns, and extra spaces
+      cleanedString = cleanedString.replace(/\\r\\n/g, '').replace(/\s{2,}/g, ' ');
+
+      // Step 3: Ensure object keys have double quotes
+      cleanedString = cleanedString.replace(/([{,])\s*(\w+)\s*:/g, '$1"$2":');
+
+      // Step 4: Remove trailing commas before closing brackets
+      cleanedString = cleanedString.replace(/,(\s*[}\]])/g, '$1');
+
+      // Step 5: Parse the cleaned JSON string
+      return JSON.parse(cleanedString);
+  } catch (error) {
+      console.error("Error parsing professor data:", error);
+      return null;
+  }
+}
+
 
 async function fetchApi(url) {
   try {
@@ -59,4 +81,4 @@ async function fetchApi(url) {
 }
 
 
-export { formatString, removeDoubleQuotes,fetchApi,parseStringIntoArray, };
+export { formatString, removeDoubleQuotes,fetchApi,parseStringIntoArray,parseArrayFromString, };

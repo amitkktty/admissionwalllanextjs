@@ -1,47 +1,60 @@
-import { Mail, Phone, Linkedin,BookOpen } from 'lucide-react'
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Mail, Phone, Linkedin, BookOpen } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
 
+const FacalityCard = ({ object }) => {
+  return (
+    <Card
+      data-aos="fade-right"
+      className="w-full overflow-hidden aspect-[16/11] md:aspect-auto relative pb-8 shadow-md hover:shadow-lg transition-shadow duration-300 bg-white dark:bg-gray-800"
+    >
+      <CardHeader className="bg-[var(--active-color)] flex-row justify-between items-center text-white p-4 pt-2">
+        <p className="text-lg text-white">{object.designation}</p>
+        <BookOpen className="h-10 w-10" />
+      </CardHeader>
+      <CardContent className="p-4 pb-0">
+        <h2 className=" font-semibold text-[1rem] text-[var(--active-color)]">
+          Name:- <span className="text-black font-normal">{object.name}</span>
+        </h2>
 
-const FacalityCard = ({ name, designation, department, expertise })=> {
-    return (
-      <Card data-aos='fade-right' className="w-full overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 bg-white dark:bg-gray-800">
-        <CardHeader className="bg-[var(--active-color)] flex-row justify-between items-center text-white p-4 py-2">
-          <div>
-          <h2 className="text-lg font-bold">{name}</h2>
-          <p className="text-sm text-blue-100">{designation}</p>
+        <p className="text-[1rem] text-black font-semibold  dark:text-gray-300 mb-3">
+          <span className=" text-[var(--active-color)]">Department:-</span>{" "}
+          <span className="text-black font-normal text-sm">
+            {object.department}
+          </span>
+        </p>
+        <div className="flex items-center absolute bottom-0 z-10 w-full space-x-2 py-3">
+          <span className=" text-[var(--active-color)] font-semibold">Contact On :-</span>
+          <div className="flex items-center space-x-3">
+            {object.email && (
+              <Link href={"mailto:" + object.email}>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="h-8 w-8 rounded-full"
+                >
+                  <Mail className="h-4 w-4" />
+                </Button>
+              </Link>
+            )}
+            {object.phone && (
+              <Link href={"tel:" + object.phone}>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="h-8 w-8 rounded-full"
+                >
+                  <Phone className="h-4 w-4" />
+                </Button>
+              </Link>
+            )}
           </div>
-          <BookOpen className='h-10 w-10'/>
-        </CardHeader>
-        <CardContent className="p-4 pb-0">
-          <div className="mb-2">
-            {expertise.map((skill, index) => (
-              <Badge key={index} variant="secondary" className="mr-1 mb-1 text-xs">
-                {skill}
-              </Badge>
-            ))}
-          </div>
-          <p className="text-xs text-gray-600 dark:text-gray-300 mb-3">
-            {department}
-          </p>
-          <div className="flex justify-center space-x-2 mb-3">
-            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full">
-              <Mail className="h-4 w-4" />
-            </Button>
-            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full">
-              <Phone className="h-4 w-4" />
-            </Button>
-            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full">
-              <Linkedin className="h-4 w-4" />
-            </Button>
-          </div>
-          {/* <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm py-1 px-2 rounded-full transition-colors duration-300">
-            View Profile
-          </Button> */}
-        </CardContent>
-      </Card>
-    )
-  }
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
 
-export default FacalityCard
+export default FacalityCard;
