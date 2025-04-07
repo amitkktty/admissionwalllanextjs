@@ -45,6 +45,10 @@ const Modal = () => {
     }));
   };
 
+  const handleCourseChange = (c)=>{
+    setFormData({...formData, selectedCourse: c });
+  }
+
   // Handle form submit
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -181,38 +185,9 @@ const Modal = () => {
                 </div>
                 <div className="bg-[var(--lighter-bg-color)] mt-4 mb-2 md:mb-7 h-10 pr-2 rounded-md pl-2 flex gap-2 items-center">
                   <FaUserGraduate className="text-xl text-[var(--h-bg-color)]" />
-                  <select
-                    name="selectedCourse"
-                    value={selectedOption}
-                    onChange={setSelectedOption}
-                    className="max-h-24 flex-1 bg-[var(--lighter-bg-color)] focus:outline-none border-none outline-none"
-                  >
-                    <option value="" disabled>
-                      Select course, you are interested in
-                    </option>
-                    {/* {courses &&
-                      courses.map(
-                        (course, index) =>
-                          removeDoubleQuotes(label) && (
-                            <option
-                              key={index}
-                              value={
-                                value
-                              }
-                              className="bg-[var(--lighter-bg-color)] px-2"
-                            >
-                              {removeDoubleQuotes(label)}
-                            </option>
-                          )
-                      )} */}
-                  </select>
-                  <SelectTest/>
-                  {/* <Select
-                    defaultValue={selectedOption}
-                    onChange={setSelectedOption}
-                    options={courses}
-                    className="max-h-24 flex-1 bg-[var(--lighter-bg-color)] focus:outline-none border-none outline-none"
-                  /> */}
+                 
+                  <SelectTest selectedValue={formData.selectedCourse} courses={courses} fn={handleCourseChange}/>
+                  
                 </div>
                
               </>

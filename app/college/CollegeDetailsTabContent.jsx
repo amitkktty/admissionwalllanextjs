@@ -1,9 +1,10 @@
 "use client";
 import CollegeFeaturesCard from "@/components/CollegeFeaturesCard";
 import CollegeReviews from "@/components/CollegeReviews";
+import Confused from "@/components/Confused";
 import CourseListingCard from "@/components/CourseListingCard";
+import FacalityCard from "@/components/FacalityCard";
 import ImageGallery from "@/components/ImageGallery";
-import ListMap from "@/components/ListMap";
 import Chart from "@/components/MajorComponents/Chart";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
@@ -19,14 +20,11 @@ import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
 import {
   parseArrayFromString,
-  parseStringIntoArray,
   removeDoubleQuotes,
-  sanitizeEditorHtml,
+  sanitizeEditorHtml
 } from "../helperFuncions";
 import FacilitiesCard from "./FacilitiesCard";
 import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
-import FacalityCard from "@/components/FacalityCard";
-import Confused from "@/components/Confused";
 
 const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();

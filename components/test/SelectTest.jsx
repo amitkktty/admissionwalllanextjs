@@ -1,10 +1,7 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Check, ChevronsUpDown } from "lucide-react"
+import { Check, ChevronDown } from "lucide-react";
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
 import {
   Command,
   CommandEmpty,
@@ -12,76 +9,54 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command"
+} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
 
-const frameworks = [
-  {
-    value: "next.js",
-    label: "Next.js",
-  },
-  {
-    value: "sveltekit",
-    label: "SvelteKit",
-  },
-  {
-    value: "nuxt.js",
-    label: "Nuxt.js",
-  },
-  {
-    value: "remix",
-    label: "Remix",
-  },
-  {
-    value: "astro",
-    label: "Astro",
-  },
-]
-
-
-const SelectTest = () => {
-  const [open, setOpen] = React.useState(false)
-  const [value, setValue] = React.useState("")
+const SelectTest = ({ courses, fn, isSm = false, selectedValue }) => {
+  const [open, setOpen] = useState(false);
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover className="w-full" open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          role="combobox"
-          aria-expanded={open}
-          className="w-[200px] justify-between"
-        >
-          {value
-            ? frameworks.find((framework) => framework.value === value)?.label
-            : "Select framework..."}
-          <ChevronsUpDown className="opacity-50" />
-        </Button>
+        <p className="w-full flex justify-between">
+          {selectedValue
+            ? courses.find((course) => course.value === selectedValue)?.label
+            : "Select Course..."}
+          <ChevronDown className="opacity-50" />
+        </p>
       </PopoverTrigger>
-      <PopoverContent className="w-[200px] p-0">
+      <PopoverContent
+        className={` max-w-full p-0 ${
+          isSm ? "min-w-full" : "2xl:min-w-[635px] lg:min-w-[645px]"
+        }`}
+      >
         <Command>
-          <CommandInput placeholder="Search framework..." className="h-9" />
+          <CommandInput placeholder="Search course..." className="h-9" />
           <CommandList>
-            <CommandEmpty>No framework found.</CommandEmpty>
+            <CommandEmpty>No course found.</CommandEmpty>
             <CommandGroup>
-              {frameworks.map((framework) => (
+              {courses.map((course) => (
                 <CommandItem
-                  key={framework.value}
-                  value={framework.value}
+                  key={course.value}
+                  value={course.value}
                   onSelect={(currentValue) => {
-                    setValue(currentValue === value ? "" : currentValue)
-                    setOpen(false)
+                    fn(currentValue === selectedValue ? "" : currentValue);
+                    setOpen(false);
                   }}
                 >
-                  {framework.label}
+                  {course.label}
                   <Check
                     className={cn(
                       "ml-auto",
-                      value === framework.value ? "opacity-100" : "opacity-0"
+                      selectedValue === course.value
+                        ? "opacity-100"
+                        : "opacity-0"
                     )}
                   />
                 </CommandItem>
@@ -91,7 +66,7 @@ const SelectTest = () => {
         </Command>
       </PopoverContent>
     </Popover>
-  )
-}
+  );
+};
 
 export default SelectTest;
