@@ -29,6 +29,7 @@ const FetchApiCallClientSide = () => {
     fetchNewsCategory,
     fetchNewsByCategory,
     setDefaultNews,
+    handleLogOut
   } = useAppStore();
   const router = useRouter();
 
@@ -69,6 +70,10 @@ const FetchApiCallClientSide = () => {
       if ((event.ctrlKey || event.metaKey) && event.key === "p") {
         event.preventDefault();
         router.push("/profile");
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key === "q") {
+        event.preventDefault();
+        handleLogOut();
       }
 
       if (event.key === "Escape" && isSearchOpen) setSearchOpen(false);
