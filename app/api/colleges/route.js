@@ -9,11 +9,11 @@ export async function GET(req) {
     let response;
     // Fetch data from the external API
     if (!startIndex || !endIndex) {
-      response = await fetch("https://admissioninnepal.in/api/college-listing-data?key=12321", {
+      response = await fetch("https://api.admissionwala.com/api/college-listing-data?key=12321", {
         method: "GET",
       });
     } else {
-      const fullUrl = `https://admissioninnepal.in/api/college-listing-data?key=12321&start=${startIndex}&end=${endIndex}`;
+      const fullUrl = `https://api.admissionwala.com/api/college-listing-data?key=12321&start=${startIndex}&end=${endIndex}`;
       response = await fetch(fullUrl, {
         method: "GET",
       });

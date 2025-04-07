@@ -20,7 +20,7 @@ export async function GET(req,{params}) {
 
 
     // Fetch data from the external API
-    const response = await fetch(`https://admissioninnepal.in/api/get_count/${queryTableName}`, { method: "GET" });
+    const response = await fetch(`https://api.admissionwala.com/api/get_count/${queryTableName}`, { method: "GET" });
 
     if (!response.ok) {
       throw new Error(`Failed to fetch from external API. Status: ${response.status}`);

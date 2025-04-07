@@ -1,3 +1,4 @@
+import * as sanitizeHtml from 'sanitize-html';
 function formatString(input) {
   input = String(input).toLowerCase()
     .replace(/[^a-z0-9\s]/g, "")
@@ -83,5 +84,15 @@ async function fetchApi(url) {
   }
 }
 
+function sanitizeEditorHtml(html) {
+  return sanitizeHtml(html, {
+    allowedTags: false, // allow all tags
+    allowedAttributes: {
+      '': ['style', 'class', 'data-'],
+    },
+    allowedStyles: false, // Allow all styles (removes style restrictions)
+  });
+}
 
-export { formatString, removeDoubleQuotes,fetchApi,parseStringIntoArray,parseArrayFromString, };
+
+export { formatString, removeDoubleQuotes,fetchApi,parseStringIntoArray,parseArrayFromString,sanitizeEditorHtml, };

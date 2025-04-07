@@ -3,7 +3,8 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { MdOutlineAccessTime } from "react-icons/md";
-const NewsCard = ({ object,className }) => {
+const NewsCard = ({ object, className }) => {
+  const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
   function daysBetweenDates(startDate) {
     const currentDate = new Date();
     const start = new Date(startDate);
@@ -64,12 +65,21 @@ const NewsCard = ({ object,className }) => {
     return text.trim().split(/\s+/).length > 4;
   };
   return (
-    <div className={cn(`flex bg-white relative group border rounded-lg h-[260px] ${hasMoreThanFourWords(removeDoubleQuotes(object.title)) && 'h-[270px]'}  p-2 pb-7 md:pb-0  border-b-4 border-b-[var(--active-color)]   mb-3  flex-col  gap-5 items-center`,className)}>
+    <div
+      className={cn(
+        `flex bg-white relative group border rounded-lg h-[260px] ${
+          hasMoreThanFourWords(removeDoubleQuotes(object.title)) && "h-[270px]"
+        }  p-2 pb-7 md:pb-0  border-b-4 border-b-[var(--active-color)]   mb-3  flex-col  gap-5 items-center`,
+        className
+      )}
+    >
       <div className="w-full overflow-hidden rounded-md aspect-[2/1] ">
         <img
           loading="lazy"
           src={
-            "https://images.pexels.com/photos/6335/man-coffee-cup-pen.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+            object.cover_image
+              ? image_url + "/" + object.cover_image
+              : "https://images.pexels.com/photos/6335/man-coffee-cup-pen.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
           }
           alt="news"
           className="h-full w-full group-hover:scale-110 transition-all duration-200 ease-in-out"
@@ -86,33 +96,37 @@ const NewsCard = ({ object,className }) => {
         </Link>
       </div>
       <div>
-        <Link href={`/news_updates_details/${object.id + "-" + formatString(object.title)}`} className=" hover:underline">
+        <Link
+          href={`/news_updates_details/${
+            object.id + "-" + formatString(object.title)
+          }`}
+          className=" hover:underline"
+        >
           <h3 className="-mt-3 mb-1 text-sm font-semibold line-clamp-2 text-[var(--active-color)]">
             {object.title}
           </h3>
         </Link>
 
         <p className="text-sm line-clamp-2  text-[var(--muted-color)] font-sans">
-          {/* {object.description} */} Lorem ipsum dolor sit amet consectetur
-          adipisicing elit. Magnam incidunt, illum molestiae dolore in dolorum
-          eum esse asperiores et quos. Voluptatem, doloribus eaque, architecto
-          nobis non reprehenderit voluptas delectus accusantium illum illo iure.
-          Perferendis eveniet natus rerum ut, sunt maiores est in velit ipsa!
-          Nesciunt possimus deleniti ex placeat ipsam.
+          {removeDoubleQuotes(object.short_description)}
         </p>
 
         <div className="absolute flex justify-between  mt-1 right-2 left-2 bottom-1 ">
           <p className="text-xs">
             By:-{" "}
             <Link
-              href={`/news_updates/author/${formatString(object.author) || "known"}`}
+              href={`/news_updates/author/${
+                formatString(object.author) || "known"
+              }`}
               className="text-[var(--light-color)]  hover:font-semibold hover:underline"
             >
               {object.author || "known"}
             </Link>
           </p>
           <Link
-            href={`/news_updates_details/${object.id + "-" + formatString(object.title)}`}
+            href={`/news_updates_details/${
+              object.id + "-" + formatString(object.title)
+            }`}
             className="flex  max-w-fit items-center  gap-1 text-xs text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Read More <FaLongArrowAltRight />

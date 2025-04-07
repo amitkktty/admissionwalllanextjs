@@ -8,7 +8,7 @@ export async function GET(req) {
    
     // Fetch data from the external API
     const response = await fetch(
-       `https://admissioninnepal.in/api/search-college?searchKey=${query.trim()}`,
+       `https://api.admissionwala.com/api/search-college?searchKey=${query.trim()}`,
       {
           method: "GET"
       }

@@ -56,7 +56,27 @@ const CollegeDetails = async ({ params, searchParams }) => {
 
   async function fetchNewsData(key) {
     try {
-      const full_url = `https://admissioninnepal.in/api/college-course-exam-category-news?college_id=${key}`;
+      const full_url = `https://api.admissionwala.com/api/college-course-exam-category-news?college_id=${key}`;
+
+      const response = await fetch(full_url, { method: "GET" });
+
+      if (!response.ok) {
+        console.error(
+          `Failed to fetch college news. Status: ${response.status}`
+        );
+        throw new Error("Failed to fetch college data");
+      }
+
+      const data = await response.json();
+      return data.data;
+    } catch (error) {
+      console.error("Error fetching data:", error.message);
+      return null;
+    }
+  }
+  async function fetchFaqData(key) {
+    try {
+      const full_url = `https://api.admissionwala.com/api/college-course-exam-faq??college_id=${key}`;
 
       const response = await fetch(full_url, { method: "GET" });
 
@@ -77,85 +97,10 @@ const CollegeDetails = async ({ params, searchParams }) => {
 
   const collegeData = await fetchCollegeData(college_id);
   const newsData = await fetchNewsData(college_id);
+  const faqData = await fetchFaqData(college_id);
 
-  console.log("newsData", newsData);
   // if (!collegeData.collegeCourseDetails.length) notFound();
 
-  const trendingNews = [
-    {
-      id: 1,
-      img: "https://example.com/trending1.jpg",
-      title: "NIT Patna Achieves Record Placements in 2025",
-      date: "06 January 2025",
-      time: "11:00 AM",
-    },
-    {
-      id: 2,
-      img: "https://example.com/trending2.jpg",
-      title: "Research Paper by NIT Patna Faculty Published in Top Journal",
-      date: "04 January 2025",
-      time: "3:30 PM",
-    },
-    {
-      id: 3,
-      img: "https://example.com/trending3.jpg",
-      title: "Tech Fest 2025 at NIT Patna Witnesses Massive Participation",
-      date: "02 January 2025",
-      time: "5:00 PM",
-    },
-    {
-      id: 4,
-      img: "https://example.com/trending4.jpg",
-      title: "NIT Patna Collaborates with IITs for Joint Research Projects",
-      date: "30 December 2024",
-      time: "2:15 PM",
-    },
-    {
-      id: 5,
-      img: "https://example.com/trending5.jpg",
-      title: "NIT Patna Students Bag Top Prizes at National Hackathon",
-      date: "27 December 2024",
-      time: "12:00 PM",
-    },
-  ];
-
-  const popularNews = [
-    {
-      id: 1,
-      img: "https://example.com/popular1.jpg",
-      title: "NIT Patna Launches New Innovation Hub for Startups",
-      date: "06 January 2025",
-      time: "10:00 AM",
-    },
-    {
-      id: 2,
-      img: "https://example.com/popular2.jpg",
-      title: "Students of NIT Patna Develop Sustainable Energy Solutions",
-      date: "04 January 2025",
-      time: "2:45 PM",
-    },
-    {
-      id: 3,
-      img: "https://example.com/popular3.jpg",
-      title: "NIT Patna Secures Top Spot in National Research Rankings",
-      date: "02 January 2025",
-      time: "1:30 PM",
-    },
-    {
-      id: 4,
-      img: "https://example.com/popular4.jpg",
-      title: "Faculty at NIT Patna Receive Prestigious Research Grants",
-      date: "30 December 2024",
-      time: "4:00 PM",
-    },
-    {
-      id: 5,
-      img: "https://example.com/popular5.jpg",
-      title: "NIT Patna Alumni Start New Scholarship Program for Students",
-      date: "28 December 2024",
-      time: "11:15 AM",
-    },
-  ];
 
   const categories = [
     "Admissions",
@@ -280,7 +225,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
 
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className="flex-1 md:max-w-[65%] lg:max-w-[72%] pb-6  rounded-lg">
-          <CollegeDetailsTabContent collegeData={collegeData} />
+          <CollegeDetailsTabContent collegeData={collegeData} faqData={faqData}  />
         </div>
         <div className=" md:w-[35%] lg:w-[28%] no-print">
           <div className="bg-white  p-2 pb-3 rounded-md mb-5">

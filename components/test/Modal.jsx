@@ -64,7 +64,7 @@ const Modal = () => {
   useEffect(() => {
     // Fetching data from the API
     fetch(
-      "https://admissioninnepal.in/api/course-list?key=12321&columns=id,course_short_name as name"
+      "https://api.admissionwala.com/api/course-list?key=12321&columns=id,course_short_name as name"
     )
       .then((response) => response.json())
       .then((data) => setCourses(transfromForReactSelect(data.data)))

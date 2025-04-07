@@ -6,34 +6,92 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import NewsCard from "../NewsCard";
-const News = ({ object }) => {
-  const [newsCategory, setNewsCategory] = useState("today");
-  const [newsList, setNewsList] = useState(
-    object.filter((article) => article.category === newsCategory)
-  );
 
-  const uniqueCategories = [...new Set(object.map((item) => item.category))];
-  uniqueCategories.sort((a, b) => (a === "today" ? -1 : b === "today" ? 1 : 0));
 
-  const filterByCategory = (category) => {
-    return object.filter((article) => article.category === category);
-  };
-  useEffect(() => {
-    let news = [];
-    news = filterByCategory(newsCategory);
-    setNewsList(news);
-  }, [newsCategory]);
+async function fetchNewsCategories() {
+  try {
+    const full_url = `https://api.admissionwala.com/api/fetch-data-by-column?key=12321&table_name=tbl_news_category&columns=id,news_category as name`;
 
-  useEffect(() => {
-    let news = [];
-    if (uniqueCategories.includes("today")) {
-      news = filterByCategory(newsCategory);
-    } else {
-      setNewsCategory(object[0].category);
-      news = filterByCategory(object[0].category);
+    const response = await fetch(full_url, { method: "GET" });
+
+    if (!response.ok) {
+      console.error(
+        `Failed to fetch college news. Status: ${response.status}`
+      );
+      throw new Error("Failed to fetch college data");
     }
-    setNewsList(news);
+
+    const data = await response.json();
+    
+    return data.data;
+  } catch (error) {
+    console.error("Error fetching data:", error.message);
+    return null;
+  }
+}
+
+async function fetchNewsData(key) {
+  try {
+    const full_url = `https://api.admissionwala.com/api/college-course-exam-category-news?category_id=${key}`;
+
+    const response = await fetch(full_url, { method: "GET" });
+
+    if (!response.ok) {
+      console.error(
+        `Failed to fetch college news. Status: ${response.status}`
+      );
+      throw new Error("Failed to fetch college data");
+    }
+
+    const data = await response.json();
+    console.log(data);
+    return data.data || data || [];
+    // console 
+  } catch (error) {
+    console.error("Error fetching data:", error.message);
+    return null;
+  }
+}
+
+
+const News = ({ object }) => {
+  const [newsCategory, setNewsCategory] = useState([]);
+  const [selectedNewsCategory, setSelectedNewsCategory] = useState(null)
+  const [newsList, setNewsList] = useState([]);
+
+ 
+  useEffect(() => {
+    const fetchNews = async () => {
+      const news = await fetchNewsData(selectedNewsCategory);
+      setNewsList(news);
+    };
+    fetchNews();
+    console.log('allcategory', newsCategory);
+    console.log('selectedcategory', selectedNewsCategory);
+    console.log('newsList', newsList);
+  }, [selectedNewsCategory]);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      const categories = await fetchNewsCategories();
+      if (categories.length > 0)  {
+        setNewsCategory(
+          categories
+            .filter(c => c.name?.trim())
+            .sort((a, b) => (a.name === "All" ? -1 : b.name === "All" ? 1 : 0))
+        );
+        
+        
+        setSelectedNewsCategory(categories.find(c => c.name === "All")?.id || categories[0]?.id);
+        const news = await fetchNewsData(categories.find(c => c.name === "All")?.id || categories[0]?.id);
+        setNewsList(news);
+      }
+    };
+    fetchCategories();
   }, []);
+
+
+  // if(true) return null;
 
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -41,6 +99,7 @@ const News = ({ object }) => {
 
   // Check if scrolling is needed
   useEffect(() => {
+
     const checkScroll = () => {
       if (scrollRef.current) {
         const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
@@ -51,7 +110,7 @@ const News = ({ object }) => {
     checkScroll();
     scrollRef.current?.addEventListener("scroll", checkScroll);
     return () => scrollRef.current?.removeEventListener("scroll", checkScroll);
-  }, [uniqueCategories]);
+  }, [newsCategory]);
 
   // Scroll handler
   const scroll = (direction) => {
@@ -63,6 +122,10 @@ const News = ({ object }) => {
       });
     }
   };
+
+
+ 
+ 
 
   return (
     <>
@@ -82,18 +145,18 @@ const News = ({ object }) => {
           ref={scrollRef}
           className="flex gap-3 overflow-auto scrollbar-hide items-center scroll-smooth"
         >
-          {uniqueCategories.map((category, index) => (
+          {newsCategory.map((category, index) => (
             <button
               key={index}
-              onClick={() => setNewsCategory(category)}
+              onClick={() => setSelectedNewsCategory(category.id)}
               className={`${
-                newsCategory === category
+                selectedNewsCategory === category.id
                   ? "text-[var(--active-color)] font-semibold"
                   : "text-[var(--muted-color)] hover:before:w-full"
               } capitalize whitespace-nowrap relative text-sm md:text-md hover:text-[var(--active-color)] cursor-pointer before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)] before:w-0 before:transition-all before:duration-300 before:ease-in-out`}
-              disabled={newsCategory === category}
+              disabled={selectedNewsCategory === category.id}
             >
-              {category} News
+              {category.name} News
             </button>
           ))}
         </div>
@@ -140,7 +203,7 @@ const News = ({ object }) => {
           modules={[Autoplay, Navigation, Pagination]}
         >
           <div className="px-5  mx-5">
-            {newsList.map((news, index) => (
+            {newsList?.map((news, index) => (
               <SwiperSlide key={index}>
                 <NewsCard object={news} />
               </SwiperSlide>

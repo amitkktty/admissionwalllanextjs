@@ -24,7 +24,7 @@ const CollegeCardsFilled = () => {
     collegeSelectedFilters,
   } = useAppStore();
 
-  const defaultApi = "https://admissioninnepal.in/api/test-college-by-filter";
+  const defaultApi = "https://api.admissionwala.com/api/test-college-by-filter";
 
   const [collegesData, setCollegesData] = useState([]);
   const [api, setApi] = useState(defaultApi);

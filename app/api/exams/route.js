@@ -9,11 +9,11 @@ export async function GET(req) {
     let response;
     // Fetch data from the external API
     if (!startIndex || !endIndex) {
-      response = await fetch(`https://admissioninnepal.in/api/fetch-data-by-column?key=12321&table_name=tbl_exam&columns=id,exam_name,short_name,short_description`, {
+      response = await fetch(`https://api.admissionwala.com/api/fetch-data-by-column?key=12321&table_name=tbl_exam&columns=id,exam_name,short_name,short_description`, {
         method: "GET",
       });
     } else {
-      const fullUrl = `https://admissioninnepal.in/api/fetch-data-by-column?key=12321&table_name=tbl_exam&columns=id,exam_name,short_name,short_description&start=${startIndex}&end=${endIndex}`;
+      const fullUrl = `https://api.admissionwala.com/api/fetch-data-by-column?key=12321&table_name=tbl_exam&columns=id,exam_name,short_name,short_description&start=${startIndex}&end=${endIndex}`;
       response = await fetch(fullUrl, {
         method: "GET",
       });

@@ -295,7 +295,7 @@ const useAppStore = create((set) => ({
 
   fetchCollegesByQuery: async (q) => {
     try {
-      let fullUrl = `https://admissioninnepal.in/api/search-college-course-exam-listing?table_name=college&search_query=${q}`;
+      let fullUrl = `https://api.admissionwala.com/api/search-college-course-exam-listing?table_name=college&search_query=${q}`;
       const response = await fetch(fullUrl, { method: "GET" });
       if (!response.ok) {
         throw new Error("Failed to fetch colleges");
@@ -310,7 +310,7 @@ const useAppStore = create((set) => ({
   },
   fetchCoursesByQuery: async (q) => {
     try {
-      let fullUrl = `https://admissioninnepal.in/api/search-college-course-exam-listing?table_name=course&search_query=${q}`;
+      let fullUrl = `https://api.admissionwala.com/api/search-college-course-exam-listing?table_name=course&search_query=${q}`;
       const response = await fetch(fullUrl, { method: "GET" });
       if (!response.ok) {
         throw new Error("Failed to fetch courses");
@@ -325,7 +325,7 @@ const useAppStore = create((set) => ({
   },
   fetchExamsByQuery: async (q) => {
     try {
-      let fullUrl = `https://admissioninnepal.in/api/search-college-course-exam-listing?table_name=exam&search_query=${q}`;
+      let fullUrl = `https://api.admissionwala.com/api/search-college-course-exam-listing?table_name=exam&search_query=${q}`;
       const response = await fetch(fullUrl, { method: "GET" });
       if (!response.ok) {
         throw new Error("Failed to fetch exams");
@@ -445,7 +445,7 @@ const useAppStore = create((set) => ({
     try {
       set({ isLoading: true });
       const response = await fetch(
-        "https://admissioninnepal.in/api/get-data/region"
+        "https://api.admissionwala.com/api/get-data/region"
       );
       if (!response.ok) {
         throw new Error("Failed to fetch regions");
@@ -475,7 +475,7 @@ const useAppStore = create((set) => ({
       set({ isLoading: true }); // Set loading state to true
 
       const response = await fetch(
-        "https://admissioninnepal.in/api/fetch-filter-data",
+        "https://api.admissionwala.com/api/fetch-filter-data",
         {
           method: "POST",
           headers: {
@@ -525,7 +525,7 @@ const useAppStore = create((set) => ({
     try {
       set({ isLoading: true });
       const response = await fetch(
-        "https://admissioninnepal.in/api/fetch-data-by-column?key=12321&table_name=tbl_news_category&columns=id,news_category as name"
+        "https://api.admissionwala.com/api/fetch-data-by-column?key=12321&table_name=tbl_news_category&columns=id,news_category as name"
       );
       if (!response.ok) {
         throw new Error("Failed to fetch news category");
@@ -538,7 +538,7 @@ const useAppStore = create((set) => ({
   },
   fetchNewsByCategory: async (id) => {
 
-    let url = 'https://admissioninnepal.in/api/college-course-exam-category-news?category_id='
+    let url = 'https://api.admissionwala.com/api/college-course-exam-category-news?category_id='
 
     try {
       set({ isLoading: true });

@@ -36,7 +36,7 @@ const ExamDetails = async ({ params, searchParams }) => {
       console.error("Invalid key: key is undefined or null.");
       return null;
     }
-    const fullUrl = `https://admissioninnepal.in/api/fetch-data-by-column?key=12321&table_name=tbl_exam&condition=id,${key}`;
+    const fullUrl = `https://api.admissionwala.com/api/fetch-data-by-column?key=12321&table_name=tbl_exam&condition=id,${key}`;
 
     try {
       const response = await fetch(fullUrl, { method: "GET" });
@@ -56,7 +56,27 @@ const ExamDetails = async ({ params, searchParams }) => {
   }
   async function fetchNewsData(key) {
       try {
-        const full_url = `https://admissioninnepal.in/api/college-course-exam-category-news?exam_id=${key}`;
+        const full_url = `https://api.admissionwala.com/api/college-course-exam-category-news?exam_id=${key}`;
+  
+        const response = await fetch(full_url, { method: "GET" });
+  
+        if (!response.ok) {
+          console.error(
+            `Failed to fetch college news. Status: ${response.status}`
+          );
+          throw new Error("Failed to fetch college data");
+        }
+  
+        const data = await response.json();
+        return data.data;
+      } catch (error) {
+        console.error("Error fetching data:", error.message);
+        return null;
+      }
+    }
+    async function fetchFaqData(key) {
+      try {
+        const full_url = `https://api.admissionwala.com/api/college-course-exam-faq??exam_id=${key}`;
   
         const response = await fetch(full_url, { method: "GET" });
   
@@ -76,6 +96,7 @@ const ExamDetails = async ({ params, searchParams }) => {
     }
   const examData = await fetchExamData(exam_id);
   const newsData = await fetchNewsData(exam_id);
+  const faqData = await fetchFaqData(exam_id);
   const examDetailsTabs = [
     "Overview",
     "Eligibility",
@@ -122,56 +143,6 @@ const ExamDetails = async ({ params, searchParams }) => {
     },
   ];
 
-  const examNews = [
-    {
-      img: "https://example.com/exam1.jpg",
-      title: "Mathematics Semester Exam Scheduled",
-      date: "20 January 2025",
-      time: "10:00 AM",
-    },
-    {
-      img: "https://example.com/exam2.jpg",
-      title: "Physics Lab Practical Exams Announced",
-      date: "22 January 2025",
-      time: "1:00 PM",
-    },
-    {
-      img: "https://example.com/exam3.jpg",
-      title: "Chemistry Viva to be Held Next Week",
-      date: "25 January 2025",
-      time: "11:00 AM",
-    },
-    {
-      img: "https://example.com/exam4.jpg",
-      title: "Mid-Semester Exams Start from 30th January",
-      date: "30 January 2025",
-      time: "9:00 AM",
-    },
-    {
-      img: "https://example.com/exam5.jpg",
-      title: "English Language Exam Rescheduled",
-      date: "05 February 2025",
-      time: "2:00 PM",
-    },
-    {
-      img: "https://example.com/exam6.jpg",
-      title: "Final Year Project Evaluations Begin",
-      date: "10 February 2025",
-      time: "12:00 PM",
-    },
-    {
-      img: "https://example.com/exam7.jpg",
-      title: "Computer Science Department Exams Scheduled",
-      date: "15 February 2025",
-      time: "3:30 PM",
-    },
-    {
-      img: "https://example.com/exam8.jpg",
-      title: "Electrical Engineering Practical Exam Dates Announced",
-      date: "20 February 2025",
-      time: "4:00 PM",
-    },
-  ];
 
   const jeeMainFeeData = {
     heading: "Category Wise JEE Main Fee 2024",
@@ -237,53 +208,6 @@ const ExamDetails = async ({ params, searchParams }) => {
     ],
   };
 
-  const faQ = [
-    {
-      title: "What is the duration of the B.Tech program?",
-      description:
-        "The B.Tech program is typically designed to span 4 years, which are divided into 8 semesters. Each semester includes a balanced combination of theoretical coursework, practical lab sessions, and project-based assignments. In addition, most B.Tech programs incorporate internships or industry exposure in the later stages of the program, allowing students to apply their learning in real-world scenarios. The program structure ensures that students receive a well-rounded education with opportunities to build both technical and soft skills.",
-    },
-    {
-      title: "What specializations are available in B.Tech?",
-      description:
-        "The B.Tech program offers a wide range of specializations to cater to diverse interests and career goals. Popular specializations include Computer Science Engineering, Mechanical Engineering, Electrical Engineering, Civil Engineering, Electronics and Communication Engineering, and Information Technology. Each specialization focuses on specific industry needs, ensuring that graduates have the necessary expertise to succeed in their chosen field. Some institutions also offer niche specializations such as Artificial Intelligence, Robotics, Data Science, and Biotechnology to align with emerging trends in technology.",
-    },
-    {
-      title: "What are the eligibility criteria for admission?",
-      description:
-        "To be eligible for admission to a B.Tech program, candidates must have completed their 12th standard with a focus on core subjects such as Physics, Chemistry, and Mathematics. A minimum percentage or grade, often around 50% to 60%, is required, although this can vary depending on the institution and entrance exam. Most institutes also require candidates to clear a national, state, or institutional-level entrance exam, such as JEE Main, JEE Advanced, or other equivalent exams. Additionally, some institutions may have specific reservation policies for different categories of students.",
-    },
-    {
-      title: "How is the B.Tech program structured?",
-      description:
-        "The B.Tech program is structured to provide students with a solid foundation in engineering principles while also offering flexibility to specialize in various areas. The program typically starts with foundational courses in mathematics, physics, chemistry, and basic engineering concepts. As students progress, they delve into more advanced subjects related to their chosen specialization. The curriculum includes lectures, tutorials, hands-on lab work, and group projects to foster teamwork and practical problem-solving skills. In the final year, students often work on capstone projects or thesis work, which are integral to their learning and often involve collaborations with industry partners.",
-    },
-    {
-      title: "What is the scope after completing a B.Tech?",
-      description:
-        "Upon completing a B.Tech degree, students have multiple career paths to explore. Many graduates opt to enter the workforce in industries such as software development, manufacturing, infrastructure, telecommunications, and research and development. Popular job roles include software engineer, hardware engineer, civil engineer, and mechanical designer. Alternatively, graduates may choose to further their studies by pursuing a Master's degree (M.Tech), which offers deeper knowledge and can lead to higher-level positions. For those interested in management, an MBA could also be a viable option. The technical skills gained during B.Tech open doors to international opportunities in global tech companies and startups.",
-    },
-    {
-      title: "Is there any provision for scholarships?",
-      description:
-        "Yes, many B.Tech institutions offer scholarships to support students financially. These scholarships can be based on merit, financial need, or performance in entrance exams. For instance, top-performing students may receive merit-based scholarships, while government schemes offer financial aid to students from economically weaker sections. Private organizations and industries also sponsor scholarships for students excelling in certain engineering domains. Some institutions may also offer fee waivers or discounts for students from underrepresented or marginalized communities. Students should explore all available scholarship options and apply early to benefit from these opportunities.",
-    },
-    {
-      title: "What entrance exams are required for admission?",
-      description:
-        "Admission to B.Tech programs typically requires students to clear an entrance exam. The most widely recognized exam is the Joint Entrance Examination (JEE), which is conducted in two parts: JEE Main and JEE Advanced. JEE Main is used for admission to most engineering colleges, while JEE Advanced is required for admission to the prestigious IITs (Indian Institutes of Technology). In addition to JEE, many states conduct their own entrance exams, such as BITSAT, VITEEE, and SRMJEEE, for admission to local universities. Some institutions also have their own admission exams or may offer direct admissions based on 12th-grade marks or prior academic performance.",
-    },
-    {
-      title: "Are there any internships during the B.Tech program?",
-      description:
-        "Yes, internships are an integral part of most B.Tech programs. These internships typically take place during the summer or winter breaks and provide students with the opportunity to gain hands-on experience in the industry. Internships allow students to apply their academic knowledge to real-world problems, giving them practical insights into the workings of the engineering and technology sectors. Students often work with industry professionals, which can help them develop important professional skills such as communication, project management, and problem-solving. Successful internships may also lead to job offers from the host company or help students build valuable connections for future employment.",
-    },
-    {
-      title: "What kind of job opportunities are available after B.Tech?",
-      description:
-        "Graduates of the B.Tech program are highly sought after by employers across a variety of industries. Common job roles include software developer, systems engineer, civil engineer, mechanical engineer, electrical engineer, data analyst, and project manager. Many students find employment in tech companies, manufacturing firms, research labs, construction companies, and telecom sectors. Additionally, B.Tech graduates have the option to work in emerging fields like Artificial Intelligence, Machine Learning, Cybersecurity, and Robotics. The growing demand for skilled engineers in both traditional and cutting-edge industries ensures a steady supply of job opportunities for B.Tech graduates.",
-    },
-  ];
 
   const collegeNews = [
     {
@@ -554,7 +478,9 @@ const ExamDetails = async ({ params, searchParams }) => {
       category: "sports",
     },
   ];
-
+  // if (!false) {
+  //   return <h1>hello</h1>;
+  // }
   return (
     <>
     <ExamSEO/>
@@ -718,10 +644,10 @@ const ExamDetails = async ({ params, searchParams }) => {
       <div className="both-side-padding mt-3 mb-5 !container mx-auto">
         <CommentForm />
         <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
-          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-2 md:order-none bg-white border px-2 py-4 md:px-4 rounded-lg h-full">
             <TrendingCourses />
           </div>
-          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-1 border px-2 bg-white py-4 md:px-4 rounded-lg h-full">
             <TrendingExams />
           </div>
         </div>
@@ -729,12 +655,12 @@ const ExamDetails = async ({ params, searchParams }) => {
           <span className="">College</span> Related News
         </h2>
         <News object={collegeNews} />
-        <div className="py-3 mt-5 px-2 rounded-lg bg-[var(--college-card-bg-color)]">
+        <div className="mt-5">
           <h2 className="text-lg mb-5 font-raleway font-bold">
             <span className="">FaQ&apos;S</span> About
             Exams
           </h2>
-          <MajorAccordion object={faQ} />
+          <MajorAccordion object={faqData} />
           <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">
             Did you get your answer?
             <span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] ">

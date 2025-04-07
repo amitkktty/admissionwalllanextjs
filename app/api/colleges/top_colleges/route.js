@@ -8,7 +8,7 @@ export async function GET(req) {
     let response;
     // Fetch data from the external API
     if (!courseId) {
-      response = await fetch("https://admissioninnepal.in/api/top-college", {
+      response = await fetch("https://api.admissionwala.com/api/top-college", {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -17,7 +17,7 @@ export async function GET(req) {
       });
     } else {
       response = await fetch(
-        `https://admissioninnepal.in/api/college-by-course_id?course_id=${courseId}&key=12321`,
+        `https://api.admissionwala.com/api/college-by-course_id?course_id=${courseId}&key=12321`,
         {
           method: "GET",
         }

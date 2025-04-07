@@ -19,7 +19,8 @@ const Course = async ({ params, searchParams }) => {
   const server_url = process.env.NEXT_PUBLIC_SERVER_URL;
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
 
-  const course_id = parseInt(params.course_key.split("-")[0]); // Extract the dynamic route parameter
+  const course_id = parseInt(params.course_key.split("-")[0]);
+   // Extract the dynamic route parameter
   // const active = addSpacesBetweenWords(searchParams.active);
 
   async function fetchCourseData(key) {
@@ -27,7 +28,7 @@ const Course = async ({ params, searchParams }) => {
       console.error("Invalid key: key is undefined or null.");
       return null;
     }
-    const fullUrl = `https://admissioninnepal.in/api/fetch-data-by-column?key=12321&table_name=tbl_course&columns=&start=0&end=3&condition=id,${key}`;
+    const fullUrl = `https://api.admissionwala.com/api/fetch-data-by-column?key=12321&table_name=tbl_course&columns=&start=0&end=3&condition=id,${key}`;
 
     try {
       const response = await fetch(fullUrl, { method: "GET" });
@@ -47,7 +48,27 @@ const Course = async ({ params, searchParams }) => {
   }
   async function fetchNewsData(key) {
     try {
-      const full_url = `https://admissioninnepal.in/api/college-course-exam-category-news?course_id=${key}`;
+      const full_url = `https://api.admissionwala.com/api/college-course-exam-category-news?course_id=${key}`;
+
+      const response = await fetch(full_url, { method: "GET" });
+
+      if (!response.ok) {
+        console.error(
+          `Failed to fetch college news. Status: ${response.status}`
+        );
+        throw new Error("Failed to fetch college data");
+      }
+
+      const data = await response.json();
+      return data.data;
+    } catch (error) {
+      console.error("Error fetching data:", error.message);
+      return null;
+    }
+  }
+  async function fetchFaqData(key) {
+    try {
+      const full_url = `https://api.admissionwala.com/api/college-course-exam-faq??course_id=${key}`;
 
       const response = await fetch(full_url, { method: "GET" });
 
@@ -67,6 +88,8 @@ const Course = async ({ params, searchParams }) => {
   }
   const courseData = await fetchCourseData(course_id);
   const newsData = await fetchNewsData(course_id);
+  const faqData = await fetchFaqData(course_id)
+
   const bTechCourseHighlight = {
     heading: "B.Tech Course Highlight",
     description:
@@ -789,7 +812,7 @@ const Course = async ({ params, searchParams }) => {
           <div className="flex flex-col md:flex-row md:justify-between h-full items-center text-white gap-3">
             <div className="md:w-[80%]">
               <h1 className="md:text-[27px] text-[20px] font-raleway font-bold">
-                {removeDoubleQuotes(courseData.course_short_name) || "hello"} (
+                {removeDoubleQuotes(courseData.course_short_name)} (
                 {removeDoubleQuotes(courseData.course_name)})
               </h1>
               <p className="text-sm">
@@ -1085,21 +1108,21 @@ const Course = async ({ params, searchParams }) => {
 
       <div className="both-side-padding mt-3 mb-5 !container mx-auto">
         <div className="flex mb-5 flex-col md:flex-row gap-8 justify-between">
-          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-2 md:order-none border px-2 py-4 bg-white md:px-4 rounded-lg h-full">
             <TrendingCourses />
           </div>
-          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-1 border px-2 py-4 md:px-4 bg-white rounded-lg h-full">
             <TrendingExams />
           </div>
         </div>
         <CommentForm />
       </div>
       <div className="both-side-padding mb-5 !container mx-auto">
-        <div className="py-3 mt-5 px-2 rounded-lg bg-[var(--college-card-bg-color)]">
+        <div className="mt-5 ">
           <h2 className="text-lg mb-5 font-raleway font-bold">
-            <span className="">FaQ&apos;S</span> About B.Tech !
+            <span className="">FaQ&apos;S</span> About {removeDoubleQuotes(courseData.course_short_name)} !
           </h2>
-          <MajorAccordion object={faQ} />
+          <MajorAccordion object={faqData} />
           <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">
             Did you get your answer?
             <span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] ">

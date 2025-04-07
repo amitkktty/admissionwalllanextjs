@@ -17,20 +17,24 @@ import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
 import { IoPrint } from "react-icons/io5";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
-import { parseArrayFromString, parseStringIntoArray, removeDoubleQuotes } from "../helperFuncions";
+import {
+  parseArrayFromString,
+  parseStringIntoArray,
+  removeDoubleQuotes,
+  sanitizeEditorHtml,
+} from "../helperFuncions";
 import FacilitiesCard from "./FacilitiesCard";
 import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
 import FacalityCard from "@/components/FacalityCard";
 import Confused from "@/components/Confused";
 
-const CollegeDetailsTabContent = ({ collegeData }) => {
+const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
   const [viewAll, setViewAll] = useState(false);
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
 
-
-  console.log("collegeData352253254", (collegeDetails));
+  console.log("collegeDetails352253254", collegeDetails);
 
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name
@@ -156,7 +160,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
   }
 
   const universityDetails = generateUniversityDetails(collegeDetails);
-
 
   const eligibleByCourse = {
     heading: "NIT Patna Eligibility and Fee Structure : 2024",
@@ -331,58 +334,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
     "Payment",
   ];
 
-  const nitPatnaFAQs = [
-    {
-      title: "What are the courses offered at NIT Patna?",
-      description:
-        "NIT Patna offers undergraduate, postgraduate, and doctoral programs in engineering, architecture, and sciences. Popular courses include B.Tech, M.Tech, B.Arch, and Ph.D.",
-    },
-    {
-      title: "What is the admission process for NIT Patna?",
-      description:
-        "Admissions to undergraduate programs are through JEE Main, while GATE is required for M.Tech admissions. B.Arch admissions are based on NATA or JEE Main Paper 2 scores.",
-    },
-    {
-      title: "Does NIT Patna provide hostel facilities?",
-      description:
-        "Yes, NIT Patna provides separate hostel facilities for boys and girls with amenities like Wi-Fi, mess, and recreational areas.",
-    },
-    {
-      title: "What are the placement statistics of NIT Patna?",
-      description:
-        "NIT Patna has a strong placement record, with top recruiters visiting the campus. The average placement percentage is over 90%, with students securing roles in renowned companies.",
-    },
-    {
-      title: "What is the fee structure for B.Tech at NIT Patna?",
-      description:
-        "The approximate fee for the B.Tech program is around ₹1.5 lakh per year, excluding hostel and other charges. Fee waivers and scholarships are available for eligible students.",
-    },
-    {
-      title: "How is the campus life at NIT Patna?",
-      description:
-        "Campus life at NIT Patna is vibrant, with various student clubs, cultural events, and technical fests that provide opportunities for skill development and networking.",
-    },
-    {
-      title: "Are scholarships available at NIT Patna?",
-      description:
-        "Yes, NIT Patna offers scholarships and financial assistance to meritorious and economically weaker students. Scholarships are provided based on academic performance and category.",
-    },
-    {
-      title: "What is the cutoff for NIT Patna admissions?",
-      description:
-        "The cutoff varies each year based on the course and category. For B.Tech, the cutoff is determined by JEE Main ranks and differs across disciplines.",
-    },
-    {
-      title: "Does NIT Patna have industry collaborations?",
-      description:
-        "Yes, NIT Patna has collaborations with various industries and organizations, providing students with internship opportunities and exposure to real-world challenges.",
-    },
-    {
-      title: "What is the alumni network of NIT Patna like?",
-      description:
-        "NIT Patna boasts a strong alumni network with graduates excelling in diverse fields worldwide. Alumni often participate in events and mentor current students.",
-    },
-  ];
   const collegeFeatures = [
     {
       name: "Infrastructure",
@@ -744,7 +695,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
       },
     ],
   };
- 
 
   const collegeFacilities = [
     "Library",
@@ -756,8 +706,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
   return (
     <>
-    
-    
       {(tabActiveTab === "Info" || tabActiveTab === "Course & Fee") && (
         <div>
           {tabActiveTab === "Info" && (
@@ -780,9 +728,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                       !viewAll && "line-clamp-6"
                     } max-w-none `}
                     dangerouslySetInnerHTML={{
-                      __html: removeDoubleQuotes(
+                      __html: sanitizeEditorHtml(
                         collegeDetails.about_college
-                      ).replace(/\n/g, "</br>"),
+                      ),
                     }}
                   />
 
@@ -818,7 +766,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   of College
                 </h3>
 
-                <FacilitiesCard object={collegeFacilities} />
+                <FacilitiesCard object={collegeDetails.facility_name} />
               </div>
 
               <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
@@ -950,7 +898,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             </>
           )}
 
-         <Confused/>
+          <Confused />
 
           {tabActiveTab === "Info" && (
             <>
@@ -964,9 +912,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   </h3>
                   <div
                     dangerouslySetInnerHTML={{
-                      __html: removeDoubleQuotes(
+                      __html: sanitizeEditorHtml(
                         collegeDetails.eligibility
-                      ).replace(/\n/g, "</br>"),
+                      ),
                     }}
                   />
                 </div>
@@ -982,9 +930,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
                   <div
                     dangerouslySetInnerHTML={{
-                      __html: removeDoubleQuotes(
+                      __html: sanitizeEditorHtml(
                         collegeDetails.document_required
-                      ).replace(/\n/g, "</br>"),
+                      ),
                     }}
                   />
                 </div>
@@ -1000,9 +948,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   </h3>
                   <div
                     dangerouslySetInnerHTML={{
-                      __html: removeDoubleQuotes(
+                      __html: sanitizeEditorHtml(
                         collegeDetails.facility
-                      ).replace(/\n/g, "</br>"),
+                      ),
                     }}
                   />
                 </div>
@@ -1017,9 +965,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                 {removeDoubleQuotes(collegeDetails.admission_process) && (
                   <div
                     dangerouslySetInnerHTML={{
-                      __html: removeDoubleQuotes(
+                      __html: sanitizeEditorHtml(
                         collegeDetails.admission_process
-                      ).replace(/\n/g, "</br>"),
+                      ),
                     }}
                   />
                 )}
@@ -1062,9 +1010,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
                   </h3>
                   <div
                     dangerouslySetInnerHTML={{
-                      __html: removeDoubleQuotes(
+                      __html: sanitizeEditorHtml(
                         collegeDetails.why_study_this_college
-                      ).replace(/\n/g, "</br>"),
+                      ),
                     }}
                   />
                 </div>
@@ -1103,9 +1051,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
               </h3>
               <div
                 dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(
+                  __html: sanitizeEditorHtml(
                     collegeDetails.eligibility
-                  ).replace(/\n/g, "</br>"),
+                  ),
                 }}
               />
             </div>
@@ -1119,9 +1067,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
 
               <div
                 dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(
+                  __html: sanitizeEditorHtml(
                     collegeDetails.document_required
-                  ).replace(/\n/g, "</br>"),
+                  ),
                 }}
               />
             </div>
@@ -1134,9 +1082,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             {removeDoubleQuotes(collegeDetails.admission_process) && (
               <div
                 dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(
+                  __html: sanitizeEditorHtml(
                     collegeDetails.admission_process
-                  ).replace(/\n/g, "</br>"),
+                  ),
                 }}
               />
             )}
@@ -1151,26 +1099,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={seatIntakeByCourse} />
           </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <h1 className="text-lg md:text-xl mb-3  font-bold">
-              How can I prepare for admission to NIT Patna
-            </h1>
-            <p
-              data-aos="fade-up"
-              className="text-sm text-[var(--muted-color)] mb-3"
-            >
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Natus
-              maxime magnam vero! Quaerat fugit laborum commodi nemo harum,
-              recusandae nisi? Molestias praesentium quam quisquam ex tempore
-              dolorum saepe fugit modi repellat reprehenderit facilis assumenda,
-              deserunt perspiciatis consequatur iusto laudantium officia nisi.
-              Pariatur aliquid officiis, voluptatum atque deserunt ea ducimus
-              ut!
-            </p>
-            <ul className=" mt-3 list-disc pl-6 text-sm text-[var(--muted-color)]">
-              <ListMap object={dummyArray} />
-            </ul>
-          </div>
+
         </>
       )}
       {tabActiveTab === "Placement" && (
@@ -1182,10 +1111,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             <div
               className=" prose-p:text-lg prose-p:font-semibold prose-table:mt-3"
               dangerouslySetInnerHTML={{
-                __html: removeDoubleQuotes(collegeDetails.placement).replace(
-                  /\n/g,
-                  "</br>"
-                ),
+                __html: sanitizeEditorHtml(collegeDetails.placement),
               }}
             />
           </div>
@@ -1193,10 +1119,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             <div className="custom-table">
               <div
                 dangerouslySetInnerHTML={{
-                  __html: removeDoubleQuotes(collegeDetails.placements).replace(
-                    /\n/g,
-                    "</br>"
-                  ),
+                  __html: sanitizeEditorHtml(collegeDetails.placements),
                 }}
               />
             </div>
@@ -1220,11 +1143,13 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             <h1 data-aos="fade-right" className="text-xl font-bold  mb-3 ">
               {removeDoubleQuotes(collegeDetails.college_name)} Faculties
             </h1>
-           <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-3">
-            {parseArrayFromString(collegeDetails.faculty_details).map((faculty, index) => (
-              <FacalityCard key={index} object={faculty} />
-            ))}
-          </div> 
+            <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-3">
+              {parseArrayFromString(collegeDetails.faculty_details).map(
+                (faculty, index) => (
+                  <FacalityCard key={index} object={faculty} />
+                )
+              )}
+            </div>
           </div>
         )}
       {tabActiveTab === "Hostel & Campus" &&
@@ -1233,9 +1158,9 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
             <div
               className=" prose-p:text-sm"
               dangerouslySetInnerHTML={{
-                __html: removeDoubleQuotes(
+                __html: sanitizeEditorHtml(
                   collegeDetails.hotel_details
-                ).replace(/\n/g, "</br>"),
+                ),
               }}
             />
           </div>
@@ -1245,10 +1170,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           <div
             className="custom-table prose-p:text-sm"
             dangerouslySetInnerHTML={{
-              __html: removeDoubleQuotes(collegeDetails.scholarship).replace(
-                /\n/g,
-                "</br>"
-              ),
+              __html: sanitizeEditorHtml(collegeDetails.scholarship),
             }}
           />
         </div>
@@ -1293,8 +1215,6 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
           </div>
         </>
       )}
-
- 
 
       <div className="bg-gradient-to-r from-[var(--color1)] to-[var(--color2)] my-5 relative flex justify-between rounded-lg p-3">
         <div
@@ -1391,7 +1311,7 @@ const CollegeDetailsTabContent = ({ collegeData }) => {
         <h3 data-aos="fade-right" className="text-lg  mb-3 font-extrabold ">
           FAQ&apos;s About JEE Mains !
         </h3>
-        <MajorAccordion object={nitPatnaFAQs} />
+        <MajorAccordion object={faqData} />
         <p className="text-center  mt-4 text-sm font-semibold text-[var(--muted-color)]">
           Did you get your answer?
           <span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] ">
