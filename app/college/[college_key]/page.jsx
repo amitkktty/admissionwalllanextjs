@@ -69,7 +69,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
       }
 
       const data = await response.json();
-      return data.data;
+      return data.data.data;
     } catch (error) {
       console.error("Error fetching data:", error.message);
       return null;
@@ -102,7 +102,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
 
   // if (!collegeData.collegeCourseDetails.length) notFound();
 
-  console.log('newsData452515125',newsData.latest)
+  console.log('newsData4525151251',newsData)
 
   const categories = [
     "Admissions",
