@@ -3,8 +3,13 @@ import { removeDoubleQuotes } from "@/app/helperFuncions";
 import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
 import SelectTest from "../test/SelectTest";
+import useAppStore from "@/Store/useAppStore";
+
+
+
 
 const NewsLetter = () => {
+  const {showToast } = useAppStore();
   const [courses, setCourses] = useState([]);
   const [formData, setFormData] = useState({
     email: "",
@@ -23,16 +28,43 @@ const NewsLetter = () => {
     setFormData((prev) => ({ ...prev, course: c }));
   };
 
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Submitted Data:", formData);
+
+    try {
+      const apiUrl = "/api/news-letter";
+      const response = await fetch(apiUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setFormData({ email: "", number: "", course: "" });
+        showToast(data.message, 'success');
+
+        // return data;
+      } else {
+        showToast(data.error, 'error');
+
+
+        // return data;
+      }
+    } catch (error) {
+      console.error("An error occurred while making the API call:", error);
+      return { success: false, error: error.message };
+    }
     // reset form data
-    setFormData({ email: "", number: "", course: "" });
   };
 
   useEffect(() => {
@@ -46,6 +78,7 @@ const NewsLetter = () => {
 
   return (
     <>
+
       <div className="flex flex-col items-center justify-center">
         <h2
           data-aos="fade-up"
@@ -102,7 +135,7 @@ const NewsLetter = () => {
         >
           <span className="h-10 px-2 rounded-md overflow-hidden flex justify-between items-center bg-white !w-full">
             <SelectTest
-            selectedValue ={formData.course}
+              selectedValue={formData.course}
               courses={courses}
               fn={handleCourseChange}
               value={formData.course}

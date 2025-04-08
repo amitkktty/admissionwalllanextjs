@@ -935,24 +935,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                   />
                 </div>
               )}
-              {removeDoubleQuotes(collegeDetails.facility) && (
-                <div className="mb-5 rounded-md bg-white p-2">
-                  <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                    Hostel & Mess{" "}
-                    <span className=" text-[var(--active-color)] ">
-                      Facilities
-                    </span>{" "}
-                    For Students
-                  </h3>
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeEditorHtml(
-                        collegeDetails.facility
-                      ),
-                    }}
-                  />
-                </div>
-              )}
+             
               <div className="mb-5 rounded-md bg-white p-2">
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
                   <span className=" text-[var(--active-color)] ">

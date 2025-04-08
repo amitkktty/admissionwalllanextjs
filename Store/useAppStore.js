@@ -33,6 +33,15 @@ const useAppStore = create((set) => ({
   blogCategories: [],
   blogFilter: [],
 
+  toastQueue: [], // Queue of toasts
+  showToast: (message, type = 'info') => {
+    set((state) => ({
+      toastQueue: [...state.toastQueue, { message, type }],
+    }));
+  },
+  clearToast: () => set({ toastQueue: [] }), // Clear the entire queue
+  removeToast: () => set((state) => ({ toastQueue: state.toastQueue.slice(1) })),
+
   // Action to toggle the search state
   activeCourseId: null, // Default state
   setActiveCourseId: (id) => set({ activeCourseId: id }),

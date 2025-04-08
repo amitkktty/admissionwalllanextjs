@@ -42,7 +42,13 @@ const CollapsibleFilter = ({
         // onClick={() => onOpen(category)}
       >
         <h2 className="text-md capitalize font-semibold">
-          {category.includes("_") ? category.replace(/_/g, " ") : category}
+          {
+            category.includes("filter") // Check if the category contains "filter"
+              ? category
+                  .replace(/filter/gi, "") // Remove "filter" (case-insensitive)
+                  .replace(/_/g, " ") // Replace underscores with spaces
+              : category.replace(/_/g, " ") // If "filter" is not present, just replace underscores
+          }
         </h2>
         <button>{isOpen ? "−" : "+"}</button>
       </div>
@@ -111,7 +117,7 @@ const MajorFilter = () => {
     setIsFilterChange,
     filterPageName,
     setCollegeSelectedFilters,
-    collegeSelectedFilters
+    collegeSelectedFilters,
   } = useAppStore();
 
   const [selectedFilters, setSelectedFilters] = useState({});
@@ -128,7 +134,7 @@ const MajorFilter = () => {
   useEffect(() => {
     setIsFilterChange(true);
 
-    setCollegeSelectedFilters(selectedFilters)
+    setCollegeSelectedFilters(selectedFilters);
     // if (filterPageName === "college") {
     //   const url = new URL(collegeListingApi); // Always get the latest API URL
 
@@ -145,14 +151,13 @@ const MajorFilter = () => {
     //   }
 
     //   const apiUrl = url.toString();
-   
+
     // }
   }, [selectedFilters, filterPageName]);
 
-
-  useEffect(()=>{
-    console.log('collegeSelectedFilters',collegeSelectedFilters);
-  },[collegeSelectedFilters])
+  useEffect(() => {
+    console.log("collegeSelectedFilters", collegeSelectedFilters);
+  }, [collegeSelectedFilters]);
 
   const handleCheckboxChange = (category, itemId) => {
     if (!category) return;
