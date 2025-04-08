@@ -53,7 +53,7 @@ const Toast = () => {
 
   return (
     <motion.div
-      className={`fixed top-5 right-5 p-4 rounded-lg shadow-md ${getToastStyle()} transition-transform transform ${
+      className={`fixed z-[9999999999999999999999999999999] top-5 right-1 md:right-5 p-4 rounded-lg shadow-md ${getToastStyle()} transition-transform transform ${
         isClosing ? 'toast-slide-out' : 'toast-bounce'
       }`}
       initial={{ opacity: 0 }}

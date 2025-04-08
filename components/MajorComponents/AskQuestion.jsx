@@ -2,7 +2,7 @@
 import { IoMdClose } from "react-icons/io";
 import { Dialog, DialogContent } from "../ui/storyPlayerDialog";
 import useAppStore from "@/Store/useAppStore";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 const AskQuestion = () => {
@@ -14,14 +14,47 @@ const AskQuestion = () => {
     setAskedQuestion,
     isUserLoggedIn,
     setAuthModalOpen,
+    showToast,
   } = useAppStore();
-  const inputRef = useRef(null);
 
-  function submitQuestion() {
-    // alert("Question submitted successfully");
-    router.push('/faqs?myQuestionId=5&id=1-'+askedQuestion);
-    setAskedQuestion("");
-    setAskQuestionOpen(false);
+  const inputRef = useRef(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  async function submitQuestion() {
+   
+    setIsLoading(true);
+    try {
+      const FormData = {
+        userId: 25,
+        question: askedQuestion,
+      };
+      const apiUrl = "/api/ask-question";
+      const response = await fetch(apiUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(FormData),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        showToast(data.message, "success");
+        router.push("/faqs?myQuestionId=5&id=1-" + askedQuestion);
+        setAskedQuestion("");
+        setAskQuestionOpen(false);
+        // return data;
+      } else {
+        showToast(data.error, "error");
+
+        // return data;
+      }
+    } catch (error) {
+      console.error("An error occurred while making the API call:", error);
+      return { success: false, error: error.message };
+    }
+    setIsLoading(false);
   }
   function handleSubmit(e) {
     e.preventDefault();
@@ -76,9 +109,18 @@ const AskQuestion = () => {
 
             <button
               type="submit"
-              className="w-full py-2 bg-[var(--active-color)] text-white font-semibold rounded-md"
+              className="w-full flex items-center justify-center gap-3 py-2 bg-[var(--active-color)] text-white font-semibold rounded-md"
             >
-              Submit
+           
+              {isLoading ? (
+                <>
+                  <div class="size-6 border-4 border-t-[var(--active-color)] border-gray-300 rounded-full animate-spin"></div>
+
+                  <span>Processing...</span>
+                </>
+              ) : (
+                <span>Submit</span>
+              )}
             </button>
           </form>
         </div>
