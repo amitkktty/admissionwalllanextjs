@@ -94,9 +94,9 @@ const CollegeCardsFilled = () => {
 
   // Load more colleges
   const handleLoadMore = () => {
-    if (end + 5 < filterResultCount) {
+    if (end + 6 < filterResultCount) {
       setStart(end);
-      setEnd(end + 5);
+      setEnd(end + 6);
     } else {
       setEnd(filterResultCount);
     }
