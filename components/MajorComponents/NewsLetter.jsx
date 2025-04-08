@@ -5,11 +5,9 @@ import { useEffect, useState } from "react";
 import SelectTest from "../test/SelectTest";
 import useAppStore from "@/Store/useAppStore";
 
-
-
-
 const NewsLetter = () => {
-  const {showToast } = useAppStore();
+  const { showToast } = useAppStore();
+  const [isLoading, setIsLoading] = useState(false);
   const [courses, setCourses] = useState([]);
   const [formData, setFormData] = useState({
     email: "",
@@ -28,7 +26,6 @@ const NewsLetter = () => {
     setFormData((prev) => ({ ...prev, course: c }));
   };
 
-
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -36,7 +33,7 @@ const NewsLetter = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    setIsLoading(true)
     try {
       const apiUrl = "/api/news-letter";
       const response = await fetch(apiUrl, {
@@ -51,12 +48,11 @@ const NewsLetter = () => {
 
       if (data.success) {
         setFormData({ email: "", number: "", course: "" });
-        showToast(data.message, 'success');
+        showToast(data.message, "success");
 
         // return data;
       } else {
-        showToast(data.error, 'error');
-
+        showToast(data.error, "error");
 
         // return data;
       }
@@ -64,6 +60,7 @@ const NewsLetter = () => {
       console.error("An error occurred while making the API call:", error);
       return { success: false, error: error.message };
     }
+    setIsLoading(false)
     // reset form data
   };
 
@@ -78,7 +75,6 @@ const NewsLetter = () => {
 
   return (
     <>
-
       <div className="flex flex-col items-center justify-center">
         <h2
           data-aos="fade-up"
@@ -146,10 +142,15 @@ const NewsLetter = () => {
 
         <button
           data-aos="fade-up"
-          className="uppercase h-9 bg-white px-7 text-[var(--active-color)] rounded-lg font-raleway font-semibold text-sm border-[1px] shadow-lg hover:shadow-white border-white hover:border-[var(--active-color)] outline-white transition-all duration-200 ease-in"
+          className=" flex gap-3 h-9 items-center bg-white px-3 text-[var(--active-color)] rounded-lg font-raleway font-semibold text-sm border-[1px] shadow-lg hover:shadow-white border-white hover:border-[var(--active-color)] outline-white transition-all duration-200 ease-in"
           style={{ outline: "2px solid white" }}
         >
-          Subscribe
+          {isLoading?<>
+          <div class="size-6 border-4 border-t-[var(--active-color)] border-gray-300 rounded-full animate-spin"></div>
+
+            <span>Processing...</span>
+          </>:
+          <span className="uppercase">Subscribe</span>}
         </button>
       </form>
     </>
