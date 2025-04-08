@@ -1,3 +1,4 @@
+
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 
 import SmButton from "@/components/SmButton";
@@ -101,6 +102,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
 
   // if (!collegeData.collegeCourseDetails.length) notFound();
 
+  console.log('newsData452515125',newsData.latest)
 
   const categories = [
     "Admissions",

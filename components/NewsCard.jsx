@@ -12,7 +12,7 @@ const NewsCard = ({ object, className }) => {
     const daysDifference = timeDifference / (1000 * 3600 * 24);
     return Math.floor(daysDifference);
   }
-  let days = daysBetweenDates(object.date);
+  let days = daysBetweenDates(object.create_at);
 
   function calculateDaysMonthsYears(totalDays) {
     // Calculate years, months, and days from total days
@@ -60,7 +60,8 @@ const NewsCard = ({ object, className }) => {
     return returnString;
   }
 
-  const formattedDate = days + "days ago";
+  const formattedDate = days === 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`;
+
   const hasMoreThanFourWords = (text) => {
     return text.trim().split(/\s+/).length > 4;
   };
@@ -89,10 +90,10 @@ const NewsCard = ({ object, className }) => {
           <span>{formattedDate}</span>
         </h3>
         <Link
-          href={`/news_updates?category=${object.category}`}
+          href={`/news_updates?category=${object.news_category}`}
           className=" capitalize text-end max-w-fit absolute top-2 right-2 z-10 gap-1 whitespace-nowrap text-xs text-[var(--active-color)] font-semibold  bg-[#ffffffbe] rounded-tr-md rounded-bl-md py-[2px] px-1 flex items-center justify-end"
         >
-          {object.category}
+          {object.news_category}
         </Link>
       </div>
       <div>
@@ -116,11 +117,13 @@ const NewsCard = ({ object, className }) => {
             By:-{" "}
             <Link
               href={`/news_updates/author/${
-                formatString(object.author) || "known"
+                object.author_id +
+                  "-" +
+                  formatString(object.author || object.author_name) || "known"
               }`}
-              className="text-[var(--light-color)]  hover:font-semibold hover:underline"
+              className="text-[var(--active-color)] capitalize hover:font-semibold hover:underline"
             >
-              {object.author || "known"}
+              {object.author || object.author_name}
             </Link>
           </p>
           <Link

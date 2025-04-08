@@ -1,5 +1,3 @@
-"use client";
-
 import { Check, ChevronDown } from "lucide-react";
 
 import {
@@ -32,9 +30,7 @@ const SelectTest = ({ courses, fn, isSm = false, selectedValue }) => {
         </p>
       </PopoverTrigger>
       <PopoverContent
-        className={` max-w-full p-0 ${
-          isSm ? "min-w-full" : "2xl:min-w-[635px] lg:min-w-[645px]"
-        }`}
+        className={`max-w-full p-0 ${isSm ? "min-w-full" : "2xl:min-w-[635px] lg:min-w-[645px]"} overflow-y-auto max-h-96`}
       >
         <Command>
           <CommandInput placeholder="Search course..." className="h-9" />
