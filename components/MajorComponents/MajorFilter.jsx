@@ -151,8 +151,8 @@ const MajorFilter = () => {
 
 
   useEffect(()=>{
-    console.log('collegeSelectedFilters',collegeSelectedFilters);
-  },[collegeSelectedFilters])
+    console.log('collegeFiltersData',filterData);
+  },[filterData])
 
   const handleCheckboxChange = (category, itemId) => {
     if (!category) return;

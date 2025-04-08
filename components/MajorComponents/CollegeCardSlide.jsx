@@ -45,7 +45,7 @@ const CollegeCardSlide = ({ object }) => {
           },
           1536: {
             slidesPerView: 4.5,
-            spaceBetween: 30,
+            spaceBetween: 40,
           },
         }}
         modules={[Autoplay, Navigation, Pagination]}
