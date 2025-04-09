@@ -266,31 +266,32 @@ const page = () => {
 
   const admissionTimeLine = [
     {
-      title: "Register",
+      title: "Registration",
       description:
-        "Create an account on our platform to start your admission process. This helps you track your progress, receive important notifications, and manage your application efficiently.",
+        "Guide students in creating their accounts on the admission platform. Ensure they input accurate details for a smooth process.",
     },
     {
-      title: "Fill Application Form",
+      title: "Application Form Review",
       description:
-        "Provide accurate personal, academic, and contact details in the application form. Ensure all information is correct to avoid any processing delays.",
+        "Assist students in filling out their application forms. Double-check for completeness and accuracy before submission.",
     },
     {
-      title: "Upload Documents",
+      title: "Document Verification",
       description:
-        "Submit the necessary documents such as mark sheets, ID proof, and photographs. Ensure that all uploaded files meet the required format and size.",
+        "Verify students' documents (mark sheets, ID proof, etc.) to ensure they meet the college’s admission requirements.",
     },
     {
-      title: "Pay Application Fee",
+      title: "Fee Payment Assistance",
       description:
-        "Complete the payment for the application fee using secure online payment methods. Keep a copy of the receipt for future reference.",
+        "Guide students through the secure online fee payment process. Ensure they keep a record of payment receipts for future reference.",
     },
     {
-      title: "Admission Confirmation",
+      title: "Final Confirmation",
       description:
-        "Once your application is reviewed and accepted, you will receive an admission confirmation. Complete the remaining formalities to secure your seat.",
+        "After application review, confirm the student’s admission. Assist them with the final steps to secure their seat in the college.",
     },
   ];
+  
 
   return (
     <>

@@ -32,7 +32,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
 
-  console.log("collegeDetails352253254", collegeDetails);
+  console.log("collegeDetails352253254", parseArrayFromString(collegeDetails.faculty_details));
 
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name
@@ -694,13 +694,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
     ],
   };
 
-  const collegeFacilities = [
-    "Library",
-    "Hostel Accommodation",
-    "Sports Complex",
-    "Cafeteria",
-    "Auditorium",
-  ];
+ 
 
   return (
     <>
@@ -1167,7 +1161,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
         </div>
       )} */}
 
-      {tabActiveTab !== "Review" && (
+      {(tabActiveTab !== "Review" || tabActiveTab === "Gallery") && (
         <>
           <div className="w-full  h-[300px] bg-white rounded-lg overflow-hidden ">
             <ReactPlayer

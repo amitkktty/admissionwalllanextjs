@@ -282,7 +282,7 @@ const page = () => {
               src="https://images.pexels.com/photos/935979/pexels-photo-935979.jpeg?auto=compress&cs=tinysrgb&w=600"
               alt="details_img"
             />
-            <div className=" text-[var(--muted-color)] flex flex-wrap md:flex-nowrap justify-between items-center text-sm mt-1 px-2">
+            <div className="  text-[var(--muted-color)] flex flex-wrap w-full md:flex-nowrap justify-between items-center text-sm mt-1 md:mt-2 px-2">
               <div className="flex w-full mb-3 md:mb-0 gap-3 justify-between md:justify-normal items-center">
                 <p>
                   By-{" "}
@@ -295,7 +295,9 @@ const page = () => {
                 </p>
                 <p>{formatDate("2024-12-27")}</p>
               </div>
-              <SocialShare text="Read this News    " isGoogle isPrint />
+             <div>
+             <SocialShare text="Read this News    " isGoogle isPrint />
+             </div>
             </div>
           </div>
 

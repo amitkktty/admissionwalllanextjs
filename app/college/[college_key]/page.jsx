@@ -69,7 +69,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
       }
 
       const data = await response.json();
-      return data.data.data;
+      return data.data.data || data.data;
     } catch (error) {
       console.error("Error fetching data:", error.message);
       return null;
@@ -125,6 +125,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
     "Info",
     "Course & Fee",
     "Review",
+    "Gallery",
     "Admissions",
     "Placement",
     // "Cutoff",

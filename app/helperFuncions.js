@@ -47,20 +47,22 @@ function parseStringIntoArray(string) {
 
 function parseArrayFromString(professorString) {
   try {
-      // Step 1: Remove outer quotes if present
-      let cleanedString = professorString.trim().replace(/^"|"$/g, '');
+      // Step 1: Remove <p> tags if present
+      let cleanedString = professorString.replace(/^<p>|<\/p>$/g, '').trim();
 
       // Step 2: Replace escaped newlines, carriage returns, and extra spaces
       cleanedString = cleanedString.replace(/\\r\\n/g, '').replace(/\s{2,}/g, ' ');
 
-      // Step 3: Ensure object keys have double quotes
+      // Step 3: Ensure object keys are wrapped in double quotes (valid JSON)
       cleanedString = cleanedString.replace(/([{,])\s*(\w+)\s*:/g, '$1"$2":');
 
-      // Step 4: Remove trailing commas before closing brackets
+      // Step 4: Remove any trailing commas before closing brackets
       cleanedString = cleanedString.replace(/,(\s*[}\]])/g, '$1');
 
-      // Step 5: Parse the cleaned JSON string
-      return JSON.parse(cleanedString);
+      // Step 5: Parse the cleaned string into a JavaScript array of objects
+      const result = JSON.parse(cleanedString);
+
+      return result;
   } catch (error) {
       console.error("Error parsing professor data:", error);
       return [];
