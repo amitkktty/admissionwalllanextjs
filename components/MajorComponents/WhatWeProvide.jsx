@@ -25,9 +25,9 @@ const WhatWeProvide = () => {
             <div className=" absolute bottom-2 left-2">
               <Link
                 href={"/news_updates"}
-                className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md"
+                className="py-1 flex group w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
               >
-                Get Started <FaArrowRightLong />
+                Get Started <span className="transition-all duration-200 ease-in-out md:-ml-4 md:opacity-0 group-hover:ml-0 group-hover:opacity-100"><FaArrowRightLong /></span>
               </Link>
             </div>
           </div>
@@ -52,9 +52,9 @@ const WhatWeProvide = () => {
             <div className=" absolute bottom-2 left-2">
               <Link
                 href={"/news_updates"}
-                className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md"
+                className="py-1 flex group w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
               >
-                Get Started <FaArrowRightLong />
+                Get Started <span className="transition-all duration-200 ease-in-out md:-ml-4 md:opacity-0 group-hover:ml-0 group-hover:opacity-100"><FaArrowRightLong /></span>
               </Link>
             </div>
           </div>
@@ -79,9 +79,9 @@ const WhatWeProvide = () => {
             Stay informed with our real-time updates on your exams, admissions, and career trends at your fingertips</p> <div className=" absolute bottom-2 left-2">
               <Link
                 href={"/news_updates"}
-                className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md"
+                className="py-1 flex group w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
               >
-                Get Started <FaArrowRightLong />
+                Get Started <span className="transition-all duration-200 ease-in-out md:-ml-4 md:opacity-0 group-hover:ml-0 group-hover:opacity-100"><FaArrowRightLong /></span>
               </Link>
             </div>
           </div>
@@ -106,9 +106,9 @@ const WhatWeProvide = () => {
             <div className=" absolute bottom-2 left-2">
               <Link
                 href={"/news_updates"}
-                className="py-1 flex w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  hover:shadow-md hover:bg-transparent hover:text-white hover:shadow-white transition-all duration-200 ease-in-out rounded-md"
+                className="py-1 flex group w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
               >
-                Get Started <FaArrowRightLong />
+                Get Started <span className="transition-all duration-200 ease-in-out md:-ml-4 md:opacity-0 group-hover:ml-0 group-hover:opacity-100"><FaArrowRightLong /></span>
               </Link>
             </div>
           </div>

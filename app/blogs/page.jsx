@@ -10,144 +10,59 @@ import SmButton from "@/components/SmButton";
 import SearchDropdown from "@/components/test/SearchDropdown";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
-import { useState } from "react";
+import useAppStore from "@/Store/useAppStore";
+import { useEffect, useState } from "react";
 import { AiOutlineClear } from "react-icons/ai";
 import { BiSliderAlt } from "react-icons/bi";
+import { FiFilter } from "react-icons/fi";
 import { VscGitStashApply } from "react-icons/vsc";
-import { useEffect } from "react";
-import useAppStore from "@/Store/useAppStore";
-import { button } from "@nextui-org/theme";
 
 const BlogPage = () => {
   const [isFilterOpen, setFilterOpen] = useState(false);
 
   const [selectedFilters, setSelectedFilters] = useState({
-    shortBy: "",
-    exams: [],
-    tags: [],
-    stream:[],
+    shortBy: "1",
+    category: "",
+    stream: "",
   });
+
+  const handleFilters = (category, value) => {
+    setSelectedFilters((prevFilters) => {
+      // If the new value is the same as the previous one, clear it (set to empty string or null)
+      if (prevFilters[category] === value) {
+        return {
+          ...prevFilters,
+          [category]: "", // Set the filter to empty if the value is the same
+        };
+      }
+
+      // Otherwise, update the selected filter
+      return {
+        ...prevFilters,
+        [category]: value,
+      };
+    });
+  };
 
   const clearFilters = () => {
     setSelectedFilters({
       shortBy: "",
-      exams: [],
-      tags: [],
-    })
-  }
+      category: "",
+      stream: "",
+    });
+  };
 
   useEffect(() => {
-    console.log("selectedFilters")
+    console.log("selectedFilters");
 
-    console.log(selectedFilters)
-  }, [selectedFilters])
+    console.log(selectedFilters);
+  }, [selectedFilters]);
 
   const isAnyFilterSelected =
     selectedFilters.shortBy !== "" ||
-    selectedFilters.exams.length > 0 ||
-    selectedFilters.tags.length > 0;
+    selectedFilters.category !== "" ||
+    selectedFilters.stream !== "";
 
-  const indianColleges = [
-    "Indian Institute of Technology Bombay (IIT Bombay)",
-    "Indian Institute of Technology Delhi (IIT Delhi)",
-    "Indian Institute of Technology Kanpur (IIT Kanpur)",
-    "Indian Institute of Technology Kharagpur (IIT Kharagpur)",
-    "Indian Institute of Technology Madras (IIT Madras)",
-    "Indian Institute of Technology Roorkee (IIT Roorkee)",
-    "Indian Institute of Technology Guwahati (IIT Guwahati)",
-    "Indian Institute of Science Bangalore (IISc)",
-    "University of Delhi",
-    "Banaras Hindu University (BHU)",
-    "Jawaharlal Nehru University (JNU)",
-    "University of Mumbai",
-    "Indian Institute of Management Ahmedabad (IIM Ahmedabad)",
-    "Indian Institute of Management Bangalore (IIM Bangalore)",
-    "Indian Institute of Management Calcutta (IIM Calcutta)",
-    "Indian Institute of Management Lucknow (IIM Lucknow)",
-    "Indian Institute of Management Kozhikode (IIM Kozhikode)",
-    "Indian Institute of Management Indore (IIM Indore)",
-    "Indian Institute of Management Udaipur (IIM Udaipur)",
-    "Indian Institute of Management Shillong (IIM Shillong)",
-    "Indian Institute of Management Rohtak (IIM Rohtak)",
-    "Indian Institute of Management Ranchi (IIM Ranchi)",
-    "Indian Institute of Management Trichy (IIM Trichy)",
-    "Indian Institute of Management Kashipur (IIM Kashipur)",
-    "Indian Institute of Management Bodh Gaya (IIM Bodh Gaya)",
-    "University of Calcutta",
-    "University of Hyderabad",
-    "University of Pune",
-    "University of Chennai",
-    "University of Kolkata",
-    "Jawaharlal Nehru Technological University Hyderabad (JNTU Hyderabad)",
-    "Manipal Academy of Higher Education (MAHE)",
-    "Birla Institute of Technology and Science (BITS Pilani)",
-    "Amity University",
-    "Shiv Nadar University",
-    "VIT University (VIT Vellore)",
-    "Sastra University",
-    "National Institute of Technology Trichy (NIT Trichy)",
-    "National Institute of Technology Surathkal (NIT Surathkal)",
-    "National Institute of Technology Warangal (NIT Warangal)",
-    "National Institute of Technology Rourkela (NIT Rourkela)",
-    "National Institute of Technology Durgapur (NIT Durgapur)",
-    "National Institute of Technology Calicut (NIT Calicut)",
-    "National Institute of Technology Jamshedpur (NIT Jamshedpur)",
-    "National Institute of Technology Kurukshetra (NIT Kurukshetra)",
-    "National Institute of Technology Patna (NIT Patna)",
-    "National Institute of Technology Jaipur (NIT Jaipur)",
-    "University of Rajasthan",
-    "Symbiosis International University",
-    "Shree Guru Gobind Singh Tricentenary University",
-    "Jamia Millia Islamia",
-    "Aligarh Muslim University (AMU)",
-    "Tata Institute of Social Sciences (TISS)",
-    "National Law School of India University (NLSIU)",
-    "National Academy of Legal Studies and Research (NALSAR)",
-    "Rajiv Gandhi Institute of Petroleum Technology",
-    "Bennett University",
-    "Lovely Professional University (LPU)",
-    "The Northcap University",
-    "The University of Ahmedabad",
-    "Dr. Babasaheb Ambedkar Marathwada University",
-    "Chandigarh University",
-    "Gujarat University",
-    "Delhi Technological University (DTU)",
-    "Birla Institute of Technology (BIT Mesra)",
-    "Indian Agricultural Research Institute (IARI)",
-    "Institute of Chemical Technology Mumbai (ICT Mumbai)",
-    "Institute of Rural Management Anand (IRMA)",
-    "Hindustan Institute of Technology and Science",
-    "Jaypee Institute of Information Technology",
-    "University of Science and Technology",
-    "Indian Institute of Mass Communication (IIMC)",
-    "National Institute of Fashion Technology (NIFT)",
-    "Sardar Vallabhbhai National Institute of Technology (SVNIT)",
-    "University of Madras",
-    "Jadavpur University",
-    "Techno India University",
-    "KIIT University",
-    "UPES Dehradun",
-    "Birla Institute of Technology, Mesra",
-    "School of Planning and Architecture",
-    "NIT Delhi",
-    "NIT Bhopal",
-    "Shivaji University",
-    "Dr. Ram Manohar Lohia National Law University",
-    "University of Mumbai",
-    "Shiv Nadar University",
-    "University of Allahabad",
-    "Maharashtra Institute of Technology (MIT)",
-    "Mysore University",
-    "Jain University",
-    "Patna University",
-    "Sardar Vallabhbhai National Institute of Technology (SVNIT)",
-    "IIT Bhubaneswar",
-    "IIT Gandhinagar",
-    "IIT Jodhpur",
-    "IIT Indore",
-    "IIT Mandi",
-    "IIT Patna",
-  ];
   const blogs = [
     {
       id: 1,
@@ -460,122 +375,34 @@ const BlogPage = () => {
     },
   ];
 
-  // const blogCategories = [
-  //   "Technology",
-  //   "Financial Aid",
-  //   "Education",
-  //   "Wellness",
-  //   "Study Tips",
-  //   "Mental Health",
-  //   "Online Learning",
-  //   "Scholarships",
-  //   "Career Advice",
-  //   "College Life",
-  // ];
-  const filterNames = [
-    "All",
-    "Most Popular",
-    "Trending",
-    "Highly Rated",
-    "Last 7 Days",
-    "This Month",
-    "This Year",
-  ];
-  const topExamsIndia = [
-    "JEE Advanced",
-    "NEET",
-    "UPSC CSE",
-    "CAT",
-    "GATE",
-    "CLAT",
-    "NIFT",
-    "NID DAT",
-    "XAT",
-    "AIIMS PG",
-  ];
+  const {
+    fetchBlogCategory,
+    blogCategories,
+    fetchExams,
+    exams,
+    fetchBlogFilter,
+    blogFilter,
+    fetchStream,
+    stream,
+  } = useAppStore();
 
-  const [selectedBlogCategory, setSelectedBlogCategory] = useState()
-
-  const getAllTags = (blogs) => {
-    const tags = blogs.map((blog) => blog.tag);
-    return [...new Set(tags)];
-  };
-
-  const tags = getAllTags(blogs);
-
-  const filterArray = [
-    "Relevence",
-    "Price (Low to High)",
-    "Price (High to Low)",
-    "Top Rated",
-  ];
-
-  const { fetchBlogCategory, blogCategories, fetchExams, exams,fetchBlogFilter,blogFilter,fetchStream,stream } = useAppStore();
-
-  // const [blogCategories, setBlogCategories] = useState([]);
-
-  // fetch stream data
   useEffect(() => {
     if (stream.length === 0) {
       fetchStream();
     }
-  },[stream, stream.length])
 
-  // fetch blog category
-  useEffect(() => {
     if (blogCategories.length === 0) {
       fetchBlogCategory();
     }
-  }, [fetchBlogCategory, blogCategories.length]); // Re-run only if blogCategories is empty
 
-  // fetch blog filter
-  useEffect(() => {
     if (blogFilter.length === 0) {
       fetchBlogFilter();
     }
-  }, [blogFilter, blogFilter.length]); 
 
-  // fetch exams list.
-  useEffect(() => {
     if (exams.length === 0) {
       fetchExams();
     }
-  }, [exams, exams.length]); // Re-run only if blogCategories is empty
-
-
-  // pass blog category and get that blog to display on page.
-  // useEffect(() => {
-  //   fetch('')
-  // },[selectedBlogCategory])
-
-
-  function handleBlogCategoryChange(id) {
-    console.log(id)
-    setSelectedBlogCategory(id)
-
-  }
-
-  const [examId, setExamId] = useState();
-  // update state and call api to fetch 5 blog based on exam category
-  function handleBlogExamChange(id) {
-    console.log(id)
-    setExamId(id);
-  }
-
-  const [streamId, setStreamId] = useState();
-
-  function handleStreamChange(id) {
-    console.log(id)
-    setStreamId(id);
-  }
-
-  const [blogFilterId, setBlogFilterId] = useState();
-
-  function handleBlogFilterChange(id) {
-    console.log(id)
-    setBlogFilterId(id);
-  }
-  
+  }, [stream, blogCategories, blogFilter, exams]);
 
   return (
     <>
@@ -601,108 +428,67 @@ const BlogPage = () => {
       <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
           <div
-            className={`${isFilterOpen
-              ? "fixed bg-white  top-0 left-0 h-screen w-screen z-50"
-              : "hidden"
-              } md:h-full md:bg-transparent md:block md:max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 md:sticky md:top-[93px] md:z-10 md:w-[30%]  lg:w-[25%]`}
+            className={`${
+              isFilterOpen
+                ? "fixed bg-white  top-0 left-0 h-screen w-screen z-50"
+                : "hidden"
+            } md:h-full md:bg-transparent md:block md:max-h-[calc(100vh-93px)] overflow-hidden overflow-y-auto pt-3 md:sticky md:top-[93px] md:z-10 md:w-[30%]  lg:w-[25%]`}
           >
+            <div className="flex justify-between fixed md:static w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 md:mb-2">
+              <p className="font-semibold items-center hidden md:flex gap-1">
+                <FiFilter className="text-2xl text-[var(--active-color)]" />
+                Filters
+              </p>
 
+              {isAnyFilterSelected && (
+                <button
+                  onClick={clearFilters}
+                  className="flex md:hover:underline py-4 md:py-0 border md:border-none md:text-red-500 md:font-semibold bg-slate-200 my-2 md:my-0 hover:bg-slate-100 md:bg-transparent md:hover:bg-transparent w-full justify-center md:justify-end rounded-lg items-center gap-2 text-[var(--active-color)]"
+                >
+                  <AiOutlineClear /> Clear all
+                </button>
+              )}
+            </div>
 
             <div className="bg-[var(--college-card-bg-color)] py-2 rounded-lg">
-              <h2 className="font-bold text-xl px-2">Filters</h2>
+              <h2 className="font-bold text-xl px-2">Short By</h2>
               <div className=" flex flex-wrap gap-1 mt-3 px-2">
                 {blogFilter.map((item, index) => (
                   <span key={index}>
                     <SmButton
                       object={item.blog_filter_name}
                       isreturn
-                      onClickC={() => handleBlogFilterChange(item.id)
-                      }
-                      // onClickC={(v) =>
-                      //   setSelectedFilters((prev) => ({ ...prev, shortBy: v }))
-                      // }
-                      className={`hover:bg-[var(--bg-light-color)] ${selectedFilters.shortBy === item &&
+                      onClickC={() => handleFilters("shortBy", item.id)}
+                      className={`hover:bg-[var(--bg-light-color)] ${
+                        selectedFilters.shortBy === item.id &&
                         "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
-                        }`}
+                      }`}
                     />
                   </span>
                 ))}
               </div>
             </div>
 
-
-            {/* <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
-              <h2 className="font-bold text-xl px-2">Exams</h2>
-              {console.log(exams)}
-              <div className=" flex flex-wrap gap-1 mt-3 px-2">
-                {exams.map((item, index) => (
-                  <span key={index}>
-                    <SmButton
-                      object={item.exam_name}
-                      isreturn
-                      onClickC={() => handleBlogExamChange(item.id)
-                      }
-                      // onClickC={() =>
-                      //   setSelectedFilters((prev) => {
-                      //     const value = "#" + item; // Ensure consistent value
-                      //     return {
-                      //       ...prev,
-                      //       exams: prev.exams.includes(value)
-                      //         ? prev.exams.filter((exam) => exam !== value) // Remove if already selected
-                      //         : [...prev.exams, value], // Add if not selected
-                      //     };
-                      //   })
-                      // }
-                      className={`hover:bg-[var(--bg-light-color)] ${selectedFilters.exams.includes("#" + item)
-                        ? "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
-                        : ""
-                        }`}
-                    />
-                  </span>
-                ))}
-              </div>
-            </div> */}
-
-
             <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
               <h2 className="font-bold text-xl px-2">Category</h2>
               <div className=" flex flex-wrap gap-1 mt-3 px-2">
-
                 {blogCategories.length > 0 ? (
                   blogCategories.map((item) => (
                     <span key={item.id}>
                       <SmButton
                         object={item.name}
                         isreturn
-
-                        onClickC={() => handleBlogCategoryChange(item.id)
-                          // setSelectedBlogCategory(item.id)
-
-                        }
-
-
-                        // onClickC={() =>
-                        //   setSelectedFilters((prev) => ({
-                        //     ...prev,
-                        //     tags: prev.tags.includes(item.id)
-                        //       ? prev.tags.filter((tag) => tag !== item.id) // Remove if already selected
-                        //       : [...prev.tags, item.id], // Add if not selected
-                        //   }))
-                        // }
-                        className={`hover:bg-[var(--bg-light-color)] ${selectedFilters.tags.includes(item.id)
-                          ? "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
-                          : ""
-                          }`}
-                      >
-
-                      </SmButton>
+                        onClickC={() => handleFilters("category", item.id)}
+                        className={`hover:bg-[var(--bg-light-color)] ${
+                          selectedFilters.category === item.id &&
+                          "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
+                        }`}
+                      ></SmButton>
                     </span>
                   ))
                 ) : (
                   <p>Loading categories...</p>
                 )}
-
-
               </div>
             </div>
 
@@ -710,20 +496,18 @@ const BlogPage = () => {
 
             <div className="bg-[var(--college-card-bg-color)] mt-4 py-2 rounded-lg">
               <h2 className="font-bold text-xl px-2">Stream</h2>
-              {console.log(exams)}
+
               <div className=" flex flex-wrap gap-1 mt-3 px-2">
                 {stream.map((item, index) => (
                   <span key={index}>
                     <SmButton
                       object={item.stream_name}
                       isreturn
-                      onClickC={() => handleStreamChange(item.id)
-                      }
-                   
-                      className={`hover:bg-[var(--bg-light-color)] ${selectedFilters.stream.includes(item.stream_name)
-                        ? "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
-                        : ""
-                        }`}
+                      onClickC={() => handleFilters("stream", item.id)}
+                      className={`hover:bg-[var(--bg-light-color)] ${
+                        selectedFilters.stream === item.id &&
+                        "text-white bg-[var(--active-color)] hover:bg-[var(--active-color)] cursor-default"
+                      }`}
                     />
                   </span>
                 ))}
@@ -733,7 +517,7 @@ const BlogPage = () => {
             {isFilterOpen && (
               <div
                 data-aos="fade-right"
-                className="flex justify-between fixed md:static w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 md:mb-2"
+                className="flex justify-between bg-white  fixed md:hidden w-full left-0 px-2 md:px-2 z-10 bottom-0 gap-2 md:mb-2"
               >
                 <button
                   onClick={() => setFilterOpen(false)}
@@ -741,12 +525,15 @@ const BlogPage = () => {
                 >
                   Close
                 </button>
-                {isAnyFilterSelected && <button
-                  onClick={clearFilters}
-                  className="flex md:hover:underline py-4 md:py-0 border md:border-none md:text-red-500 md:font-semibold bg-slate-200 my-2 md:my-0 hover:bg-slate-100 md:bg-transparent md:hover:bg-transparent w-full justify-center md:justify-end rounded-lg items-center gap-2 text-[var(--active-color)]"
-                >
-                  <AiOutlineClear /> Clear all
-                </button>}
+                {isAnyFilterSelected && (
+                  <button
+                    onClick={clearFilters}
+                    className="flex md:hover:underline py-4 md:py-0 border md:border-none  md:font-semibold bg-slate-200 my-2 md:my-0 hover:bg-slate-100 md:bg-transparent md:hover:bg-transparent w-full justify-center md:justify-end rounded-lg items-center gap-2 text-[var(--active-color)]"
+                  >
+                    <AiOutlineClear /> Clear all
+                  </button>
+                )}
+
                 <button
                   onClick={() => setFilterOpen(false)}
                   className="flex md:hidden py-4 border bg-[var(--active-color)] text-white my-2 w-full justify-center rounded-lg items-center gap-2"

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FaArrowRightLong } from "react-icons/fa6";
 import ReactPlayer from "react-player";
 
 const DetailsVIdeoIndex = () => {
@@ -41,13 +42,11 @@ const DetailsVIdeoIndex = () => {
               <li>✅ Get personalized recommendations</li>
             </ul>
             <Link
-            data-aos='fade-up'
-            data-aos-delay='200'
-              href="/get-started"
-              className="md:mt-8 mt-3 inline-block bg-[var(--active-color)] text-white px-6 py-3 rounded-lg shadow hover:bg-white hover:text-[var(--active-color)] transition duration-200"
-            >
-              Get Started Now
-            </Link>
+                href={"/get-started"}
+                className="py-2 flex group mt-5 w-fit items-center gap-2 text-md font-sans px-5 text-white bg-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
+              >
+                Get Started <span className="transition-all duration-200 ease-in-out md:-ml-4 md:opacity-0 group-hover:ml-0 group-hover:opacity-100"><FaArrowRightLong /></span>
+              </Link>
           </div>
         </div>
       </div>
