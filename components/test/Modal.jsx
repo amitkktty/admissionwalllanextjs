@@ -15,6 +15,7 @@ import { MdCall, MdEmail } from "react-icons/md";
 import Select from 'react-select';
 import SelectTest from "./SelectTest";
 import { removeDoubleQuotes } from "@/app/helperFuncions";
+import { toast } from "@/hooks/use-toast";
 
 const Modal = () => {
   const { isAuthModalOpen, setAuthModalOpen, isUserLoggedIn, setUserLoggedIn } =
@@ -56,6 +57,12 @@ const Modal = () => {
 
     if (formData.mobile === "8102560390" && isLoginPage) {
       setUserLoggedIn(true);
+      toast({
+        variant: "success",
+        duration: 2000,
+        title: 'Login Successfully',
+        // action: <ToastAction altText="Try again">Try again</ToastAction>,
+      });
     }
   };
 
@@ -156,6 +163,16 @@ const Modal = () => {
                       placeholder="Email"
                       value={formData.email}
                       onChange={handleInputChange}
+                      className="bg-transparent py-2 focus:border-none focus:outline-none w-full"
+                    />
+                  </div>
+                  <div className="bg-[var(--lighter-bg-color)] rounded-md pl-2 flex gap-2 items-center">
+                    <MdEmail className="text-xl text-[var(--h-bg-color)]" />
+                    <input
+                      type="file"
+           
+                      // value={formData.email}
+                      // onChange={handleInputChange}
                       className="bg-transparent py-2 focus:border-none focus:outline-none w-full"
                     />
                   </div>

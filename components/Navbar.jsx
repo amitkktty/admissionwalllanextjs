@@ -9,7 +9,6 @@ import CustomBadge from "./CustomBadge";
 import MegaDropDown from "./MajorComponents/MegaDropDown";
 import NormalDropDown from "./MajorComponents/NormalDropDown";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { GoShare } from "react-icons/go";
 
 import { CgMoreO } from "react-icons/cg";
@@ -25,17 +24,6 @@ import {
 } from "@/components/ui/custom-dropdown-menu";
 
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
-import {
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -45,6 +33,7 @@ import { usePathname } from "next/navigation";
 import { useMemo } from "react";
 import { LuCircleUser } from "react-icons/lu";
 import { TbMessage2Question } from "react-icons/tb";
+import UserAvatar from "./MajorComponents/UserAvatar";
 
 const colleges = [
   {
@@ -1458,57 +1447,9 @@ const Navbar = () => {
                       <span className=" text-xs font-normal">Share</span>
                     </li>
                     {isUserLoggedIn ? (
-                      <DropdownMenu className="md:hidden">
-                        <DropdownMenuTrigger asChild>
-                          <Avatar className=" size-10  cursor-pointer ">
-                            <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
-                            <AvatarFallback className="bg-transparent border-2">
-                              A
-                            </AvatarFallback>
-                          </Avatar>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent className="w-48">
-                          <DropdownMenuLabel>Hello, Shivam</DropdownMenuLabel>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuGroup>
-                            <Link href={"/dashboard"}>
-                              <DropdownMenuItem className=" group hover:bg-[var(--active-color)] hover:text-white cursor-pointer">
-                                Dashboard
-                                <DropdownMenuShortcut
-                                  className={
-                                    "text-[#0f0d0d86] group-hover:text-white"
-                                  }
-                                >
-                                  Ctrl + D
-                                </DropdownMenuShortcut>
-                              </DropdownMenuItem>
-                            </Link>
-                            <Link href={"/profile"}>
-                              <DropdownMenuItem className=" group hover:bg-[var(--active-color)] hover:text-white cursor-pointer">
-                                Profile
-                                <DropdownMenuShortcut
-                                  className={
-                                    "text-[#0f0d0d86] group-hover:text-white"
-                                  }
-                                >
-                                  Ctrl + P
-                                </DropdownMenuShortcut>
-                              </DropdownMenuItem>
-                            </Link>
-                          </DropdownMenuGroup>
-                          <DropdownMenuSeparator />
-
-                          <DropdownMenuItem
-                            className="text-red-600 bg-red-100 cursor-pointer hover:bg-red-600 hover:text-white hover:font-semibold"
-                            onClick={handleLogOut}
-                          >
-                            Log out
-                            <DropdownMenuShortcut>
-                              Ctrl + Q
-                            </DropdownMenuShortcut>
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                      <span className=" md:hidden">
+                        <UserAvatar />
+                      </span>
                     ) : (
                       <button
                         onClick={() => setAuthModalOpen(true)}
@@ -1596,55 +1537,9 @@ const Navbar = () => {
                   </li>
 
                   {isUserLoggedIn ? (
-                    <DropdownMenu className="hidden md:block">
-                      <DropdownMenuTrigger asChild>
-                        <Avatar className=" size-8 hidden md:block cursor-pointer ">
-                          <AvatarImage src="https://images.pexels.com/photos/997512/pexels-photo-997512.jpeg?auto=compress&cs=tinysrgb&w=600" />
-                          <AvatarFallback className="bg-transparent border-2">
-                            A
-                          </AvatarFallback>
-                        </Avatar>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent className="w-48">
-                        <DropdownMenuLabel>Hello, Shivam</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuGroup>
-                          <Link href={"/dashboard"}>
-                            <DropdownMenuItem className=" group hover:bg-[var(--active-color)] hover:text-white cursor-pointer">
-                              Dashboard
-                              <DropdownMenuShortcut
-                                className={
-                                  "text-[#0f0d0d86] group-hover:text-white"
-                                }
-                              >
-                                Ctrl + D
-                              </DropdownMenuShortcut>
-                            </DropdownMenuItem>
-                          </Link>
-                          <Link href={"/profile"}>
-                            <DropdownMenuItem className=" group hover:bg-[var(--active-color)] hover:text-white cursor-pointer">
-                              Profile
-                              <DropdownMenuShortcut
-                                className={
-                                  "text-[#0f0d0d86] group-hover:text-white"
-                                }
-                              >
-                                Ctrl + P
-                              </DropdownMenuShortcut>
-                            </DropdownMenuItem>
-                          </Link>
-                        </DropdownMenuGroup>
-                        <DropdownMenuSeparator />
-
-                        <DropdownMenuItem
-                          className="text-red-600 bg-red-100 cursor-pointer hover:bg-red-600 hover:text-white hover:font-semibold"
-                          onClick={handleLogOut}
-                        >
-                          Log out
-                          <DropdownMenuShortcut>Ctrl + Q</DropdownMenuShortcut>
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <span className=" hidden md:block">
+                      <UserAvatar />
+                    </span>
                   ) : (
                     <button
                       onClick={() => setAuthModalOpen(true)}

@@ -354,14 +354,7 @@ const faquestionsAnwer = [
     ],
   },
 ];
-const myAskedQuestion = {
-  id: 1,
-  question: {
-    text: "What are the eligibility criteria for admission?",
-    date: "2025-02-20",
-  },
-  answers: [],
-};
+
 
 const Faq = ({ searchParams }) => {
   const questionWithId =

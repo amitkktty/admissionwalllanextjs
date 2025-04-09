@@ -1,9 +1,11 @@
 "use client";
 import { removeDoubleQuotes } from "@/app/helperFuncions";
 import { Input } from "@/components/ui/input";
+import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
 import SelectTest from "../test/SelectTest";
-import useAppStore from "@/Store/useAppStore";
+import { Button } from "../ui/button";
+import { toast } from "@/hooks/use-toast";
 
 const NewsLetter = () => {
   const { showToast } = useAppStore();
@@ -33,7 +35,8 @@ const NewsLetter = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true)
+  
+    setIsLoading(true);
     try {
       const apiUrl = "/api/news-letter";
       const response = await fetch(apiUrl, {
@@ -48,19 +51,31 @@ const NewsLetter = () => {
 
       if (data.success) {
         setFormData({ email: "", number: "", course: "" });
-        showToast(data.message, "success");
-
+        // showToast(data.message, "success");
+        toast({
+          variant: "success",
+          duration: 2000,
+          title: data.message,
+          description: "Thank you for subscribing to our newsletter. Stay tuned for the latest updates.",
+          // action: <ToastAction altText="Try again">Try again</ToastAction>,
+        });
         // return data;
       } else {
-        showToast(data.error, "error");
-
+        // showToast(data.error, "error");
+        toast({
+          variant: "error",
+          duration: 2500,
+          title:'Something Went Wrong Try Again !' ,
+          description: data.error,
+          // action: <ToastAction altText="Try again">Try again</ToastAction>,
+        });
         // return data;
       }
     } catch (error) {
       console.error("An error occurred while making the API call:", error);
       return { success: false, error: error.message };
     }
-    setIsLoading(false)
+    setIsLoading(false);
     // reset form data
   };
 
@@ -90,7 +105,7 @@ const NewsLetter = () => {
           and events
         </p>
       </div>
-
+     
       <form
         className="flex justify-between items-center flex-col md:flex-row gap-4"
         onSubmit={handleSubmit}
@@ -145,12 +160,15 @@ const NewsLetter = () => {
           className=" flex gap-3 h-9 items-center bg-white px-3 text-[var(--active-color)] rounded-lg font-raleway font-semibold text-sm border-[1px] shadow-lg hover:shadow-white border-white hover:border-[var(--active-color)] outline-white transition-all duration-200 ease-in"
           style={{ outline: "2px solid white" }}
         >
-          {isLoading?<>
-          <div class="size-6 border-4 border-t-[var(--active-color)] border-gray-300 rounded-full animate-spin"></div>
+          {isLoading ? (
+            <>
+              <div class="size-6 border-4 border-t-[var(--active-color)] border-gray-300 rounded-full animate-spin"></div>
 
-            <span>Processing...</span>
-          </>:
-          <span className="uppercase">Subscribe</span>}
+              <span>Processing...</span>
+            </>
+          ) : (
+            <span className="uppercase">Subscribe</span>
+          )}
         </button>
       </form>
     </>

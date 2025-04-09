@@ -14,6 +14,7 @@ import AskQuestion from "@/components/MajorComponents/AskQuestion";
 import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import ToastManager from "@/components/MajorComponents/ToastManager";
 import TypeWritterLoader from "@/components/TypeWritterLoader";
+import { Toaster } from "@/components/ui/toaster";
 
 export default function RootLayout({ children }) {
   return (
@@ -47,6 +48,8 @@ export default function RootLayout({ children }) {
         <Footer />
         {/* <FixedIcon/> */}
         <ToastManager />
+        <Toaster />
+        
       </body>
     </html>
   );

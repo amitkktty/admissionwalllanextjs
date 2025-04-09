@@ -4,6 +4,7 @@ import { Dialog, DialogContent } from "../ui/storyPlayerDialog";
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "@/hooks/use-toast";
 
 const AskQuestion = () => {
   const router = useRouter();
@@ -40,14 +41,26 @@ const AskQuestion = () => {
       const data = await response.json();
 
       if (data.success) {
-        showToast(data.message, "success");
+        toast({
+          variant: "success",
+          duration: 2000,
+          title: data.message,
+          description: "Thank you for asked Question. Stay tuned for the updates.",
+          // action: <ToastAction altText="Try again">Try again</ToastAction>,
+        });
         router.push("/faqs?myQuestionId=5&id=1-" + askedQuestion);
         setAskedQuestion("");
         setAskQuestionOpen(false);
         // return data;
       } else {
-        showToast(data.error, "error");
-
+        // showToast(data.error, "error");
+        toast({
+          variant: "error",
+          duration: 2500,
+          title:'Something Went Wrong Try Again !' ,
+          description: data.error,
+          // action: <ToastAction altText="Try again">Try again</ToastAction>,
+        });
         // return data;
       }
     } catch (error) {
