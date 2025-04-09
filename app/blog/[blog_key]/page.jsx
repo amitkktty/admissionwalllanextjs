@@ -366,9 +366,9 @@ const page = ({ params }) => {
 
       <h2 className="text-lg font-semibold my-3">Latest Blogs</h2>
       <div className="grid gap-3 md:grid-cols-4">
-        {latestBlogs.slice(0, 4).map((blog, index) => (
+        {/* {latestBlogs.slice(0, 4).map((blog, index) => (
           <BlogListingCard key={index} object={blog} />
-        ))}
+        ))} */}
       </div>
       <div className="flex justify-center my-3">
         <Link
