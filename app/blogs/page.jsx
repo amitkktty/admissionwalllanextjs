@@ -1,10 +1,12 @@
 "use client";
 import BlogListingCard from "@/components/BlogListingCard";
-import RenderPagination from "@/components/CombinedDetails/RenderPagination";
+import CustomLoading from "@/components/CustomLoading";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
 import CommentForm from "@/components/MajorComponents/CommentForm";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import News from "@/components/MajorComponents/News";
+import MajorPagination from "@/components/MajorPagination";
+import NoResultFound from "@/components/NoResultFound";
 import BlogListingSEO from "@/components/seo/BlogListingSEO";
 import SmButton from "@/components/SmButton";
 import SearchDropdown from "@/components/test/SearchDropdown";
@@ -19,24 +21,28 @@ import { VscGitStashApply } from "react-icons/vsc";
 
 const BlogPage = () => {
   const [isFilterOpen, setFilterOpen] = useState(false);
+  const [start, setStart] = useState(0);
+  const [end, setEnd] = useState(6);
+  const [totalPageNo, setTotalPageNo] = useState(0);
+  const [dataCount, setDataCount] = useState(0);
+
+  const [blogsData, setBlogsData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [selectedFilters, setSelectedFilters] = useState({
-    shortBy: "1",
+    shortBy: "",
     category: "",
     stream: "",
   });
 
   const handleFilters = (category, value) => {
     setSelectedFilters((prevFilters) => {
-      // If the new value is the same as the previous one, clear it (set to empty string or null)
       if (prevFilters[category] === value) {
         return {
           ...prevFilters,
-          [category]: "", // Set the filter to empty if the value is the same
+          [category]: "",
         };
       }
-
-      // Otherwise, update the selected filter
       return {
         ...prevFilters,
         [category]: value,
@@ -53,63 +59,34 @@ const BlogPage = () => {
   };
 
   useEffect(() => {
-    console.log("selectedFilters");
+    setIsLoading(true)
+    setStart(0);
+    setEnd(6);
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `https://api.admissionwala.com/api/get-blog-by-category_id-exam_id?key=123456&stream_id=${selectedFilters.stream}&category_id=${selectedFilters.category}&short_by=${selectedFilters.shortBy}&start=${0}&end=${6}`
+        );
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        const result = await response.json();
+        setBlogsData(result.data);
+        setDataCount(result.total_count);
+        setTotalPageNo(Math.ceil(result.total_count / 6));
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      setIsLoading(false);
+    };
+    fetchData();
 
-    console.log(selectedFilters);
   }, [selectedFilters]);
 
   const isAnyFilterSelected =
     selectedFilters.shortBy !== "" ||
     selectedFilters.category !== "" ||
     selectedFilters.stream !== "";
-
-  const blogs = [
-    {
-      id: 1,
-      img: "https://via.placeholder.com/150",
-      tag: "Technology",
-      title: "The Future of Web Development",
-      desc: "In this post, we explore the ever-evolving landscape of web development. Modern technologies like React, Next.js, and GraphQL are reshaping the way we build web applications. We also dive into the rise of AI-driven tools that enhance web development workflows, the importance of serverless architecture, and the shift towards a mobile-first approach. The future promises a more connected, efficient, and automated development environment.",
-      date: "2025-01-15",
-      time: "12:30 PM",
-    },
-    {
-      id: 2,
-      img: "https://via.placeholder.com/150",
-      tag: "Health",
-      title: "The Benefits of a Balanced Diet",
-      desc: "A balanced diet is the foundation of good health. It provides the essential nutrients your body needs to function properly, including proteins, vitamins, minerals, and healthy fats. In this blog post, we discuss how eating a variety of foods from all the food groups can help maintain energy levels, support immune function, and promote overall well-being. We also highlight the long-term benefits of healthy eating habits in preventing chronic diseases.",
-      date: "2025-01-12",
-      time: "10:00 AM",
-    },
-    {
-      id: 3,
-      img: "https://via.placeholder.com/150",
-      tag: "Business",
-      title: "Starting Your Own Startup",
-      desc: "Starting a business from the ground up can be both exciting and challenging. In this post, we provide a step-by-step guide to help you navigate the complexities of launching your own startup. From ideation and market research to securing funding and scaling your business, we cover the essential aspects every entrepreneur should consider. We also share tips from successful founders and highlight common pitfalls to avoid on your startup journey.",
-      date: "2025-01-10",
-      time: "9:00 AM",
-    },
-    {
-      id: 4,
-      img: "https://via.placeholder.com/150",
-      tag: "Design",
-      title: "Principles of Great UI Design",
-      desc: "UI design plays a critical role in user experience, making it essential for developers and designers to understand the core principles of great UI design. This post covers the fundamental aspects of UI design, including consistency, clarity, feedback, and simplicity. We also explore color theory, typography, and visual hierarchy, showing how these elements combine to create intuitive and user-friendly interfaces. Great UI design is more than aesthetics—it's about enhancing the user's interaction with the product.",
-      date: "2025-01-08",
-      time: "3:15 PM",
-    },
-    {
-      id: 5,
-      img: "https://via.placeholder.com/150",
-      tag: "Science",
-      title: "The Wonders of Space Exploration",
-      desc: "Space exploration has fascinated humanity for centuries, and recent technological advancements have opened up new possibilities for discovering the mysteries of the universe. In this blog, we delve into the latest achievements in space exploration, including the missions to Mars, the discovery of exoplanets, and the potential for human colonization of other planets. We also examine the role of private companies in space exploration and how space missions are contributing to scientific research on Earth.",
-      date: "2025-01-05",
-      time: "8:45 AM",
-    },
-  ];
 
   const faQ = [
     {
@@ -158,222 +135,6 @@ const BlogPage = () => {
         "Graduates of the B.Tech program are highly sought after by employers across a variety of industries. Common job roles include software developer, systems engineer, civil engineer, mechanical engineer, electrical engineer, data analyst, and project manager. Many students find employment in tech companies, manufacturing firms, research labs, construction companies, and telecom sectors. Additionally, B.Tech graduates have the option to work in emerging fields like Artificial Intelligence, Machine Learning, Cybersecurity, and Robotics. The growing demand for skilled engineers in both traditional and cutting-edge industries ensures a steady supply of job opportunities for B.Tech graduates.",
     },
   ];
-  const collegeNews = [
-    {
-      id: 1,
-      title: "College Fest 2024: A Grand Celebration",
-      date: "2024-12-13",
-      imgUrl: "https://example.com/images/news_1.jpg",
-      description:
-        "A grand event celebrating culture and education, bringing together students from various disciplines to showcase their talents.",
-      category: "college",
-    },
-    {
-      id: 2,
-      title: "IIT Bombay Hosts Tech Meet 2024",
-      date: "2024-11-22",
-      imgUrl: "https://example.com/images/news_2.jpg",
-      description:
-        "A premier technical conference featuring keynote speakers from the industry and innovative student projects.",
-      category: "college",
-    },
-    {
-      id: 3,
-      title: "Christ University Celebrates Annual Day",
-      date: "2024-10-05",
-      imgUrl: "https://example.com/images/news_3.jpg",
-      description:
-        "An eventful day marking the achievements of students and faculty with cultural programs and awards.",
-      category: "college",
-    },
-    {
-      id: 4,
-      title: "DU Introduces New Undergraduate Programs",
-      date: "2024-09-15",
-      imgUrl: "https://example.com/images/news_4.jpg",
-      description:
-        "University of Delhi announces innovative undergraduate courses to adapt to modern educational needs.",
-      category: "education",
-    },
-    {
-      id: 5,
-      title: "St. Stephen's Organizes Alumni Reunion",
-      date: "2024-08-25",
-      imgUrl: "https://example.com/images/news_5.jpg",
-      description:
-        "A memorable gathering for alumni to reconnect and share their experiences.",
-      category: "college",
-    },
-    {
-      id: 6,
-      title: "National Law School Tops NIRF Rankings 2024",
-      date: "2024-07-18",
-      imgUrl: "https://example.com/images/news_6.jpg",
-      description:
-        "NLSIU retains its position as the leading law school in India according to the NIRF rankings.",
-      category: "rankings",
-    },
-    {
-      id: 7,
-      title: "Loyola College Launches Research Initiative",
-      date: "2024-06-10",
-      imgUrl: "https://example.com/images/news_7.jpg",
-      description:
-        "A groundbreaking research initiative focusing on sustainable development and environmental science.",
-      category: "research",
-    },
-    {
-      id: 8,
-      title: "ISB Hyderabad Opens Admissions for 2025 Batch",
-      date: "2024-05-20",
-      imgUrl: "https://example.com/images/news_8.jpg",
-      description:
-        "Indian School of Business begins the application process for its prestigious management programs.",
-      category: "admissions",
-    },
-    {
-      id: 9,
-      title: "Anna University Hosts National Science Fair",
-      date: "2024-04-15",
-      imgUrl: "https://example.com/images/news_9.jpg",
-      description:
-        "An event showcasing innovative projects from students across the country.",
-      category: "science",
-    },
-    {
-      id: 10,
-      title: "IIM Ahmedabad Introduces New Leadership Program",
-      date: "2024-03-12",
-      imgUrl: "https://example.com/images/news_10.jpg",
-      description:
-        "The program focuses on nurturing future business leaders with a global perspective.",
-      category: "education",
-    },
-    {
-      id: 11,
-      title: "JNU Organizes International Literature Festival",
-      date: "2024-02-28",
-      imgUrl: "https://example.com/images/news_11.jpg",
-      description:
-        "A celebration of literature with renowned authors and literary enthusiasts.",
-      category: "college",
-    },
-    {
-      id: 12,
-      title: "SRM University Expands Engineering Facilities",
-      date: "2024-02-10",
-      imgUrl: "https://example.com/images/news_12.jpg",
-      description:
-        "The addition of new labs and research centers aims to enhance the student learning experience.",
-      category: "infrastructure",
-    },
-    {
-      id: 13,
-      title: "BITS Pilani Offers Scholarships for Women in STEM",
-      date: "2024-01-25",
-      imgUrl: "https://example.com/images/news_13.jpg",
-      description:
-        "A new scholarship program to encourage female students to pursue STEM careers.",
-      category: "scholarships",
-    },
-    {
-      id: 14,
-      title: "Aligarh Muslim University Hosts Cultural Fest",
-      date: "2023-12-10",
-      imgUrl: "https://example.com/images/news_14.jpg",
-      description: "A vibrant celebration of cultural diversity and heritage.",
-      category: "college",
-    },
-    {
-      id: 15,
-      title: "IIT Delhi Ranked Best Engineering College in India",
-      date: "2023-11-30",
-      imgUrl: "https://example.com/images/news_15.jpg",
-      description:
-        "The latest rankings place IIT Delhi at the top among engineering institutions in India.",
-      category: "rankings",
-    },
-    {
-      id: 16,
-      title: "Jadavpur University Achieves NAAC A++ Accreditation",
-      date: "2023-10-20",
-      imgUrl: "https://example.com/images/news_16.jpg",
-      description:
-        "The university is recognized for its academic excellence and research contributions.",
-      category: "recognition",
-    },
-    {
-      id: 17,
-      title: "IIM Bangalore Hosts Global Startup Summit",
-      date: "2023-09-15",
-      imgUrl: "https://example.com/images/news_17.jpg",
-      description:
-        "A platform for startups to showcase their innovations and connect with investors.",
-      category: "entrepreneurship",
-    },
-    {
-      id: 18,
-      title: "Osmania University Celebrates Centenary Year",
-      date: "2023-08-05",
-      imgUrl: "https://example.com/images/news_18.jpg",
-      description:
-        "A series of events and programs to mark 100 years of excellence in education.",
-      category: "college",
-    },
-    {
-      id: 19,
-      title: "Amity University Introduces AI and Data Science Program",
-      date: "2023-07-10",
-      imgUrl: "https://example.com/images/news_19.jpg",
-      description:
-        "A cutting-edge program designed to meet the growing demand for AI professionals.",
-      category: "education",
-    },
-    {
-      id: 20,
-      title: "Banaras Hindu University Hosts Yoga Retreat",
-      date: "2023-06-15",
-      imgUrl: "https://example.com/images/news_20.jpg",
-      description:
-        "A week-long retreat promoting mental and physical well-being.",
-      category: "wellness",
-    },
-    {
-      id: 21,
-      title: "VIT Vellore Conducts Hackathon 2024",
-      date: "2023-05-25",
-      imgUrl: "https://example.com/images/news_21.jpg",
-      description:
-        "An intense 24-hour coding challenge for students to solve real-world problems.",
-      category: "technology",
-    },
-    {
-      id: 22,
-      title: "NIT Trichy Launches Green Campus Initiative",
-      date: "2023-04-18",
-      imgUrl: "https://example.com/images/news_22.jpg",
-      description:
-        "A project focusing on sustainability and eco-friendly campus practices.",
-      category: "environment",
-    },
-    {
-      id: 23,
-      title: "JMI Conducts Career Guidance Workshop",
-      date: "2023-03-12",
-      imgUrl: "https://example.com/images/news_23.jpg",
-      description: "Aimed at helping students make informed career choices.",
-      category: "guidance",
-    },
-    {
-      id: 24,
-      title: "Shiv Nadar University Wins International Research Grant",
-      date: "2023-02-05",
-      imgUrl: "https://example.com/images/news_24.jpg",
-      description:
-        "The grant supports innovative research in renewable energy.",
-      category: "research",
-    },
-  ];
 
   const {
     fetchBlogCategory,
@@ -403,6 +164,57 @@ const BlogPage = () => {
       fetchExams();
     }
   }, [stream, blogCategories, blogFilter, exams]);
+
+  useEffect(() => {
+    setIsLoading(true);
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `https://api.admissionwala.com/api/get-blog-by-category_id-exam_id?key=123456&stream_id=${selectedFilters.stream}&category_id=${selectedFilters.category}&short_by=${selectedFilters.shortBy}&start=${start}&end=${end}`
+        );
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        const result = await response.json();
+        // console.log('blogsDataFetch',result)
+        setBlogsData(result.data);
+        setDataCount(result.total_count);
+        setTotalPageNo(Math.ceil(result.total_count / 6));
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, []);
+
+  const handlePageChange = (pageNumber) => {
+    setStart((pageNumber - 1) * 6);
+    setEnd(Math.min(pageNumber * 6, dataCount));
+  };
+
+  useEffect(() => {
+    setIsLoading(true);
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `https://api.admissionwala.com/api/get-blog-by-category_id-exam_id?key=123456&stream_id=${selectedFilters.stream}&category_id=${selectedFilters.category}&short_by=${selectedFilters.shortBy}&start=${start}&end=${end}`
+        );
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        const result = await response.json();
+        setBlogsData(result.data);
+        setDataCount(result.total_count);
+        setTotalPageNo(Math.ceil(result.total_count / 6));
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      setIsLoading(false);
+    };
+    fetchData();
+  }, [start, end]);
 
   return (
     <>
@@ -555,13 +367,28 @@ const BlogPage = () => {
                 </button>
               </div>
             </div>
+            {/* <p className=" font-semibold mt-1">Showing <span className="text-[var(--active-color)]">10</span> out of <span className="text-[var(--active-color)]">358</span> Blogs</p> */}
+            {isLoading ? (
+              <CustomLoading />
+            ) : (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2  gap-6  mt-3">
+                  {blogsData.map((item, index) => (
+                    <BlogListingCard key={index} object={item} />
+                  ))}
+                </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2  gap-6  mt-3">
-              {blogs.map((item, index) => (
-                <BlogListingCard key={index} object={item} />
-              ))}
-            </div>
-            <RenderPagination />
+                {totalPageNo > 1 && (
+                  <div className="my-3">
+                    <MajorPagination
+                      totalPages={totalPageNo}
+                      onPageChange={handlePageChange}
+                    />
+                  </div>
+                )}
+              </>
+            )}
+            {!dataCount && !isLoading && <NoResultFound />}
           </div>
         </div>
         <div className="py-4 flex flex-col md:flex-row items-center justify-between my-5 px-2 rounded-lg bg-[var(--college-card-bg-color)]">
@@ -581,10 +408,8 @@ const BlogPage = () => {
       </div>
       <AskQuestionSection />
       <div className=" mt-5 both-side-padding !container mx-auto">
-        <h2 className="text-lg mb-5 font-raleway font-bold">
-          <span className="">College</span> Related News
-        </h2>
-        <News object={collegeNews} />
+        <h2 className="text-lg mb-5 font-raleway font-bold">Related News</h2>
+        <News />
       </div>
 
       <div className="both-side-padding mt-3 mb-5 !container mx-auto">

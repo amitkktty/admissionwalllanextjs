@@ -54,7 +54,7 @@ async function fetchNewsData(key) {
 }
 
 
-const News = ({ object }) => {
+const News = () => {
   const [newsCategory, setNewsCategory] = useState([]);
   const [selectedNewsCategory, setSelectedNewsCategory] = useState(null)
   const [newsList, setNewsList] = useState([]);
@@ -66,9 +66,9 @@ const News = ({ object }) => {
       setNewsList(news);
     };
     fetchNews();
-    console.log('allcategory', newsCategory);
-    console.log('selectedcategory', selectedNewsCategory);
-    console.log('newsList', newsList);
+    // console.log('allcategory', newsCategory);
+    // console.log('selectedcategory', selectedNewsCategory);
+    // console.log('newsList', newsList);
   }, [selectedNewsCategory]);
 
   useEffect(() => {
@@ -213,8 +213,8 @@ const News = ({ object }) => {
         {
           <div
             className={`md:absolute hidden md:block  mt-0 w-[106%] h-1 top-[35%] left-[-3%] z-[1] ${
-              object.length < 3 ? "" : "md:hidden"
-            }${object.length < 1 ? "" : "hidden"}`}
+              newsList.length < 3 ? "" : "md:hidden"
+            }${newsList.length < 1 ? "" : "hidden"}`}
           >
             <div className="flex justify-center md:justify-between">
               <button className="custom3-prev  h-12 w-12 m-2 shadow-lg flex active:bg-white justify-center items-center text-sm  md:text-md font-bold md:bg-white bg-[var(--lighter-bg-color)] text-[var(--active-color)] hover:bg-[var(--lighter-bg-color)] transition-all duration-200 ease-in-out rounded-full ml-1 ">
