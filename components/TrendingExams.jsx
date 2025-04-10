@@ -27,7 +27,7 @@ const TrendingExams = () => {
 
   return (
     <>
-      <div className="flex gap-3 justify-center md:items-center ">
+      <div className="flex gap-3 md:items-center ">
         <FaRegPenToSquare className="text-5xl text-[var(--active-color)]" />
         <div>
           <h3 className="text-lg text-[var(--active-color)] font-bold">

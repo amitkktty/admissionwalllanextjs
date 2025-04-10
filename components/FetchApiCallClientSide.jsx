@@ -29,7 +29,11 @@ const FetchApiCallClientSide = () => {
     fetchNewsCategory,
     fetchNewsByCategory,
     setDefaultNews,
-    handleLogOut
+    handleLogOut,
+    trackVisitor,
+    isVisitorsFetch,
+    totalVisitors,
+
   } = useAppStore();
   const router = useRouter();
 
@@ -85,6 +89,7 @@ const FetchApiCallClientSide = () => {
   }, []);
 
   useEffect(() => {
+    if (!isVisitorsFetch) trackVisitor();
     if (!universityCount || !collegeCount || !courseCount || !examCount) {
       fetchCount();
     }

@@ -10,9 +10,8 @@ import { TfiWrite } from "react-icons/tfi";
 import { HiMiniUserGroup } from "react-icons/hi2";
 
 const AboutCounterAndVideoSection = () => {
-  const { universityCount, collegeCount, courseCount, examCount } =
-    useAppStore();
-  const visitCount = 586955;
+  const { universityCount, collegeCount, courseCount, examCount,totalVisitors } = useAppStore();
+
 
   return (
     <>
@@ -73,7 +72,7 @@ const AboutCounterAndVideoSection = () => {
         >
           <HiMiniUserGroup className="text-5xl" />
           <NumberTicker
-            value={parseInt(visitCount)}
+            value={parseInt(totalVisitors)}
             className={"text-2xl font-bold"}
           />
           <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">

@@ -567,6 +567,40 @@ const useAppStore = create((set) => ({
       set({ error: error.message, isLoading: false });
     }
   },
+
+  visitorCountData:[],
+  totalVisitors:0,
+  isVisitorsFetch:false,
+
+  trackVisitor: async () => {
+    set({ loading: true, error: null });
+
+    try {
+      const res = await fetch("http://localhost:3000/api/visitors", {
+        method: "POST",
+      });
+
+      const result = await res.json();
+
+      if (!res.ok) throw new Error(result.error || "API error");
+
+      // Calculate total from result.data
+      const total = result.data.reduce((sum, item) => {
+        return sum + parseInt(item.total_visitors, 10);
+      }, 0);
+
+      set({
+        visitorCountData: result.data,
+        totalVisitors: total,
+        isVisitorsFetch:true,
+        loading: false,
+      });
+    } catch (err) {
+      set({ error: err.message, loading: false });
+    }
+  },
+
+
 }));
 
 export default useAppStore;
