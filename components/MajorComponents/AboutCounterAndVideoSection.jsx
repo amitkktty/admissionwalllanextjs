@@ -76,7 +76,7 @@ const AboutCounterAndVideoSection = () => {
             className={"text-2xl font-bold"}
           />
           <p className="uppercase font-semibold text-sm mt-2  text-[var(--muted-color)]">
-            monthly visitors
+            total visitors
           </p>
         </Link>
       </div>
