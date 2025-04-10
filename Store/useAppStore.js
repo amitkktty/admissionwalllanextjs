@@ -576,7 +576,7 @@ const useAppStore = create((set) => ({
     set({ loading: true, error: null });
 
     try {
-      const res = await fetch("http://localhost:3000/api/visitors", {
+      const res = await fetch("/api/visitors", {
         method: "POST",
       });
 
