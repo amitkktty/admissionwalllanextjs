@@ -5,7 +5,7 @@ const comPareStore = create((set) => ({
   isCompare: false,
   compareColleges: [],
 
-  isModalOpen: true,
+  isModalOpen: false,
 
   // ✅ Message: { text: string, type: 'success' | 'error' }
   message: null,
