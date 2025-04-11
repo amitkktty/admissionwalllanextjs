@@ -65,7 +65,7 @@ const colleges = [
   },
 ];
 
-const page = () => {
+const ComparePage = () => {
   const [viewAll, setViewAll] = useState(false);
   const { noOfCollegesWantToCompare, setCompareColleges, compareColleges } =
     comPareStore();
@@ -195,4 +195,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default ComparePage;
