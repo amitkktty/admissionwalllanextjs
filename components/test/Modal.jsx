@@ -1,7 +1,7 @@
 "use client";
 import { Dialog, DialogContent } from "@/components/ui/custom-dialog";
 import useAppStore from "@/Store/useAppStore";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   FaLock,
   FaRegEye,
@@ -91,6 +91,42 @@ const Modal = () => {
     }
     return () => clearTimeout(timeout);
   }, [isUserLoggedIn, isAuthModalOpen]);
+
+
+  // scroll to top on modal close
+
+  // const triggeredRef = useRef(false); 
+
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     const scrollY = window.scrollY;
+
+  //     if (
+  //       scrollY > 200 &&
+  //       !isUserLoggedIn &&
+  //       !isAuthModalOpen &&
+  //       !triggeredRef.current
+  //     ) {
+  //       setAuthModalOpen(true);
+  //       triggeredRef.current = true;
+  //     }
+
+  //     // Reset the trigger if user scrolls back up and modal is closed
+  //     if (scrollY < 100 && !isAuthModalOpen) {
+  //       triggeredRef.current = false;
+  //     }
+  //   };
+
+  //   if (!isAuthModalOpen && !isUserLoggedIn) {
+  //     window.scrollTo({ top: 0, behavior: "smooth" });
+  //   }
+  //   window.addEventListener("scroll", handleScroll);
+
+  //   return () => {
+  //     window.removeEventListener("scroll", handleScroll);
+  //   };
+  // }, [isUserLoggedIn, isAuthModalOpen]);
+
 
   return (
     <Dialog

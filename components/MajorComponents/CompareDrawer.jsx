@@ -11,6 +11,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
+import useAppStore from "@/Store/useAppStore";
 
 const mockCollegeData = {
   "IIT Patna": {
@@ -51,7 +52,7 @@ const mockCollegeData = {
 };
 
 function CompareDrawer() {
-  const [isOpen, setIsOpen] = useState(true);
+ const {isCompareOpen,setIsCompareOpen} = useAppStore()
   const [selectedColleges, setSelectedColleges] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [isComparing, setIsComparing] = useState(false);
@@ -84,7 +85,7 @@ function CompareDrawer() {
   };
 
   return (
-    <Drawer open={isOpen} onOpenChange={setIsOpen}>
+    <Drawer open={isCompareOpen} onOpenChange={setIsCompareOpen}>
       <DrawerContent>
         <div className="mx-auto w-full max-w-lg">
           <DrawerHeader>

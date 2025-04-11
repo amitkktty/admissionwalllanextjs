@@ -55,6 +55,9 @@ const useAppStore = create((set) => ({
   toggleSearch: () => set((state) => ({ isSearchOpen: !state.isSearchOpen })),
   setSearchOpen: (isOpen) => set({ isSearchOpen: isOpen }),
 
+  isCompareOpen: false, // Default state
+  setIsCompareOpen: (isOpen) => set({ isCompareOpen: isOpen }),
+
   isFilterChange: false, // Default state
   setIsFilterChange: (state) => set({ isFilterChange: state }),
 

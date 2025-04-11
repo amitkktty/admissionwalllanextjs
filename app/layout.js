@@ -15,6 +15,7 @@ import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import ToastManager from "@/components/MajorComponents/ToastManager";
 import TypeWritterLoader from "@/components/TypeWritterLoader";
 import { Toaster } from "@/components/ui/toaster";
+import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
 
 export default function RootLayout({ children }) {
   return (
@@ -37,7 +38,7 @@ export default function RootLayout({ children }) {
         </div>
         {children}
 
-        {/* <CompareDrawer/> */}
+        <CompareDrawer/>
         <div id="newsLetter"></div>
         <div className="bg-[var(--active-color)]">
           <div className=" py-5 pb-8 both-side-padding !container mx-auto">

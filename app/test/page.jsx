@@ -1,9 +1,12 @@
-import React from 'react'
+import TestApplyForm from "@/components/test/TestApplyForm";
+import React from "react";
 
 const page = () => {
   return (
-    <div>Test</div>
-  )
-}
+    <div>
+      <TestApplyForm />
+    </div>
+  );
+};
 
-export default page
+export default page;

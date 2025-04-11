@@ -5,9 +5,12 @@ import MoreDropDownMenu from "./MoreDropDownMenu";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
+import { Handle } from "vaul";
+import useAppStore from "@/Store/useAppStore";
 
 const CollegeCard = ({ object }) => {
   const image_base_url = process.env.NEXT_PUBLIC_IMAGE_URL;
+  const {setIsCompareOpen} = useAppStore()
   // let fee = parseInt(object.fee);
 
   // if (fee < 100000) {
@@ -16,6 +19,9 @@ const CollegeCard = ({ object }) => {
   //   fee = `${(fee / 100000).toFixed(1)} Lac`;
   // }
 
+  const handleCompare = () => {
+    setIsCompareOpen(true)
+  };
  
 
   return (
@@ -148,7 +154,7 @@ const CollegeCard = ({ object }) => {
           </span>
         </p>
         <hr />
-        <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)]  text-xs cursor-pointer p-1 flex  justify-between">
+        <p onClick={handleCompare} className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)]  text-xs cursor-pointer p-1 flex  justify-between">
           <span>Compare</span>
           <span>
             <ChevronRight absoluteStrokeWidth className="h-5" />
