@@ -243,7 +243,7 @@ const AddAndEditCollegeModal = () => {
             className={`h-10 px-2 focus:outline-none border  ${
               (currentEditCollege || isRedirect) && "!uppercase"
             } rounded-md w-full`}
-            placeholder="Enter College Name"
+            placeholder="Search College..."
             value={collegeInput}
             onChange={(e) => {
               setCollegeInput(e.target.value);
@@ -291,7 +291,7 @@ const AddAndEditCollegeModal = () => {
           <input
             type="search"
             className="h-10 px-2 focus:outline-none border rounded-md w-full"
-            placeholder="Enter Course Name"
+            placeholder="Search Course..."
             value={courseInput}
             onChange={(e) => {
               setCourseInput(e.target.value);

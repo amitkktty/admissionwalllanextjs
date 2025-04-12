@@ -5,9 +5,12 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { IoGitCompareSharp } from "react-icons/io5";
 import CompareCollegeCard from "./CompareCollegeCard";
+import CommentForm from "@/components/MajorComponents/CommentForm";
+import ComparisionData from "./ComparisionData";
 
 const ComparePage = () => {
   const [viewAll, setViewAll] = useState(false);
+  const [viewAllComparisonData, setViewAllComparisonData] = useState(false);
   const { noOfCollegesWantToCompare, compareColleges, setOpenModal } =
     comPareStore();
 
@@ -117,7 +120,11 @@ const ComparePage = () => {
             </div>
           </div>
         </div>
-        <div className=" flex justify-center gap-7 pb-2 mb-3  overflow-x-auto">
+        <div
+          className={`flex ${
+            !compareColleges.length > 0 && "justify-center md:justify-normal"
+          } gap-7 pb-2 mb-3  overflow-x-auto`}
+        >
           {compareColleges.map((college, index) => (
             <div className=" relative" key={index}>
               <CompareCollegeCard object={college} />
@@ -135,9 +142,12 @@ const ComparePage = () => {
               <CompareCollegeCard />
             )}
         </div>
-        {compareColleges.length > 2 && (
+        {compareColleges.length > 2 && !viewAllComparisonData && (
           <div className=" flex justify-center mb-5">
-            <button className="py-2 flex group mt-5 w-fit items-center gap-2 text-md font-sans px-5 text-white bg-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md">
+            <button
+              onClick={() => setViewAllComparisonData(true)}
+              className="py-2 flex group mt-5 w-fit items-center gap-2 text-md font-sans px-5 text-white bg-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
+            >
               Compare All Colleges{" "}
               <span className="transition-all duration-200 ease-in-out md:-ml-4 md:opacity-0 group-hover:ml-0 group-hover:opacity-100">
                 <IoGitCompareSharp />
@@ -145,6 +155,15 @@ const ComparePage = () => {
             </button>
           </div>
         )}
+        {viewAllComparisonData && (
+          <div className=" my-5">
+            <ComparisionData />
+          </div>
+        )}
+
+        <div className=" my-5">
+          <CommentForm />
+        </div>
       </div>
     </>
   );

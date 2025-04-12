@@ -12,7 +12,7 @@ const CompareCollegeCard = ({ object }) => {
     setEditCollege({ ...object });
   };
   return (
-    <div className=" group mt-2 w-[250px] min-h-[250px] relative  bg-white p-2 rounded-md">
+    <div className=" group mt-2 min-w-[250px] max-w-[300px] min-h-[250px] relative  bg-white p-2 rounded-md">
       {object ? (
         <>
           <span
