@@ -173,8 +173,8 @@ const ComparePage = () => {
         </div>
         <div className=" flex gap-7 pb-2 mb-3  overflow-x-auto">
           {compareColleges.map((college, index) => (
-            <div className=" relative">
-              <CompareCollegeCard object={college} key={index} />
+            <div className=" relative" key={index}>
+              <CompareCollegeCard object={college}  />
               {compareColleges && index + 1 < noOfCollegesWantToCompare && (
                 <div className=" z-10 w-[1px] -right-4 top-2 md:top-4 absolute h-[85%] md:h-[90%] flex items-center  bg-[var(--active-color)] ">
                   <span className=" uppercase bg-[var(--active-color)] rounded-full p-1 px-[0.35rem] text-[0.5rem] font-semibold -ml-[0.7rem] text-white ">
