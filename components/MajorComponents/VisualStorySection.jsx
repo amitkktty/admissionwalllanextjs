@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React from 'react';
 
 const VisualStorySection = ({ visualStory }) => {
@@ -50,12 +51,12 @@ const VisualStorySection = ({ visualStory }) => {
 
               {/* CTA Button (Optional) */}
               {visualStory.callToAction && section.id === visualStory.sections.length && (
-                <a
+                <Link
                   href={visualStory.callToAction.link}
                   className="inline-block px-6 py-3 bg-blue-600 text-white font-medium text-sm rounded-lg shadow hover:bg-blue-700 transition"
                 >
                   {visualStory.callToAction.text}
-                </a>
+                </Link>
               )}
             </div>
           </div>

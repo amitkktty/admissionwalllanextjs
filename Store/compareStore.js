@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 const comPareStore = create((set) => ({
-  noOfCollegesWantToCompare: 4,
+  noOfCollegesWantToCompare: 5,
   isCompare: false,
   compareColleges: [],
 
@@ -17,8 +17,7 @@ const comPareStore = create((set) => ({
   setCompareColleges: (colleges) => set({ compareColleges: colleges }),
 
   // ✅ Set message (used internally)
-  setMessage: (text, type = "success") =>
-    set({ message: { text, type } }),
+  setMessage: (text, type = "success") => set({ message: { text, type } }),
 
   // ✅ Add College (prevent exact match of collegeId + courseId)
   addCollege: (college) =>
@@ -50,20 +49,34 @@ const comPareStore = create((set) => ({
   // ✅ Edit College (update course if collegeId match, else add new)
   editCollege: (updatedCollege) =>
     set((state) => {
-      const index = state.compareColleges.findIndex(
+      const existing = state.compareColleges.find(
         (item) => item.collegeId === updatedCollege.collegeId
       );
 
-      if (index !== -1) {
-        const updated = state.compareColleges.map((item) =>
+      if (existing) {
+        if (existing.courseId === updatedCollege.courseId) {
+          return {
+            message: {
+              text: "This college and course already exist.",
+              type: "error",
+            },
+          };
+        }
+
+        const updatedList = state.compareColleges.map((item) =>
           item.collegeId === updatedCollege.collegeId
-            ? { ...item, courseId: updatedCollege.courseId }
+            ? {
+                ...item,
+                courseId: updatedCollege.courseId,
+                courseName: updatedCollege.courseName,
+              }
             : item
         );
+
         return {
-          compareColleges: updated,
+          compareColleges: updatedList,
           message: {
-            text: "Course updated for existing college.",
+            text: "Course updated for this college.",
             type: "success",
           },
         };
@@ -77,6 +90,13 @@ const comPareStore = create((set) => ({
         },
       };
     }),
+
+  currentEditCollege: null,
+  setEditCollege: (college) => set({ currentEditCollege: college }),
+
+  // ✅ set edit Compare College
+
+  resetCompareColleges: () => set({ compareColleges: [] }),
 
   // ✅ Remove College
   removeCollege: (collegeId) =>

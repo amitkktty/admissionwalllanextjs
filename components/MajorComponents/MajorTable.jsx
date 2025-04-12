@@ -1,4 +1,5 @@
 import { removeDoubleQuotes } from "@/app/helperFuncions";
+import Link from "next/link";
 import { FaEye } from "react-icons/fa";
 
 const MajorTable = ({ tableData, runSpan = false,isDownLoad = false }) => {
@@ -123,7 +124,7 @@ const MajorTable = ({ tableData, runSpan = false,isDownLoad = false }) => {
                         {value ? (
                           isValidUrl(value) ? (
                             <div className="flex gap-2 ">
-                              <a
+                              <Link
                                 href={value}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -132,7 +133,7 @@ const MajorTable = ({ tableData, runSpan = false,isDownLoad = false }) => {
                                 
                                 {isDownLoad && <FaEye />}
                                 {isDownLoad?('View'):value}
-                              </a>
+                              </Link>
                               {isDownLoad && <button
                                 onClick={() => handleDownload(value)}
                                 className="bg-[var(--active-color)] text-white px-2 py-1 rounded-md"

@@ -11,11 +11,12 @@ import "swiper/css/pagination";
 import "./globals.css";
 
 import AskQuestion from "@/components/MajorComponents/AskQuestion";
+import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
 import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import ToastManager from "@/components/MajorComponents/ToastManager";
 import TypeWritterLoader from "@/components/TypeWritterLoader";
 import { Toaster } from "@/components/ui/toaster";
-import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
+import AddAndEditCollegeModal from "./compare/AddAndEditCollegeModal";
 
 export default function RootLayout({ children }) {
   return (
@@ -38,7 +39,7 @@ export default function RootLayout({ children }) {
         </div>
         {children}
 
-        <CompareDrawer/>
+        <CompareDrawer />
         <div id="newsLetter"></div>
         <div className="bg-[var(--active-color)]">
           <div className=" py-5 pb-8 both-side-padding !container mx-auto">
@@ -50,7 +51,7 @@ export default function RootLayout({ children }) {
         {/* <FixedIcon/> */}
         <ToastManager />
         <Toaster />
-        
+        <AddAndEditCollegeModal />
       </body>
     </html>
   );

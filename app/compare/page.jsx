@@ -3,75 +3,21 @@
 import comPareStore from "@/Store/compareStore";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { IoGitCompareSharp } from "react-icons/io5";
 import CompareCollegeCard from "./CompareCollegeCard";
-import AddAndEditCollegeModal from "./AddAndEditCollegeModal";
-
-const colleges = [
-  {
-    collegeId: "CLG001",
-    collegeName: "University of Miami",
-    courseId: "CRS101",
-    courseName: "Computer Science",
-    image:
-      "https://images.pexels.com/photos/31085769/pexels-photo-31085769/free-photo-of-modern-campus-building-at-university-of-miami.jpeg?auto=compress&cs=tinysrgb&w=600",
-  },
-  {
-    collegeId: "CLG002",
-    collegeName: "University of Miami",
-    courseId: "CRS102",
-    courseName: "Computer Science",
-    image:
-      "https://images.pexels.com/photos/31085769/pexels-photo-31085769/free-photo-of-modern-campus-building-at-university-of-miami.jpeg?auto=compress&cs=tinysrgb&w=600",
-  },
-  {
-    collegeId: "CLG003",
-    collegeName: "University of Miami",
-    courseId: "CRS103",
-    courseName: "Computer Science",
-    image:
-      "https://images.pexels.com/photos/31085769/pexels-photo-31085769/free-photo-of-modern-campus-building-at-university-of-miami.jpeg?auto=compress&cs=tinysrgb&w=600",
-  },
-  {
-    collegeId: "CLG004",
-    collegeName: "Stanford University",
-    courseId: "CRS202",
-    courseName: "Business Administration",
-    image:
-      "https://images.pexels.com/photos/31085769/pexels-photo-31085769/free-photo-of-modern-campus-building-at-university-of-miami.jpeg?auto=compress&cs=tinysrgb&w=600",
-  },
-  {
-    collegeId: "CLG005",
-    collegeName: "Massachusetts Institute of Technology",
-    courseId: "CRS303",
-    courseName: "Mechanical Engineering",
-    image:
-      "https://images.pexels.com/photos/31085769/pexels-photo-31085769/free-photo-of-modern-campus-building-at-university-of-miami.jpeg?auto=compress&cs=tinysrgb&w=600",
-  },
-  {
-    collegeId: "CLG006",
-    collegeName: "Massachusetts Institute of Technology",
-    courseId: "CRS304",
-    courseName: "Mechanical Engineering",
-    image:
-      "https://images.pexels.com/photos/31085769/pexels-photo-31085769/free-photo-of-modern-campus-building-at-university-of-miami.jpeg?auto=compress&cs=tinysrgb&w=600",
-  },
-  {
-    collegeId: "CLG007",
-    collegeName: "Massachusetts Institute of Technology",
-    courseId: "CRS305",
-    courseName: "Mechanical Engineering",
-    image:
-      "https://images.pexels.com/photos/31085769/pexels-photo-31085769/free-photo-of-modern-campus-building-at-university-of-miami.jpeg?auto=compress&cs=tinysrgb&w=600",
-  },
-];
 
 const ComparePage = () => {
   const [viewAll, setViewAll] = useState(false);
-  const { noOfCollegesWantToCompare, setCompareColleges, compareColleges } =
+  const { noOfCollegesWantToCompare, compareColleges, setOpenModal } =
     comPareStore();
 
   useEffect(() => {
-    setCompareColleges(colleges.slice(0, 3));
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      const id = url.searchParams.get("id") || "";
+      const name = url.searchParams.get("name") || "";
+      if (id && name) setOpenModal(true);
+    }
   }, []);
 
   return (
@@ -171,10 +117,10 @@ const ComparePage = () => {
             </div>
           </div>
         </div>
-        <div className=" flex gap-7 pb-2 mb-3  overflow-x-auto">
+        <div className=" flex justify-center gap-7 pb-2 mb-3  overflow-x-auto">
           {compareColleges.map((college, index) => (
             <div className=" relative" key={index}>
-              <CompareCollegeCard object={college}  />
+              <CompareCollegeCard object={college} />
               {compareColleges && index + 1 < noOfCollegesWantToCompare && (
                 <div className=" z-10 w-[1px] -right-4 top-2 md:top-4 absolute h-[85%] md:h-[90%] flex items-center  bg-[var(--active-color)] ">
                   <span className=" uppercase bg-[var(--active-color)] rounded-full p-1 px-[0.35rem] text-[0.5rem] font-semibold -ml-[0.7rem] text-white ">
@@ -189,8 +135,17 @@ const ComparePage = () => {
               <CompareCollegeCard />
             )}
         </div>
+        {compareColleges.length > 2 && (
+          <div className=" flex justify-center mb-5">
+            <button className="py-2 flex group mt-5 w-fit items-center gap-2 text-md font-sans px-5 text-white bg-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md">
+              Compare All Colleges{" "}
+              <span className="transition-all duration-200 ease-in-out md:-ml-4 md:opacity-0 group-hover:ml-0 group-hover:opacity-100">
+                <IoGitCompareSharp />
+              </span>
+            </button>
+          </div>
+        )}
       </div>
-      <AddAndEditCollegeModal />
     </>
   );
 };

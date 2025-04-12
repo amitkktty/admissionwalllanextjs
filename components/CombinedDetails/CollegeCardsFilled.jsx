@@ -79,11 +79,6 @@ const CollegeCardsFilled = () => {
     }
   }, [colleges]);
 
-  useEffect(() => {
-    console.log("filterResultCount", filterResultCount);
-    console.log("fetchColleges", colleges);
-    console.log("fetchColleges1", collegesData);
-  }, [colleges]);
 
   // ✅ Ensure fetch is triggered on relevant state updates
   useEffect(() => {

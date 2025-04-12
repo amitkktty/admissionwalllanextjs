@@ -3,6 +3,7 @@
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 const DetailsTabs = ({ object, active ,isZero=false,id}) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
@@ -76,7 +77,7 @@ const DetailsTabs = ({ object, active ,isZero=false,id}) => {
           >
             {object.map((tab, index) => (
               <li key={index}>
-                <a
+                <Link
                 href={id?'#'+id :'#'}
                 onClick={() => setTabActiveTab(tab)}
                 
@@ -87,7 +88,7 @@ const DetailsTabs = ({ object, active ,isZero=false,id}) => {
                 }`}
               >
                 {tab}
-              </a>
+              </Link>
               </li>
             ))}
           </ul>

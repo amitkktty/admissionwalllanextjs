@@ -1224,7 +1224,7 @@ const moreMenuItems = [
   { label: "Write Review", url: "/write-review" },
   { label: "Fill Form", url: "/application-form" },
   // { label: "Job Ready Courses", url: "#" },
-  // { label: "Scholarships", url: "#" },
+  { label: "Compare Colleges", url: "/compare" },
   { label: "Visual Stories", url: "/news_updates#visualStory" },
   { label: "Career", url: "/career" },
   { label: "Join Us", url: "#newsLetter" },
