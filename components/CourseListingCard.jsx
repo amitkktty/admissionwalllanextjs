@@ -7,7 +7,7 @@ import { IoIosHeartEmpty } from "react-icons/io";
 const CourseListingCard = ({ object, gridMode }) => {
   return (
     <div className=" relative">
-      <span className={`absolute z-50 ${gridMode?'md:top-3 md:right-3':'md:top-1 md:right-1'} top-3 right-3 text-2xl  group cursor-pointer text-[var(--active-color)]`}>
+      <span className={`absolute z-[1] ${gridMode?'md:top-3 md:right-3':'md:top-1 md:right-1'} top-3 right-3 text-2xl  group cursor-pointer text-[var(--active-color)]`}>
         <IoIosHeartEmpty className=" group-hover:hidden " />
         <FaHeart className="hidden group-hover:block" />
 

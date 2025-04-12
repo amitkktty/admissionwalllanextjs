@@ -138,7 +138,7 @@ const CollegeCard = ({ object }) => {
           </span>
         </p>
         <hr />
-        <Link href={`/compare?id=${object.id}&name=${formatString(object.popular_name)}`}
+        <Link href={`/compare?id=${object.id}&name=${formatString(object.college_name)}`}
           className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)]  text-xs cursor-pointer p-1 flex  justify-between"
         >
           <span>Compare</span>

@@ -128,18 +128,28 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
               !GridMode && "md:grid-cols-4"
             } `}
           >
-            <button className="mt-1 py-2 whitespace-nowrap text-xs border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize">
+            <Link
+              href={`college/${
+                object.id + "-" + formatString(object.college_name)
+              }`}
+              className="mt-1 py-2 flex justify-center whitespace-nowrap text-xs border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"
+            >
               Apply now
-            </button>
+            </Link>
             <button className="mt-1 py-2 whitespace-nowrap text-xs border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize">
               Free counselling
             </button>
             <button className="mt-1 py-2 whitespace-nowrap text-xs border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize">
               Brochure
             </button>
-            {/* <button className="mt-1 py-2 whitespace-nowrap text-xs border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize">
-              Seat matrix
-            </button> */}
+            <Link
+              href={`/compare?id=${object.id}&name=${formatString(
+                object.college_name
+              )}`}
+              className="mt-1 py-2 flex justify-center whitespace-nowrap text-xs border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"
+            >
+              Compare
+            </Link>
           </div>
         </div>
       </div>
