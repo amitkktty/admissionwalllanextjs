@@ -99,16 +99,16 @@ const comPareStore = create((set) => ({
   resetCompareColleges: () => set({ compareColleges: [] }),
 
   // ✅ Remove College
-  removeCollege: (collegeId) =>
+  removeCollege: (collegeId, courseId) =>
     set((state) => ({
       compareColleges: state.compareColleges.filter(
-        (item) => item.collegeId !== collegeId
+        (item) => item.collegeId !== collegeId || item.courseId !== courseId
       ),
       message: {
         text: "College removed.",
         type: "success",
       },
-    })),
+  })),
 }));
 
 export default comPareStore;

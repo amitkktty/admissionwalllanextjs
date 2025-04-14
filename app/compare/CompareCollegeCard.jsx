@@ -16,7 +16,7 @@ const CompareCollegeCard = ({ object }) => {
       {object ? (
         <>
           <span
-            onClick={() => removeCollege(object.collegeId)}
+            onClick={() => removeCollege(object.collegeId,object.courseId)}
             className=" cursor-pointer hover:bg-red-600 hover:text-white transition-all ease-in-out duration-200 absolute z-10 rounded-full border-2 border-red-600 -top-2 -right-1 font-semibold text-red-600 bg-white p-[1px]"
           >
             <MdClose />
