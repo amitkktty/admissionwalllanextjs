@@ -277,8 +277,8 @@ const ComparePage = () => {
   
       const result = await response.json();
 
-
-      setCompareData(data)
+console.log('resultoffetchcompareData', result)
+      setCompareData(result)
 
       setViewAllComparisonData(true);
 

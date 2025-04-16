@@ -156,10 +156,10 @@ const MajorFilter = ({ filterPageName }) => {
     setSelectedFilters({})
   }, [filterPageName]);
 
-  useEffect(() => {
-    console.log("filterPageName", filterPageName);
-    console.log("Datafhf68555555555", filterData);
-  }, [filterData]);
+  // useEffect(() => {
+  //   console.log("filterPageName", filterPageName);
+  //   console.log("Datafhf68555555555", filterData);
+  // }, [filterData]);
 
   const handleCheckboxChange = (category, itemId) => {
     if (!category) return;
