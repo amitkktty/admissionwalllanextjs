@@ -105,9 +105,9 @@ const CollapsibleFilter = ({
   );
 };
 
-const MajorFilter = () => {
+const MajorFilter = ({ filterPageName }) => {
   const {
-    loadFilterData,
+    loadCollegeFilterData,
     filterData = {}, // Ensure filterData is always an object
     isFilterOpen,
     setFilterOpen,
@@ -115,54 +115,56 @@ const MajorFilter = () => {
     setCollegeData,
     colleges,
     setIsFilterChange,
-    filterPageName,
-    setCollegeSelectedFilters,
+
+    setSelectedFilters,
     collegeSelectedFilters,
+    loadCourseFilterData,
+    toggleEmptyFiltersData,
   } = useAppStore();
 
-  const [selectedFilters, setSelectedFilters] = useState({});
+  const [selectedFilters, setSelectedFiltersComponent] = useState({});
   const [searchQueries, setSearchQueries] = useState({});
   const [openCategory, setOpenCategory] = useState("stream"); // Default open category
 
   // Load filter data once when the component mounts
   useEffect(() => {
     if (!filterData || Object.keys(filterData).length === 0) {
-      loadFilterData(["tbl_stream", "tbl_course", "tbl_state", "tbl_city"]);
+      if (filterPageName === "college") {
+        loadCollegeFilterData([
+          "tbl_stream",
+          "tbl_course",
+          "tbl_state",
+          "tbl_city",
+        ]);
+      }
+      if (filterPageName === "course") {
+        console.log('starFetching')
+        loadCourseFilterData();
+        console.log('end fetching')
+      }
     }
-  }, [loadFilterData, filterData]);
+  }, [filterData]);
 
   useEffect(() => {
     setIsFilterChange(true);
 
-    setCollegeSelectedFilters(selectedFilters);
-    // if (filterPageName === "college") {
-    //   const url = new URL(collegeListingApi); // Always get the latest API URL
-
-    //   if (Object.keys(selectedFilters).length > 0) {
-    //     // Apply filters only if selectedFilters is not empty
-    //     Object.entries(selectedFilters).forEach(([key, value]) => {
-    //       if (value) {
-    //         url.searchParams.append(`filter[${key}]`, value);
-    //       }
-    //     });
-    //   } else {
-    //     // Remove all search parameters if no filters are selected
-    //     url.search = ""; // Clears all query parameters
-    //   }
-
-    //   const apiUrl = url.toString();
-
-    // }
-  }, [selectedFilters, filterPageName]);
+    setSelectedFilters(selectedFilters);
+  }, [selectedFilters]);
+  
+  useEffect(() => {
+    toggleEmptyFiltersData()
+    setSelectedFilters({})
+  }, [filterPageName]);
 
   useEffect(() => {
-    console.log("collegeSelectedFilters", collegeSelectedFilters);
-  }, [collegeSelectedFilters]);
+    console.log("filterPageName", filterPageName);
+    console.log("Datafhf68555555555", filterData);
+  }, [filterData]);
 
   const handleCheckboxChange = (category, itemId) => {
     if (!category) return;
 
-    setSelectedFilters((prev) => ({
+    setSelectedFiltersComponent((prev) => ({
       ...prev,
       [category]: prev[category] === itemId ? "" : itemId,
     }));
@@ -183,7 +185,7 @@ const MajorFilter = () => {
 
   // Close filters
   const handleFilterClear = () => {
-    setSelectedFilters({});
+    setSelectedFiltersComponent({});
     setSearchQueries({});
     setOpenCategory(null);
     // setFilterOpen(false);

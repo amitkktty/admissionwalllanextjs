@@ -456,7 +456,7 @@ const popularCompatison = [
   ],
 ];
 
-const ComparisionData = () => {
+const ComparisionData = ({data}) => {
   return (
     <>
       <Accordion

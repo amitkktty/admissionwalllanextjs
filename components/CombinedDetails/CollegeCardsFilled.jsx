@@ -21,7 +21,7 @@ const CollegeCardsFilled = () => {
     setIsFilterChange,
     setFilterPageName,
     filterPageName,
-    collegeSelectedFilters,
+    selectedFilters,
   } = useAppStore();
 
   const defaultApi = "https://api.admissionwala.com/api/test-college-by-filter";
@@ -42,8 +42,8 @@ const CollegeCardsFilled = () => {
 
   useEffect(() => {
     let url = new URL(defaultApi);
-    if (Object.keys(collegeSelectedFilters).length > 0) {
-      Object.entries(collegeSelectedFilters).forEach(([key, value]) => {
+    if (Object.keys(selectedFilters).length > 0) {
+      Object.entries(selectedFilters).forEach(([key, value]) => {
         if (value) {
           url.searchParams.append(`filter[${key}]`, value);
         }
@@ -52,7 +52,7 @@ const CollegeCardsFilled = () => {
     setApi(url.toString());
     setStart(0);
     setEnd(10);
-  }, [collegeSelectedFilters]);
+  }, [selectedFilters]);
 
   // ✅ Fetch default API on mount
   // useEffect(() => {

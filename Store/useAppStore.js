@@ -14,7 +14,7 @@ const useAppStore = create((set) => ({
   courses: [],
   exams: [],
   collegeFilter: [],
-  stream:[],
+  stream: [],
 
   filterResultCount: null,
 
@@ -34,13 +34,14 @@ const useAppStore = create((set) => ({
   blogFilter: [],
 
   toastQueue: [], // Queue of toasts
-  showToast: (message, type = 'info') => {
+  showToast: (message, type = "info") => {
     set((state) => ({
       toastQueue: [...state.toastQueue, { message, type }],
     }));
   },
   clearToast: () => set({ toastQueue: [] }), // Clear the entire queue
-  removeToast: () => set((state) => ({ toastQueue: state.toastQueue.slice(1) })),
+  removeToast: () =>
+    set((state) => ({ toastQueue: state.toastQueue.slice(1) })),
 
   // Action to toggle the search state
   activeCourseId: null, // Default state
@@ -98,14 +99,13 @@ const useAppStore = create((set) => ({
       const response = await fetch("/api/blog/category", {
         method: "GET",
         headers: {
-          "Accept": "application/json",
+          Accept: "application/json",
         },
       });
 
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
       }
-
 
       const newsCategory = await response.json();
 
@@ -115,7 +115,6 @@ const useAppStore = create((set) => ({
       }));
 
       return newsCategory;
-
     } catch (error) {
       console.error("Error fetching news categories:", error);
       return null; // Ensures calling function knows an error occurred
@@ -124,7 +123,7 @@ const useAppStore = create((set) => ({
     }
   },
 
-// fetch stream  
+  // fetch stream
   fetchStream: async () => {
     try {
       set({ isLoading: true });
@@ -132,14 +131,13 @@ const useAppStore = create((set) => ({
       const response = await fetch("/api/blog/stream", {
         method: "GET",
         headers: {
-          "Accept": "application/json",
+          Accept: "application/json",
         },
       });
 
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
       }
-
 
       const stream = await response.json();
 
@@ -149,7 +147,6 @@ const useAppStore = create((set) => ({
       }));
 
       return stream;
-
     } catch (error) {
       console.error("Error fetching news categories:", error);
       return null; // Ensures calling function knows an error occurred
@@ -166,14 +163,13 @@ const useAppStore = create((set) => ({
       const response = await fetch("/api/blog/filter", {
         method: "GET",
         headers: {
-          "Accept": "application/json",
+          Accept: "application/json",
         },
       });
 
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
       }
-
 
       const blogFilter = await response.json();
 
@@ -183,7 +179,6 @@ const useAppStore = create((set) => ({
       }));
 
       return blogFilter;
-
     } catch (error) {
       console.error("Error fetching news categories:", error);
       return null; // Ensures calling function knows an error occurred
@@ -191,9 +186,6 @@ const useAppStore = create((set) => ({
       set({ isLoading: false }); // Ensures loading state resets
     }
   },
-
-  
-
 
   // Fetch Api for specific table
   fetchTableCount: async (tableName) => {
@@ -252,11 +244,12 @@ const useAppStore = create((set) => ({
 
   // filter Releated
 
-  filterPageName: '',
+  filterPageName: "",
   setFilterPageName: (name) => set({ filterPageName: name }),
 
-  collegeSelectedFilters: {},
-  setCollegeSelectedFilters: (filters) => set({ collegeSelectedFilters: filters }),
+  selectedFilters: {},
+  setSelectedFilters: (filters) =>
+    set({ selectedFilters: filters }),
 
   fetchColleges: async (apiUrl, start = 0, end = 10) => {
     try {
@@ -264,9 +257,9 @@ const useAppStore = create((set) => ({
 
       let fullUrl = apiUrl.includes("?") ? apiUrl + "&" : apiUrl + "?";
 
-      fullUrl += 'start=' + start + '&end=' + end
+      fullUrl += "start=" + start + "&end=" + end;
 
-      console.log('fullUrl', fullUrl);
+      console.log("fullUrl", fullUrl);
       const response = await fetch(fullUrl, {
         method: "GET",
         headers: {
@@ -482,7 +475,7 @@ const useAppStore = create((set) => ({
     }
   },
 
-  loadFilterData: async (table_names) => {
+  loadCollegeFilterData: async (table_names) => {
     try {
       set({ isLoading: true }); // Set loading state to true
 
@@ -504,7 +497,7 @@ const useAppStore = create((set) => ({
 
       const result = await response.json();
       const data = result.data; // Assuming the API returns an object with keys as table names
-
+      console.log("filtrData", data);
       set((state) => {
         const updatedFilterData = { ...state.filterData }; // Copy the current state
 
@@ -526,12 +519,38 @@ const useAppStore = create((set) => ({
     }
   },
 
+  loadCourseFilterData: async () => {
+    set({ loading: true, error: null });
+    try {
+      const response = await fetch("https://api.admissionwala.com/api/course-filter-sidebar", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer 12321`,
+        },
+      });
+  
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+  
+      const data = await response.json();
+  
+      set({ filterData: data.data, loading: false });
+      console.log("sidebarDataCourse", data.data);
+    } catch (error) {
+      set({ error: error.message, loading: false });
+      console.error("Failed to fetch sidebar data:", error);
+    }
+  },
+  
+
+  toggleEmptyFiltersData: () => set(() => ({ filterData: [] })),
+
   newsCategory: [],
   defaultNews: [],
   newsByCategory: [],
 
   setDefaultNews: (data) => set({ defaultNews: data }),
-
 
   fetchNewsCategory: async () => {
     try {
@@ -549,15 +568,14 @@ const useAppStore = create((set) => ({
     }
   },
   fetchNewsByCategory: async (id) => {
-
-    let url = 'https://api.admissionwala.com/api/college-course-exam-category-news?category_id='
+    let url =
+      "https://api.admissionwala.com/api/college-course-exam-category-news?category_id=";
 
     try {
       set({ isLoading: true });
       if (id) {
         url += id;
       }
-
 
       const response = await fetch(url);
       if (!response.ok) {
@@ -571,9 +589,9 @@ const useAppStore = create((set) => ({
     }
   },
 
-  visitorCountData:[],
-  totalVisitors:0,
-  isVisitorsFetch:false,
+  visitorCountData: [],
+  totalVisitors: 0,
+  isVisitorsFetch: false,
 
   trackVisitor: async () => {
     set({ loading: true, error: null });
@@ -595,15 +613,13 @@ const useAppStore = create((set) => ({
       set({
         visitorCountData: result.data,
         totalVisitors: total,
-        isVisitorsFetch:true,
+        isVisitorsFetch: true,
         loading: false,
       });
     } catch (err) {
       set({ error: err.message, loading: false });
     }
   },
-
-
 }));
 
 export default useAppStore;

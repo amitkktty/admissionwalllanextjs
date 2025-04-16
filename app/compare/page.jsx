@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { IoGitCompareSharp } from "react-icons/io5";
 import CompareCollegeCard from "./CompareCollegeCard";
 import ComparisionData from "./ComparisionData";
+import Link from "next/link";
 
 const popularCompatison = [
   [
@@ -150,62 +151,94 @@ function formatCollegeDetails(colleges) {
     }))
   };
 }
-function buildComparisonSections(data) {
+function buildComparisonSections(dataArray) {
   const sections = {
     courseComparison: [],
     placementComparison: [],
-    reviewComparison: [], // Placeholder, since no review data provided
+    reviewComparison: [],
     hostelComparison: [],
     facilityComparison: [],
   };
 
-  Object.keys(data).forEach((collegeId) => {
-    const college = data[collegeId];
+  const mergedData = {};
+
+  // Step 1: Merge all entries by college ID
+  dataArray.forEach((item) => {
+    const collegeId = Object.keys(item)[0];
+    const collegeData = item[collegeId];
+
+    if (!mergedData[collegeId]) {
+      mergedData[collegeId] = {
+        collegeHighlightsComparision: collegeData.collegeHighlightsComparision
+          ? [collegeData.collegeHighlightsComparision]
+          : [],
+        courseComparision: [],
+        placementComparision: [],
+        facilityComparision: null,
+        hostelPhotoComparision: [],
+      };
+    }
+
+    if (collegeData.courseComparision) {
+      mergedData[collegeId].courseComparision.push(collegeData.courseComparision);
+    }
+
+    if (collegeData.placementComparision) {
+      mergedData[collegeId].placementComparision.push(collegeData.placementComparision);
+    }
+
+    if (collegeData.facilityComparision) {
+      mergedData[collegeId].facilityComparision = collegeData.facilityComparision;
+    }
+
+    if (collegeData.hostelPhotoComparision) {
+      mergedData[collegeId].hostelPhotoComparision.push(collegeData.hostelPhotoComparision);
+    }
+  });
+
+  // Step 2: Build final comparison sections
+  Object.keys(mergedData).forEach((collegeId) => {
+    const college = mergedData[collegeId];
     const highlight = college.collegeHighlightsComparision?.[0] || {};
 
-    // Common Info
     const collegeInfo = {
       id: collegeId,
       name: highlight.college_name || '',
       campusTour: highlight.college_campus_tour || '',
     };
 
-    // Course
-    if (college.courseComparision?.length) {
-      sections.courseComparison.push({
-        ...collegeInfo,
-        course: college.courseComparision[0],
+    // Always push even if empty
+    if (college.courseComparision.length) {
+      college.courseComparision.forEach((course) => {
+        sections.courseComparison.push({ ...collegeInfo, course });
       });
+    } else {
+      sections.courseComparison.push({ ...collegeInfo, course: {} });
     }
 
-    // Placement
-    if (college.placementComparision?.length) {
-      sections.placementComparison.push({
-        ...collegeInfo,
-        placement: college.placementComparision[0],
+    if (college.placementComparision.length) {
+      college.placementComparision.forEach((placement) => {
+        sections.placementComparison.push({ ...collegeInfo, placement });
       });
+    } else {
+      sections.placementComparison.push({ ...collegeInfo, placement: {} });
     }
 
-    // Review (Placeholder)
-    sections.reviewComparison.push({
-      ...collegeInfo,
-      review: {}, // no review data provided
-    });
+    // Always push a placeholder for reviews
+    sections.reviewComparison.push({ ...collegeInfo, review: {} });
 
-    // Hostel
-    if (college.hostelPhotoComparision?.length) {
-      sections.hostelComparison.push({
-        ...collegeInfo,
-        hostel: college.hostelPhotoComparision[0],
+    if (college.hostelPhotoComparision.length) {
+      college.hostelPhotoComparision.forEach((hostel) => {
+        sections.hostelComparison.push({ ...collegeInfo, hostel });
       });
+    } else {
+      sections.hostelComparison.push({ ...collegeInfo, hostel: {} });
     }
 
-    // Facility
     if (college.facilityComparision) {
-      sections.facilityComparison.push({
-        ...collegeInfo,
-        facility: college.facilityComparision,
-      });
+      sections.facilityComparison.push({ ...collegeInfo, facility: college.facilityComparision });
+    } else {
+      sections.facilityComparison.push({ ...collegeInfo, facility: {} });
     }
   });
 
@@ -217,9 +250,11 @@ function buildComparisonSections(data) {
 
 
 
+
 const ComparePage = () => {
   const [viewAll, setViewAll] = useState(false);
   const [viewAllComparisonData, setViewAllComparisonData] = useState(false);
+  const [compareData, setCompareData] = useState([]);
   const [activeId, setActiveId] = useState("");
 
   const { noOfCollegesWantToCompare, compareColleges, setOpenModal } = comPareStore();
@@ -242,8 +277,9 @@ const ComparePage = () => {
   
       const result = await response.json();
 
-      console.log('Response before Data:', data);
-      console.log('buildComparisonSections:', buildComparisonSections(result));
+
+      setCompareData(data)
+
       setViewAllComparisonData(true);
 
     } catch (error) {
@@ -422,14 +458,15 @@ const ComparePage = () => {
           </div>
         )}
         {viewAllComparisonData && (
-          <div className=" my-5 flex gap-5">
-            {/* <ol className="bg-white p-2 rounded-md h-fit list-decimal space-y-2 list-inside">
+          <div className=" my-5  gap-5">
+            {/* <ol className="bg-white p-2 rounded-md h-fit list-decimal space-y-2 list-inside ">
+              <p className=" text-lg font-semibold hover:underline">Table of Content</p>
               {comparisonCategories.map((category, index) => (
-                <li className={`whitespace-nowrap bg-black/60 ${activeId === category.id && 'bg-red-500'}`}>
+                <li className={`whitespace-nowrap ${activeId === category.id && 'bg-red-500'} hover:bg-[var(--active-color)] hover:text-white py-1 px-2 rounded-md transition-all duration-200 ease-in-out`}>
                   <Link
                     href={"#" + category.id}
                     key={index}
-                    className={` text-[1rem]  py-1 px-2 rounded-md`}
+                    className={` text-[1rem]  rounded-md`}
                   >
                     {category.name}
                   </Link>
@@ -437,7 +474,7 @@ const ComparePage = () => {
               ))}
             </ol> */}
 
-            <ComparisionData />
+            <ComparisionData data={compareData} />
           </div>
         )}
 
