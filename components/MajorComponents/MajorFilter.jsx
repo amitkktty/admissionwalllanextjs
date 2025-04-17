@@ -93,7 +93,7 @@ const CollapsibleFilter = ({
                   htmlFor={`${category}-${index}`}
                   className="flex justify-between text-sm w-full pt-[2px] cursor-pointer"
                 >
-                  <span>{removeDoubleQuotes(item.name)}</span>
+                  <span>{removeDoubleQuotes(item.name)}{category=== 'durations' && ' years'}</span>
                   <span className="text-gray-500">{item.count}</span>
                 </label>
               </div>
