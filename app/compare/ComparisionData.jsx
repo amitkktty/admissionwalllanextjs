@@ -146,6 +146,7 @@ const ComparisionData = ({ data }) => {
     </tr>
   );
 
+  if (colleges.length === 0) return null;
   return (
     <Accordion
       type="multiple"

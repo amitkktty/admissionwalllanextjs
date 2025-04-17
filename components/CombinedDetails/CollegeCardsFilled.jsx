@@ -72,8 +72,8 @@ const CollegeCardsFilled = () => {
       });
     }
     if (isFilterChange) {
-      setStart(colleges.length);
-      setEnd(colleges.length + 5);
+      setStart(0);
+      setEnd(10);
       setCollegesData(colleges);
       setIsFilterChange(false);
     }

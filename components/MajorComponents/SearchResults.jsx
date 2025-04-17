@@ -43,7 +43,7 @@ const SearchResults = () => {
     <div className="absolute bg-white w-full top-9 rounded-md shadow-xl -left-2 px-2">
       {hasResults && searchReasult?.length > 0 && (
         <div className="absolute p-2 w-full border border-gray-200 bg-white shadow-lg rounded-md mt-2 z-10 max-h-52 overflow-y-auto">
-          {searchReasult.map((item, index) => {
+          {searchReasult?.map((item, index) => {
             const displayName = removeDoubleQuotes(getDisplayName(item));
             return (
               <Link

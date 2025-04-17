@@ -273,11 +273,11 @@ const useAppStore = create((set) => ({
       }
 
       let res = await response.json();
-      const { data, totalCollegeCount } = res;
+      
 
       set({
-        colleges: data,
-        filterResultCount: totalCollegeCount,
+        colleges: res.data,
+        filterResultCount: res.totalCollegeCount || res.total_count,
         isLoading: false,
       });
     } catch (error) {

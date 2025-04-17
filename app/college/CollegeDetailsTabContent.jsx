@@ -32,7 +32,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
 
-  console.log("collegeDetails352253254", parseArrayFromString(collegeDetails.faculty_details));
+  console.log("collegeDetails352253254", collegeDetails.faculty_details);
 
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name

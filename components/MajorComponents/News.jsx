@@ -66,9 +66,6 @@ const News = () => {
       setNewsList(news);
     };
     fetchNews();
-    // console.log('allcategory', newsCategory);
-    // console.log('selectedcategory', selectedNewsCategory);
-    // console.log('newsList', newsList);
   }, [selectedNewsCategory]);
 
   useEffect(() => {

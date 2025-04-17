@@ -1,14 +1,10 @@
 import CourseCardsFilled from "@/components/CombinedDetails/CourseCardsFilled";
-import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
-import CommentForm from "@/components/MajorComponents/CommentForm";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import News from "@/components/MajorComponents/News";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
-import dummyColleges from "@/app/constant";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
 import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
 import CoursesListingSEO from "@/components/seo/CoursesListingSEO";
@@ -91,10 +87,6 @@ const page = () => {
             <MajorFilter filterPageName={'course'} />
           </div>
           <div className=" pt-1 flex-1">
-            {/* <h1 className=" text-lg md:text-xl mb-6 font-bold  font-raleway text-[var(--active-color)]">
-              We Found Total 893 Courses in India
-            </h1> */}
-
             <CourseCardsFilled />
           </div>
         </div>
@@ -125,30 +117,16 @@ const page = () => {
           </button>
         </div>
         <div className="flex mb-5 flex-col md:flex-row gap-8 justify-between">
-          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-2 md:order-none border px-2 py-4 md:px-4 bg-white rounded-lg h-full">
             <TrendingCourses />
           </div>
-          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg h-full">
+          <div className="w-full order-1 border px-2 py-4 md:px-4 rounded-lg bg-white h-full">
             <TrendingExams />
           </div>
         </div>
-        <CommentForm />
+
       </div>
-      <div className="both-side-padding mb-5 !container mx-auto">
-        <div className="py-3 mt-5 px-2 rounded-lg bg-[var(--college-card-bg-color)]">
-          <h2 className="text-lg mb-5 font-raleway font-bold">
-            <span className="">FaQ&apos;S</span> About
-            Courses
-          </h2>
-          <MajorAccordion object={faQ} />
-          <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">
-            Did you get your answer?
-            <span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] ">
-              Know More
-            </span>
-          </p>
-        </div>
-      </div>
+  
     </>
   );
 };

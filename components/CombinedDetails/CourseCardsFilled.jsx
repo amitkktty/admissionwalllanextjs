@@ -1,50 +1,110 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import CollegeListingCard from "../CollegeListingCard";
 import useAppStore from "@/Store/useAppStore";
-import CustomLoading from "../CustomLoading";
-import CourseListingCard from "../CourseListingCard";
-import SearchDropdown from "../test/SearchDropdown";
-import { IoGridOutline } from "react-icons/io5";
+import { useEffect, useState } from "react";
 import { FaListUl } from "react-icons/fa";
-import ShortFilter from "../MajorComponents/ShortFilter";
+import { IoGridOutline } from "react-icons/io5";
+import CourseListingCard from "../CourseListingCard";
+import CustomLoading from "../CustomLoading";
 import SearchResults from "../MajorComponents/SearchResults";
+import NoResultFound from "../NoResultFound";
+import SearchDropdown from "../test/SearchDropdown";
 
 const CourseCardsFilled = () => {
-  const { courses, fetchCourses, courseCount, toggleEmptyCourses, isLoading } =
-    useAppStore();
+  const {
+    colleges,
+    fetchColleges,
+    filterResultCount,
+    isLoading,
+    isFilterChange,
+    setIsFilterChange,
+    setFilterPageName,
+    filterPageName,
+    selectedFilters,
+  } = useAppStore();
 
-  const [courseData, setCourseData] = useState([]);
+  const defaultApi = "https://api.admissionwala.com/api/filter-course";
+
+  const [collegesData, setCollegesData] = useState([]);
+  const [api, setApi] = useState(defaultApi);
   const [start, setStart] = useState(0);
-  const [end, setEnd] = useState(6);
+  const [end, setEnd] = useState(10);
   const [isGridMode, setIsGridMode] = useState(false);
 
+  // useEffect(() => {
+  //   if (!filterPageName || filterPageName !== "college") {
+  //     setFilterPageName("college");
+  //   }
+  //   fetchColleges(collegeListingApi);
+  //   console.log('startFetching')
+  // }, []);
+
+  useEffect(() => {
+    let url = new URL(defaultApi);
+    if (Object.keys(selectedFilters).length > 0) {
+      Object.entries(selectedFilters).forEach(([key, value]) => {
+        if (value) {
+          url.searchParams.append(`${key}_id`, value);
+        }
+      });
+    }
+    setApi(url.toString());
+    setStart(0);
+    setEnd(10);
+  }, [selectedFilters]);
+
+  // ✅ Fetch default API on mount
+  // useEffect(() => {
+  //   const url = defaultApi + '?';
+  //   fetchColleges(url, start, end);
+  //   console.log('fetchApiCalldcfghfvdcsx',filterResultCount)
+  // }, []);
+
+  useEffect(() => {
+    if (colleges.length > 0 && !isFilterChange) {
+      setCollegesData((prev) => {
+        const existingIds = new Set(prev.map((college) => college.id));
+        const newColleges = colleges.filter(
+          (college) => !existingIds.has(college.id)
+        );
+        return [...prev, ...newColleges];
+      });
+    }
+    if (isFilterChange) {
+      setStart(0);
+      setEnd(10);
+      setCollegesData(colleges);
+      setIsFilterChange(false);
+    }
+  }, [colleges]);
+
+
+  // ✅ Ensure fetch is triggered on relevant state updates
+  useEffect(() => {
+    if (api) {
+      fetchColleges(api, start, end);
+    }
+  }, [end, start, api]);
+
+  // Load more colleges
   const handleLoadMore = () => {
-    toggleEmptyCourses();
-    if (courseCount !== end) {
+    if (end + 6 < filterResultCount) {
       setStart(end);
-      setEnd(end + 4);
+      setEnd(end + 6);
+    } else {
+      setEnd(filterResultCount);
     }
   };
 
-  useEffect(() => {
-    if (end !== 0 && courses.length === 0) {
-      fetchCourses(start, end);
-    }
-  }, [start, end]);
-
-  useEffect(() => {
-    if (courses.length !== 0) {
-      setCourseData((prev) => [...prev, ...courses]);
-    }
-  }, [courses]);
-
-  if (isLoading) return <CustomLoading />;
+  if (isLoading && collegesData.length === 0) return <CustomLoading />;
 
   return (
     <>
-      <div className="flex mb-3 bg-gradient-to-bl from-[#ececff] to-[#d7f7d7] py-2 gap-2">
+      {/* Top filters and controls */}
+      <div
+        data-aos="fade-up"
+        className="flex mb-3  z-10  py-2 gap-2 bg-gradient-to-bl from-[#ececff] to-[#d7f7d7]"
+      >
         <div className="text-2xl hidden md:flex bg-white text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
           <div
             onClick={() => setIsGridMode(false)}
@@ -67,33 +127,52 @@ const CourseCardsFilled = () => {
           <SearchDropdown page="course" />
           <SearchResults />
         </div>
-
-        {/* <span className=" hidden md:block">
+        {/* <span className="hidden md:block">
           <ShortFilter />
         </span> */}
       </div>
+      {!collegesData.length && !isLoading && <NoResultFound />}
+      {/* College count display */}
+      {collegesData.length > 0 && !isLoading && (
+        <p className="text-md -mt-3 mb-3 font-semibold">
+          Showing{" "}
+          <span className="text-[var(--active-color)]">
+            {collegesData.length}
+          </span>{" "}
+          out of{" "}
+          <span className="text-[var(--active-color)]">
+            {filterResultCount}
+          </span>{" "}
+          Courses
+        </p>
+      )}
 
-      <div className={`${isGridMode && 'columns-2'} `}>
-        {courseData.map((course, index) => (
-          <span key={index}>
-            <CourseListingCard object={course} gridMode={isGridMode} />
-          </span>
+      {/* College Cards */}
+      <div className={`${isGridMode && "md:grid md:grid-cols-2 md:gap-x-4"}`}>
+        {collegesData.map((college, index) => (
+          <CourseListingCard
+            key={index}
+            object={college}
+            gridMode={isGridMode}
+          />
         ))}
-       
       </div>
-       {/* load more button */}
-       <div className="flex justify-center mt-5 my-4">
-          {isLoading || courseData.length === 0 ? (
+
+      {/* Load More Button */}
+      <div className="flex justify-center mt-5 my-4">
+        {collegesData.length > 0 &&
+          collegesData.length < filterResultCount &&
+          (isLoading ? (
             <CustomLoading />
           ) : (
             <button
               onClick={handleLoadMore}
-              className="py-2 px-3  whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize "
+              className="py-2 px-3 text-xs border bg-white hover:border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"
             >
               Load More Courses
             </button>
-          )}
-        </div>
+          ))}
+      </div>
     </>
   );
 };
