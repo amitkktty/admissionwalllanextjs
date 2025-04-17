@@ -308,7 +308,7 @@ const useAppStore = create((set) => ({
       // const data = await response.json();
       const { data } = await response.json();
 
-      set({ searchReasult: data });
+      set({ searchReasult: Array.isArray(data) ? data : [] });
     } catch (error) {
       set({ error: error.message });
     }
@@ -323,7 +323,7 @@ const useAppStore = create((set) => ({
       // const data = await response.json();
       const { data } = await response.json();
 
-      set({ searchReasult: data });
+      set({ searchReasult: Array.isArray(data) ? data : [] });
     } catch (error) {
       set({ error: error.message });
     }
@@ -338,7 +338,7 @@ const useAppStore = create((set) => ({
       // const data = await response.json();
       const { data } = await response.json();
 
-      set({ searchReasult: data });
+      set({ searchReasult: Array.isArray(data) ? data : [] });
     } catch (error) {
       set({ error: error.message });
     }
