@@ -780,7 +780,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
               </div>
             </>
           )}
-          {tabActiveTab === "Course & Fee" && (
+          {tabActiveTab === "Course & Fee" && collegeCourseDetails && (
             <>
               <h3
                 data-aos="fade-right"
