@@ -35,7 +35,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name
     const highlightKey = `${removeDoubleQuotes(
-      universityData.college_name.toLowerCase()
+      universityData?.college_name?.toLowerCase()
     )} highlights`;
 
     /**
