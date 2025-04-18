@@ -21,7 +21,7 @@ const PopularCoursesWithPagination = ({ object }) => {
   };
 
   useEffect(() => {
-    setTotalPage(Math.ceil(object.length / pageShow));
+    object && setTotalPage(Math.ceil(object.length / pageShow));
   }, [object]);
   if (!object) return null;
   return (
