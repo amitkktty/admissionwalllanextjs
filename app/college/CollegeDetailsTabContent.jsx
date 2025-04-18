@@ -767,7 +767,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
               </div>
-              {collegeCourseDetails.length > 0 && collegeCourseDetails.slice(0, 3).map((course, index) => (
+              {collegeCourseDetails && collegeCourseDetails.slice(0, 3).map((course, index) => (
                 <CourseListingCard key={index} object={course} />
               ))}
               <div className="flex justify-center items-center">
