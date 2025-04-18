@@ -8,9 +8,9 @@ export async function GET(req,{params}) {
     // const tableQueryFrom = req.nextUrl.searchParams.get("table"); 
     let queryTableName = `tbl_${params.key}`;
 
-    if (params.key === 'college ') {
-      queryTableName = 'tbl_college_test';
-    }
+    // if (params.key === 'college') {
+    //   queryTableName = 'tbl_college';
+    // }
     
 
     // Fetch all data from the database

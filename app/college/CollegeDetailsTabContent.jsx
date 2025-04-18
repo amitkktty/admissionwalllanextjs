@@ -32,8 +32,6 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
   const { collegeDetails, collegeCourseDetails } = collegeData;
 
-  console.log("collegeDetails352253254", collegeDetails.faculty_details);
-
   function generateUniversityDetails(universityData) {
     // Generate the column key dynamically based on the university name
     const highlightKey = `${removeDoubleQuotes(
@@ -769,7 +767,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
               </div>
-              {collegeCourseDetails.slice(0, 3).map((course, index) => (
+              {collegeCourseDetails.length > 0 && collegeCourseDetails.slice(0, 3).map((course, index) => (
                 <CourseListingCard key={index} object={course} />
               ))}
               <div className="flex justify-center items-center">

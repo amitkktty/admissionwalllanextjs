@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 const PopularCoursesWithPagination = ({ object }) => {
   const pageShow = 3;
 
+  if (!object) return null;
   const [sIndex, setSIndex] = useState(0);
   const [eIndex, setEIndex] = useState(pageShow);
   const [totalPage, setTotalPage] = useState(0);

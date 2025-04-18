@@ -7,41 +7,42 @@ export async function GET(req) {
 
   try {
     // Define API requests
-    const collegeDetailsRequest = fetch(`${server_url}/college-by-id?table_name=tbl_college`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: qs.stringify({
-        key: "12321", // Replace with your dynamic key
-        id: searchId,
-      }),
-    });
+    const collegeDetailsRequest = fetch(
+      `${server_url}/college-by-id?table_name=tbl_college`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: qs.stringify({
+          key: "12321", // Replace with your dynamic key
+          id: searchId,
+        }),
+      }
+    );
 
-
-    const collegeCourseDetailsRequest = fetch(`${server_url}/college-course-by-id`,{
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: qs.stringify({
-        key: "12321", // Replace with your dynamic key
-        id: searchId,
-      }),
-    });
+    const collegeCourseDetailsRequest = fetch(
+      `${server_url}/college-course-by-id`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: qs.stringify({
+          key: "12321",
+          id: searchId,
+        }),
+      }
+    );
 
     // Execute both API calls concurrently
-    const [collegeDetailsResponse, collegeCourseDetailsResponse] = await Promise.all([
-      collegeDetailsRequest,
-      collegeCourseDetailsRequest,
-    ]);
+    const [collegeDetailsResponse, collegeCourseDetailsResponse] =
+      await Promise.all([collegeDetailsRequest, collegeCourseDetailsRequest]);
 
     // Check responses for errors
     if (!collegeDetailsResponse.ok || !collegeCourseDetailsResponse.ok) {
       throw new Error(
-        `Failed to fetch from one or both external APIs. Statuses: ${
-          collegeDetailsResponse.status
-        } & ${collegeCourseDetailsResponse.status}`
+        `Failed to fetch from one or both external APIs. Statuses: ${collegeDetailsResponse.status} & ${collegeCourseDetailsResponse.status}`
       );
     }
 
@@ -49,12 +50,12 @@ export async function GET(req) {
     const collegeDetailsData = await collegeDetailsResponse.json();
     const collegeCourseDetailsData = await collegeCourseDetailsResponse.json();
 
-
+    console.log("collegeCourseDetailsData12542152", collegeCourseDetailsData);
 
     // Merge the responses into one
     const combinedData = {
       collegeDetails: collegeDetailsData?.data || null,
-      collegeCourseDetails: collegeCourseDetailsData || null,
+      collegeCourseDetails: collegeCourseDetailsData.data || null,
     };
 
     // Return the combined response
