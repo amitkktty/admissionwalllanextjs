@@ -100,7 +100,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
   const newsData = await fetchNewsData(college_id);
   const faqData = await fetchFaqData(college_id);
 
-  // if (!collegeData.collegeCourseDetails.length) notFound();
+  if (!removeDoubleQuotes(collegeData.collegeDetails.college_name)) notFound();
 
   console.log('newsData4525151251',newsData)
 
