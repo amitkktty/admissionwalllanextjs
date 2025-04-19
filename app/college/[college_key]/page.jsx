@@ -11,12 +11,65 @@ import { PiRankingLight } from "react-icons/pi";
 import CollegeDetailsBannerStar from "../CollegeDetailsBannerStar";
 import CollegeDetailsTabContent from "../CollegeDetailsTabContent";
 
+import { parseStringIntoArray, removeDoubleQuotes } from "@/app/helperFuncions";
 import DetailsHeroSectionImageCollage from "@/components/MajorComponents/DetailsHeroSectionImageCollage";
 import SocialShare from "@/components/MajorComponents/SocialShare";
-import { notFound } from "next/navigation";
 import { Download, ExternalLink } from "lucide-react";
-import { parseStringIntoArray, removeDoubleQuotes } from "@/app/helperFuncions";
-import CollegeSEO from "@/components/seo/CollegeSEO";
+import { notFound } from "next/navigation";
+
+
+
+
+export async function generateMetadata({ params }) {
+  const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
+  const default_img = `${frontend_url}/meta_img/default.jpeg`;
+
+  const [id] = params.college_key.split("-");
+
+  const res = await fetch(`${frontend_url}/api/seo/data?table=tbl_college&id=${id}`, {
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    return {
+      title: "College Not Found",
+      description: "Sorry, we couldn't find that college.",
+    };
+  }
+
+  const data = await res.json();
+  const seo = data.data || {};
+
+  return {
+    title: seo.title || seo.meta_title || "College Details | MySite",
+    description: seo.description || seo.meta_description || "Explore college admission, fees, ranking and more.",
+    keywords: seo.meta_keyword?.split(",") || [],
+    openGraph: {
+      title: seo.og_title || seo.meta_title || seo.title,
+      description: seo.og_description || seo.meta_description || seo.description,
+      url: `${frontend_url}/college/${params.college_key}`,
+      siteName: "MySite",
+      images: [
+        {
+          url: seo.og_image || default_img,
+          width: 1200,
+          height: 630,
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.og_title || seo.title,
+      description: seo.og_description || seo.description,
+      images: [seo.og_image || default_img],
+    },
+  };
+}
+
+
+
 
 const CollegeDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -147,7 +200,6 @@ const CollegeDetails = async ({ params, searchParams }) => {
 
   return (
     <>
-      {/* <CollegeSEO/> */}
       <div className="h-[250px] md:h-[351px]  flex items-center md:flex-none md:items-start  relative">
         <img
           src={
