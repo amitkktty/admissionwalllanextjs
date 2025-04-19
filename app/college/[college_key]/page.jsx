@@ -20,11 +20,18 @@ import { notFound } from "next/navigation";
 
 
 
+// app/college/[college_key]/page.jsx
+
+import { Metadata } from "next";
+
 export async function generateMetadata({ params }) {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
   const default_img = `${frontend_url}/meta_img/default.webp`;
 
+  // Extract ID from slug
   const [id] = params.college_key.split("-");
+  const slug = params.college_key;
+  const url = `${frontend_url}/college/${slug}`;
 
   const res = await fetch(`${frontend_url}/api/seo/data?table=tbl_college&id=${id}`, {
     cache: "no-store",
@@ -40,18 +47,70 @@ export async function generateMetadata({ params }) {
   const data = await res.json();
   const seo = data.data || {};
 
+  const title = seo.title || seo.meta_title || "College Details | MySite";
+  const description = seo.description || seo.meta_description || "Explore college admission, fees, ranking and more.";
+  const image = seo.og_image || default_img;
+
+  // JSON-LD Structured Data
+  const jsonLdCollege = {
+    "@context": "https://schema.org",
+    "@type": "CollegeOrUniversity",
+    "name": title,
+    "url": url,
+    "description": description,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Patna",
+      "addressRegion": "Bihar",
+      "addressCountry": "India",
+    },
+    "foundingDate": "2008",
+    "sameAs": [
+      "https://en.wikipedia.org/wiki/IIT_Patna",
+      "https://www.iitp.ac.in/"
+    ]
+  };
+
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${frontend_url}`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Colleges",
+        "item": `${frontend_url}/colleges`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": title,
+        "item": url
+      }
+    ]
+  };
+
   return {
-    title: seo.title || seo.meta_title || "College Details | MySite",
-    description: seo.description || seo.meta_description || "Explore college admission, fees, ranking and more.",
+    title,
+    description,
     keywords: seo.meta_keyword?.split(",") || [],
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
-      title: seo.og_title || seo.meta_title || seo.title,
-      description: seo.og_description || seo.meta_description || seo.description,
-      url: `${frontend_url}/college/${params.college_key}`,
+      title: seo.og_title || title,
+      description: seo.og_description || description,
+      url,
       siteName: "MySite",
       images: [
         {
-          url:  default_img,
+          url: image,
           width: 1200,
           height: 630,
         },
@@ -61,12 +120,17 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: seo.og_title || seo.title,
-      description: seo.og_description || seo.description,
-      images: [ default_img],
+      title: seo.og_title || title,
+      description: seo.og_description || description,
+      images: [image],
+    },
+    other: {
+      "ld-json-college": JSON.stringify(jsonLdCollege),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
     },
   };
 }
+
 
 
 
