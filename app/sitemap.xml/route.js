@@ -79,109 +79,111 @@ export async function GET() {
   const collegeUrls = collegeData.data.map((item) => {
     const slug = createSlug(item.name);
     return `
-        <url>
-          <loc>${escapeXml(`${baseUrl}/college/${item.id}-${slug}`)}</loc>
-          <lastmod>${getToday()}</lastmod>
-          <changefreq>weekly</changefreq>
-          <priority>0.8</priority>
-        </url>
-      `;
+          <url>
+            <loc>${escapeXml(`${baseUrl}/college/${item.id}-${slug}`)}</loc>
+            <lastmod>${getToday()}</lastmod>
+            <changefreq>weekly</changefreq>
+            <priority>0.8</priority>
+          </url>
+        `;
   });
 
   const courseUrls = courseData.data.map((item) => {
     const slug = createSlug(item.name);
     return `
-        <url>
-          <loc>${escapeXml(`${baseUrl}/course/${item.id}-${slug}`)}</loc>
-          <lastmod>${getToday()}</lastmod>
-          <changefreq>monthly</changefreq>
-          <priority>0.8</priority>
-        </url>
-      `;
+          <url>
+            <loc>${escapeXml(`${baseUrl}/course/${item.id}-${slug}`)}</loc>
+            <lastmod>${getToday()}</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.8</priority>
+          </url>
+        `;
   });
 
   const examUrls = examData.data.map((item) => {
     const slug = createSlug(item.name);
     return `
-        <url>
-          <loc>${escapeXml(`${baseUrl}/exam/${item.id}-${slug}`)}</loc>
-          <lastmod>${getToday()}</lastmod>
-          <changefreq>monthly</changefreq>
-          <priority>0.8</priority>
-        </url>
-      `;
+          <url>
+            <loc>${escapeXml(`${baseUrl}/exam/${item.id}-${slug}`)}</loc>
+            <lastmod>${getToday()}</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>0.8</priority>
+          </url>
+        `;
   });
 
   const blogsUrls = blogData.data.map((item) => {
     const slug = createSlug(item.name);
     return `
-          <url>
-            <loc>${escapeXml(`${baseUrl}/blog/${item.id}-${slug}`)}</loc>
-            <lastmod>${getToday()}</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.8</priority>
-          </url>
-        `;
+            <url>
+              <loc>${escapeXml(`${baseUrl}/blog/${item.id}-${slug}`)}</loc>
+              <lastmod>${getToday()}</lastmod>
+              <changefreq>monthly</changefreq>
+              <priority>0.8</priority>
+            </url>
+          `;
   });
   const cityUrls = cityData.data.map((item) => {
     const slug = createSlug(item.name);
     return `
-          <url>
-            <loc>${escapeXml(
-              `${baseUrl}/colleges?city=${item.id}-${slug}`
-            )}</loc>
-            <lastmod>${getToday()}</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.8</priority>
-          </url>
-        `;
+            <url>
+              <loc>${escapeXml(
+                `${baseUrl}/colleges?city=${item.id}-${slug}`
+              )}</loc>
+              <lastmod>${getToday()}</lastmod>
+              <changefreq>monthly</changefreq>
+              <priority>0.8</priority>
+            </url>
+          `;
   });
   const regionUrls = regionData.data.map((item) => {
     const slug = createSlug(item.name);
     return `
-          <url>
-            <loc>${escapeXml(
-              `${baseUrl}/study_abroad_details/${item.id}-${slug}`
-            )}</loc>
-            <lastmod>${getToday()}</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.8</priority>
-          </url>
-        `;
+            <url>
+              <loc>${escapeXml(
+                `${baseUrl}/study_abroad_details/${item.id}-${slug}`
+              )}</loc>
+              <lastmod>${getToday()}</lastmod>
+              <changefreq>monthly</changefreq>
+              <priority>0.8</priority>
+            </url>
+          `;
   });
   const stateUrls = stateData.data.map((item) => {
     const slug = createSlug(item.name);
     return `
-          <url>
-            <loc>${escapeXml(
-              `${baseUrl}/colleges?state=${item.id}-${slug}`
-            )}</loc>
-            <lastmod>${getToday()}</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.8</priority>
-          </url>
-        `;
+            <url>
+              <loc>${escapeXml(
+                `${baseUrl}/colleges?state=${item.id}-${slug}`
+              )}</loc>
+              <lastmod>${getToday()}</lastmod>
+              <changefreq>monthly</changefreq>
+              <priority>0.8</priority>
+            </url>
+          `;
   });
   const universityUrls = universityData.data.map((item) => {
     const slug = createSlug(item.name);
     return `
-          <url>
-            <loc>${escapeXml(`${baseUrl}/university/${item.id}-${slug}`)}</loc>
-            <lastmod>${getToday()}</lastmod>
-            <changefreq>monthly</changefreq>
-            <priority>0.8</priority>
-          </url>
-        `;
+            <url>
+              <loc>${escapeXml(
+                `${baseUrl}/university/${item.id}-${slug}`
+              )}</loc>
+              <lastmod>${getToday()}</lastmod>
+              <changefreq>monthly</changefreq>
+              <priority>0.8</priority>
+            </url>
+          `;
   });
   const staticPageUrls = staticPages.map((page) => {
     return `
-        <url>
-          <loc>${escapeXml(`${baseUrl}/${page}`)}</loc>
-          <lastmod>${getToday()}</lastmod>
-          <changefreq>daily</changefreq>
-          <priority>0.8</priority>
-        </url>
-      `;
+          <url>
+            <loc>${escapeXml(`${baseUrl}/${page}`)}</loc>
+            <lastmod>${getToday()}</lastmod>
+            <changefreq>daily</changefreq>
+            <priority>0.8</priority>
+          </url>
+        `;
   });
 
   const allUrls = [
@@ -197,15 +199,15 @@ export async function GET() {
   ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-      <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-      <url>
-          <loc>${escapeXml(`${baseUrl}/`)}</loc>
-          <lastmod>${getToday()}</lastmod>
-          <changefreq>monthly</changefreq>
-          <priority>1.0</priority>
-        </url>
-        ${allUrls.join("\n")}
-      </urlset>`;
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url>
+            <loc>${escapeXml(`${baseUrl}/`)}</loc>
+            <lastmod>${getToday()}</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>1.0</priority>
+          </url>
+          ${allUrls.join("\n")}
+        </urlset>`;
 
   return new Response(sitemap, {
     headers: {
