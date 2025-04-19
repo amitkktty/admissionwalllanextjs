@@ -22,7 +22,7 @@ import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }) {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
-  const default_img = `${frontend_url}/meta_img/default.jpeg`;
+  const default_img = `${frontend_url}/meta_img/default.webp`;
 
   const [id] = params.college_key.split("-");
 
