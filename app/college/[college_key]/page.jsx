@@ -1,4 +1,3 @@
-
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 
 import SmButton from "@/components/SmButton";
@@ -17,12 +16,7 @@ import SocialShare from "@/components/MajorComponents/SocialShare";
 import { Download, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 
-
-
-
 // app/college/[college_key]/page.jsx
-
-import { Metadata } from "next";
 
 export async function generateMetadata({ params }) {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -33,9 +27,12 @@ export async function generateMetadata({ params }) {
   const slug = params.college_key;
   const url = `${frontend_url}/college/${slug}`;
 
-  const res = await fetch(`${frontend_url}/api/seo/data?table=tbl_college&id=${id}`, {
-    cache: "no-store",
-  });
+  const res = await fetch(
+    `${frontend_url}/api/seo/data?table=tbl_college&id=${id}`,
+    {
+      cache: "no-store",
+    }
+  );
 
   if (!res.ok) {
     return {
@@ -48,52 +45,55 @@ export async function generateMetadata({ params }) {
   const seo = data.data || {};
 
   const title = seo.title || seo.meta_title || "College Details | MySite";
-  const description = seo.description || seo.meta_description || "Explore college admission, fees, ranking and more.";
+  const description =
+    seo.description ||
+    seo.meta_description ||
+    "Explore college admission, fees, ranking and more.";
   const image = seo.og_image || default_img;
 
   // JSON-LD Structured Data
   const jsonLdCollege = {
     "@context": "https://schema.org",
     "@type": "CollegeOrUniversity",
-    "name": title,
-    "url": url,
-    "description": description,
-    "address": {
+    name: title,
+    url: url,
+    description: description,
+    address: {
       "@type": "PostalAddress",
-      "addressLocality": "Patna",
-      "addressRegion": "Bihar",
-      "addressCountry": "India",
+      addressLocality: "Patna",
+      addressRegion: "Bihar",
+      addressCountry: "India",
     },
-    "foundingDate": "2008",
-    "sameAs": [
+    foundingDate: "2008",
+    sameAs: [
       "https://en.wikipedia.org/wiki/IIT_Patna",
-      "https://www.iitp.ac.in/"
-    ]
+      "https://www.iitp.ac.in/",
+    ],
   };
 
   const jsonLdBreadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
+    itemListElement: [
       {
         "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${frontend_url}`
+        position: 1,
+        name: "Home",
+        item: `${frontend_url}`,
       },
       {
         "@type": "ListItem",
-        "position": 2,
-        "name": "Colleges",
-        "item": `${frontend_url}/colleges`
+        position: 2,
+        name: "Colleges",
+        item: `${frontend_url}/colleges`,
       },
       {
         "@type": "ListItem",
-        "position": 3,
-        "name": title,
-        "item": url
-      }
-    ]
+        position: 3,
+        name: title,
+        item: url,
+      },
+    ],
   };
 
   return {
@@ -130,10 +130,6 @@ export async function generateMetadata({ params }) {
     },
   };
 }
-
-
-
-
 
 const CollegeDetails = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -219,7 +215,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
 
   if (!removeDoubleQuotes(collegeData.collegeDetails.college_name)) notFound();
 
-  console.log('newsData4525151251',newsData)
+  console.log("newsData4525151251", newsData);
 
   const categories = [
     "Admissions",
@@ -344,7 +340,10 @@ const CollegeDetails = async ({ params, searchParams }) => {
 
       <div className=" both-side-padding overflow-visible !container mx-auto gap-5 flex flex-col md:flex-row mt-3 ">
         <div className="flex-1 md:max-w-[65%] lg:max-w-[72%] pb-6  rounded-lg">
-          <CollegeDetailsTabContent collegeData={collegeData} faqData={faqData}  />
+          <CollegeDetailsTabContent
+            collegeData={collegeData}
+            faqData={faqData}
+          />
         </div>
         <div className=" md:w-[35%] lg:w-[28%] no-print">
           <div className="bg-white  p-2 pb-3 rounded-md mb-5">
