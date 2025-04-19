@@ -51,7 +51,7 @@ export async function generateMetadata({ params }) {
       siteName: "MySite",
       images: [
         {
-          url: seo.og_image || default_img,
+          url:  default_img,
           width: 1200,
           height: 630,
         },
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: seo.og_title || seo.title,
       description: seo.og_description || seo.description,
-      images: [seo.og_image || default_img],
+      images: [ default_img],
     },
   };
 }
