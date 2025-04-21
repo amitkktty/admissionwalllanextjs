@@ -6,7 +6,6 @@ import { FaLongArrowAltRight } from "react-icons/fa";
 import dummyColleges from "@/app/constant";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
-import StudyAbroadDetailsPageSEO from "@/components/seo/StudyAbroadDetailsPageSEO";
 
 const mbbsRussiaFacts = {
   heading: "MBBS in Russia: Key Facts",
@@ -284,7 +283,7 @@ const faq = [
 const page = () => {
   return (
     <>
-    <StudyAbroadDetailsPageSEO />
+   
       <div className="md:h-[300px] h-[250px] relative ">
         <img loading="lazy"
           className=" absolute size-full object-cover"

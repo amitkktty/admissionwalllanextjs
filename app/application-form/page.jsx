@@ -1,59 +1,136 @@
-import Testimonial from "@/components/MajorComponents/Testimonial";
-import ApplyCollegeSection from "./ApplyCollegeSection";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
 import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
-import HowToFill from "./HowToFill";
+import Testimonial from "@/components/MajorComponents/Testimonial";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
-import ApplicationFormSEO from "@/components/seo/ApplicationFormSEO";
+import ApplyCollegeSection from "./ApplyCollegeSection";
+import HowToFill from "./HowToFill";
 
-// export const metadata = {
-//   title: "College Admission Application Form | Admission Wala",
-//   description:
-//     "Apply for top colleges and universities easily with our online admission application form. Secure your future by submitting your application today.",
-//   keywords: [
-//     "college admission form",
-//     "university application",
-//     "online application",
-//     "apply for admission",
-//     "college admission process",
-//     "study abroad",
-//     "student application",
-//   ],
-//   authors: [{ name: "Admission Wala" }],
-//   robots: "index, follow",
-//   openGraph: {
-//     title: "College Admission Application Form | Admission Wala",
-//     description:
-//       "Apply for top colleges and universities easily with our online admission application form. Secure your future by submitting your application today.",
-//     url: "https://www.admissionwala.com/application-form",
-//     siteName: "Admission Wala",
-//     images: [
-//       {
-//         url: "https://www.admissionwala.com/images/application-form-banner.jpg",
-//         width: 1200,
-//         height: 630,
-//         alt: "College Admission Application Form Banner",
-//       },
-//     ],
-//     type: "website",
-//   },
-//   twitter: {
-//     card: "summary_large_image",
-//     title: "College Admission Application Form | Admission Wala",
-//     description:
-//       "Apply for top colleges and universities easily with our online admission application form. Secure your future by submitting your application today.",
-//     images: ["https://www.admissionwala.com/images/application-form-banner.jpg"],
-//   },
-//   alternates: {
-//     canonical: "https://www.admissionwala.com/application-form",
-//   },
-// };
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/application-form`;
+
+  const title = "Apply to Top Colleges in India | AdmissionWala Application Form";
+  const description =
+    "Fill out the AdmissionWala application form to apply to top colleges and universities in India. Get expert admission support and counseling for your dream course.";
+
+  // JSON-LD: WebPage (Application Form)
+  const jsonLdWebPage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url: url,
+    description: description,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "AdmissionWala",
+      url: frontend_url,
+    },
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Apply Now",
+        item: url,
+      },
+    ],
+  };
+
+  // JSON-LD: FAQ for form-related questions
+  const jsonLdFAQ = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Is the application form free on AdmissionWala?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes, filling the application form on AdmissionWala is completely free for students.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Which colleges can I apply to using this form?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "You can apply to a wide range of verified colleges across India through AdmissionWala's partner network.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What happens after I submit the form?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "After submission, our counselors will contact you to guide you through the next steps including document verification and college options.",
+        },
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "college application form",
+      "apply to colleges in India",
+      "admission form 2025",
+      "online college application",
+      "AdmissionWala application",
+      "free application form",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "AdmissionWala Application Form - Apply Now",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-webpage": JSON.stringify(jsonLdWebPage),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+      "ld-json-faq": JSON.stringify(jsonLdFAQ),
+    },
+  };
+}
 
 const page = () => {
   return (
     <>
-<ApplicationFormSEO/>
+
       <div className="bg-white">
         <div className="both-side-padding py-5  !container mx-auto">
           <div className="flex flex-row-reverse gap-10 justify-between items-center">

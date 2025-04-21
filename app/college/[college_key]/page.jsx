@@ -44,7 +44,7 @@ export async function generateMetadata({ params }) {
   const data = await res.json();
   const seo = data.data || {};
 
-  const title = seo.title || seo.meta_title || "College Details | MySite";
+  const title = seo.title || seo.meta_title || "College Details | AdmissionWala";
   const description =
     seo.description ||
     seo.meta_description ||
@@ -107,7 +107,7 @@ export async function generateMetadata({ params }) {
       title: seo.og_title || title,
       description: seo.og_description || description,
       url,
-      siteName: "MySite",
+      siteName: "AdmissionWala",
       images: [
         {
           url: image,

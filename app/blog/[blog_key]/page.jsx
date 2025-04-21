@@ -1,7 +1,5 @@
 import { formatString } from "@/app/helperFuncions";
-import BlogListingCard from "@/components/BlogListingCard";
 import CommentForm from "@/components/MajorComponents/CommentForm";
-import BlogSEO from "@/components/seo/BlogSEO";
 import SmButton from "@/components/SmButton";
 import Link from "next/link";
 
@@ -250,7 +248,7 @@ const page = ({ params }) => {
 
   return (
     <>
-    <BlogSEO/>
+
     <div className="both-side-padding overflow-visible !container mx-auto ">
       <div className="flex flex-col md:flex-row gap-5 mt-3">
         <div className="flex-1">

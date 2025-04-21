@@ -12,11 +12,134 @@ import News from "@/components/MajorComponents/News";
 import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
 import Testimonial from "@/components/MajorComponents/Testimonial";
 import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
-import IndexSeo from "@/components/seo/IndexSeo";
-import TestSeo from "@/components/seo/TestSeo";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+
+  const title = "Top Colleges, Universities & Courses in India | AdmissionWala";
+  const description =
+    "AdmissionWala helps you explore and compare the best colleges, universities, and courses in India. Get info on admissions, fees, cutoffs, placements & more.";
+  const url = frontend_url;
+
+  // JSON-LD: Website
+  const jsonLdWebSite = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "AdmissionWala",
+    url: url,
+    description: description,
+    publisher: {
+      "@type": "Organization",
+      name: "AdmissionWala",
+      logo: {
+        "@type": "ImageObject",
+        url: `${frontend_url}/logo.png`,
+      },
+    },
+    sameAs: [
+      "https://www.facebook.com/admissionwala",
+      "https://www.twitter.com/admissionwala",
+      "https://www.instagram.com/admissionwala",
+      "https://www.linkedin.com/company/admissionwala",
+    ],
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: url,
+      },
+    ],
+  };
+
+  // JSON-LD: FAQ (example)
+  const jsonLdFAQ = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is AdmissionWala?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "AdmissionWala is an education portal that helps students find and compare colleges, universities, and courses across India.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How can I apply to colleges via AdmissionWala?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "You can search for your desired college, read details, and click on 'Apply Now' to proceed with the application through our platform.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is AdmissionWala free to use?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes, AdmissionWala is completely free for students to explore and apply to colleges.",
+        },
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "top colleges in India",
+      "university admission 2025",
+      "best courses after 12th",
+      "engineering colleges",
+      "medical colleges",
+      "college comparison",
+      "admission guidance",
+      "AdmissionWala",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "AdmissionWala - Explore Top Colleges in India",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-website": JSON.stringify(jsonLdWebSite),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+      "ld-json-faq": JSON.stringify(jsonLdFAQ),
+    },
+  };
+}
 
 const page = () => {
   const data = [
@@ -291,11 +414,9 @@ const page = () => {
         "After application review, confirm the student’s admission. Assist them with the final steps to secure their seat in the college.",
     },
   ];
-  
 
   return (
     <>
-      <IndexSeo />
       <Hero />
       {/* <HeroSlider/> */}
       <div className="h-10 bg-[var(--h-bg-color)] w-screen"></div>

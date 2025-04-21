@@ -1,32 +1,115 @@
-"use client";
-
-import ContactSEO from "@/components/seo/ContactSEO";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import ContactForm from "./ContactForm";
+
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/contact`;
+
+  const title = "Contact AdmissionWala | Get Admission Guidance & Support";
+  const description =
+    "Need help with college admissions? Contact AdmissionWala for expert guidance, course details, application support & counseling.";
+
+  // JSON-LD: LocalBusiness (for trust + local SEO)
+  const jsonLdContact = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "AdmissionWala",
+    url,
+    description,
+    telephone: "+91-9876543210",
+    email: "support@admissionwala.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "123 Education Lane",
+      addressLocality: "Patna",
+      addressRegion: "Bihar",
+      postalCode: "800001",
+      addressCountry: "IN",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+91-9876543210",
+      contactType: "Customer Support",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi"],
+    },
+    sameAs: [
+      "https://www.facebook.com/admissionwala",
+      "https://www.instagram.com/admissionwala",
+      "https://www.linkedin.com/company/admissionwala",
+    ],
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Contact",
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "contact admissionwala",
+      "college admission help",
+      "education counselor India",
+      "admission support",
+      "college guidance expert",
+      "contact education consultant",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "Contact AdmissionWala",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-contact": JSON.stringify(jsonLdContact),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    // subject: '',
-    message: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // console.log("Form Submitted:", formData);
-  };
-
   return (
     <>
-    <ContactSEO/>
       <div className="both-side-padding !container mx-auto">
         <div className=" mx-auto pb-5 pt-10  md:py-10 relative">
           <img
@@ -83,42 +166,7 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Form */}
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-4 bg-[#ffffffde] p-6 md:w-[40%] rounded-md "
-            >
-              <Input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                required
-                onChange={handleChange}
-                className="bg-white"
-              />
-              <Input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                required
-                onChange={handleChange}
-                className="bg-white"
-              />
-              {/* <Input type="text" name="subject" placeholder="Subject" required onChange={handleChange} /> */}
-              <Textarea
-                name="message"
-                placeholder="Your Message"
-                rows={4}
-                required
-                onChange={handleChange}
-                className="bg-white"
-              />
-              <button
-                type="submit"
-                className="w-full bg-[var(--active-color)] py-2 rounded-md text-white"
-              >
-                Submit
-              </button>
-            </form>
+            <ContactForm />
           </div>
         </div>
       </div>

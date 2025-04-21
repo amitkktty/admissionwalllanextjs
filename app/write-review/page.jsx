@@ -1,3 +1,4 @@
+import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
 import News from "@/components/MajorComponents/News";
@@ -6,8 +7,107 @@ import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import { IoIosArrowForward } from "react-icons/io";
 import dummyColleges from "../constant";
-import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
-import WriteReviewSEO from "@/components/seo/WriteReviewSEO";
+
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/write-review`;
+
+  const title = "Write a Review | Share Your Experience | AdmissionWala";
+  const description =
+    "Share your experience by writing a review for a college, university, or course. Help others by providing feedback on admissions, campus life, fees, and more.";
+
+  // JSON-LD: ReviewSubmission schema (using Review schema)
+  const jsonLdWriteReview = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url,
+    description,
+    mainEntity: {
+      "@type": "ReviewAction",
+      name: "Write a Review",
+      target: {
+        "@type": "WebSite",
+        url,
+      },
+      actionStatus: "http://schema.org/ActiveActionStatus",
+      potentialAction: {
+        "@type": "WriteAction",
+        target: {
+          "@type": "WebPage",
+          url,
+        },
+      },
+    },
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Write a Review",
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "write a review",
+      "college reviews",
+      "university review",
+      "submit college review",
+      "write review for university",
+      "student feedback",
+      "share college experience",
+      "admissions review",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "Write a Review - AdmissionWala",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-write-review": JSON.stringify(jsonLdWriteReview),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
 
 const keyPoints = [
   "Help Future Students",
@@ -352,10 +452,10 @@ const faqData = [
 const page = () => {
   return (
     <>
-    <WriteReviewSEO/>
       <div className="both-side-padding py-5 md:py-0 !container mx-auto">
         <div className="flex gap-10 justify-between items-center">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             data-aos="fade-right"
             className="h-[421px] hidden md:block object-cover"
             src="/review/hero.png"
@@ -413,7 +513,8 @@ const page = () => {
               ))}
             </ul>
           </div>
-          <img loading="lazy"
+          <img
+            loading="lazy"
             data-aos="fade-left"
             className="hidden md:block"
             src="/review/term.png"
@@ -429,7 +530,7 @@ const page = () => {
           <ReviewForm />
         </div>
       </div>
-      <AskQuestionSection/>
+      <AskQuestionSection />
       <div className=" my-5 both-side-padding !container mx-auto">
         <h2
           data-aos="fade-right"

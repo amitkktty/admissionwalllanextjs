@@ -1,6 +1,112 @@
 import CareerJobCard from "@/components/CareerJobCard";
 import SignUpCard from "./SignUpCard";
-import CareerSEO from "@/components/seo/CareerSEO";
+
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/career`;
+
+  const title = "Careers at AdmissionWala | Join Our Mission-Driven Team";
+  const description =
+    "Explore exciting career opportunities at AdmissionWala. Join our team and help shape the future of education by guiding students toward better college decisions.";
+
+  // JSON-LD: Job Posting (Example Entry)
+  const jsonLdJobExample = {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: "Education Counselor",
+    description:
+      "We are looking for an enthusiastic Education Counselor to guide students in choosing the right college and course.",
+    datePosted: "2025-04-01",
+    employmentType: "Full-time",
+    hiringOrganization: {
+      "@type": "Organization",
+      name: "AdmissionWala",
+      sameAs: frontend_url,
+      logo: `${frontend_url}/logo.png`,
+    },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Patna",
+        addressRegion: "Bihar",
+        addressCountry: "India",
+      },
+    },
+    validThrough: "2025-06-30",
+    applicantLocationRequirements: {
+      "@type": "Country",
+      name: "India",
+    },
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Career",
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "careers at AdmissionWala",
+      "education jobs India",
+      "work at education startup",
+      "job openings AdmissionWala",
+      "career in education counseling",
+      "join AdmissionWala team",
+      "edtech careers",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "Join Careers at AdmissionWala",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-job-posting": JSON.stringify(jsonLdJobExample),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
+
 
 const jobListings = [
   {
@@ -63,7 +169,6 @@ const jobListings = [
 const page = () => {
   return (
     <>
-    <CareerSEO/>
       <div className="h-fit py-5 md:h-[70dvh] md:max-h-[500px] bg-white ">
         <div className="both-side-padding !container mx-auto h-full flex justify-between gap-14 items-center">
           <div className="text-[var(--muted-color)]">

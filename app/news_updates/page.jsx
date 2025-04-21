@@ -6,12 +6,100 @@ import TrendingExams from "@/components/TrendingExams";
 import Link from "next/link";
 
 import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
-import dummyColleges from "../constant";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
-import Marquee from "@/components/ui/marquee";
 import VisualStories from "@/components/MajorComponents/VisualStories";
+import Marquee from "@/components/ui/marquee";
+import dummyColleges from "../constant";
 import { formatString } from "../helperFuncions";
-import NewsListingSEO from "@/components/seo/NewsListingSEO";
+
+
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/news_updates`;
+
+  const title = "Latest News & Updates on College Admissions | AdmissionWala";
+  const description =
+    "Stay updated with the latest news on college admissions, entrance exams, education policies, and more. Get real-time updates on upcoming events and important announcements.";
+
+  // JSON-LD: News & Updates (using NewsArticle schema)
+  const jsonLdNewsUpdates = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url,
+    description,
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "News & Updates",
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "college admission updates",
+      "latest news education",
+      "exam announcements",
+      "entrance exam news",
+      "education news India",
+      "college application news",
+      "new education policy updates",
+      "IIT admission updates",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "Latest News & Updates - AdmissionWala",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-news_updates": JSON.stringify(jsonLdNewsUpdates),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
+
+
+
 
 const newsUpdatesTabs = [
   "All News",
@@ -395,58 +483,7 @@ const trendingNews = [
   },
 ];
 
-const faqData = [
-  {
-    title: "Types of News Featured",
-    description:
-      "This page covers a wide array of news stories from the academic and education sectors. We feature updates on university events, research breakthroughs, student achievements, rankings, new educational programs, and changes in higher education policy. Whether you're looking for information about college festivals, national science fairs, or the latest advancements in educational technology, our news section has it all. We also cover news related to faculty achievements, scholarships, campus infrastructure developments, and much more.",
-  },
-  {
-    title: "News Update Frequency",
-    description:
-      "Our team is dedicated to bringing you the latest and most relevant news from the academic world. News is updated frequently to ensure you're always informed about the most current developments. This may include breaking news, upcoming events, and key announcements from universities and educational institutions. On average, expect new articles and updates weekly, with special features on major events or announcements happening across campuses and educational communities.",
-  },
-  {
-    title: "Submit a News Tip",
-    description:
-      "We actively encourage our readers to contribute to our news section by submitting tips about upcoming events, important research, or notable achievements from the academic world. If you have a story that you believe should be featured, we welcome you to submit it through our 'Submit News' form. Our editorial team will carefully review the tip and assess its relevance and accuracy before publication. By submitting news, you help us keep the education community well-informed.",
-  },
-  {
-    title: "Access Past News Stories",
-    description:
-      "If you're interested in reading past news stories, we make it easy for you to navigate through our archives. You can access historical news through our search bar, which allows you to filter articles by keywords, dates, or categories. Additionally, we organize our archive in sections, including 'Top Stories,' 'Archived Articles,' and 'Categories,' so that you can easily find the information you're looking for. This helps you keep track of trends and see how the educational landscape has evolved over time.",
-  },
-  {
-    title: "News Verification",
-    description:
-      "We place a strong emphasis on ensuring that all the news stories featured on our platform are accurate, credible, and thoroughly verified. Our editorial team fact-checks each article before publication to ensure the information is reliable and truthful. We understand how important it is for our readers to trust the news they read, and we are committed to upholding the highest standards of journalistic integrity. Should you spot any inaccuracies in our reporting, we encourage you to let us know so we can promptly address them.",
-  },
-  {
-    title: "Sharing News Articles",
-    description:
-      "We believe that good news should be shared with others. That's why every article we publish includes options to share directly on your social media platforms, such as Facebook, Twitter, LinkedIn, and more. Whether you're sharing important academic announcements with peers or spreading the word about a cultural event at your university, our social sharing features make it easy for you to get the news out. We encourage you to engage with our content and share articles you find valuable or interesting.",
-  },
-  {
-    title: "News Categories",
-    description:
-      "Our news section is divided into various categories to help you easily find content that interests you. These categories include College Events, Research & Innovation, Admissions, Scholarships, Faculty Achievements, Campus Infrastructure, Rankings, and much more. Whether you're interested in the latest advancements in academic research, exploring new programs at top universities, or staying updated on the most recent rankings, our categorization ensures you can easily navigate through the vast amount of information available.",
-  },
-  {
-    title: "Receive News Updates",
-    description:
-      "To ensure you never miss an important update, you can subscribe to our newsletter, which will deliver the latest news directly to your inbox. By subscribing, you’ll receive personalized updates based on your interests, from academic events to the latest research breakthroughs. Additionally, you can follow us on our social media platforms to stay up to date with instant notifications on news stories, event reminders, and more. Joining our community of readers will keep you well-connected to the dynamic world of education.",
-  },
-  {
-    title: "Leave Comments",
-    description:
-      "We encourage an interactive community and value feedback from our readers. You can leave comments on any of our news articles to share your thoughts, ask questions, or discuss topics with fellow readers. Our comment section is a place for respectful and constructive discussion, and we welcome diverse perspectives. However, to maintain a positive and respectful environment, all comments will be moderated to ensure they meet our community guidelines. Your opinions matter to us, and we're excited to hear from you!",
-  },
-  {
-    title: "Contact the Editorial Team",
-    description:
-      "If you have any inquiries, suggestions, or concerns about the news stories we publish, you can easily contact our editorial team. Whether you need clarification on an article, want to report an error, or have feedback on the content, our team is here to assist you. You can reach us through the 'Contact Us' section on our website, where we provide all the necessary details, including an email address and a form for direct communication. We value your input and strive to maintain an open line of communication with our readers.",
-  },
-];
+
 const collegeCounselingNews = [
   { id: 1, title: "NEET 2025 Counseling Schedule Announced" },
   { id: 2, title: "JEE Advanced 2025 Seat Allotment Begins" },
@@ -472,7 +509,7 @@ const page = () => {
 
   return (
     <>
-    <NewsListingSEO/>
+ 
       <div className="flex bg-white mb-3 justify-center">
         <div className="md:max-w-[700px] w-full px-2 md:px-0 pb-1  mx-auto">
           <DetailsTabs isZero object={newsUpdatesTabs} />

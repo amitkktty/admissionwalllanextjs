@@ -1,16 +1,12 @@
 import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 
-import SmButton from "@/components/SmButton";
 import { BsPinFill } from "react-icons/bs";
-import { FaBookmark, FaRegStar } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 
+import CollegeDetailsBannerStar from "@/app/college/CollegeDetailsBannerStar";
 import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import { PiRankingLight } from "react-icons/pi";
-import CollegeDetailsBannerStar from "@/app/college/CollegeDetailsBannerStar";
-import CollegeDetailsTabContent from "@/app/college/CollegeDetailsTabContent";
 import UnivarsityDetailsTabContent from "../UnivarsityDetailsTabContent";
-import UniversitySEO from "@/components/seo/UniversitySEO";
 
 const CollegeDetails = ({ params }) => {
 
@@ -149,7 +145,7 @@ const CollegeDetails = ({ params }) => {
   ];
   return (
     <>
-    <UniversitySEO/>
+   
       <div className="h-[250px] md:h-[351px] relative">
         <img loading="lazy"
           src="/Banner-img/college-details.png"

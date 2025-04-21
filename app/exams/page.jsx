@@ -3,9 +3,122 @@ import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import PreviousExamPaperSlider from "@/components/MajorComponents/PreviousExamPaperSlider";
 import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
-import ExamsListingSEO from "@/components/seo/ExamsListingSEO";
 import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
+
+
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/exams`;
+
+  const title = "Explore Upcoming Entrance Exams in India | AdmissionWala";
+  const description =
+    "Stay updated with the latest entrance exams in India for engineering, medical, law, and management. Get details on exam dates, application procedures, and tips for preparation.";
+
+  // JSON-LD: Exams Listing (using Event schema for exams)
+  const jsonLdExams = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url,
+    description,
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Upcoming Exams in India",
+      itemListElement: [
+        // Sample exams - dynamic data can be added for each exam
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "JEE Main 2025",
+          item: `${frontend_url}/exams/jee-main`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "NEET 2025",
+          item: `${frontend_url}/exams/neet`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "CAT 2025",
+          item: `${frontend_url}/exams/cat`,
+        },
+      ],
+    },
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Exams",
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "entrance exams India",
+      "JEE Main 2025",
+      "NEET 2025 exam",
+      "CAT exam 2025",
+      "exams after 12th",
+      "medical entrance exams",
+      "engineering entrance exams",
+      "law entrance exams",
+      "exam dates and details",
+      "entrance exam preparation",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "Explore Entrance Exams in India - AdmissionWala",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-exams-listing": JSON.stringify(jsonLdExams),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
+
+
 
 const page = () => {
 
@@ -74,7 +187,7 @@ const page = () => {
 
   return (
     <>
-    <ExamsListingSEO/>
+
       <div className="bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col py-5 md:py-0 md:flex-row md:justify-between h-full items-center text-white gap-3">

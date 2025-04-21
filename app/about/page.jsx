@@ -1,52 +1,112 @@
 import AboutCounterAndVideoSection from "@/components/MajorComponents/AboutCounterAndVideoSection";
 import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
 import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import AboutSEO from "@/components/seo/AboutSEO";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 import Link from "next/link";
 
 
-// export const metadata = {
-//   title: "About Us | Admission Wala - Best College Admission Guidance",
-//   description:
-//     "Admission Wala is India's leading college admission guidance platform, providing expert counseling for students to choose the best universities, courses, and career paths.",
-//   keywords: [
-//     "about Admission Wala",
-//     "college admission guidance",
-//     "university counseling",
-//     "career advisory",
-//     "education consultancy",
-//   ],
-//   authors: [{ name: "Admission Wala" }],
-//   robots: "index, follow",
-//   openGraph: {
-//     title: "About Us | Admission Wala - Best College Admission Guidance",
-//     description:
-//       "Admission Wala is India's leading college admission guidance platform, providing expert counseling for students to choose the best universities, courses, and career paths.",
-//     url: "https://www.admissionwala.com/about",
-//     siteName: "Admission Wala",
-//     images: [
-//       {
-//         url: "https://www.admissionwala.com/images/about-banner.jpg",
-//         width: 1200,
-//         height: 630,
-//         alt: "Admission Wala About Us Banner",
-//       },
-//     ],
-//     type: "website",
-//   },
-//   twitter: {
-//     card: "summary_large_image",
-//     title: "About Us | Admission Wala - Best College Admission Guidance",
-//     description:
-//       "Admission Wala is India's leading college admission guidance platform, providing expert counseling for students to choose the best universities, courses, and career paths.",
-//     images: ["https://www.admissionwala.com/images/about-banner.jpg"],
-//   },
-//   alternates: {
-//     canonical: "https://www.admissionwala.com/about",
-//   },
-// };
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/about`;
+
+  const title = "About Us | AdmissionWala - Your Education Companion";
+  const description =
+    "Learn about AdmissionWala – India's trusted education platform helping students explore top colleges, universities, and career paths with expert guidance.";
+
+  // JSON-LD: Organization/About
+  const jsonLdAbout = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "AdmissionWala",
+    url: frontend_url,
+    logo: `${frontend_url}/logo.png`,
+    description: description,
+    sameAs: [
+      "https://www.facebook.com/admissionwala",
+      "https://www.twitter.com/admissionwala",
+      "https://www.instagram.com/admissionwala",
+      "https://www.linkedin.com/company/admissionwala",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "Customer Support",
+      email: "support@admissionwala.com",
+      url: `${frontend_url}/contact`,
+    },
+    foundingDate: "2022-01-01",
+    founder: {
+      "@type": "Person",
+      name: "AdmissionWala Team",
+    },
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "About Us",
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "about AdmissionWala",
+      "who is AdmissionWala",
+      "education portal India",
+      "college comparison site",
+      "admission guide",
+      "career counselling platform",
+      "AdmissionWala team",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "About AdmissionWala - India’s Trusted College Info Site",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-organization": JSON.stringify(jsonLdAbout),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
 
 const faq = [
   {
@@ -94,7 +154,7 @@ const faq = [
 const page = () => {
   return (
     <>
-      <AboutSEO />
+
       <div className="bg-[var(--college-card-bg-color)] py-5">
         <div className="both-side-padding !container mx-auto flex gap-10 justify-between items-center ">
           <div

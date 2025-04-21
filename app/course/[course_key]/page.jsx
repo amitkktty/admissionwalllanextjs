@@ -8,11 +8,10 @@ import News from "@/components/MajorComponents/News";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
+import { removeDoubleQuotes } from "@/app/helperFuncions";
+import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
 import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
-import { removeDoubleQuotes } from "@/app/helperFuncions";
-import CourseSEO from "@/components/seo/CourseSEO";
-import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 
 const Course = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -463,7 +462,7 @@ const Course = async ({ params, searchParams }) => {
 
   return (
     <>
-      <CourseSEO />
+     
       <div className="md:py-8 md:pb-12 pb-5 pt-3 bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col md:flex-row md:justify-between h-full items-center text-white gap-3">

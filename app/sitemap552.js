@@ -47,7 +47,7 @@ export async function GET() {
   const staticPages = [
     "about",
     "application-form",
-    "apply",
+    // "apply",
     "blogs",
     "career",
     "colleges",

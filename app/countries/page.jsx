@@ -4,8 +4,90 @@ import HeroAbroad from "@/components/MajorComponents/HeroAbroad";
 import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
 import SuccessStorySlide from "@/components/MajorComponents/SuccessStorySlide";
 import UniversityAbroadSlide from "@/components/MajorComponents/UniversityAbroadSlide";
-import CountriesListingSEO from "@/components/seo/CountriesListingSEO";
 import { MdOutlineArrowForwardIos } from "react-icons/md";
+
+export async function generateMetadata() {
+  const frontend_url ="https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/countries`;
+
+  const title = "Explore Top Study Abroad Countries | AdmissionWala";
+  const description =
+    "Explore top study abroad destinations and universities. Compare countries for higher education, scholarships, fees, and admission requirements with AdmissionWala.";
+
+  // JSON-LD: WebPage for Countries
+  const jsonLdCountries = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url,
+    description,
+    mainEntity: {
+      "@type": "Thing",
+      name: "Countries for Study Abroad",
+    },
+  };
+
+  // JSON-LD: Breadcrumb
+  // const jsonLdBreadcrumb = {
+  //   "@context": "https://schema.org",
+  //   "@type": "BreadcrumbList",
+  //   itemListElement: [
+  //     {
+  //       "@type": "ListItem",
+  //       position: 1,
+  //       name: "Home",
+  //       item: frontend_url,
+  //     },
+  //     {
+  //       "@type": "ListItem",
+  //       position: 2,
+  //       name: "Countries",
+  //       item: url,
+  //     },
+  //   ],
+  // };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "study abroad countries",
+      "best countries for higher education",
+      "study abroad scholarships",
+      "admissions abroad",
+      "compare study destinations",
+      "study in USA, UK, Canada, Australia",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "Explore Top Study Abroad Countries - AdmissionWala",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    }
+  };
+}
+
 
 const process = [
   "Register",
@@ -214,7 +296,7 @@ const page = () => {
 
   return (
     <>
-    <CountriesListingSEO/>
+
       <HeroAbroad />
       <CountryListAbroad />
       <section className=" bg-[var(--ask-question-bg-color)] py-4 md:py-2">

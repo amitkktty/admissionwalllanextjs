@@ -5,7 +5,104 @@ import News from "@/components/MajorComponents/News";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
 
 import dummyColleges from "@/app/constant";
-import CollegesListingSEO from "@/components/seo/CollegesListingSEO";
+
+
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/colleges`;
+
+  const title = "Top Colleges in India 2025 – Explore Engineering, Medical, & More | AdmissionWala";
+  const description =
+    "Search and compare top colleges in India for engineering, medical, management & more. Get details on fees, admissions, cutoffs, placements & apply directly via AdmissionWala.";
+
+  // JSON-LD: CollectionPage for Colleges
+  const jsonLdCollection = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    url: url,
+    description: description,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "AdmissionWala",
+      url: frontend_url,
+    },
+    about: [
+      {
+        "@type": "EducationalOccupationalProgram",
+        educationalProgramMode: "Full-time",
+        name: "Engineering, Medical, Management, Arts",
+      },
+    ],
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Colleges",
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "top colleges in India",
+      "best engineering colleges",
+      "medical colleges India",
+      "college admission 2025",
+      "compare colleges",
+      "college list AdmissionWala",
+      "college fees and placements",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "Top Colleges in India - AdmissionWala",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-college-collection": JSON.stringify(jsonLdCollection),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
+
 const CollegeList = ({ searchParams }) => {
   const collegeNews = [
     {
@@ -279,7 +376,6 @@ const CollegeList = ({ searchParams }) => {
 
   return (
     <>
-      <CollegesListingSEO />
       {/* Banner */}
       <div className="h-[200px] md:h-[250px] relative">
         <img

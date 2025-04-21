@@ -1,10 +1,94 @@
 import MajorFilter from "@/components/MajorComponents/MajorFilter";
 import PreviousExamPaperSlider from "@/components/MajorComponents/PreviousExamPaperSlider";
 import ShortFilter from "@/components/MajorComponents/ShortFilter";
-import UniversityListingSEO from "@/components/seo/UniversityListingSEO";
 import SmButton from "@/components/SmButton";
 import UniversityListingCard from "@/components/UniversityListingCard";
 import { Search } from "lucide-react";
+
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/universities`;
+
+  const title = "Top Universities in India | AdmissionWala";
+  const description =
+    "Explore and compare the best universities in India. Get details about courses, admission process, fees, rankings, and much more at AdmissionWala.";
+
+  // JSON-LD: Universities schema (using CollegeOrUniversity schema)
+  const jsonLdUniversities = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url,
+    description,
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Universities",
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "top universities in India",
+      "best universities",
+      "university admissions",
+      "university courses",
+      "university rankings",
+      "engineering universities",
+      "medical universities",
+      "university comparison",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "Top Universities in India - AdmissionWala",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-universities": JSON.stringify(jsonLdUniversities),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
 
 const page = () => {
   const trendingExams = [
@@ -250,7 +334,7 @@ const page = () => {
 
   return (
     <>
-      <UniversityListingSEO />
+     
       <div className="bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col py-5 md:py-0 md:flex-row md:justify-between h-full items-center text-white gap-3">
