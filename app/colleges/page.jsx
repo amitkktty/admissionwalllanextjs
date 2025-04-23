@@ -374,6 +374,7 @@ const CollegeList = ({ searchParams }) => {
     },
   ];
 
+  console.log('searchParamsgnbhnmnj:', searchParams);
   return (
     <>
       {/* Banner */}

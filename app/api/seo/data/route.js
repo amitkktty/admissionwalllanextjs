@@ -1,3 +1,4 @@
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 import pool from "@/dbConnect/connect";
 import { NextResponse } from "next/server";
 
@@ -56,16 +57,35 @@ export async function GET(request) {
     const seoData = rows[0] || {};
 
     const fullData = {
-      title: seoData.title || seoData.alternate_title || "",
-      description: seoData.description || seoData.alternate_description || "",
-      meta_title: seoData.meta_title || seoData.alternate_title || "",
+      title:
+        removeDoubleQuotes(seoData.title) ||
+        removeDoubleQuotes(seoData.alternate_title) ||
+        "",
+      description:
+        removeDoubleQuotes(seoData.description) ||
+        removeDoubleQuotes(seoData.alternate_description) ||
+        "",
+      meta_title:
+        removeDoubleQuotes(seoData.meta_title) ||
+        removeDoubleQuotes(seoData.alternate_title) ||
+        "",
       meta_keyword: seoData.meta_keyword || "",
       meta_description:
-        seoData.meta_description || seoData.alternate_description || "",
-      og_title: seoData.og_title || seoData.alternate_title || "",
+        removeDoubleQuotes(seoData.meta_description) ||
+        removeDoubleQuotes(seoData.alternate_description) ||
+        "",
+      og_title:
+        removeDoubleQuotes(seoData.og_title) ||
+        removeDoubleQuotes(seoData.alternate_title) ||
+        "",
       og_description:
-        seoData.og_description || seoData.alternate_description || "",
-      og_image: seoData.og_image || seoData.alternate_img || "",
+        removeDoubleQuotes(seoData.og_description) ||
+        removeDoubleQuotes(seoData.alternate_description) ||
+        "",
+      og_image:
+        removeDoubleQuotes(seoData.og_image) ||
+        removeDoubleQuotes(seoData.alternate_img) ||
+        "",
     };
 
     return NextResponse.json({ success: true, data: fullData });
