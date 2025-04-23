@@ -16,7 +16,6 @@ import SocialShare from "@/components/MajorComponents/SocialShare";
 import { Download, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 
-// app/college/[college_key]/page.jsx
 
 export async function generateMetadata({ params }) {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -44,7 +43,8 @@ export async function generateMetadata({ params }) {
   const data = await res.json();
   const seo = data.data || {};
 
-  const title = seo.title || seo.meta_title || "College Details | AdmissionWala";
+  const title =
+    seo.title || seo.meta_title || "College Details | AdmissionWala";
   const description =
     seo.description ||
     seo.meta_description ||
@@ -119,7 +119,7 @@ export async function generateMetadata({ params }) {
       type: "website",
     },
     twitter: {
-      card: "summary_large_image",
+      card: seo.og_image || default_img,
       title: seo.og_title || title,
       description: seo.og_description || description,
       images: [image],
@@ -214,8 +214,6 @@ const CollegeDetails = async ({ params, searchParams }) => {
   const faqData = await fetchFaqData(college_id);
 
   if (!removeDoubleQuotes(collegeData.collegeDetails.college_name)) notFound();
-
-  console.log("newsData4525151251", newsData);
 
   const categories = [
     "Admissions",

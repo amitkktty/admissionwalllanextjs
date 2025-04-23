@@ -18,6 +18,94 @@ import TypeWritterLoader from "@/components/TypeWritterLoader";
 import { Toaster } from "@/components/ui/toaster";
 import AddAndEditCollegeModal from "./compare/AddAndEditCollegeModal";
 
+// app/layout.js or layout.tsx
+
+export async function generateMetadata() {
+  const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+
+  return {
+    title: "AdmissionWala - Find Colleges, Courses, Exams & Admissions",
+    description:
+      "Explore top colleges, universities, courses, exams, admission updates, and career guidance in India & Abroad. Trusted by students and parents across the country.",
+      keywords: [
+        "admission wala",
+        "college admission",
+        "career guidance",
+        "study abroad",
+        "education portal",
+        "top universities",
+        "college comparison",
+        "entrance exams",
+        "scholarships",
+        "career counseling",
+        "student loan application",
+        "study abroad consultants",
+        "college application",
+        "apply for student loan",
+        "career coach",
+        "how to apply for student loans",
+        "career counseling for students",
+        "career guidance for students",
+        "career guidance after 12th",
+        "career guidance after 10th",
+        "study abroad scholarships",
+        "mba abroad",
+        "career coaching services",
+        "admission guidance",
+        "apply for college",
+        "college admissions counselor",
+        "certified career coach",
+        "career guidance counselor",
+        "degree online admission",
+        "study abroad programs",
+        "apply for online colleges",
+        "study medicine abroad",
+        "best career coaches",
+        "professional career coach",
+        "virtual career counseling",
+        "university rankings",
+        "top private universities in India",
+        "online admission form",
+        "top colleges in India"
+      ],
+    alternates: {
+      canonical: frontend_url,
+    },
+    openGraph: {
+      title: "AdmissionWala - One Stop for All Your Admission Needs",
+      description:
+        "Browse detailed info on colleges, courses, exams, scholarships and more. Compare institutions and kickstart your educational journey with AdmissionWala.",
+      url: frontend_url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "AdmissionWala - Explore & Apply to Top Colleges",
+      description:
+        "All-in-one education portal for students and parents. Get admission updates, career counseling, and scholarship info at AdmissionWala.",
+      images: [default_img],
+    },
+    robots: "index, follow",
+    viewport: "width=device-width, initial-scale=1",
+    icons: {
+      icon: `${frontend_url}/favicon/icon.ico`,
+    },
+    other: {
+      "theme-color": "#ffffff",
+    },
+  };
+}
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">

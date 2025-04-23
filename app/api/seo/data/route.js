@@ -8,7 +8,6 @@ export async function GET(request) {
   const table = searchParams.get("table");
   const id = searchParams.get("id");
 
-  // Validate table and id
   if (!table || !id) {
     return NextResponse.json(
       { success: false, error: "Missing 'table' or 'id' parameter" },
@@ -16,7 +15,6 @@ export async function GET(request) {
     );
   }
 
-  // Define allowed columns
   const fields = [
     "title",
     "description",
@@ -26,23 +24,30 @@ export async function GET(request) {
     "og_title",
     "og_description",
     "og_image",
-    // "custom_field_id",
-    // "custom_field_value",
   ];
 
+  // Add alternate fields if it's the college table
+  if (table === "tbl_college") {
+    fields.push(
+      "college_name as alternate_title",
+      "banner as alternate_img",
+      "about_college as alternate_description"
+    );
+  }
+  if (table === "tbl_course") {
+    fields.push(
+      "course_name as alternate_title",
+      "course_short_description as alternate_description"
+    );
+  }
+  if (table === "tbl_exam") {
+    fields.push(
+      "exam_name as alternate_title",
+      "short_description as alternate_description"
+    );
+  }
+
   try {
-    // IMPORTANT: Never directly inject table names into queries. This is dangerous.
-    // You must validate allowed table names to avoid SQL injection.
-    // const allowedTables = ["tbl_college"]; // Add other allowed tables here
-
-    // if (!allowedTables.includes(table)) {
-    //   return NextResponse.json(
-    //     { success: false, error: "Unauthorized table access" },
-    //     { status: 403 }
-    //   );
-    // }
-
-    // Query the SEO fields
     const [rows] = await pool.query(
       `SELECT ${fields.join(", ")} FROM ${table} WHERE id = ? LIMIT 1`,
       [id]
@@ -50,11 +55,18 @@ export async function GET(request) {
 
     const seoData = rows[0] || {};
 
-    // Ensure all keys are present, even if empty
-    const fullData = fields.reduce((acc, key) => {
-      acc[key] = seoData[key] || "";
-      return acc;
-    }, {});
+    const fullData = {
+      title: seoData.title || seoData.alternate_title || "",
+      description: seoData.description || seoData.alternate_description || "",
+      meta_title: seoData.meta_title || seoData.alternate_title || "",
+      meta_keyword: seoData.meta_keyword || "",
+      meta_description:
+        seoData.meta_description || seoData.alternate_description || "",
+      og_title: seoData.og_title || seoData.alternate_title || "",
+      og_description:
+        seoData.og_description || seoData.alternate_description || "",
+      og_image: seoData.og_image || seoData.alternate_img || "",
+    };
 
     return NextResponse.json({ success: true, data: fullData });
   } catch (error) {

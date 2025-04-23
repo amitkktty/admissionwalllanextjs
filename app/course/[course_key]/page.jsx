@@ -13,6 +13,101 @@ import CollegeDetailsNews from "@/components/CollegeDetailsNews";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
 import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
 
+export async function generateMetadata({ params }) {
+  const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+
+  const [id] = params.course_key.split("-");
+  const slug = params.course_key;
+  const url = `${frontend_url}/course/${slug}`;
+
+  const res = await fetch(
+    `${frontend_url}/api/seo/data?table=tbl_course&id=${id}`,
+    {
+      cache: "no-store",
+    }
+  );
+
+  if (!res.ok) {
+    return {
+      title: "Course Not Found | AdmissionWala",
+      description: "Sorry, we couldn’t find the course you’re looking for.",
+    };
+  }
+
+  const data = await res.json();
+  const seo = data.data || {};
+
+  const title =
+    seo.title ||
+    seo.meta_title ||
+    "Explore Course Details, Colleges & Admission Info | AdmissionWala";
+  const description =
+    seo.description ||
+    seo.meta_description ||
+    "Discover detailed information about the course including top colleges, eligibility, fees, placements, and application process. Start your admission journey today.";
+  const image = seo.og_image || default_img;
+
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${frontend_url}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Courses",
+        item: `${frontend_url}/courses`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: title,
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: seo.meta_keyword?.split(",") || [],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title: seo.og_title || title,
+      description: seo.og_description || description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: seo.og_image || default_img,
+      title: seo.og_title || title,
+      description: seo.og_description || description,
+      images: [image],
+    },
+    other: {
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
+
+
 const Course = async ({ params, searchParams }) => {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
   const server_url = process.env.NEXT_PUBLIC_SERVER_URL;
