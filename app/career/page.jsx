@@ -94,7 +94,7 @@ export async function generateMetadata() {
       type: "website",
     },
     twitter: {
-      card: "summary_large_image",
+      card: default_img,
       title,
       description,
       images: [default_img],

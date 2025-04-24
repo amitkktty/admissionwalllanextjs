@@ -89,7 +89,7 @@ export async function generateMetadata() {
       type: "website",
     },
     twitter: {
-      card: "summary_large_image",
+      card: default_img,
       title: "AdmissionWala - Explore & Apply to Top Colleges",
       description:
         "All-in-one education portal for students and parents. Get admission updates, career counseling, and scholarship info at AdmissionWala.",

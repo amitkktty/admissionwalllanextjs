@@ -15,131 +15,91 @@ import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
 import TrendingCourses from "@/components/TrendingCourses";
 import TrendingExams from "@/components/TrendingExams";
 
-// export async function generateMetadata() {
-//   const frontend_url =
-//     process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
-//   const default_img = `${frontend_url}/meta_img/default.webp`;
+export async function generateMetadata() {
+  const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
+  const default_img = `${frontend_url}/meta_img/default.webp`;
 
-//   const title = "Top Colleges, Universities & Courses in India | AdmissionWala";
-//   const description =
-//     "AdmissionWala helps you explore and compare the best colleges, universities, and courses in India. Get info on admissions, fees, cutoffs, placements & more.";
-//   const url = frontend_url;
-
-//   // JSON-LD: Website
-//   const jsonLdWebSite = {
-//     "@context": "https://schema.org",
-//     "@type": "WebSite",
-//     name: "AdmissionWala",
-//     url: url,
-//     description: description,
-//     publisher: {
-//       "@type": "Organization",
-//       name: "AdmissionWala",
-//       logo: {
-//         "@type": "ImageObject",
-//         url: `${frontend_url}/logo.png`,
-//       },
-//     },
-//     sameAs: [
-//       "https://www.facebook.com/admissionwala",
-//       "https://www.twitter.com/admissionwala",
-//       "https://www.instagram.com/admissionwala",
-//       "https://www.linkedin.com/company/admissionwala",
-//     ],
-//   };
-
-//   // JSON-LD: Breadcrumb
-//   const jsonLdBreadcrumb = {
-//     "@context": "https://schema.org",
-//     "@type": "BreadcrumbList",
-//     itemListElement: [
-//       {
-//         "@type": "ListItem",
-//         position: 1,
-//         name: "Home",
-//         item: url,
-//       },
-//     ],
-//   };
-
-//   // JSON-LD: FAQ (example)
-//   const jsonLdFAQ = {
-//     "@context": "https://schema.org",
-//     "@type": "FAQPage",
-//     mainEntity: [
-//       {
-//         "@type": "Question",
-//         name: "What is AdmissionWala?",
-//         acceptedAnswer: {
-//           "@type": "Answer",
-//           text: "AdmissionWala is an education portal that helps students find and compare colleges, universities, and courses across India.",
-//         },
-//       },
-//       {
-//         "@type": "Question",
-//         name: "How can I apply to colleges via AdmissionWala?",
-//         acceptedAnswer: {
-//           "@type": "Answer",
-//           text: "You can search for your desired college, read details, and click on 'Apply Now' to proceed with the application through our platform.",
-//         },
-//       },
-//       {
-//         "@type": "Question",
-//         name: "Is AdmissionWala free to use?",
-//         acceptedAnswer: {
-//           "@type": "Answer",
-//           text: "Yes, AdmissionWala is completely free for students to explore and apply to colleges.",
-//         },
-//       },
-//     ],
-//   };
-
-//   return {
-//     title,
-//     description,
-//     keywords: [
-//       "top colleges in India",
-//       "university admission 2025",
-//       "best courses after 12th",
-//       "engineering colleges",
-//       "medical colleges",
-//       "college comparison",
-//       "admission guidance",
-//       "AdmissionWala",
-//     ],
-//     alternates: {
-//       canonical: url,
-//     },
-//     openGraph: {
-//       title,
-//       description,
-//       url,
-//       siteName: "AdmissionWala",
-//       images: [
-//         {
-//           url: default_img,
-//           width: 1200,
-//           height: 630,
-//           alt: "AdmissionWala - Explore Top Colleges in India",
-//         },
-//       ],
-//       locale: "en_US",
-//       type: "website",
-//     },
-//     twitter: {
-//       card: "summary_large_image",
-//       title,
-//       description,
-//       images: [default_img],
-//       site: "@admissionwala",
-//     },
-//     other: {
-//       "ld-json-website": JSON.stringify(jsonLdWebSite),
-//       "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
-//       "ld-json-faq": JSON.stringify(jsonLdFAQ),
-//     },
-//   };
-// }
+  return {
+    title: "AdmissionWala - Find Colleges, Courses, Exams & Admissions",
+    description:
+      "Explore top colleges, universities, courses, exams, admission updates, and career guidance in India & Abroad. Trusted by students and parents across the country.",
+      keywords: [
+        "admission wala",
+        "college admission",
+        "career guidance",
+        "study abroad",
+        "education portal",
+        "top universities",
+        "college comparison",
+        "entrance exams",
+        "scholarships",
+        "career counseling",
+        "student loan application",
+        "study abroad consultants",
+        "college application",
+        "apply for student loan",
+        "career coach",
+        "how to apply for student loans",
+        "career counseling for students",
+        "career guidance for students",
+        "career guidance after 12th",
+        "career guidance after 10th",
+        "study abroad scholarships",
+        "mba abroad",
+        "career coaching services",
+        "admission guidance",
+        "apply for college",
+        "college admissions counselor",
+        "certified career coach",
+        "career guidance counselor",
+        "degree online admission",
+        "study abroad programs",
+        "apply for online colleges",
+        "study medicine abroad",
+        "best career coaches",
+        "professional career coach",
+        "virtual career counseling",
+        "university rankings",
+        "top private universities in India",
+        "online admission form",
+        "top colleges in India"
+      ],
+    alternates: {
+      canonical: frontend_url,
+    },
+    openGraph: {
+      title: "AdmissionWala - One Stop for All Your Admission Needs",
+      description:
+        "Browse detailed info on colleges, courses, exams, scholarships and more. Compare institutions and kickstart your educational journey with AdmissionWala.",
+      url: frontend_url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: default_img,
+      title: "AdmissionWala - Explore & Apply to Top Colleges",
+      description:
+        "All-in-one education portal for students and parents. Get admission updates, career counseling, and scholarship info at AdmissionWala.",
+      images: [default_img],
+    },
+    robots: "index, follow",
+    viewport: "width=device-width, initial-scale=1",
+    icons: {
+      icon: `${frontend_url}/favicon/icon.ico`,
+    },
+    other: {
+      "theme-color": "#ffffff",
+    },
+  };
+}
 
 const page = () => {
   const data = [
