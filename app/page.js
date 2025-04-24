@@ -1,19 +1,21 @@
-import PopularCollegeCourses from "@/components/CombinedDetails/PopularCollegeCourses";
-import PopularCollegesFilled from "@/components/CombinedDetails/PopularCollegesFilled";
-import DetailsVIdeoIndex from "@/components/DetailsVIdeoIndex";
-import HeroBottomCarsouel from "@/components/HeroBottomCarsouel";
-import AdmissionProcessTimeLine from "@/components/MajorComponents/AdmissionProcessTimeLine";
-import CountryFreeCounselling from "@/components/MajorComponents/CountryFreeCounselling";
-import ExamPreParationSlide from "@/components/MajorComponents/ExamPreParationSlide";
-import Hero from "@/components/MajorComponents/Hero";
-import KnowMoreSection from "@/components/MajorComponents/KnowMoreSection";
-import MajorVerticalTimeline from "@/components/MajorComponents/MajorVerticalTimeline";
-import News from "@/components/MajorComponents/News";
-import PopularCitySlide from "@/components/MajorComponents/PopularCitySlide";
-import Testimonial from "@/components/MajorComponents/Testimonial";
-import WhatWeProvide from "@/components/MajorComponents/WhatWeProvide";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
+import dynamic from "next/dynamic";
+
+const Hero = dynamic(() => import("@/components/MajorComponents/Hero"));
+const HeroBottomCarsouel = dynamic(() => import("@/components/HeroBottomCarsouel"));
+const DetailsVIdeoIndex = dynamic(() => import("@/components/DetailsVIdeoIndex"));
+const KnowMoreSection = dynamic(() => import("@/components/MajorComponents/KnowMoreSection"));
+const AdmissionProcessTimeLine = dynamic(() => import("@/components/MajorComponents/AdmissionProcessTimeLine"));
+const MajorVerticalTimeline = dynamic(() => import("@/components/MajorComponents/MajorVerticalTimeline"));
+const WhatWeProvide = dynamic(() => import("@/components/MajorComponents/WhatWeProvide"));
+const PopularCitySlide = dynamic(() => import("@/components/MajorComponents/PopularCitySlide"));
+const ExamPreParationSlide = dynamic(() => import("@/components/MajorComponents/ExamPreParationSlide"));
+const CountryFreeCounselling = dynamic(() => import("@/components/MajorComponents/CountryFreeCounselling"));
+const News = dynamic(() => import("@/components/MajorComponents/News"));
+const Testimonial = dynamic(() => import("@/components/MajorComponents/Testimonial"));
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
+const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
+const PopularCollegeCourses = dynamic(() => import("@/components/CombinedDetails/PopularCollegeCourses"));
+const PopularCollegesFilled = dynamic(() => import("@/components/CombinedDetails/PopularCollegesFilled"));
 
 export async function generateMetadata() {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;

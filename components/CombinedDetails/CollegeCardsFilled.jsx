@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import CollegeListingCard from "../CollegeListingCard";
 import useAppStore from "@/Store/useAppStore";
-import CustomLoading from "../CustomLoading";
-import NoResultFound from "../NoResultFound";
-import SearchDropdown from "../test/SearchDropdown";
-import ShortFilter from "../MajorComponents/ShortFilter";
+import { useEffect, useState } from "react";
 import { FaListUl } from "react-icons/fa6";
 import { IoGridOutline } from "react-icons/io5";
+import CollegeListingCard from "../CollegeListingCard";
+import CustomLoading from "../CustomLoading";
 import SearchResults from "../MajorComponents/SearchResults";
+import NoResultFound from "../NoResultFound";
+import SearchDropdown from "../test/SearchDropdown";
 
 const CollegeCardsFilled = () => {
   const {
