@@ -224,7 +224,7 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
       if (degreeId || streamId || stateId) setIsFilterChange(true);
 
     }
-  }, [searchParams]);
+  }, []);
   return (
     <div
       className={`fixed ${
