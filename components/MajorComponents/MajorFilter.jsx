@@ -93,7 +93,10 @@ const CollapsibleFilter = ({
                   htmlFor={`${category}-${index}`}
                   className="flex justify-between text-sm w-full pt-[2px] cursor-pointer"
                 >
-                  <span>{removeDoubleQuotes(item.name)}{category=== 'duration' && ' years'}</span>
+                  <span>
+                    {removeDoubleQuotes(item.name)}
+                    {category === "duration" && " years"}
+                  </span>
                   <span className="text-gray-500">{item.count}</span>
                 </label>
               </div>
@@ -105,7 +108,7 @@ const CollapsibleFilter = ({
   );
 };
 
-const MajorFilter = ({ filterPageName }) => {
+const MajorFilter = ({ filterPageName, searchParams = {} }) => {
   const {
     loadCollegeFilterData,
     filterData = {}, // Ensure filterData is always an object
@@ -138,24 +141,22 @@ const MajorFilter = ({ filterPageName }) => {
         ]);
       }
       if (filterPageName === "course") {
-        console.log('starFetching')
+        console.log("starFetching");
         loadCourseFilterData();
-        console.log('end fetching')
+        console.log("end fetching");
       }
     }
   }, [filterData]);
 
   useEffect(() => {
     setIsFilterChange(true);
-
     setSelectedFilters(selectedFilters);
   }, [selectedFilters]);
-  
-  useEffect(() => {
-    toggleEmptyFiltersData()
-    setSelectedFilters({})
-  }, [filterPageName]);
 
+  useEffect(() => {
+    toggleEmptyFiltersData();
+    setSelectedFilters({});
+  }, [filterPageName]);
 
   const handleCheckboxChange = (category, itemId) => {
     if (!category) return;
@@ -190,6 +191,35 @@ const MajorFilter = ({ filterPageName }) => {
     setFilterOpen(false);
   };
 
+  useEffect(() => {
+    if (filterPageName === "college") {
+      const courseId = searchParams["course_id"] || "";
+      const streamId = searchParams["stream_id"] || "";
+      const stateId = searchParams["state_id"] || "";
+      const cityId = searchParams["city_id"] || "";
+
+      setSelectedFiltersComponent((prev) => ({
+        ...prev,
+        course: courseId,
+        stream: streamId,
+        state: stateId,
+        city: cityId,
+      }));
+    }
+    if (filterPageName === "course") {
+      const degreeId = searchParams["degree_id"] || "";
+      const streamId = searchParams["stream_id"] || "";
+      const stateId = searchParams["duration_id"] || "";
+      // const cityId = searchParams["city_id"] || "";
+
+      setSelectedFiltersComponent((prev) => ({
+        ...prev,
+        degree: degreeId,
+        stream: streamId,
+        duration: stateId,
+      }));
+    }
+  }, [searchParams]);
   return (
     <div
       className={`fixed ${

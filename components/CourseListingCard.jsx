@@ -67,10 +67,10 @@ const CourseListingCard = ({ object, gridMode = false }) => {
           >
             <p className="text-sm">
               <span
-                className={`!line-clamp-3 md:leading-4 text-[var(--muted-color)]  ${
+                className={`!line-clamp-2 md:leading-4 text-[var(--muted-color)]  ${
                   removeDoubleQuotes(object.course_short_description) &&
                   !gridMode
-                    ? "md:mb-3"
+                    ? "md:mb-7"
                     : "md:mb-0"
                 } ${
                   removeDoubleQuotes(object.course_short_description) &&
@@ -80,7 +80,9 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                   !removeDoubleQuotes(object.course_short_description) &&
                   gridMode &&
                   "md:mb-12"
-                } relative`}
+                }
+                
+                 relative`}
               >
                 <span>
                   {removeDoubleQuotes(object.course_short_description) ||
