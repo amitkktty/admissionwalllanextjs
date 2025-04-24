@@ -197,6 +197,8 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
       const streamId = searchParams["stream_id"] || "";
       const stateId = searchParams["state_id"] || "";
       const cityId = searchParams["city_id"] || "";
+      
+      if (courseId || streamId || stateId || cityId) setIsFilterChange(true);
 
       setSelectedFiltersComponent((prev) => ({
         ...prev,
@@ -206,7 +208,6 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
         city: cityId,
       }));
 
-      if (courseId || streamId || stateId || cityId) setIsFilterChange(true);
 
     }
     if (filterPageName === "course") {
@@ -214,6 +215,7 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
       const streamId = searchParams["stream_id"] || "";
       const stateId = searchParams["duration_id"] || "";
       // const cityId = searchParams["city_id"] || "";
+      if (degreeId || streamId || stateId) setIsFilterChange(true);
 
       setSelectedFiltersComponent((prev) => ({
         ...prev,
@@ -221,7 +223,6 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
         stream: streamId,
         duration: stateId,
       }));
-      if (degreeId || streamId || stateId) setIsFilterChange(true);
 
     }
   }, []);

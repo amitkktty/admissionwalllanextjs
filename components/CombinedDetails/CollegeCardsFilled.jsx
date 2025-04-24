@@ -62,6 +62,8 @@ const CollegeCardsFilled = () => {
   // }, []);
 
   useEffect(() => {
+    console.log('collegestghyjmhgfdghj3548325.', colleges.length, isFilterChange);
+
     if (colleges.length > 0 && !isFilterChange) {
       setCollegesData((prev) => {
         const existingIds = new Set(prev.map((college) => college.id));
@@ -72,17 +74,19 @@ const CollegeCardsFilled = () => {
       });
     }
     if (isFilterChange) {
-      setStart(0);
-      setEnd(10);
       setCollegesData(colleges);
-      setIsFilterChange(false);
     }
+
   }, [colleges]);
 
 
   // ✅ Ensure fetch is triggered on relevant state updates
   useEffect(() => {
     if (api) {
+      if (isFilterChange) {
+      setCollegesData([]); // Clear previous data when API changes
+      setIsFilterChange(false);
+      }
       fetchColleges(api, start, end);
     }
   }, [end, start, api]);
