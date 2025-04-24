@@ -205,6 +205,9 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
         state: stateId,
         city: cityId,
       }));
+
+      if (courseId || streamId || stateId || cityId) setIsFilterChange(true);
+
     }
     if (filterPageName === "course") {
       const degreeId = searchParams["degree_id"] || "";
@@ -218,6 +221,8 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
         stream: streamId,
         duration: stateId,
       }));
+      if (degreeId || streamId || stateId) setIsFilterChange(true);
+
     }
   }, [searchParams]);
   return (
