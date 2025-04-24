@@ -21,10 +21,12 @@ const EXPIRATION_DAYS = 5;
 
 const MegaSearch = () => {
   const { isSearchOpen, setSearchOpen, toggleSearch } = useAppStore();
-  const [query, setQuery] = useState(null); // State to hold input value
-  const [searchResult, setSearchResult] = useState([]); // Holds search results
 
-  const [searchHistory, setSearchHistory] = useState([]);
+  const [query, setQuery] = useState(null);
+  const [searchResult, setSearchResult] = useState([]);
+  const [searchHistory, setSearchHistory] = useState([]); // Cookie history
+  const [sessionSearchHistory, setSessionSearchHistory] = useState([]); // In-memory
+  const [sessionCache, setSessionCache] = useState({}); // Cache results in-memory
 
   const loadSearchHistory = () => {
     const cookies = Cookies.get();
@@ -36,7 +38,7 @@ const MegaSearch = () => {
         if (new Date().getTime() < data.expiry) {
           validHistory.push(data.term);
         } else {
-          Cookies.remove(key); // Remove expired cookies
+          Cookies.remove(key);
         }
       }
     });
@@ -45,46 +47,92 @@ const MegaSearch = () => {
   };
 
   const handleSetSearchHistoryInCookies = () => {
-    if (!query.trim()) return;
+    if (!query?.trim()) return;
+    const trimmedQuery = query.trim();
+
+    // Add to session history if not present
+    setSessionSearchHistory((prev) =>
+      prev.includes(trimmedQuery) ? prev : [trimmedQuery, ...prev]
+    );
+
+    // Cache the result if not already cached (use existing result if any)
+    if (!sessionCache[trimmedQuery]) {
+      setSessionCache((prev) => ({
+        ...prev,
+        [trimmedQuery]: searchResult,
+      }));
+    }
+
+    // Set cookie
     const expiryTime =
       new Date().getTime() + EXPIRATION_DAYS * 24 * 60 * 60 * 1000;
+
     Cookies.set(
-      `search_${query}`,
-      JSON.stringify({ term: query, expiry: expiryTime }),
+      `search_${trimmedQuery}`,
+      JSON.stringify({ term: trimmedQuery, expiry: expiryTime }),
       { expires: EXPIRATION_DAYS }
     );
+
     setQuery("");
     toggleSearch();
-    loadSearchHistory(); // Reload updated history
+    loadSearchHistory();
   };
 
   const handleClose = () => {
     setSearchOpen(false);
     setQuery(null);
   };
-  // Update query when the input changes
+
   const handleInputChange = (e) => {
     setQuery(e.target.value);
   };
-  // Debounce the query update
+
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (query !== "" && query !== null) {
-        fetch(`/api/search?q=${query.trim()}`)
-          .then((response) => response.json())
-          .then((data) => {
-            setSearchResult(data.data || []); // Ensure fallback to empty array
-          })
-          .catch((error) => {
-            console.error("Error fetching search results:", error);
-            setSearchResult([]);
-          });
-      } else {
-        setSearchResult([]); // Clear results when query is empty
+      const trimmedQuery = query?.trim().toLowerCase();
+
+      if (!trimmedQuery) {
+        setSearchResult([]);
+        return;
       }
-    }, 100);
-    return () => clearTimeout(timer); // Cleanup timer on input change or unmount
+
+      // Check session cache first
+      if (sessionCache[trimmedQuery]) {
+        setSearchResult(sessionCache[trimmedQuery]);
+        console.log("Loaded from session cache");
+        return;
+      }
+
+      // Not in cache: fetch from API
+      fetch(`/api/search?q=${trimmedQuery}`)
+        .then((response) => response.json())
+        .then((data) => {
+          const results = data.data || [];
+          setSearchResult(results);
+
+          // Cache the results
+          setSessionCache((prev) => ({
+            ...prev,
+            [trimmedQuery]: results,
+          }));
+
+          // Add to session history if not present
+          setSessionSearchHistory((prev) =>
+            prev.includes(trimmedQuery) ? prev : [trimmedQuery, ...prev]
+          );
+        })
+        .catch((error) => {
+          console.error("Error fetching search results:", error);
+          setSearchResult([]);
+        });
+    }, 300);
+
+    return () => clearTimeout(timer);
   }, [query]);
+
+  useEffect(() => {
+    loadSearchHistory();
+  }, []);
 
   const searchSuggestions = [
     { name: "Top Engineering Colleges", url: "/colleges?stream=engineering" },
@@ -105,22 +153,20 @@ const MegaSearch = () => {
     },
   ];
 
-  useEffect(() => {
-    loadSearchHistory();
-  }, []);
+  const combinedSearchHistory = [
+    ...new Set([...sessionSearchHistory, ...searchHistory]),
+  ];
 
   return (
     <>
-      
-
       <CommandDialog open={isSearchOpen} onOpenChange={toggleSearch}>
-      
         <div className="flex w-full mr-3 md:mt-5 items-center border rounded-full px-3">
           <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
           <input
             placeholder="Search College, Course, Exam..."
             value={query}
             onChange={handleInputChange}
+            // onInput={handleInputChange}
             type="text"
             className="h-12 w-full placeholder:text-sm md:placeholder:text-[16px] border-none focus:outline-none bg-transparent py-3 mr-7 md:mr-0 text-sm"
           />
@@ -143,21 +189,23 @@ const MegaSearch = () => {
         <CommandList>
           {!query && (
             <>
-              {searchHistory && <CommandGroup heading="Recent Searches">
-                {searchHistory
-                  .slice(-10)
-                  .reverse()
-                  .map((search, index) => (
-                    <p
-                      key={index}
-                      className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm cursor-pointer text-[var(--active-color)]"
-                      onClick={() => setQuery(search)}
-                    >
-                      <GoHistory className="size-3" />
-                      <span>{search}</span>
-                    </p>
-                  ))}
-              </CommandGroup>}
+              {searchHistory && (
+                <CommandGroup heading="Recent Searches">
+                  {searchHistory
+                    .slice(-10)
+                    .reverse()
+                    .map((search, index) => (
+                      <p
+                        key={index}
+                        className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm cursor-pointer text-[var(--active-color)]"
+                        onClick={() => setQuery(search)}
+                      >
+                        <GoHistory className="size-3" />
+                        <span>{search}</span>
+                      </p>
+                    ))}
+                </CommandGroup>
+              )}
               <CommandGroup heading="Suggestions">
                 <Link
                   href={`/colleges`}

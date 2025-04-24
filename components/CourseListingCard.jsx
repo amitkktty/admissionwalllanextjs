@@ -66,18 +66,15 @@ const CourseListingCard = ({ object, gridMode = false }) => {
             className={`pt-1 relative pb-16 md:pb-5 ${gridMode && "md:pb-16"}`}
           >
             <p className="text-sm">
-              <span className=" line-clamp-3 relative">
+              <span className={`line-clamp-3 md:leading-4  ${removeDoubleQuotes(
+                  object.description || object.course_short_description
+                ) && !gridMode && 'md:mb-3'} ${removeDoubleQuotes(
+                  object.description || object.course_short_description
+                ) && gridMode && 'md:mb-12'}  relative`}>
                 {removeDoubleQuotes(
                   object.description || object.course_short_description
                 ) || "Coming Soon"}
-                {!gridMode &&
-                  removeDoubleQuotes(
-                    object.description || object.course_short_description
-                  ) && (
-                    <span className=" hidden md:inline bg-white absolute right-0 bottom-0 w-[calc(13rem+3px)]">
-                      <span>...</span>
-                    </span>
-                  )}
+                
               </span>
             </p>
 
@@ -91,7 +88,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                 !removeDoubleQuotes(
                   object.description || object.course_short_description
                 ) &&
-                "!-bottom-12"
+                "md:!-bottom-12"
               } gap-2`}
             >
               <div
@@ -130,10 +127,10 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                 )}
               </div>
               {!gridMode && (
-                <div className="hidden md:flex gap-2 text-xs font-semibold text-[var(--active-color)]">
+                <div className="hidden md:flex gap-2 text-xs font-semibold whitespace-nowrap text-[var(--active-color)]">
                   {object.colleges &&
                     object.colleges.length > 0 &&
-                    object.colleges.map((college, index) => (
+                    object.colleges.slice(0,2).map((college, index) => (
                       <Link
                         key={index}
                         href={`/college/${college.id + "-" + college.slug}`}
@@ -150,11 +147,12 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                       //     object.id + "-" + formatString(object.course_name)
                       //   }?active='colleges'
                       // `}
+                      className="whitespace-nowrap"
                     >
                       and{" "}
-                      <span className=" underline">
+                      <span className=" underline ">
                         <span className="font-bold">
-                          {object.college_count}
+                          {object.college_count+1}
                         </span>{" "}
                         more
                       </span>
