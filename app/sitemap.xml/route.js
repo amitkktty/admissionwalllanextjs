@@ -1,4 +1,5 @@
 // create sitemap.xml folter then inside route.js  and paste this code 
+export const dynamic = "force-dynamic";
 
 
 export async function GET() {
