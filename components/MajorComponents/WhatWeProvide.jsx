@@ -21,7 +21,7 @@ const WhatWeProvide = () => {
             </p>
             <div className=" absolute bottom-2 left-2">
               <Link
-                href={"/news_updates"}
+                href={"/news-updates"}
                 className="py-1 flex group w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
               >
                 Get Started{" "}
@@ -53,7 +53,7 @@ const WhatWeProvide = () => {
             </p>
             <div className=" absolute bottom-2 left-2">
               <Link
-                href={"/news_updates"}
+                href={"/news-updates"}
                 className="py-1 flex group w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
               >
                 Get Started{" "}
@@ -85,7 +85,7 @@ const WhatWeProvide = () => {
             </p>{" "}
             <div className=" absolute bottom-2 left-2">
               <Link
-                href={"/news_updates"}
+                href={"/news-updates"}
                 className="py-1 flex group w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
               >
                 Get Started{" "}
@@ -117,7 +117,7 @@ const WhatWeProvide = () => {
             </p>
             <div className=" absolute bottom-2 left-2">
               <Link
-                href={"/news_updates"}
+                href={"/news-updates"}
                 className="py-1 flex group w-fit items-center gap-2 text-sm font-sans px-3 bg-white text-[var(--active-color)]  transition-all duration-200 ease-in-out rounded-md"
               >
                 Get Started{" "}

@@ -22,7 +22,7 @@ export async function generateMetadata() {
   const frontend_url =
     process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
   const default_img = `${frontend_url}/meta_img/default.webp`;
-  const url = `${frontend_url}/news_updates`;
+  const url = `${frontend_url}/news-updates`;
 
   const title = "Latest News & Updates on College Admissions | AdmissionWala";
   const description =
@@ -97,7 +97,7 @@ export async function generateMetadata() {
       site: "@admissionwala",
     },
     other: {
-      "ld-json-news_updates": JSON.stringify(jsonLdNewsUpdates),
+      "ld-json-news-updates": JSON.stringify(jsonLdNewsUpdates),
       "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
     },
   };
@@ -532,7 +532,7 @@ const page = () => {
           {collegeCounselingNews.map((news, index) => (
             <Link
               key={index}
-              href={`news_updates?category=${news.id + "-" + formatString(news.title)}`}
+              href={`news-updates?category=${news.id + "-" + formatString(news.title)}`}
               className="text-[var(--active-color)] text-xs  hover:font-semibold"
             >
               {news.title}

@@ -1225,7 +1225,7 @@ const moreMenuItems = [
   { label: "Fill Form", url: "/application-form" },
   // { label: "Job Ready Courses", url: "#" },
   { label: "Compare Colleges", url: "/compare" },
-  { label: "Visual Stories", url: "/news_updates#visualStory" },
+  { label: "Visual Stories", url: "/news-updates#visualStory" },
   { label: "Career", url: "/career" },
   { label: "Join Us", url: "#newsLetter" },
   { label: "Contact Us", url: "contact" },
@@ -1518,7 +1518,7 @@ const Navbar = () => {
 
                   <li className="flex hover:underline items-center gap-1 group ">
                     {" "}
-                    <Link href={"/news_updates"}>News & Updates</Link>
+                    <Link href={"/news-updates"}>News & Updates</Link>
                   </li>
 
                   <li
@@ -1634,9 +1634,9 @@ const Navbar = () => {
             <span className="text-sm pt-1">Search</span>
           </button>
           <Link
-            href={"/news_updates"}
+            href={"/news-updates"}
             className={`inline-flex flex-col ${
-              isActiveRoute("/news_updates") &&
+              isActiveRoute("/news-updates") &&
               " bg-[var(--active-bottom-color)] rounded-t-lg"
             } items-center justify-center px-5`}
           >

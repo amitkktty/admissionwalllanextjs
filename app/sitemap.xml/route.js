@@ -57,7 +57,7 @@ export async function GET() {
       "courses",
       "exams",
       "faqs",
-      "news_updates",
+      "news-updates",
       "reviews",
       "universities",
       "write-review",
@@ -144,7 +144,7 @@ export async function GET() {
       return `
               <url>
                 <loc>${escapeXml(
-                  `${baseUrl}/study_abroad_details/${item.id}-${slug}`
+                  `${baseUrl}/study-abroad-details/${item.id}-${slug}`
                 )}</loc>
                 <lastmod>${getToday()}</lastmod>
                 <changefreq>monthly</changefreq>
