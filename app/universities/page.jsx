@@ -1,8 +1,13 @@
-import MajorFilter from "@/components/MajorComponents/MajorFilter";
-import PreviousExamPaperSlider from "@/components/MajorComponents/PreviousExamPaperSlider";
-import ShortFilter from "@/components/MajorComponents/ShortFilter";
-import SmButton from "@/components/SmButton";
-import UniversityListingCard from "@/components/UniversityListingCard";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const MajorFilter = dynamic(() => import("@/components/MajorComponents/MajorFilter"));
+const PreviousExamPaperSlider = dynamic(() => import("@/components/MajorComponents/PreviousExamPaperSlider"));
+const ShortFilter = dynamic(() => import("@/components/MajorComponents/ShortFilter"));
+const SmButton = dynamic(() => import("@/components/SmButton"));
+const UniversityListingCard = dynamic(() => import("@/components/UniversityListingCard"));
+
+// Regular imports for other modules
 import { Search } from "lucide-react";
 
 export async function generateMetadata() {

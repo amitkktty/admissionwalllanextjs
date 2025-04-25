@@ -1,5 +1,10 @@
-"use client";
-import MajorPagination from "@/components/MajorPagination";
+'use client';
+import dynamic from 'next/dynamic';
+
+// Dynamically import MajorPagination
+const MajorPagination = dynamic(() => import("@/components/MajorPagination"));
+
+// Regular imports for other modules
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { formatString } from "../helperFuncions";

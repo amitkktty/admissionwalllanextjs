@@ -1,13 +1,12 @@
 "use client";
 
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useRef, useState } from "react";
 import { AiOutlineClear } from "react-icons/ai";
+import { FiFilter } from "react-icons/fi";
 import { VscGitStashApply } from "react-icons/vsc";
 import { Input } from "../ui/input";
-import { FiFilter } from "react-icons/fi";
-import ShortFilter from "./ShortFilter";
-import { removeDoubleQuotes } from "@/app/helperFuncions";
 
 const CollapsibleFilter = ({
   category,

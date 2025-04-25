@@ -1,4 +1,8 @@
-import MainLogic from "./MainLogic";
+import dynamic from 'next/dynamic';
+
+// Dynamically import MainLogic
+const MainLogic = dynamic(() => import("./MainLogic"));
+
 
 
 export async function generateMetadata() {

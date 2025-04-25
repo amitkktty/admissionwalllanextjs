@@ -1,6 +1,11 @@
-"use client";
-import ListMap from "@/components/ListMap";
-import MajorTable from "@/components/MajorComponents/MajorTable";
+'use client';
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const ListMap = dynamic(() => import("@/components/ListMap"));
+const MajorTable = dynamic(() => import("@/components/MajorComponents/MajorTable"));
+
+// Regular import for useAppStore
 import useAppStore from "@/Store/useAppStore";
 
 const ExamDetailsTabContent = ({ examData }) => {

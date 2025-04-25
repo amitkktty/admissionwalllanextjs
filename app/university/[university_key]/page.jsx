@@ -1,12 +1,15 @@
-import CollegeDetailsNews from "@/components/CollegeDetailsNews";
+import dynamic from 'next/dynamic';
 
+// Dynamically import components
+const CollegeDetailsNews = dynamic(() => import("@/components/CollegeDetailsNews"));
+const CollegeDetailsBannerStar = dynamic(() => import("@/app/college/CollegeDetailsBannerStar"));
+const DetailsTabs = dynamic(() => import("@/components/MajorComponents/DetailsTabs"));
+const UnivarsityDetailsTabContent = dynamic(() => import("../UnivarsityDetailsTabContent"));
+
+// Regular imports for other modules
 import { BsPinFill } from "react-icons/bs";
 import { FaLocationDot } from "react-icons/fa6";
-
-import CollegeDetailsBannerStar from "@/app/college/CollegeDetailsBannerStar";
-import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import { PiRankingLight } from "react-icons/pi";
-import UnivarsityDetailsTabContent from "../UnivarsityDetailsTabContent";
 
 const CollegeDetails = ({ params }) => {
 

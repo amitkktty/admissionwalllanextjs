@@ -1,10 +1,12 @@
-import AboutCounterAndVideoSection from "@/components/MajorComponents/AboutCounterAndVideoSection";
-import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
-import Link from "next/link";
+import dynamic from 'next/dynamic';
 
+import Link from 'next/link';
+
+const AboutCounterAndVideoSection = dynamic(() => import('@/components/MajorComponents/AboutCounterAndVideoSection'));
+const ExpertSlide = dynamic(() => import('@/components/MajorComponents/ExpertSlide'));
+const MajorAccordion = dynamic(() => import('@/components/MajorComponents/MajorAccordion'));
+const TrendingCourses = dynamic(() => import('@/components/TrendingCourses'));
+const TrendingExams = dynamic(() => import('@/components/TrendingExams'));
 
 export async function generateMetadata() {
   const frontend_url =

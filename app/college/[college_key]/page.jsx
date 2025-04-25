@@ -1,19 +1,21 @@
-import CollegeDetailsNews from "@/components/CollegeDetailsNews";
+import dynamic from 'next/dynamic';
 
-import SmButton from "@/components/SmButton";
+// Dynamically import components
+const CollegeDetailsNews = dynamic(() => import('@/components/CollegeDetailsNews'));
+const SmButton = dynamic(() => import('@/components/SmButton'));
+const DetailsTabs = dynamic(() => import('@/components/MajorComponents/DetailsTabs'));
+const CollegeDetailsBannerStar = dynamic(() => import('../CollegeDetailsBannerStar'));
+const CollegeDetailsTabContent = dynamic(() => import('../CollegeDetailsTabContent'));
+const DetailsHeroSectionImageCollage = dynamic(() => import('@/components/MajorComponents/DetailsHeroSectionImageCollage'));
+const SocialShare = dynamic(() => import('@/components/MajorComponents/SocialShare'));
+
+// Regular imports for icons and helper functions
 import { BsPinFill } from "react-icons/bs";
 import { FaBookmark, FaRegStar } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
-
-import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
 import { PiRankingLight } from "react-icons/pi";
-import CollegeDetailsBannerStar from "../CollegeDetailsBannerStar";
-import CollegeDetailsTabContent from "../CollegeDetailsTabContent";
-
-import { parseStringIntoArray, removeDoubleQuotes } from "@/app/helperFuncions";
-import DetailsHeroSectionImageCollage from "@/components/MajorComponents/DetailsHeroSectionImageCollage";
-import SocialShare from "@/components/MajorComponents/SocialShare";
 import { Download, ExternalLink } from "lucide-react";
+import { parseStringIntoArray, removeDoubleQuotes } from "@/app/helperFuncions";
 import { notFound } from "next/navigation";
 
 

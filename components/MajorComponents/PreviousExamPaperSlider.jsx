@@ -1,11 +1,9 @@
 "use client";
 
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
 
-import { FaArrowLeft, FaArrowRight, FaEye } from "react-icons/fa";
-import { IoIosTimer } from "react-icons/io";
+import { FaEye } from "react-icons/fa";
 import { GoDownload } from "react-icons/go";
+import { IoIosTimer } from "react-icons/io";
 const PreviousExamPaperSlider = ({ object }) => {
   return (
     <div className="flex mt-3 hide-scroll overflow-x-auto w-full gap-2">

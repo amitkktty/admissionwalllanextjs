@@ -1,13 +1,12 @@
 "use client";
 import useAppStore from "@/Store/useAppStore";
-import NumberTicker from "../ui/number-ticker";
 import Link from "next/link";
-import { useEffect } from "react";
-import { RiGraduationCapLine } from "react-icons/ri";
-import ReactPlayer from "react-player";
 import { FiBookOpen } from "react-icons/fi";
-import { TfiWrite } from "react-icons/tfi";
 import { HiMiniUserGroup } from "react-icons/hi2";
+import { RiGraduationCapLine } from "react-icons/ri";
+import { TfiWrite } from "react-icons/tfi";
+import ReactPlayer from "react-player";
+import NumberTicker from "../ui/number-ticker";
 
 const AboutCounterAndVideoSection = () => {
   const { universityCount, collegeCount, courseCount, examCount,totalVisitors } = useAppStore();

@@ -2,12 +2,9 @@
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import { MdOutlineDateRange } from "react-icons/md";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { IoTimerOutline } from "react-icons/io5";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const HeroBottomCarsouel = ({ object }) => {
   function formatDate(date, toReadable = true) {
@@ -37,22 +34,22 @@ const HeroBottomCarsouel = ({ object }) => {
     }
   }
   const convertTo24Hour = (time) => {
-    let [hours, minutes] = time.replace(/(AM|PM)/i, "").trim().split(":");
+    let [hours, minutes] = time
+      .replace(/(AM|PM)/i, "")
+      .trim()
+      .split(":");
     const isPM = time.toUpperCase().includes("PM");
-  
+
     hours = parseInt(hours, 10);
-  
+
     if (isPM && hours !== 12) {
       hours += 12; // Convert PM hours to 24-hour format
     } else if (!isPM && hours === 12) {
       hours = 0; // Convert 12 AM to 00
     }
-  
+
     return `${String(hours).padStart(2, "0")}:${minutes}`;
   };
-  
-
-  
 
   return (
     <div className="relative h-[100px]">
@@ -92,7 +89,8 @@ const HeroBottomCarsouel = ({ object }) => {
                 href={`/news_updates_details/${item.id}`}
                 className="flex p-3 border-b-4 border-[var(--active-color)]  cursor-pointer shadow-md bg-white rounded-lg items-center gap-2"
               >
-                <img loading="lazy"
+                <img
+                  loading="lazy"
                   src={item.img}
                   alt={"trendingnews" + index}
                   className="h-[67px] w-[55px] rounded-md"
@@ -118,9 +116,7 @@ const HeroBottomCarsouel = ({ object }) => {
                     </p>
                   </div> */}
                   <p className="text-xs mt-2 text-[var(--active-color)] flex justify-between items-center">
-                    
                     <p>
-                    
                       <Link
                         href={`/news_updates?category=${item.category}`}
                         className="text-[var(--active-color)] hover:underline"
@@ -130,7 +126,7 @@ const HeroBottomCarsouel = ({ object }) => {
                     </p>
                     <span className="flex items-center gap-1">
                       <IoTimerOutline />
-                      {formatDate(item.date)}{' '}{convertTo24Hour(item.time)}
+                      {formatDate(item.date)} {convertTo24Hour(item.time)}
                     </span>
                     {/* <span className="flex items-center gap-1">
                       <MdOutlineDateRange />

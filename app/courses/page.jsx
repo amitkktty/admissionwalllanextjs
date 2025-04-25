@@ -1,12 +1,15 @@
-import CourseCardsFilled from "@/components/CombinedDetails/CourseCardsFilled";
-import MajorFilter from "@/components/MajorComponents/MajorFilter";
-import News from "@/components/MajorComponents/News";
-import ShortFilter from "@/components/MajorComponents/ShortFilter";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
+import dynamic from 'next/dynamic';
 
-import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
-import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
+// Dynamically import components
+const CourseCardsFilled = dynamic(() => import("@/components/CombinedDetails/CourseCardsFilled"));
+const MajorFilter = dynamic(() => import("@/components/MajorComponents/MajorFilter"));
+const News = dynamic(() => import("@/components/MajorComponents/News"));
+const ShortFilter = dynamic(() => import("@/components/MajorComponents/ShortFilter"));
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
+const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
+const AskQuestionSection = dynamic(() => import("@/components/MajorComponents/AskQuestionSection"));
+const RecommendedColleges = dynamic(() => import("@/components/MajorComponents/RecommendedColleges"));
+
 
 export async function generateMetadata() {
   const frontend_url =

@@ -1,5 +1,8 @@
 "use client";
-import CollegeCard from "@/components/CollegeCard";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const CollegeCard = dynamic(() => import('@/components/CollegeCard'));
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 

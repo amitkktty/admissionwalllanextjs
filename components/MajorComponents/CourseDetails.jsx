@@ -1,7 +1,12 @@
-"use client";
-import React, { useState } from "react";
-import MajorTable from "./MajorTable";
+'use client';
+import dynamic from 'next/dynamic';
+
+// Dynamically import MajorTable
+const MajorTable = dynamic(() => import("./MajorTable"));
+
+// Regular import for useAppStore
 import useAppStore from "@/Store/useAppStore";
+
 
 const CourseDetails = () => {
   const tabs = [

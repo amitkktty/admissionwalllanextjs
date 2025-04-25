@@ -1,11 +1,18 @@
-'use client'
+"use client";
+
+import dynamic from "next/dynamic";
+
+// Static imports — lightweight and safe
 import { ChevronRight } from "lucide-react";
 import { FaShoppingBag } from "react-icons/fa";
-import SmButton from "./SmButton";
 import useAppStore from "@/Store/useAppStore";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { removeDoubleQuotes } from "@/app/helperFuncions";
+
+// Dynamically load heavy or animation-based components
+const SmButton = dynamic(() => import("./SmButton"));
+
 
 const TrendingCourses = ({ object }) => {
   const router = useRouter();

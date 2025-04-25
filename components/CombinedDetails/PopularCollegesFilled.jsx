@@ -1,9 +1,16 @@
 "use client";
+
+import dynamic from "next/dynamic";
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
+
+// Static imports — essential or small
 import CustomLoading from "../CustomLoading";
-import CollegeCardSlide from "../MajorComponents/CollegeCardSlide";
 import NoResultFound from "../NoResultFound";
+
+// Dynamic import for potentially heavier UI component
+const CollegeCardSlide = dynamic(() => import("../MajorComponents/CollegeCardSlide"));
+
 
 const PopularCollegesFilled = () => {
   const {

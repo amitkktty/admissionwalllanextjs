@@ -1,18 +1,14 @@
 "use client";
-import { BiSortAlt2 } from "react-icons/bi";
-import { CiSliderHorizontal } from "react-icons/ci";
-import { BiSliderAlt } from "react-icons/bi";
 import {
   Select,
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
+  SelectTrigger
 } from "@/components/ui/shortSelect";
-import { useState } from "react";
 import useAppStore from "@/Store/useAppStore";
+import { useState } from "react";
+import { BiSliderAlt, BiSortAlt2 } from "react-icons/bi";
 const ShortFilter = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedValue, setSelectedValue] = useState("");

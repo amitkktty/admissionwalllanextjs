@@ -1,5 +1,8 @@
-import CareerJobCard from "@/components/CareerJobCard";
-import SignUpCard from "./SignUpCard";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const CareerJobCard = dynamic(() => import('@/components/CareerJobCard'));
+const SignUpCard = dynamic(() => import('./SignUpCard'));
 
 export async function generateMetadata() {
   const frontend_url =

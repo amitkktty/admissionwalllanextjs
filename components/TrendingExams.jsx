@@ -1,12 +1,17 @@
 "use client";
-import { FaRegPenToSquare } from "react-icons/fa6";
-import SmButton from "./SmButton";
-import { ChevronRight } from "lucide-react";
-import useAppStore from "@/Store/useAppStore";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+
+import dynamic from "next/dynamic";
+
+// Static imports — lightweight, no SSR issues
 import { removeDoubleQuotes } from "@/app/helperFuncions";
-import { useEffect } from "react";
+import useAppStore from "@/Store/useAppStore";
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FaRegPenToSquare } from "react-icons/fa6";
+
+// Dynamic import for custom components (if potentially heavy or animated)
+const SmButton = dynamic(() => import("./SmButton"));
 
 const TrendingExams = () => {
   const router = useRouter();

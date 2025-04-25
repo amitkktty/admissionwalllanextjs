@@ -1,11 +1,9 @@
 "use client";
-import CollegeCard from "@/components/CollegeCard";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import NewsCardLarge from "../NewsCardLarge";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import NewsCardLarge from "../NewsCardLarge";
 const NewsUpdatesSlide = ({ object }) => {
   return (
     <div className="relative my-5 ">

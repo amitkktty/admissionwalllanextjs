@@ -1,9 +1,8 @@
+import { formatString } from "@/app/helperFuncions";
+import Link from "next/link";
+import { IoTimerOutline } from "react-icons/io5";
 import { MdOutlineDateRange } from "react-icons/md";
 import Marquee from "../ui/marquee";
-import { IoTimerOutline } from "react-icons/io5";
-import { FaLongArrowAltRight } from "react-icons/fa";
-import Link from "next/link";
-import { formatString } from "@/app/helperFuncions";
 
 function Testimonial() {
   const userTestimonials = [

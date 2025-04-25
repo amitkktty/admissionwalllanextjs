@@ -23,8 +23,6 @@ const ShareDiv = () => {
   const [isCopy, setIsCopy] = useState(false);
   const [url, setUrl] = useState("");
 
-
-
   const handleCopy = () => {
     setIsCopy(true);
     navigator.clipboard.writeText(url);
@@ -70,7 +68,7 @@ const ShareDiv = () => {
 
         <DialogFooter className="sm:justify-start">
           <DialogClose asChild>
-            <Button type="button" className='bg-red-100 text-red-600'>
+            <Button type="button" className="bg-red-100 text-red-600">
               Close
             </Button>
           </DialogClose>

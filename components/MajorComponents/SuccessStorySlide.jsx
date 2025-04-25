@@ -2,10 +2,8 @@
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import OurExpertCard from "../OurExpertCard";
-import SuccessStoryCard from "../SuccessStoryCard";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import SuccessStoryCard from "../SuccessStoryCard";
 const SuccessStorySlide = ({ object }) => {
   return (
     <div className="relative">

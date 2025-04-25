@@ -1,10 +1,14 @@
 'use client'
+import dynamic from 'next/dynamic';
 
+// Dynamically import components
+const CompareCollegeCard = dynamic(() => import("./CompareCollegeCard"));
+const ComparisionData = dynamic(() => import("./ComparisionData"));
+
+// Regular imports for other modules and hooks
 import comPareStore from "@/Store/compareStore";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import CompareCollegeCard from "./CompareCollegeCard";
 import { IoGitCompareSharp } from "react-icons/io5";
-import ComparisionData from "./ComparisionData";
 import { useEffect, useState } from "react";
 
 function formatCollegeDetails(colleges) {

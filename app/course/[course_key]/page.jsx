@@ -1,17 +1,21 @@
-import CommentForm from "@/components/MajorComponents/CommentForm";
-import CourseDetails from "@/components/MajorComponents/CourseDetails";
-import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import MajorTable from "@/components/MajorComponents/MajorTable";
-import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
-import News from "@/components/MajorComponents/News";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
+import dynamic from 'next/dynamic';
 
+// Dynamically import components
+const CommentForm = dynamic(() => import("@/components/MajorComponents/CommentForm"));
+const CourseDetails = dynamic(() => import("@/components/MajorComponents/CourseDetails"));
+const DetailsTabs = dynamic(() => import("@/components/MajorComponents/DetailsTabs"));
+const MajorAccordion = dynamic(() => import("@/components/MajorComponents/MajorAccordion"));
+const MajorTable = dynamic(() => import("@/components/MajorComponents/MajorTable"));
+const MajorTimeLine = dynamic(() => import("@/components/MajorComponents/MajorTimeLine"));
+const News = dynamic(() => import("@/components/MajorComponents/News"));
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
+const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
+const CollegeDetailsNews = dynamic(() => import("@/components/CollegeDetailsNews"));
+const AskQuestionSection = dynamic(() => import("@/components/MajorComponents/AskQuestionSection"));
+const RecommendedColleges = dynamic(() => import("@/components/MajorComponents/RecommendedColleges"));
+
+// Regular imports for helper functions
 import { removeDoubleQuotes } from "@/app/helperFuncions";
-import CollegeDetailsNews from "@/components/CollegeDetailsNews";
-import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
-import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
 
 export async function generateMetadata({ params }) {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;

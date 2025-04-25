@@ -1,8 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { FaArrowRightLong } from "react-icons/fa6";
-import ReactPlayer from "react-player";
+import dynamic from "next/dynamic";
+import Link from "next/link"; // Stays static – essential Next.js feature
+import { FaArrowRightLong } from "react-icons/fa6"; // Stays static – lightweight icon
+
+// ReactPlayer is large and uses window/document – should be client-only
+const ReactPlayer = dynamic(() => import("react-player"), {
+  ssr: false,
+  loading: () => <p>Loading video...</p>, // optional loading fallback
+});
+
 
 const DetailsVIdeoIndex = () => {
   return (

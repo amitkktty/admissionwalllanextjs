@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { FaCalendarAlt, FaUser, FaUserGraduate } from "react-icons/fa";
+import { FaCalendarAlt, FaUserGraduate } from "react-icons/fa";
 import { FaBookOpenReader, FaGraduationCap } from "react-icons/fa6";
 
 const items = ["Item One", "Item Two", "Item Three", "Item Four", "Item Five"];

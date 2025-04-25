@@ -1,16 +1,21 @@
 "use client";
-import BlogListingCard from "@/components/BlogListingCard";
-import CustomLoading from "@/components/CustomLoading";
-import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
-import CommentForm from "@/components/MajorComponents/CommentForm";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import News from "@/components/MajorComponents/News";
-import MajorPagination from "@/components/MajorPagination";
-import NoResultFound from "@/components/NoResultFound";
-import SmButton from "@/components/SmButton";
-import SearchDropdown from "@/components/test/SearchDropdown";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components without loading state
+const BlogListingCard = dynamic(() => import('@/components/BlogListingCard'));
+const CustomLoading = dynamic(() => import('@/components/CustomLoading'));
+const AskQuestionSection = dynamic(() => import('@/components/MajorComponents/AskQuestionSection'));
+const CommentForm = dynamic(() => import('@/components/MajorComponents/CommentForm'));
+const MajorAccordion = dynamic(() => import('@/components/MajorComponents/MajorAccordion'));
+const News = dynamic(() => import('@/components/MajorComponents/News'));
+const MajorPagination = dynamic(() => import('@/components/MajorPagination'));
+const NoResultFound = dynamic(() => import('@/components/NoResultFound'));
+const SmButton = dynamic(() => import('@/components/SmButton'));
+const SearchDropdown = dynamic(() => import('@/components/test/SearchDropdown'));
+const TrendingCourses = dynamic(() => import('@/components/TrendingCourses'));
+const TrendingExams = dynamic(() => import('@/components/TrendingExams'));
+
+// Regular imports for hooks and icons that don't need dynamic loading
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
 import { AiOutlineClear } from "react-icons/ai";

@@ -1,11 +1,10 @@
 "use client";
 import { removeDoubleQuotes } from "@/app/helperFuncions";
 import { Input } from "@/components/ui/input";
+import { toast } from "@/hooks/use-toast";
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
 import SelectTest from "../test/SelectTest";
-import { Button } from "../ui/button";
-import { toast } from "@/hooks/use-toast";
 
 const NewsLetter = () => {
   const { showToast } = useAppStore();

@@ -1,9 +1,16 @@
 "use client";
+
+import dynamic from "next/dynamic";
+
+// Static imports — lightweight and necessary early
 import useAppStore from "@/Store/useAppStore";
-import SmButton from "../SmButton";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { removeDoubleQuotes } from "@/app/helperFuncions";
+
+// Dynamic import for potentially heavier custom component
+const SmButton = dynamic(() => import("../SmButton"));
+
 
 const PopularCollegeCourses = () => {
   const {

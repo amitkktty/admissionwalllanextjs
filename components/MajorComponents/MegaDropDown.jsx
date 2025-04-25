@@ -1,10 +1,7 @@
 "use client";
-import { formatString } from "@/app/helperFuncions";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaLongArrowAltRight } from "react-icons/fa";
-import { FaArrowLeftLong } from "react-icons/fa6";
-import { IoIosCloseCircleOutline } from "react-icons/io";
 
 const DropDownContent = ({ object, menuOpen }) => {
   function checkUrl(params) {

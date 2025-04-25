@@ -1,6 +1,11 @@
+import dynamic from 'next/dynamic';
+
+// Dynamically import ContactForm
+const ContactForm = dynamic(() => import("./ContactForm"));
+
+// Regular imports for other components
 import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import ContactForm from "./ContactForm";
 
 export async function generateMetadata() {
   const frontend_url =

@@ -1,7 +1,13 @@
-import SignUpCard from "@/app/career/SignUpCard";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const SignUpCard = dynamic(() => import('@/app/career/SignUpCard'));
+const CareerOptionCard = dynamic(() => import('@/components/CareerOptionCard'));
+const CollegeCardSlide = dynamic(() => import('@/components/MajorComponents/CollegeCardSlide'));
+
+// Regular import for dummyColleges as it's likely a constant data file
 import dummyColleges from "@/app/constant";
-import CareerOptionCard from "@/components/CareerOptionCard";
-import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
+
 
 const careerOptions = [
   {
@@ -31,7 +37,7 @@ const careerOptions = [
 ];
 
 const page = ({ params }) => {
-  const course_id = parseInt(params.course_key.split("-")[0]);
+  // const course_id = parseInt(params.course_key.split("-")[0]);
 
   return (
     <>

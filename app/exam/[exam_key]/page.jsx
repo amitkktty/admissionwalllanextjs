@@ -1,16 +1,20 @@
-import CollegeDetailsNews from "@/components/CollegeDetailsNews";
-import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
+import dynamic from 'next/dynamic';
 
-import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
-import CommentForm from "@/components/MajorComponents/CommentForm";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import MajorTable from "@/components/MajorComponents/MajorTable";
-import MajorVerticalTimeline from "@/components/MajorComponents/MajorVerticalTimeline";
-import News from "@/components/MajorComponents/News";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
+// Dynamically import components
+const CollegeDetailsNews = dynamic(() => import("@/components/CollegeDetailsNews"));
+const DetailsTabs = dynamic(() => import("@/components/MajorComponents/DetailsTabs"));
+const AskQuestionSection = dynamic(() => import("@/components/MajorComponents/AskQuestionSection"));
+const CommentForm = dynamic(() => import("@/components/MajorComponents/CommentForm"));
+const MajorAccordion = dynamic(() => import("@/components/MajorComponents/MajorAccordion"));
+const MajorTable = dynamic(() => import("@/components/MajorComponents/MajorTable"));
+const MajorVerticalTimeline = dynamic(() => import("@/components/MajorComponents/MajorVerticalTimeline"));
+const News = dynamic(() => import("@/components/MajorComponents/News"));
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
+const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
+const ExamDetailsTabContent = dynamic(() => import("../ExamDetailsTabContent"));
+
+// Regular imports for icons
 import { FaCheck } from "react-icons/fa";
-import ExamDetailsTabContent from "../ExamDetailsTabContent";
 
 export async function generateMetadata({ params }) {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;

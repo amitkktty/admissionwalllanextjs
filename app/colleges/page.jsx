@@ -1,9 +1,13 @@
-import CollegeCardsFilled from "@/components/CombinedDetails/CollegeCardsFilled";
-import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
-import MajorFilter from "@/components/MajorComponents/MajorFilter";
-import News from "@/components/MajorComponents/News";
-import ShortFilter from "@/components/MajorComponents/ShortFilter";
+import dynamic from 'next/dynamic';
 
+// Dynamically import components
+const CollegeCardsFilled = dynamic(() => import('@/components/CombinedDetails/CollegeCardsFilled'));
+const CollegeCardSlide = dynamic(() => import('@/components/MajorComponents/CollegeCardSlide'));
+const MajorFilter = dynamic(() => import('@/components/MajorComponents/MajorFilter'));
+const News = dynamic(() => import('@/components/MajorComponents/News'));
+const ShortFilter = dynamic(() => import('@/components/MajorComponents/ShortFilter'));
+
+// Regular import for dummyColleges since it's likely a constant
 import dummyColleges from "@/app/constant";
 
 

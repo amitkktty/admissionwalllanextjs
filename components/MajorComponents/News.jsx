@@ -1,11 +1,14 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import dynamic from 'next/dynamic';
 
+// Dynamically import NewsCard
+const NewsCard = dynamic(() => import("../NewsCard"));
+
+// Regular imports for other modules and hooks
+import { useEffect, useRef, useState } from "react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import NewsCard from "../NewsCard";
 
 
 async function fetchNewsCategories() {

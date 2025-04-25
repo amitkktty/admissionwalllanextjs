@@ -1,9 +1,12 @@
-import ExamCardsFilled from "@/components/CombinedDetails/ExamCardsFilled";
-import MajorFilter from "@/components/MajorComponents/MajorFilter";
-import PreviousExamPaperSlider from "@/components/MajorComponents/PreviousExamPaperSlider";
-import RecommendedColleges from "@/components/MajorComponents/RecommendedColleges";
-import ShortFilter from "@/components/MajorComponents/ShortFilter";
-import TrendingCourses from "@/components/TrendingCourses";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const ExamCardsFilled = dynamic(() => import("@/components/CombinedDetails/ExamCardsFilled"));
+const MajorFilter = dynamic(() => import("@/components/MajorComponents/MajorFilter"));
+const PreviousExamPaperSlider = dynamic(() => import("@/components/MajorComponents/PreviousExamPaperSlider"));
+const RecommendedColleges = dynamic(() => import("@/components/MajorComponents/RecommendedColleges"));
+const ShortFilter = dynamic(() => import("@/components/MajorComponents/ShortFilter"));
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
 
 
 export async function generateMetadata() {

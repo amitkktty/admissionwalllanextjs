@@ -1,10 +1,13 @@
-import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
-import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
-import Testimonial from "@/components/MajorComponents/Testimonial";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
-import ApplyCollegeSection from "./ApplyCollegeSection";
-import HowToFill from "./HowToFill";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components without loading state
+const AskQuestionSection = dynamic(() => import('@/components/MajorComponents/AskQuestionSection'));
+const ExpertSlide = dynamic(() => import('@/components/MajorComponents/ExpertSlide'));
+const Testimonial = dynamic(() => import('@/components/MajorComponents/Testimonial'));
+const TrendingCourses = dynamic(() => import('@/components/TrendingCourses'));
+const TrendingExams = dynamic(() => import('@/components/TrendingExams'));
+const ApplyCollegeSection = dynamic(() => import('./ApplyCollegeSection'));
+const HowToFill = dynamic(() => import('./HowToFill'));
 
 export async function generateMetadata() {
   const frontend_url =

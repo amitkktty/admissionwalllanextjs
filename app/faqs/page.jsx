@@ -1,4 +1,7 @@
-import Faq from "./Faq";
+import dynamic from 'next/dynamic';
+
+// Dynamically import Faq component
+const Faq = dynamic(() => import("./Faq"));
 
 export async function generateMetadata() {
   const frontend_url =

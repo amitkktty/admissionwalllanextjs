@@ -1,14 +1,18 @@
-"use client";
+'use client';
+import dynamic from 'next/dynamic';
 
+// Dynamically import components
+const CourseListingCard = dynamic(() => import("../CourseListingCard"));
+const CustomLoading = dynamic(() => import("../CustomLoading"));
+const SearchResults = dynamic(() => import("../MajorComponents/SearchResults"));
+const NoResultFound = dynamic(() => import("../NoResultFound"));
+const SearchDropdown = dynamic(() => import("../test/SearchDropdown"));
+
+// Regular imports for other modules
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
 import { FaListUl } from "react-icons/fa";
 import { IoGridOutline } from "react-icons/io5";
-import CourseListingCard from "../CourseListingCard";
-import CustomLoading from "../CustomLoading";
-import SearchResults from "../MajorComponents/SearchResults";
-import NoResultFound from "../NoResultFound";
-import SearchDropdown from "../test/SearchDropdown";
 
 const CourseCardsFilled = () => {
   const {

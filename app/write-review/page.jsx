@@ -1,10 +1,15 @@
-import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
-import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import News from "@/components/MajorComponents/News";
-import ReviewForm from "@/components/MajorComponents/ReviewForm";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const AskQuestionSection = dynamic(() => import("@/components/MajorComponents/AskQuestionSection"));
+const CollegeCardSlide = dynamic(() => import("@/components/MajorComponents/CollegeCardSlide"));
+const MajorAccordion = dynamic(() => import("@/components/MajorComponents/MajorAccordion"));
+const News = dynamic(() => import("@/components/MajorComponents/News"));
+const ReviewForm = dynamic(() => import("@/components/MajorComponents/ReviewForm"));
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
+const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
+
+// Regular imports for icons and constants
 import { IoIosArrowForward } from "react-icons/io";
 import dummyColleges from "../constant";
 

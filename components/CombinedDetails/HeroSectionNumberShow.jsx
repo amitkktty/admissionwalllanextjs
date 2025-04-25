@@ -1,9 +1,14 @@
 "use client";
-import useAppStore from "@/Store/useAppStore";
-import NumberTicker from "../ui/number-ticker";
-import { LiaUniversitySolid } from "react-icons/lia";
-import { useEffect } from "react";
-import Link from "next/link";
+
+import dynamic from "next/dynamic";
+import useAppStore from "@/Store/useAppStore"; // stays static – it's a hook, not a component
+import Link from "next/link"; // essential Next.js feature, keep static
+
+// Dynamically import NumberTicker (if it's animation-heavy or large)
+const NumberTicker = dynamic(() => import("../ui/number-ticker"), {
+  ssr: false, // assumes it uses browser APIs like `requestAnimationFrame`
+});
+
 
 const HeroSectionNumberShow = () => {
   const { universityCount, collegeCount, courseCount, examCount } = useAppStore();

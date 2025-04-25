@@ -1,4 +1,8 @@
-import AuthorPageArticles from "@/components/MajorComponents/AuthorPageArticles";
+import dynamic from 'next/dynamic';
+
+// Dynamically import AuthorPageArticles
+const AuthorPageArticles = dynamic(() => import("@/components/MajorComponents/AuthorPageArticles"));
+
 
 const page = () => {
   return (

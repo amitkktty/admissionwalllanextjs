@@ -1,11 +1,15 @@
-import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import MajorTable from "@/components/MajorComponents/MajorTable";
-import { FaLongArrowAltRight } from "react-icons/fa";
+import dynamic from 'next/dynamic';
 
+// Dynamically import components
+const CollegeCardSlide = dynamic(() => import("@/components/MajorComponents/CollegeCardSlide"));
+const MajorAccordion = dynamic(() => import("@/components/MajorComponents/MajorAccordion"));
+const MajorTable = dynamic(() => import("@/components/MajorComponents/MajorTable"));
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
+const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
+
+// Regular imports for other modules
+import { FaLongArrowAltRight } from "react-icons/fa";
 import dummyColleges from "@/app/constant";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
 
 const mbbsRussiaFacts = {
   heading: "MBBS in Russia: Key Facts",

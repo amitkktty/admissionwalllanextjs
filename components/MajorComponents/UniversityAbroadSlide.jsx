@@ -2,9 +2,8 @@
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import UniversityCardStudyAbroad from "../UniversityCardStudyAbroad";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import UniversityCardStudyAbroad from "../UniversityCardStudyAbroad";
 
 const UniversityAbroadSlide = ({ object }) => {
   return (

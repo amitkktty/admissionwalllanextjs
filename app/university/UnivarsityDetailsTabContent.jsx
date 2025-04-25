@@ -1,16 +1,21 @@
-"use client";
-import CollegeFeaturesCard from "@/components/CollegeFeaturesCard";
-import CollegeReviews from "@/components/CollegeReviews";
-import RenderPagination from "@/components/CombinedDetails/RenderPagination";
-import Confused from "@/components/Confused";
-import CourseCard from "@/components/CourseCard";
-import ImageGallery from "@/components/ImageGallery";
-import ListMap from "@/components/ListMap";
-import CommentForm from "@/components/MajorComponents/CommentForm";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import MajorTable from "@/components/MajorComponents/MajorTable";
-import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
-import PopularCollegeCard from "@/components/PopularCollegeCard";
+'use client';
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const CollegeFeaturesCard = dynamic(() => import("@/components/CollegeFeaturesCard"));
+const CollegeReviews = dynamic(() => import("@/components/CollegeReviews"));
+const RenderPagination = dynamic(() => import("@/components/CombinedDetails/RenderPagination"));
+const Confused = dynamic(() => import("@/components/Confused"));
+const CourseCard = dynamic(() => import("@/components/CourseCard"));
+const ImageGallery = dynamic(() => import("@/components/ImageGallery"));
+const ListMap = dynamic(() => import("@/components/ListMap"));
+const CommentForm = dynamic(() => import("@/components/MajorComponents/CommentForm"));
+const MajorAccordion = dynamic(() => import("@/components/MajorComponents/MajorAccordion"));
+const MajorTable = dynamic(() => import("@/components/MajorComponents/MajorTable"));
+const MajorTimeLine = dynamic(() => import("@/components/MajorComponents/MajorTimeLine"));
+const PopularCollegeCard = dynamic(() => import("@/components/PopularCollegeCard"));
+
+// Regular imports for other modules
 import { Progress } from "@/components/ui/progress";
 import useAppStore from "@/Store/useAppStore";
 import { FaLongArrowAltRight, FaStar } from "react-icons/fa";

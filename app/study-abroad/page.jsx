@@ -1,9 +1,14 @@
-import CountryListAbroad from "@/components/MajorComponents/CountryListAbroad";
-import ExpertSlide from "@/components/MajorComponents/ExpertSlide";
-import HeroAbroad from "@/components/MajorComponents/HeroAbroad";
-import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
-import SuccessStorySlide from "@/components/MajorComponents/SuccessStorySlide";
-import UniversityAbroadSlide from "@/components/MajorComponents/UniversityAbroadSlide";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const CountryListAbroad = dynamic(() => import("@/components/MajorComponents/CountryListAbroad"));
+const ExpertSlide = dynamic(() => import("@/components/MajorComponents/ExpertSlide"));
+const HeroAbroad = dynamic(() => import("@/components/MajorComponents/HeroAbroad"));
+const MajorTimeLine = dynamic(() => import("@/components/MajorComponents/MajorTimeLine"));
+const SuccessStorySlide = dynamic(() => import("@/components/MajorComponents/SuccessStorySlide"));
+const UniversityAbroadSlide = dynamic(() => import("@/components/MajorComponents/UniversityAbroadSlide"));
+
+// Regular imports for other modules
 import { MdOutlineArrowForwardIos } from "react-icons/md";
 
 const process = [

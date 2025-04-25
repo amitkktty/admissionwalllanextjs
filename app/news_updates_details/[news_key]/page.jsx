@@ -1,12 +1,17 @@
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const CollegeDetailsNews = dynamic(() => import("@/components/CollegeDetailsNews"));
+const CommentAndReply = dynamic(() => import("@/components/MajorComponents/CommentAndReply"));
+const CommentForm = dynamic(() => import("@/components/MajorComponents/CommentForm"));
+const DetailsTabs = dynamic(() => import("@/components/MajorComponents/DetailsTabs"));
+const SocialShare = dynamic(() => import("@/components/MajorComponents/SocialShare"));
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
+const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
+const Marquee = dynamic(() => import("@/components/ui/marquee"));
+
+// Regular imports for other modules
 import { formatString } from "@/app/helperFuncions";
-import CollegeDetailsNews from "@/components/CollegeDetailsNews";
-import CommentAndReply from "@/components/MajorComponents/CommentAndReply";
-import CommentForm from "@/components/MajorComponents/CommentForm";
-import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
-import SocialShare from "@/components/MajorComponents/SocialShare";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
-import Marquee from "@/components/ui/marquee";
 import Link from "next/link";
 import { SlDislike, SlLike } from "react-icons/sl";
 

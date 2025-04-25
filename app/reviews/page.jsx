@@ -1,4 +1,7 @@
-import TestimonialPage from "./TestimonialPage";
+import dynamic from 'next/dynamic';
+
+// Dynamically import TestimonialPage
+const TestimonialPage = dynamic(() => import("./TestimonialPage"))
 
 export async function generateMetadata() {
   const frontend_url =

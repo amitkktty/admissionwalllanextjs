@@ -1,30 +1,31 @@
 "use client";
-import CollegeFeaturesCard from "@/components/CollegeFeaturesCard";
-import CollegeReviews from "@/components/CollegeReviews";
-import Confused from "@/components/Confused";
-import CourseListingCard from "@/components/CourseListingCard";
-import FacalityCard from "@/components/FacalityCard";
-import ImageGallery from "@/components/ImageGallery";
-import Chart from "@/components/MajorComponents/Chart";
-import CommentForm from "@/components/MajorComponents/CommentForm";
-import MajorAccordion from "@/components/MajorComponents/MajorAccordion";
-import MajorTable from "@/components/MajorComponents/MajorTable";
-import MajorTimeLine from "@/components/MajorComponents/MajorTimeLine";
+import dynamic from 'next/dynamic';
+
+// Dynamically import components
+const CollegeFeaturesCard = dynamic(() => import('@/components/CollegeFeaturesCard'));
+const CollegeReviews = dynamic(() => import('@/components/CollegeReviews'));
+const Confused = dynamic(() => import('@/components/Confused'));
+const CourseListingCard = dynamic(() => import('@/components/CourseListingCard'));
+const FacalityCard = dynamic(() => import('@/components/FacalityCard'));
+const ImageGallery = dynamic(() => import('@/components/ImageGallery'));
+const Chart = dynamic(() => import('@/components/MajorComponents/Chart'));
+const CommentForm = dynamic(() => import('@/components/MajorComponents/CommentForm'));
+const MajorAccordion = dynamic(() => import('@/components/MajorComponents/MajorAccordion'));
+const MajorTable = dynamic(() => import('@/components/MajorComponents/MajorTable'));
+const MajorTimeLine = dynamic(() => import('@/components/MajorComponents/MajorTimeLine'));
+const FacilitiesCard = dynamic(() => import('./FacilitiesCard'));
+const PopularCoursesWithPagination = dynamic(() => import('./PopularCoursesWithPagination'));
+
+// Regular imports for other items
 import { Progress } from "@/components/ui/progress";
 import useAppStore from "@/Store/useAppStore";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
 import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
 import { IoPrint } from "react-icons/io5";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
-import {
-  parseArrayFromString,
-  removeDoubleQuotes,
-  sanitizeEditorHtml
-} from "../helperFuncions";
-import FacilitiesCard from "./FacilitiesCard";
-import PopularCoursesWithPagination from "./PopularCoursesWithPagination";
+import { parseArrayFromString, removeDoubleQuotes, sanitizeEditorHtml } from "../helperFuncions";
+import { useState } from 'react';
 
 const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();

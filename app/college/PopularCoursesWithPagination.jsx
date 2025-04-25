@@ -1,6 +1,5 @@
 "use client";
 
-import CourseCard from "@/components/CourseCard";
 import CourseListingCard from "@/components/CourseListingCard";
 import MajorPagination from "@/components/MajorPagination";
 import { useEffect, useState } from "react";

@@ -48,9 +48,11 @@ const SearchResults = () => {
             return (
               <Link
                 key={index}
-                href={`/${filterSearchPageName}/${item.id}-${formatString(displayName)}`}
+                href={`/${filterSearchPageName}/${item.id}-${formatString(
+                  displayName
+                )}`}
                 className="flex items-center justify-between text-sm mb-1 hover:underline cursor-pointer text-[var(--active-color)]"
-                // onMouseDown={handleItemClick} 
+                // onMouseDown={handleItemClick}
               >
                 {displayName}
               </Link>

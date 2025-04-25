@@ -1,5 +1,3 @@
-import React from "react";
-
 const MajorVerticalTimeline = ({object}) => {
   return (
     <div className="relative ml-2 md:ml-5 border-l-8 border-gray-300">

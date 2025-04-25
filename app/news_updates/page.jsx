@@ -1,16 +1,21 @@
-import News from "@/components/MajorComponents/News";
-import NewsUpdatesSlide from "@/components/MajorComponents/NewsUpdatesSlide";
-import NewsCard from "@/components/NewsCard";
-import TrendingCourses from "@/components/TrendingCourses";
-import TrendingExams from "@/components/TrendingExams";
-import Link from "next/link";
+import dynamic from 'next/dynamic';
 
-import CollegeCardSlide from "@/components/MajorComponents/CollegeCardSlide";
-import DetailsTabs from "@/components/MajorComponents/DetailsTabs";
-import VisualStories from "@/components/MajorComponents/VisualStories";
-import Marquee from "@/components/ui/marquee";
+// Dynamically import components
+const News = dynamic(() => import("@/components/MajorComponents/News"));
+const NewsUpdatesSlide = dynamic(() => import("@/components/MajorComponents/NewsUpdatesSlide"));
+const NewsCard = dynamic(() => import("@/components/NewsCard"));
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
+const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
+const CollegeCardSlide = dynamic(() => import("@/components/MajorComponents/CollegeCardSlide"));
+const DetailsTabs = dynamic(() => import("@/components/MajorComponents/DetailsTabs"));
+const VisualStories = dynamic(() => import("@/components/MajorComponents/VisualStories"));
+const Marquee = dynamic(() => import("@/components/ui/marquee"));
+
+// Regular imports for other modules
+import Link from "next/link";
 import dummyColleges from "../constant";
 import { formatString } from "../helperFuncions";
+
 
 
 export async function generateMetadata() {

@@ -2,11 +2,11 @@
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { FaArrowLeft, FaArrowRight, FaLongArrowAltRight } from "react-icons/fa";
+import { formatString } from "@/app/helperFuncions";
 import useAppStore from "@/Store/useAppStore";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { formatString } from "@/app/helperFuncions";
+import { FaLongArrowAltRight } from "react-icons/fa";
 const ExamPreParationSlide = () => {
   const { topExams } = useAppStore();
 

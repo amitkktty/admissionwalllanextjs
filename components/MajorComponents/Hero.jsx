@@ -1,12 +1,15 @@
-import HeroSectionNumberShow from "@/components/CombinedDetails/HeroSectionNumberShow";
-import HeroSearchBox from "@/components/HeroSearchBox";
-import { BorderBeam } from "../ui/border-beam";
-import DetailsHeroSectionImageCollage from "./DetailsHeroSectionImageCollage";
-import CardStackSlider from "../test/CardStackSlider";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { MdArrowRightAlt } from "react-icons/md";
-import { formatString } from "@/app/helperFuncions";
+import dynamic from "next/dynamic";
+import { formatString } from "@/app/helperFuncions"; // Keep as-is: utility functions
+
+// Dynamically loaded components
+const HeroSectionNumberShow = dynamic(() => import("@/components/CombinedDetails/HeroSectionNumberShow"));
+const HeroSearchBox = dynamic(() => import("@/components/HeroSearchBox"));
+
+// Static imports for small libs and essentials
+import { ArrowUpRight } from "lucide-react"; // stays static - very lightweight
+import { MdArrowRightAlt } from "react-icons/md"; // stays static
+import Link from "next/link"; // core Next.js feature, should remain static
+
 
 const colleges = [
   {
