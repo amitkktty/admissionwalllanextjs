@@ -1,22 +1,25 @@
-import FetchApiCallClientSide from "@/components/FetchApiCallClientSide";
-import Footer from "@/components/MajorComponents/Footer";
-import MegaSearch from "@/components/MajorComponents/MegaSearch";
-import NewsLetter from "@/components/MajorComponents/NewsLetter";
-import ShareDiv from "@/components/MajorComponents/ShareDiv";
-import Navbar from "@/components/Navbar";
-import Modal from "@/components/test/Modal";
+import dynamic from "next/dynamic";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./globals.css";
 
-import AskQuestion from "@/components/MajorComponents/AskQuestion";
-import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
-import MajorFilter from "@/components/MajorComponents/MajorFilter";
-import ToastManager from "@/components/MajorComponents/ToastManager";
-import TypeWritterLoader from "@/components/TypeWritterLoader";
-import { Toaster } from "@/components/ui/toaster";
-import AddAndEditCollegeModal from "./compare/AddAndEditCollegeModal";
+// Dynamic Imports
+const Navbar = dynamic(() => import("@/components/Navbar"));
+const Footer = dynamic(() => import("@/components/MajorComponents/Footer"));
+const MegaSearch = dynamic(() => import("@/components/MajorComponents/MegaSearch"));
+const NewsLetter = dynamic(() => import("@/components/MajorComponents/NewsLetter"));
+const ShareDiv = dynamic(() => import("@/components/MajorComponents/ShareDiv"));
+const Modal = dynamic(() => import("@/components/test/Modal"));
+const AskQuestion = dynamic(() => import("@/components/MajorComponents/AskQuestion"));
+const CompareDrawer = dynamic(() => import("@/components/MajorComponents/CompareDrawer"));
+const MajorFilter = dynamic(() => import("@/components/MajorComponents/MajorFilter"));
+const ToastManager = dynamic(() => import("@/components/MajorComponents/ToastManager"));
+const TypeWritterLoader = dynamic(() => import("@/components/TypeWritterLoader"));
+const AddAndEditCollegeModal = dynamic(() => import("./compare/AddAndEditCollegeModal"));
+const FetchApiCallClientSide = dynamic(() => import("@/components/FetchApiCallClientSide"));
+import { Toaster } from "@/components/ui/toaster"; // UI component - keep as static if needed immediately
+
 
 // app/layout.js or layout.tsx
 
