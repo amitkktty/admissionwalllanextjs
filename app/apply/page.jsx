@@ -1,9 +1,11 @@
+import CounsellorForm from "@/components/MajorComponents/CounsellerFrom";
+
 const Page = ({searchParams}) => {
   console.log('searchParamsaboutPage',searchParams);
 
   return (
     <>
-      <div>apply</div>
+      <CounsellorForm/>
     </>
   );
 };

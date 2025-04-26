@@ -277,7 +277,7 @@ const Footer = () => {
 
       {/* Footer Text */}
       <div className="container both-side-padding mx-auto flex flex-col md:flex-row md:justify-between items-center py-2">
-        <p className="text-[var(--muted-color)] flex gap-2  text-sm">
+        <p className="text-[var(--muted-color)] flex flex-wrap justify-center md:justify-start gap-2  text-sm">
           <Link href="/policies/terms-condition" className="hover:text-white">
             Terms & Conditions
           </Link>{'  '}
@@ -288,6 +288,14 @@ const Footer = () => {
          |
           <Link href="/policies/disclaimer" className="hover:text-white">
             Disclaimer
+          </Link>
+          |
+          <Link href="/policies/refund" className="hover:text-white">
+            Refund Policy
+          </Link>
+          |
+          <Link href="/sitemap.xml" className="hover:text-white">
+            Sitemap
           </Link>
         </p>
         <p className="text-[var(--muted-color)] text-xs">

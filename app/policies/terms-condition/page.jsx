@@ -1,4 +1,100 @@
 import Link from "next/link";
+export async function generateMetadata() {
+  const frontend_url =
+    process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+  const default_img = `${frontend_url}/meta_img/default.webp`;
+  const url = `${frontend_url}/terms-and-conditions`;
+
+  const title = "Terms and Conditions | AdmissionWala";
+  const description =
+    "Read the terms and conditions of using AdmissionWala's services. Learn about user responsibilities, legal agreements, limitations, and more.";
+
+  // JSON-LD: WebPage for Terms and Conditions
+  const jsonLdTerms = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Terms and Conditions",
+    url: url,
+    description: description,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "AdmissionWala",
+      url: frontend_url,
+    },
+    mainEntity: {
+      "@type": "Organization",
+      name: "AdmissionWala",
+      url: frontend_url,
+      logo: {
+        "@type": "ImageObject",
+        url: `${frontend_url}/logo.png`,
+      },
+    },
+  };
+
+  // JSON-LD: Breadcrumb
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: frontend_url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Terms and Conditions",
+        item: url,
+      },
+    ],
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "AdmissionWala terms and conditions",
+      "terms of service",
+      "user agreement",
+      "service usage terms",
+      "student services legal terms",
+      "AdmissionWala user policy",
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "AdmissionWala",
+      images: [
+        {
+          url: default_img,
+          width: 1200,
+          height: 630,
+          alt: "Terms and Conditions - AdmissionWala",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: default_img,
+      title,
+      description,
+      images: [default_img],
+      site: "@admissionwala",
+    },
+    other: {
+      "ld-json-terms": JSON.stringify(jsonLdTerms),
+      "ld-json-breadcrumb": JSON.stringify(jsonLdBreadcrumb),
+    },
+  };
+}
 
 const page = () => {
   return (
