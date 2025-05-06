@@ -277,7 +277,7 @@ const page = ({ params }) => {
                   />
                   <div>
                     <Link
-                      href={`/blog/${item.id + "-" + formatString(item.title)}`}
+                      href={`/blogs/${item.id + "-" + formatString(item.title)}`}
                       className="text-sm font-semibold hover:underline"
                     >
                       {item.title}

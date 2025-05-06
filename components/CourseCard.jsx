@@ -22,7 +22,7 @@ const CourseCard = ({ object }) => {
         <div>
           <div className="flex hover:underline justify-between">
             <Link
-              href={`/course/${
+              href={`/courses/${
                 object.id + "-" + formatString(object.course_name)
               }`}
               className="text-md font-semibold"

@@ -949,7 +949,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
               </div>
               {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                  College/University{" "}
+                  colleges/University{" "}
                   <span className=" text-[var(--active-color)] ">
                     Invornment
                   </span>{" "}

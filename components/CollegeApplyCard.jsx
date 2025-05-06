@@ -3,7 +3,7 @@ import Link from "next/link";
 
 // const object = {
 //   approved_by: "ISTE, IE, IEEE, AIMA",
-//   banner: "/uploads/college/Sandip University_banner.jpg",
+//   banner: "/uploads/colleges/Sandip University_banner.jpg",
 //   city_name: "Madhubani",
 //   college_name: "Sandip University",
 //   courses: [
@@ -35,7 +35,7 @@ import Link from "next/link";
 //   fee: "1.03 Lakhs - 1.38 L",
 //   fee_duration: "1st Yr Fees:",
 //   id: "37",
-//   logo: "/uploads/college/Sandip University_logo.jpg",
+//   logo: "/uploads/colleges/Sandip University_logo.jpg",
 //   naac_grade: "NA",
 //   popular_courses: "B.Tech, MBA and Diploma courses",
 //   popular_name: "Sandip University",
@@ -78,7 +78,7 @@ const CollegeApplyCard = ({ object }) => {
               Fee {removeDoubleQuotes(object.fee)}
             </button>
             <Link
-              href={`/college/${
+              href={`/colleges/${
                 object.id +
                 "-" +
                 formatString(object.college_name) +

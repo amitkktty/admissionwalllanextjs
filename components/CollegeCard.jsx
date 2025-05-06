@@ -22,7 +22,7 @@ const CollegeCard = ({ object }) => {
         />
         <div className=" absolute flex items-end h-full bg-[#0000006e] z-[2] top-0 left-0 text-white w-full ">
           <Link
-            href={`/college/${
+            href={`/colleges/${
               object.id + "-" + formatString(object.popular_name)
             }`}
           >
@@ -80,7 +80,7 @@ const CollegeCard = ({ object }) => {
                   {object.courses &&
                     object.courses.map((item, index) => (
                       <Link
-                        href={`/course/${
+                        href={`/courses/${
                           item.id + "-" + formatString(item.course_name)
                         }`}
                         key={index}
@@ -119,7 +119,7 @@ const CollegeCard = ({ object }) => {
         {/* <p className="py-1 px-2 text-[var(--muted-color)] font-[500] text-xs line-clamp-1 font-sans">{object.description}</p> */}
         <hr />
         <Link
-          href={`/college/${
+          href={`/colleges/${
             object.id + "-" + formatString(object.popular_name)
           }?active=CourseFee`}
         >

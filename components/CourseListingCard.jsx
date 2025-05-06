@@ -38,7 +38,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
         </div>
         <div className="flex-1">
           <Link
-            href={`/course/${
+            href={`/courses/${
               object.id + "-" + formatString(object.course_name)
             }`}
             className="text-lg hover:underline font-bold"
@@ -112,7 +112,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                   object.colleges.slice(0, 1).map((college, index) => (
                     <Link
                       key={index}
-                      href={`/college/${college.id + "-" + college.slug}`}
+                      href={`/colleges/${college.id + "-" + college.slug}`}
                       className=" hover:underline"
                     >
                       {college.college_name}
@@ -122,7 +122,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                 {object.college_count - 2 > 0 && (
                   <Link
                     href={`/colleges?course_id=${object.id}`}
-                    //   href={`/course/${
+                    //   href={`/courses/${
                     //     object.id + "-" + formatString(object.course_name)
                     //   }?active='colleges'
                     // `}
@@ -144,7 +144,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                     object.colleges.slice(0, 2).map((college, index) => (
                       <Link
                         key={index}
-                        href={`/college/${college.id + "-" + college.slug}`}
+                        href={`/colleges/${college.id + "-" + college.slug}`}
                         className=" hover:underline"
                       >
                         {college.college_name}
@@ -154,7 +154,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                   {object.college_count > 0 && (
                     <Link
                       href={`/colleges?course_id=${object.id}`}
-                      //   href={`/course/${
+                      //   href={`/courses/${
                       //     object.id + "-" + formatString(object.course_name)
                       //   }?active='colleges'
                       // `}
@@ -173,7 +173,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
               )}
               <div className=" flex gap-2 items-center">
                 <Link
-                  href={`/course/${
+                  href={`/courses/${
                     object.id + "-" + formatString(object.course_name)
                   }`}
                   className={`w-fit flex-1  group px-2 whitespace-nowrap border hover:border-[var(--active-color)] rounded-lg ${
@@ -184,7 +184,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                   <FaLongArrowAltRight className=" md:-ml-5 md:opacity-0  group-hover:ml-0 group-hover:opacity-100 transition-all ease-in-out duration-200 " />
                 </Link>
                 <Link
-                  href={`/course/${
+                  href={`/courses/${
                     object.id + "-" + formatString(object.course_name)
                   }`}
                   className={`w-fit flex-1  group px-2 whitespace-nowrap border hover:border-[var(--active-color)] rounded-lg ${

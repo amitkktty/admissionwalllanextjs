@@ -17,7 +17,7 @@ const SuccessStoryCard = ({ object }) => {
       <div className="bg-[var(--lighter-bg-color)] p-1 ">
         <p className="text-[var(--active-color)] text-lg">{object.name}</p>
         <p className="text-xs">
-          <span>{object.description}</span> <Link href={`/blog/${object.id+'-'+formatString(object.name)}`} className=" float-end flex items-center gap-1 text-[var(--active-color)] hover:font-semibold hover:underline mr-1 ml-auto cursor-pointer">Read More<FaLongArrowAltRight /></Link>
+          <span>{object.description}</span> <Link href={`/blogs/${object.id+'-'+formatString(object.name)}`} className=" float-end flex items-center gap-1 text-[var(--active-color)] hover:font-semibold hover:underline mr-1 ml-auto cursor-pointer">Read More<FaLongArrowAltRight /></Link>
         </p>
       </div>
     </div>

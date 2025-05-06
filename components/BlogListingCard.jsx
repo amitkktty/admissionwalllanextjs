@@ -62,7 +62,7 @@ const BlogListingCard = ({ object }) => {
         <p className="text-gray-600 text-sm mb-4 ">
           <span className="line-clamp-3">{object.description}</span>
           <Link
-            href={`/blog/${object.id + "-" + formatString(object.title)}`}
+            href={`/blogs/${object.id + "-" + formatString(object.title)}`}
             className=" capitalize underline text-sm text-[var(--active-color)] font-semibold"
           >
             read more

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
   // Extract ID from slug
   const [id] = params.college_key.split("-");
   const slug = params.college_key;
-  const url = `${frontend_url}/college/${slug}`;
+  const url = `${frontend_url}/colleges/${slug}`;
 
   const res = await fetch(
     `${frontend_url}/api/seo/data?table=tbl_college&id=${id}`,

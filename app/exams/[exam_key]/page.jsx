@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
 
   const [id] = params.exam_key.split("-");
   const slug = params.exam_key;
-  const url = `${frontend_url}/exam/${slug}`;
+  const url = `${frontend_url}/exams/${slug}`;
 
   const res = await fetch(
     `${frontend_url}/api/seo/data?table=tbl_exam&id=${id}`,

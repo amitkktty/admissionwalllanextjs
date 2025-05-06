@@ -2,7 +2,7 @@ import dynamic from 'next/dynamic';
 
 // Dynamically import components
 const CollegeDetailsNews = dynamic(() => import("@/components/CollegeDetailsNews"));
-const CollegeDetailsBannerStar = dynamic(() => import("@/app/college/CollegeDetailsBannerStar"));
+const CollegeDetailsBannerStar = dynamic(() => import("@/app/colleges/CollegeDetailsBannerStar"));
 const DetailsTabs = dynamic(() => import("@/components/MajorComponents/DetailsTabs"));
 const UnivarsityDetailsTabContent = dynamic(() => import("../UnivarsityDetailsTabContent"));
 

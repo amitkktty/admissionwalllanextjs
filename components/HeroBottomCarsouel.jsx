@@ -86,7 +86,7 @@ const HeroBottomCarsouel = ({ object }) => {
           {object.map((item, index) => (
             <SwiperSlide key={index}>
               <Link
-                href={`/news-updates-details/${item.id}`}
+                href={`/news/${item.id}`}
                 className="flex p-3 border-b-4 border-[var(--active-color)]  cursor-pointer shadow-md bg-white rounded-lg items-center gap-2"
               >
                 <img
@@ -101,14 +101,14 @@ const HeroBottomCarsouel = ({ object }) => {
                   {/* <div className=" mt-1 flex justify-between items-center font-semibold">
                     <p >
                     By:-{" "}
-                    <Link href={`/news-updates?author=${item.author}`} className="text-[var(--active-color)] hover:underline">
+                    <Link href={`/news?author=${item.author}`} className="text-[var(--active-color)] hover:underline">
                       {item.author}
                     </Link>
                   </p>
                     <p>
                       Category:{" "}
                       <Link
-                        href={`/news-updates?category=${item.category}`}
+                        href={`/news?category=${item.category}`}
                         className="text-[var(--active-color)] hover:underline"
                       >
                         {item.category}
@@ -118,7 +118,7 @@ const HeroBottomCarsouel = ({ object }) => {
                   <p className="text-xs mt-2 text-[var(--active-color)] flex justify-between items-center">
                     <p>
                       <Link
-                        href={`/news-updates?category=${item.category}`}
+                        href={`/news?category=${item.category}`}
                         className="text-[var(--active-color)] hover:underline"
                       >
                         {item.category}

@@ -24,7 +24,7 @@ export async function generateMetadata() {
       "@type": "ItemList",
       name: "College and Course Reviews",
       itemListElement: [
-        // Sample reviews - dynamic data can be added for each college/course review
+        // Sample reviews - dynamic data can be added for each colleges/course review
         {
           "@type": "ListItem",
           position: 1,

@@ -44,7 +44,7 @@ const NewsCardLarge = ({ object }) => {
       </div>
       <div className="px-2 md:px-0">
         <Link
-          href={`/news-updates?category=${object.category}`}
+          href={`/news?category=${object.category}`}
           className=" hover:underline uppercase text-[var(--active-color)] text-lg"
         >
           {object.category}
@@ -60,7 +60,7 @@ const NewsCardLarge = ({ object }) => {
         <p className=" text-[var(--muted-color)] mt-3 mb-6">{object.desc}</p>
         <div className=" flex justify-center md:justify-normal">
           <Link
-            href={`/news-updates-details/${object.id + "-" + formatString(object.title)}`}
+            href={`/news/${object.id + "-" + formatString(object.title)}`}
             className=" text-[var(--active-color)] border border-[var(--active-color)] px-5 py-2 rounded-sm hover:text-white hover:bg-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Continue Reading

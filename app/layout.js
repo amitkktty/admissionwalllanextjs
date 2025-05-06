@@ -1,3 +1,26 @@
+// import FetchApiCallClientSide from "@/components/FetchApiCallClientSide";
+// import Footer from "@/components/MajorComponents/Footer";
+// import MegaSearch from "@/components/MajorComponents/MegaSearch";
+// import NewsLetter from "@/components/MajorComponents/NewsLetter";
+// import ShareDiv from "@/components/MajorComponents/ShareDiv";
+// import Navbar from "@/components/Navbar";
+// import Modal from "@/components/test/Modal";
+// import "swiper/css";
+// import "swiper/css/navigation";
+// import "swiper/css/pagination";
+// import "./globals.css";
+
+// import AskQuestion from "@/components/MajorComponents/AskQuestion";
+// import CompareDrawer from "@/components/MajorComponents/CompareDrawer";
+// import MajorFilter from "@/components/MajorComponents/MajorFilter";
+// import ToastManager from "@/components/MajorComponents/ToastManager";
+// import TypeWritterLoader from "@/components/TypeWritterLoader";
+// import { Toaster } from "@/components/ui/toaster";
+// import AddAndEditCollegeModal from "./compare/AddAndEditCollegeModal";
+
+
+
+
 import dynamic from "next/dynamic";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -21,7 +44,6 @@ const FetchApiCallClientSide = dynamic(() => import("@/components/FetchApiCallCl
 import { Toaster } from "@/components/ui/toaster"; // UI component - keep as static if needed immediately
 
 
-// app/layout.js or layout.tsx
 
 export async function generateMetadata() {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;

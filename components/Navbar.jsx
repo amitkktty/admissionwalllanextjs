@@ -41,7 +41,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "/exam/",
+        url: "/exams/",
 
         details: [
           { id: 1, name: "JEE Main/Advance" },
@@ -55,7 +55,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "/exam/",
+        url: "/exams/",
 
         details: [
           { id: 1, name: "VITEEE 2025" },
@@ -84,7 +84,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "/course/",
+        url: "/courses/",
         details: [
           { id: 1, name: "B.Tech/ B.E." },
           { id: 2, name: "M.Tech/ M.E." },
@@ -96,7 +96,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "BITS - Pilani" },
           { id: 2, name: "VIT - Vellore" },
@@ -118,7 +118,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "GLBITM - Gr Noida" },
           { id: 2, name: "IEM - Kolkata" },
@@ -145,7 +145,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "NEET- UG" },
           { id: 2, name: "NEET- PG" },
@@ -159,7 +159,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "KEAM" },
           { id: 2, name: "BCECE" },
@@ -183,7 +183,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "/course/",
+        url: "/courses/",
         details: [
           { id: 1, name: "M.B.B.S." },
           { id: 2, name: "B.D.S." },
@@ -199,7 +199,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "AIIMS" },
           { id: 2, name: "JIPMER" },
@@ -221,7 +221,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "KMC - Katihar" },
           { id: 2, name: "MGM, Kishanganj" },
@@ -248,7 +248,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "CMAT" },
           { id: 2, name: "CAT" },
@@ -261,7 +261,7 @@ const colleges = [
       },
       {
         name: "Other Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "SRMJEEM" },
           { id: 2, name: "KITEEE" },
@@ -286,7 +286,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "/course/",
+        url: "/courses/",
         details: [
           { id: 1, name: "B.B.A" },
           { id: 2, name: "B.B.M." },
@@ -299,7 +299,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "IIM" },
           { id: 2, name: "NMIMS - Mumbai" },
@@ -321,7 +321,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "IBI - Gr. Noida" },
           { id: 2, name: "PIBM - Pune" },
@@ -348,7 +348,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "CLAT" },
           { id: 2, name: "CUET LLB" },
@@ -361,7 +361,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "MHCET Law" },
           { id: 2, name: "BV-LAWUG" },
@@ -388,7 +388,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "/course/",
+        url: "/courses/",
         details: [
           { id: 1, name: "L.L.B." },
           { id: 2, name: "L.L.M." },
@@ -403,7 +403,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "JMI - New Delhi" },
           { id: 2, name: "SLS - Pune" },
@@ -425,7 +425,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "SLS - Pune" },
           { id: 2, name: "SOA - Bhubaneswar" },
@@ -452,7 +452,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "NEET" },
           { id: 2, name: "AIIMS BSc Nursing" },
@@ -466,7 +466,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "AMUEEE" },
           { id: 2, name: "BV - BSc Nursing" },
@@ -490,7 +490,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "/course/",
+        url: "/courses/",
         details: [
           { id: 1, name: "A.N.M." },
           { id: 2, name: "G.N.M." },
@@ -503,7 +503,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "AIIMS - Nursing" },
           { id: 2, name: "BHU - Varanasi" },
@@ -525,7 +525,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "SOA - Bhubaneswar" },
           { id: 2, name: "KIIT (KINS) - Bhubaneswar" },
@@ -552,7 +552,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "CUET UG" },
           { id: 2, name: "CUET PG" },
@@ -564,7 +564,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [],
       },
       {
@@ -583,7 +583,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "/course/",
+        url: "/courses/",
         details: [
           { id: 1, name: "B.Sc. Agriculture" },
           { id: 2, name: "B.Tech. Agriculture" },
@@ -599,7 +599,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "ICAR-IARI - New Delhi" },
           { id: 2, name: "PAU - Ludhiana" },
@@ -621,7 +621,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "RPCAU - Samastipur" },
           { id: 2, name: "BAU - Bhagalpur" },
@@ -648,7 +648,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "CUET-UG" },
           { id: 2, name: "NIFT Entrance Exam" },
@@ -662,7 +662,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "NMIMS DAT" },
           { id: 2, name: "MITID DAT" },
@@ -684,7 +684,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "/course/",
+        url: "/courses/",
         details: [
           { id: 1, name: "B.Des." },
           { id: 2, name: "M.Des." },
@@ -694,7 +694,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "NID - Ahmedabad" },
           { id: 2, name: "NID - Bengaluru" },
@@ -716,7 +716,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "SID - Pune" },
           { id: 2, name: "NMIMS SOD - Mumbai" },
@@ -743,7 +743,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [
           { id: 1, name: "CUET UG" },
           { id: 2, name: "CUET PG" },
@@ -753,7 +753,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "/exam/",
+        url: "/exams/",
         details: [],
       },
       {
@@ -772,7 +772,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "/course/",
+        url: "/courses/",
         details: [
           { id: 1, name: "BA" },
           { id: 2, name: "B.Sc." },
@@ -787,7 +787,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "Miranda House - New Delhi" },
           { id: 2, name: "Presidency College - Chennai" },
@@ -809,7 +809,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "/college/",
+        url: "/colleges/",
         details: [
           { id: 1, name: "University of Delhi - Delhi" },
           { id: 2, name: "Uttranchal University - Dehradun" },
@@ -836,7 +836,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "exam/",
+        url: "exams/",
         details: [
           { id: 1, name: "JEE MAIN" },
           { id: 2, name: "NATA" },
@@ -849,7 +849,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "exam/",
+        url: "exams/",
         details: [],
       },
       {
@@ -867,7 +867,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "course/",
+        url: "courses/",
         details: [
           { id: 1, name: "B.Arch." },
           { id: 2, name: "M.Arch." },
@@ -877,7 +877,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "college/",
+        url: "colleges/",
         details: [
           { id: 1, name: "IIT - Roorkee, Kharagpur" },
           { id: 2, name: "NIT - Calicut, Tiruchirappalli" },
@@ -899,7 +899,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "college/",
+        url: "colleges/",
         details: [
           { id: 1, name: "RIT - Bengaluru" },
           { id: 2, name: "BMS COA - Bengaluru" },
@@ -926,7 +926,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "exam/",
+        url: "exams/",
         details: [
           { id: 1, name: "CUET UG" },
           { id: 2, name: "CUET PG" },
@@ -939,7 +939,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "exam/",
+        url: "exams/",
         details: [
           { id: 1, name: "BVP - BUMAT" },
           { id: 2, name: "BVP - BMAT" },
@@ -962,7 +962,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "course/",
+        url: "courses/",
         details: [
           { id: 1, name: "B.C.A." },
           { id: 2, name: "M.C.A." },
@@ -975,7 +975,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "college/",
+        url: "colleges/",
         details: [
           { id: 1, name: "University of Rajasthan - Jaipur" },
           { id: 2, name: "University of Lucknow - Lucknow" },
@@ -997,7 +997,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "college/",
+        url: "colleges/",
         details: [
           { id: 1, name: "BVP University - Pune" },
           { id: 2, name: "SICSR - Pune" },
@@ -1024,7 +1024,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "exam/",
+        url: "exams/",
         details: [
           { id: 1, name: "GPAT" },
           { id: 2, name: "NIPER JEE" },
@@ -1037,7 +1037,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "exam/",
+        url: "exams/",
         details: [
           { id: 1, name: "BV-BPharm" },
           { id: 2, name: "BV-PharmPG" },
@@ -1062,7 +1062,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "course/",
+        url: "courses/",
         details: [
           { id: 1, name: "D.Pharm" },
           { id: 2, name: "B.Pharm / B.Pharm (L.E.)" },
@@ -1074,7 +1074,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "college/",
+        url: "colleges/",
         details: [
           { id: 1, name: "Jamia Hamdard - New Delhi" },
           { id: 2, name: "NIPER - Hyderabad" },
@@ -1096,7 +1096,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "college/",
+        url: "colleges/",
         details: [
           { id: 1, name: "NMIMS - Mumbai" },
           { id: 2, name: "BVP University - Pune" },
@@ -1123,7 +1123,7 @@ const colleges = [
     subCategory: [
       {
         name: "Popular Exams",
-        url: "exam/",
+        url: "exams/",
         details: [
           { id: 1, name: "AIIMS Paramedical" },
           { id: 2, name: "PGIMER Paramedical" },
@@ -1136,7 +1136,7 @@ const colleges = [
       },
       {
         name: "University Exams",
-        url: "exam/",
+        url: "exams/",
         details: [
           { id: 1, name: "SRMJEEE" },
           { id: 2, name: "Manipal MET" },
@@ -1157,7 +1157,7 @@ const colleges = [
       },
       {
         name: "Popular Courses",
-        url: "course/",
+        url: "courses/",
         details: [
           { id: 1, name: "B.Sc. / M.Sc. Paramedical" },
           { id: 2, name: "D.M.L.T. / B.M.L.T. / M.M.L.T." },
@@ -1172,7 +1172,7 @@ const colleges = [
       },
       {
         name: "Popular Colleges",
-        url: "college/",
+        url: "colleges/",
         details: [
           { id: 1, name: "AIIMS" },
           { id: 2, name: "PGIMER" },
@@ -1194,7 +1194,7 @@ const colleges = [
       },
       {
         name: "Our Recommended Colleges",
-        url: "college/",
+        url: "colleges/",
         details: [
           { id: 1, name: "SIHS - Pune" },
           { id: 2, name: "BVP UMC - Pune" },
@@ -1225,7 +1225,7 @@ const moreMenuItems = [
   { label: "Fill Form", url: "/application-form" },
   // { label: "Job Ready Courses", url: "#" },
   { label: "Compare Colleges", url: "/compare" },
-  { label: "Visual Stories", url: "/news-updates#visualStory" },
+  { label: "Visual Stories", url: "/news#visualStory" },
   { label: "Career", url: "/career" },
   { label: "Join Us", url: "#newsLetter" },
   { label: "Contact Us", url: "contact" },
@@ -1234,7 +1234,7 @@ const moreMenuItems = [
 
 const badge = [
   "counselling",
-  "scholorship",
+  "scholarship",
   "online application",
   "admission guidance",
 ];
@@ -1518,7 +1518,7 @@ const Navbar = () => {
 
                   <li className="flex hover:underline items-center gap-1 group ">
                     {" "}
-                    <Link href={"/news-updates"}>News & Updates</Link>
+                    <Link href={"/news"}>News & Updates</Link>
                   </li>
 
                   <li
@@ -1634,9 +1634,9 @@ const Navbar = () => {
             <span className="text-sm pt-1">Search</span>
           </button>
           <Link
-            href={"/news-updates"}
+            href={"/news"}
             className={`inline-flex flex-col ${
-              isActiveRoute("/news-updates") &&
+              isActiveRoute("/news") &&
               " bg-[var(--active-bottom-color)] rounded-t-lg"
             } items-center justify-center px-5`}
           >

@@ -20,7 +20,7 @@ const TrendingCourses = ({ object }) => {
 
   const handleNavigate = (url) => {
     if (url) {
-      router.push(`course/${url}`);
+      router.push(`courses/${url}`);
     } 
   };
 

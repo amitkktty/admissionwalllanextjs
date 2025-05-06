@@ -40,7 +40,7 @@ const CollegeDetailsNews = ({ object }) => {
       {object.map((item, index) => (
         <Link
           key={index}
-          href={`/news-updates-details/${
+          href={`/news/${
             item.id + "-" + formatString(item.title)
           }`}
         >

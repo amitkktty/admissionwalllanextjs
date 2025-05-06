@@ -90,7 +90,7 @@ const NewsCard = ({ object, className }) => {
           <span>{formattedDate}</span>
         </h3>
         <Link
-          href={`/news-updates?category=${object.news_category}`}
+          href={`/news?category=${object.news_category}`}
           className=" capitalize text-end max-w-fit absolute top-2 right-2 z-10 gap-1 whitespace-nowrap text-xs text-[var(--active-color)] font-semibold  bg-[#ffffffbe] rounded-tr-md rounded-bl-md py-[2px] px-1 flex items-center justify-end"
         >
           {object.news_category}
@@ -98,7 +98,7 @@ const NewsCard = ({ object, className }) => {
       </div>
       <div>
         <Link
-          href={`/news-updates-details/${
+          href={`/news/${
             object.id + "-" + formatString(object.title)
           }`}
           className=" hover:underline"
@@ -116,7 +116,7 @@ const NewsCard = ({ object, className }) => {
           <p className="text-xs">
             By:-{" "}
             <Link
-              href={`/news-updates/author/${
+              href={`/news/author/${
                 object.author_id +
                   "-" +
                   formatString(object.author || object.author_name) || "known"
@@ -127,7 +127,7 @@ const NewsCard = ({ object, className }) => {
             </Link>
           </p>
           <Link
-            href={`/news-updates-details/${
+            href={`/news/${
               object.id + "-" + formatString(object.title)
             }`}
             className="flex  max-w-fit items-center  gap-1 text-xs text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"

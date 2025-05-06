@@ -22,16 +22,16 @@ const ArticleCard = ({object}) => {
     });
   }
   return (
-    <Link data-aos='fade-up' href={`/news-updates-details/${object.id+'-'+formatString(object.title)}`} className="cursor-default  bg-white overflow-hidden p-2 rounded-md flex w-full flex-col md:flex-row gap-5 ">
+    <Link data-aos='fade-up' href={`/news/${object.id+'-'+formatString(object.title)}`} className="cursor-default  bg-white overflow-hidden p-2 rounded-md flex w-full flex-col md:flex-row gap-5 ">
       <img loading="lazy"
         className="w-[150px] rounded-md"
         src="https://images.pexels.com/photos/4132326/pexels-photo-4132326.jpeg?auto=compress&cs=tinysrgb&w=600"
         alt="article card"
       />
       <div className="w-full py-1">
-        <Link href={`/news-updates-details/${object.id+'-'+formatString(object.title)}`} className="text-lg font-semibold hover:underline">{object.title}</Link>
+        <Link href={`/news/${object.id+'-'+formatString(object.title)}`} className="text-lg font-semibold hover:underline">{object.title}</Link>
         <p className="text-sm text-[var(--muted-color)] line-clamp-3 md:line-clamp-2">{object.desc}</p>
-         <p className="text-sm mt-3 text-[var(--muted-color)] flex gap-5 justify-between"><span>Category :- <Link href={`/news-updates?category=${object.category}`} className="text-[var(--active-color)] hover:underline font-semibold">{object.category}</Link></span><span>{formatDate(object.date) + '  '+object.time}</span></p>
+         <p className="text-sm mt-3 text-[var(--muted-color)] flex gap-5 justify-between"><span>Category :- <Link href={`/news?category=${object.category}`} className="text-[var(--active-color)] hover:underline font-semibold">{object.category}</Link></span><span>{formatDate(object.date) + '  '+object.time}</span></p>
       </div>
     </Link>
   );

@@ -3,8 +3,8 @@ export const dynamic = "force-dynamic";
 
 
 export async function GET() {
-    const baseUrl =
-      process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
+    const baseUrl ="https://admissionwala.com";
+      // process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
   
     const [
       collegeRes,
@@ -58,7 +58,7 @@ export async function GET() {
       "courses",
       "exams",
       "faqs",
-      "news-updates",
+      "news",
       "reviews",
       "universities",
       "write-review",
@@ -84,7 +84,7 @@ export async function GET() {
       const slug = createSlug(item.name);
       return `
             <url>
-              <loc>${escapeXml(`${baseUrl}/college/${item.id}-${slug}`)}</loc>
+              <loc>${escapeXml(`${baseUrl}/colleges/${item.id}-${slug}`)}</loc>
               <lastmod>${getToday()}</lastmod>
               <changefreq>weekly</changefreq>
               <priority>0.8</priority>
@@ -96,7 +96,7 @@ export async function GET() {
       const slug = createSlug(item.name);
       return `
             <url>
-              <loc>${escapeXml(`${baseUrl}/course/${item.id}-${slug}`)}</loc>
+              <loc>${escapeXml(`${baseUrl}/courses/${item.id}-${slug}`)}</loc>
               <lastmod>${getToday()}</lastmod>
               <changefreq>monthly</changefreq>
               <priority>0.8</priority>
@@ -108,7 +108,7 @@ export async function GET() {
       const slug = createSlug(item.name);
       return `
             <url>
-              <loc>${escapeXml(`${baseUrl}/exam/${item.id}-${slug}`)}</loc>
+              <loc>${escapeXml(`${baseUrl}/exams/${item.id}-${slug}`)}</loc>
               <lastmod>${getToday()}</lastmod>
               <changefreq>monthly</changefreq>
               <priority>0.8</priority>
@@ -120,7 +120,7 @@ export async function GET() {
       const slug = createSlug(item.name);
       return `
               <url>
-                <loc>${escapeXml(`${baseUrl}/blog/${item.id}-${slug}`)}</loc>
+                <loc>${escapeXml(`${baseUrl}/blogs/${item.id}-${slug}`)}</loc>
                 <lastmod>${getToday()}</lastmod>
                 <changefreq>monthly</changefreq>
                 <priority>0.8</priority>
@@ -145,7 +145,7 @@ export async function GET() {
       return `
               <url>
                 <loc>${escapeXml(
-                  `${baseUrl}/study-abroad-details/${item.id}-${slug}`
+                  `${baseUrl}/study-abroad/${item.id}-${slug}`
                 )}</loc>
                 <lastmod>${getToday()}</lastmod>
                 <changefreq>monthly</changefreq>
@@ -171,7 +171,7 @@ export async function GET() {
       return `
               <url>
                 <loc>${escapeXml(
-                  `${baseUrl}/university/${item.id}-${slug}`
+                  `${baseUrl}/universities/${item.id}-${slug}`
                 )}</loc>
                 <lastmod>${getToday()}</lastmod>
                 <changefreq>monthly</changefreq>

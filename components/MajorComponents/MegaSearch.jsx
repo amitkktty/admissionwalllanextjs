@@ -250,7 +250,7 @@ const MegaSearch = () => {
             <CommandGroup heading="Search Results">
               {searchResult.map((data, index) => (
                 <Link
-                  href={`/${data.source_table.split("_")[1]}/${
+                  href={`/${data.source_table.split("_")[1]}s/${
                     data.id + "-" + formatString(data.name)
                   }`}
                   className="flex items-center group  justify-between text-sm mb-3 cursor-pointer text-[var(--active-color)]"

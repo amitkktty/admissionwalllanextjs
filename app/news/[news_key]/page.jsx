@@ -269,7 +269,7 @@ const page = () => {
           {collegeCounselingNews.map((news, index) => (
             <Link
               key={index}
-              href={`news-updates?category=${news.id + "-" + formatString(news.title)}`}
+              href={`news?category=${news.id + "-" + formatString(news.title)}`}
               className="text-[var(--active-color)] text-xs  hover:font-semibold"
             >
               {news.title}
@@ -291,7 +291,7 @@ const page = () => {
                 <p>
                   By-{" "}
                   <Link
-                    href={`/news-updates?author=${"Shivam Kumar"}`}
+                    href={`/news?author=${"Shivam Kumar"}`}
                     className=" hover:underline font-semibold  text-[var(--active-color)]"
                   >
                     Shivam Kumar

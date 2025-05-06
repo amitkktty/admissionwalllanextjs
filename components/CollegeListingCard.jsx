@@ -68,7 +68,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
             className={`h-7 float-end ${!GridMode && "md:-mr-2 md:-mt-2"}`}
           />
           <Link
-            href={`college/${
+            href={`colleges/${
               object.id + "-" + formatString(object.college_name)
             }`}
             className=" text-sm md:mr-[45px]  flex items-center gap-2 hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"
@@ -128,7 +128,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
             } `}
           >
             <Link
-              href={`college/${
+              href={`colleges/${
                 object.id + "-" + formatString(object.college_name)
               }`}
               className="mt-1 py-2 flex justify-center whitespace-nowrap text-xs border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"

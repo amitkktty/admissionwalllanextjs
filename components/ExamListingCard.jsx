@@ -22,7 +22,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
         />
         <div className="mt-1">
           <Link
-            href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}
+            href={`/exams/${object.id + "-" + formatString(object.exam_name)}`}
             className=" font-semibold hover:underline"
           >
             {object.exam_name}
@@ -63,7 +63,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
             } gap-2 w-full grid-cols-2 mt-5`}
           >
             <Link
-              href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}
+              href={`/exams/${object.id + "-" + formatString(object.exam_name)}`}
             >
               <Button className="w-full hover:text-white bg-transparent  text-black border  hover:bg-[var(--active-color)] hover:shadow-md hover:shadow-[var(--active-color)] text-xs">
                 <FileText className="md:size-4 size-2" />
@@ -71,7 +71,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               </Button>
             </Link>
             <Link
-              href={`/exam/${
+              href={`/exams/${
                 object.id + "-" + formatString(object.exam_name)
               }?active=ExamPattern`}
             >
@@ -84,7 +84,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
               </Button>
             </Link>
             <Link
-              href={`/exam/${
+              href={`/exams/${
                 object.id + "-" + formatString(object.exam_name)
               }?active=PreviousYearPapers`}
             >
@@ -98,7 +98,7 @@ const ExamListingCard = ({ object, gridMode = false }) => {
             </Link>
 
             <Link
-              href={`/exam/${object.id + "-" + formatString(object.exam_name)}`}
+              href={`/exams/${object.id + "-" + formatString(object.exam_name)}`}
             >
               <Button
                 variant="default"

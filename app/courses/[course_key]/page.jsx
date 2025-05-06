@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
 
   const [id] = params.course_key.split("-");
   const slug = params.course_key;
-  const url = `${frontend_url}/course/${slug}`;
+  const url = `${frontend_url}/courses/${slug}`;
 
   const res = await fetch(
     `${frontend_url}/api/seo/data?table=tbl_course&id=${id}`,
