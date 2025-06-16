@@ -1,21 +1,45 @@
 import dynamic from "next/dynamic";
 
 const Hero = dynamic(() => import("@/components/MajorComponents/Hero"));
-const HeroBottomCarsouel = dynamic(() => import("@/components/HeroBottomCarsouel"));
-const DetailsVIdeoIndex = dynamic(() => import("@/components/DetailsVIdeoIndex"));
-const KnowMoreSection = dynamic(() => import("@/components/MajorComponents/KnowMoreSection"));
-const AdmissionProcessTimeLine = dynamic(() => import("@/components/MajorComponents/AdmissionProcessTimeLine"));
-const MajorVerticalTimeline = dynamic(() => import("@/components/MajorComponents/MajorVerticalTimeline"));
-const WhatWeProvide = dynamic(() => import("@/components/MajorComponents/WhatWeProvide"));
-const PopularCitySlide = dynamic(() => import("@/components/MajorComponents/PopularCitySlide"));
-const ExamPreParationSlide = dynamic(() => import("@/components/MajorComponents/ExamPreParationSlide"));
-const CountryFreeCounselling = dynamic(() => import("@/components/MajorComponents/CountryFreeCounselling"));
+const HeroBottomCarsouel = dynamic(() =>
+  import("@/components/HeroBottomCarsouel")
+);
+const DetailsVIdeoIndex = dynamic(() =>
+  import("@/components/DetailsVIdeoIndex")
+);
+const KnowMoreSection = dynamic(() =>
+  import("@/components/MajorComponents/KnowMoreSection")
+);
+const AdmissionProcessTimeLine = dynamic(() =>
+  import("@/components/MajorComponents/AdmissionProcessTimeLine")
+);
+const MajorVerticalTimeline = dynamic(() =>
+  import("@/components/MajorComponents/MajorVerticalTimeline")
+);
+const WhatWeProvide = dynamic(() =>
+  import("@/components/MajorComponents/WhatWeProvide")
+);
+const PopularCitySlide = dynamic(() =>
+  import("@/components/MajorComponents/PopularCitySlide")
+);
+const ExamPreParationSlide = dynamic(() =>
+  import("@/components/MajorComponents/ExamPreParationSlide")
+);
+const CountryFreeCounselling = dynamic(() =>
+  import("@/components/MajorComponents/CountryFreeCounselling")
+);
 const News = dynamic(() => import("@/components/MajorComponents/News"));
-const Testimonial = dynamic(() => import("@/components/MajorComponents/Testimonial"));
+const Testimonial = dynamic(() =>
+  import("@/components/MajorComponents/Testimonial")
+);
 const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
 const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
-const PopularCollegeCourses = dynamic(() => import("@/components/CombinedDetails/PopularCollegeCourses"));
-const PopularCollegesFilled = dynamic(() => import("@/components/CombinedDetails/PopularCollegesFilled"));
+const PopularCollegeCourses = dynamic(() =>
+  import("@/components/CombinedDetails/PopularCollegeCourses")
+);
+const PopularCollegesFilled = dynamic(() =>
+  import("@/components/CombinedDetails/PopularCollegesFilled")
+);
 
 export async function generateMetadata() {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -25,54 +49,55 @@ export async function generateMetadata() {
     title: "AdmissionWala - Find Colleges, Courses, Exams & Admissions",
     description:
       "Explore top colleges, universities, courses, exams, admission updates, and career guidance in India & Abroad. Trusted by students and parents across the country.",
-      keywords: [
-        "admission wala",
-        "college admission",
-        "career guidance",
-        "study abroad",
-        "education portal",
-        "top universities",
-        "college comparison",
-        "entrance exams",
-        "scholarships",
-        "career counseling",
-        "student loan application",
-        "study abroad consultants",
-        "college application",
-        "apply for student loan",
-        "career coach",
-        "how to apply for student loans",
-        "career counseling for students",
-        "career guidance for students",
-        "career guidance after 12th",
-        "career guidance after 10th",
-        "study abroad scholarships",
-        "mba abroad",
-        "career coaching services",
-        "admission guidance",
-        "apply for college",
-        "college admissions counselor",
-        "certified career coach",
-        "career guidance counselor",
-        "degree online admission",
-        "study abroad programs",
-        "apply for online colleges",
-        "study medicine abroad",
-        "best career coaches",
-        "professional career coach",
-        "virtual career counseling",
-        "university rankings",
-        "top private universities in India",
-        "online admission form",
-        "top colleges in India"
-      ],
+    keywords: [
+      "admission wala",
+      "college admission",
+      "career guidance",
+      "study abroad",
+      "education portal",
+      "top universities",
+      "college comparison",
+      "entrance exams",
+      "scholarships",
+      "career counseling",
+      "student loan application",
+      "study abroad consultants",
+      "college application",
+      "apply for student loan",
+      "career coach",
+      "how to apply for student loans",
+      "career counseling for students",
+      "career guidance for students",
+      "career guidance after 12th",
+      "career guidance after 10th",
+      "study abroad scholarships",
+      "mba abroad",
+      "career coaching services",
+      "admission guidance",
+      "apply for college",
+      "college admissions counselor",
+      "certified career coach",
+      "career guidance counselor",
+      "degree online admission",
+      "study abroad programs",
+      "apply for online colleges",
+      "study medicine abroad",
+      "best career coaches",
+      "professional career coach",
+      "virtual career counseling",
+      "university rankings",
+      "top private universities in India",
+      "online admission form",
+      "top colleges in India",
+    ],
     alternates: {
       canonical: frontend_url,
     },
     openGraph: {
-      title: "AdmissionWala - One Stop for All Your Admission Needs",
+      title: "AdmissionWala - Your Guide to College Admissions", // 49 characters
+
       description:
-        "Browse detailed info on colleges, courses, exams, scholarships and more. Compare institutions and kickstart your educational journey with AdmissionWala.",
+        "Explore colleges, courses, exams & scholarships. Compare and apply easily with AdmissionWala.", // 123 characters
       url: frontend_url,
       siteName: "AdmissionWala",
       images: [

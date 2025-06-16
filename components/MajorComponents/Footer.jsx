@@ -295,7 +295,11 @@ const Footer = () => {
           </Link>
           |
           <Link href="/sitemap.xml" className="hover:text-white">
-            Sitemap
+            XML Sitemap
+          </Link>
+          |
+          <Link href="/sitemap" className="hover:text-white">
+            HTML Sitemap
           </Link>
         </p>
         <p className="text-[var(--muted-color)] text-xs">

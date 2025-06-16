@@ -26,6 +26,7 @@ import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
 import { parseArrayFromString, removeDoubleQuotes, sanitizeEditorHtml } from "../helperFuncions";
 import { useState } from 'react';
+import DOMPurify from "dompurify";
 
 const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
@@ -693,7 +694,11 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
     ],
   };
 
- 
+
+const safeHtml = DOMPurify.sanitize(collegeDetails.document_required);
+
+ console.log("document",collegeDetails.document_required)
+ console.log("safeHtml",safeHtml)
 
   return (
     <>
@@ -1041,8 +1046,8 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
               <div
                 dangerouslySetInnerHTML={{
-                  __html: sanitizeEditorHtml(
-                    collegeDetails.document_required
+                  __html: (
+                    safeHtml
                   ),
                 }}
               />

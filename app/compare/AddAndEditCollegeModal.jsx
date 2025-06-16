@@ -153,7 +153,7 @@ const AddAndEditCollegeModal = () => {
         }
 
         const result = await response.json();
-        console.log("API Data:", result);
+        // console.log("API Data:", result);
         setData((prev) => ({
           ...prev,
           image: result.banner,

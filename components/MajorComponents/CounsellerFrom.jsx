@@ -2,9 +2,7 @@
 
 import {
   Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
+  DialogContent
 } from "@/components/ui/custom-dialog";
 import { useState } from "react";
 
@@ -66,14 +64,14 @@ export default function CounsellingFormDialog() {
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-16 h-16 bg-gray-200 rounded-full"></div>
                 <div>
-                  <h2 className="font-bold whitespace-nowrap text-orange-500 text-xl">
+                  <h2 className="font-bold whitespace-nowrap text-[var(--active-color)] text-xl">
                     Register Now To Apply
                   </h2>
                   <p className="text-sm">VIT Bhopal University, Bhopal</p>
                 </div>
               </div>
 
-              <h3 className="text-orange-500 font-semibold mb-2">
+              <h3 className="text-[var(--active-color)] font-semibold mb-2">
                 Edit basic details
               </h3>
 
@@ -111,7 +109,7 @@ export default function CounsellingFormDialog() {
                 <span className="text-blue-500 underline">Terms of Use</span>.
               </p>
 
-              <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg text-sm">
+              <button className="bg-[var(--active-color)] hover:bg-[var(--active-color)] text-white px-6 py-2 rounded-lg text-sm">
                 SUBMIT
               </button>
             </div>

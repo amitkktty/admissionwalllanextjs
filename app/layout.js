@@ -18,9 +18,6 @@
 // import { Toaster } from "@/components/ui/toaster";
 // import AddAndEditCollegeModal from "./compare/AddAndEditCollegeModal";
 
-
-
-
 import dynamic from "next/dynamic";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -30,20 +27,36 @@ import "./globals.css";
 // Dynamic Imports
 const Navbar = dynamic(() => import("@/components/Navbar"));
 const Footer = dynamic(() => import("@/components/MajorComponents/Footer"));
-const MegaSearch = dynamic(() => import("@/components/MajorComponents/MegaSearch"));
-const NewsLetter = dynamic(() => import("@/components/MajorComponents/NewsLetter"));
+const MegaSearch = dynamic(() =>
+  import("@/components/MajorComponents/MegaSearch")
+);
+const NewsLetter = dynamic(() =>
+  import("@/components/MajorComponents/NewsLetter")
+);
 const ShareDiv = dynamic(() => import("@/components/MajorComponents/ShareDiv"));
 const Modal = dynamic(() => import("@/components/test/Modal"));
-const AskQuestion = dynamic(() => import("@/components/MajorComponents/AskQuestion"));
-const CompareDrawer = dynamic(() => import("@/components/MajorComponents/CompareDrawer"));
-const MajorFilter = dynamic(() => import("@/components/MajorComponents/MajorFilter"));
-const ToastManager = dynamic(() => import("@/components/MajorComponents/ToastManager"));
-const TypeWritterLoader = dynamic(() => import("@/components/TypeWritterLoader"));
-const AddAndEditCollegeModal = dynamic(() => import("./compare/AddAndEditCollegeModal"));
-const FetchApiCallClientSide = dynamic(() => import("@/components/FetchApiCallClientSide"));
+const AskQuestion = dynamic(() =>
+  import("@/components/MajorComponents/AskQuestion")
+);
+const CompareDrawer = dynamic(() =>
+  import("@/components/MajorComponents/CompareDrawer")
+);
+const MajorFilter = dynamic(() =>
+  import("@/components/MajorComponents/MajorFilter")
+);
+const ToastManager = dynamic(() =>
+  import("@/components/MajorComponents/ToastManager")
+);
+const TypeWritterLoader = dynamic(() =>
+  import("@/components/TypeWritterLoader")
+);
+const AddAndEditCollegeModal = dynamic(() =>
+  import("./compare/AddAndEditCollegeModal")
+);
+const FetchApiCallClientSide = dynamic(() =>
+  import("@/components/FetchApiCallClientSide")
+);
 import { Toaster } from "@/components/ui/toaster"; // UI component - keep as static if needed immediately
-
-
 
 export async function generateMetadata() {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -53,47 +66,47 @@ export async function generateMetadata() {
     title: "AdmissionWala - Find Colleges, Courses, Exams & Admissions",
     description:
       "Explore top colleges, universities, courses, exams, admission updates, and career guidance in India & Abroad. Trusted by students and parents across the country.",
-      keywords: [
-        "admission wala",
-        "college admission",
-        "career guidance",
-        "study abroad",
-        "education portal",
-        "top universities",
-        "college comparison",
-        "entrance exams",
-        "scholarships",
-        "career counseling",
-        "student loan application",
-        "study abroad consultants",
-        "college application",
-        "apply for student loan",
-        "career coach",
-        "how to apply for student loans",
-        "career counseling for students",
-        "career guidance for students",
-        "career guidance after 12th",
-        "career guidance after 10th",
-        "study abroad scholarships",
-        "mba abroad",
-        "career coaching services",
-        "admission guidance",
-        "apply for college",
-        "college admissions counselor",
-        "certified career coach",
-        "career guidance counselor",
-        "degree online admission",
-        "study abroad programs",
-        "apply for online colleges",
-        "study medicine abroad",
-        "best career coaches",
-        "professional career coach",
-        "virtual career counseling",
-        "university rankings",
-        "top private universities in India",
-        "online admission form",
-        "top colleges in India"
-      ],
+    keywords: [
+      "admission wala",
+      "college admission",
+      "career guidance",
+      "study abroad",
+      "education portal",
+      "top universities",
+      "college comparison",
+      "entrance exams",
+      "scholarships",
+      "career counseling",
+      "student loan application",
+      "study abroad consultants",
+      "college application",
+      "apply for student loan",
+      "career coach",
+      "how to apply for student loans",
+      "career counseling for students",
+      "career guidance for students",
+      "career guidance after 12th",
+      "career guidance after 10th",
+      "study abroad scholarships",
+      "mba abroad",
+      "career coaching services",
+      "admission guidance",
+      "apply for college",
+      "college admissions counselor",
+      "certified career coach",
+      "career guidance counselor",
+      "degree online admission",
+      "study abroad programs",
+      "apply for online colleges",
+      "study medicine abroad",
+      "best career coaches",
+      "professional career coach",
+      "virtual career counseling",
+      "university rankings",
+      "top private universities in India",
+      "online admission form",
+      "top colleges in India",
+    ],
     alternates: {
       canonical: frontend_url,
     },
@@ -115,9 +128,10 @@ export async function generateMetadata() {
     },
     twitter: {
       card: default_img,
-      title: "AdmissionWala - Explore & Apply to Top Colleges",
+      title: "AdmissionWala - Your Guide to College Admissions", 
+
       description:
-        "All-in-one education portal for students and parents. Get admission updates, career counseling, and scholarship info at AdmissionWala.",
+        "Explore colleges, courses, exams & scholarships. Compare and apply easily with AdmissionWala.",
       images: [default_img],
     },
     robots: "index, follow",

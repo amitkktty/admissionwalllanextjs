@@ -13,17 +13,17 @@ const formatDateTime = (dateTimeString) => {
   const date = new Date(dateTimeString); // Convert to Date object
 
   // Extract date in the format "YYYY-MM-DD"
-  const formattedDate = date.toISOString().split('T')[0]; // Example: "2025-04-03"
+  const formattedDate = date.toISOString().split("T")[0]; // Example: "2025-04-03"
 
   // Extract time and convert to 12-hour format
   let hours = date.getHours();
   let minutes = date.getMinutes();
-  let ampm = hours >= 12 ? 'PM' : 'AM';
+  let ampm = hours >= 12 ? "PM" : "AM";
 
   // Convert to 12-hour format
   hours = hours % 12;
   hours = hours ? hours : 12; // Handle 12 AM/PM case
-  minutes = minutes < 10 ? '0' + minutes : minutes; // Add leading zero if minutes are less than 10
+  minutes = minutes < 10 ? "0" + minutes : minutes; // Add leading zero if minutes are less than 10
 
   const formattedTime = `${hours}:${minutes} ${ampm}`; // Example: "11:11 AM"
 
@@ -60,7 +60,11 @@ const BlogListingCard = ({ object }) => {
           {object.title}
         </h2>
         <p className="text-gray-600 text-sm mb-4 ">
-          <span className="line-clamp-3">{object.description}</span>
+          <span
+            className="line-clamp-3 "
+            dangerouslySetInnerHTML={{ __html: object.description }}
+          />
+
           <Link
             href={`/blogs/${object.id + "-" + formatString(object.title)}`}
             className=" capitalize underline text-sm text-[var(--active-color)] font-semibold"
