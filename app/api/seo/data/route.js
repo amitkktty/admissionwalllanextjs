@@ -8,10 +8,11 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const table = searchParams.get("table");
   const id = searchParams.get("id");
+  const slug = searchParams.get("slug");
 
-  if (!table || !id) {
+  if (!table || (!id && !slug)) {
     return NextResponse.json(
-      { success: false, error: "Missing 'table' or 'id' parameter" },
+      { success: false, error: "Missing 'id' or 'slug' parameter" },
       { status: 400 }
     );
   }
@@ -50,8 +51,8 @@ export async function GET(request) {
 
   try {
     const [rows] = await pool.query(
-      `SELECT ${fields.join(", ")} FROM ${table} WHERE id = ? LIMIT 1`,
-      [id]
+      `SELECT ${fields.join(", ")} FROM ${table} WHERE ${id ? "id = ?" : "slug = ?"} LIMIT 1`,
+      [id || slug]
     );
 
     const seoData = rows[0] || {};

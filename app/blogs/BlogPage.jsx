@@ -1,19 +1,27 @@
 "use client";
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
 // Dynamically import components without loading state
-const BlogListingCard = dynamic(() => import('@/components/BlogListingCard'));
-const CustomLoading = dynamic(() => import('@/components/CustomLoading'));
-const AskQuestionSection = dynamic(() => import('@/components/MajorComponents/AskQuestionSection'));
-const CommentForm = dynamic(() => import('@/components/MajorComponents/CommentForm'));
-const MajorAccordion = dynamic(() => import('@/components/MajorComponents/MajorAccordion'));
-const News = dynamic(() => import('@/components/MajorComponents/News'));
-const MajorPagination = dynamic(() => import('@/components/MajorPagination'));
-const NoResultFound = dynamic(() => import('@/components/NoResultFound'));
-const SmButton = dynamic(() => import('@/components/SmButton'));
-const SearchDropdown = dynamic(() => import('@/components/test/SearchDropdown'));
-const TrendingCourses = dynamic(() => import('@/components/TrendingCourses'));
-const TrendingExams = dynamic(() => import('@/components/TrendingExams'));
+const BlogListingCard = dynamic(() => import("@/components/BlogListingCard"));
+const CustomLoading = dynamic(() => import("@/components/CustomLoading"));
+const AskQuestionSection = dynamic(() =>
+  import("@/components/MajorComponents/AskQuestionSection")
+);
+const CommentForm = dynamic(() =>
+  import("@/components/MajorComponents/CommentForm")
+);
+const MajorAccordion = dynamic(() =>
+  import("@/components/MajorComponents/MajorAccordion")
+);
+const News = dynamic(() => import("@/components/MajorComponents/News"));
+const MajorPagination = dynamic(() => import("@/components/MajorPagination"));
+const NoResultFound = dynamic(() => import("@/components/NoResultFound"));
+const SmButton = dynamic(() => import("@/components/SmButton"));
+const SearchDropdown = dynamic(() =>
+  import("@/components/test/SearchDropdown")
+);
+const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
+const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
 
 // Regular imports for hooks and icons that don't need dynamic loading
 import useAppStore from "@/Store/useAppStore";
@@ -23,9 +31,7 @@ import { BiSliderAlt } from "react-icons/bi";
 import { FiFilter } from "react-icons/fi";
 import { VscGitStashApply } from "react-icons/vsc";
 
-
-
-const BlogPage = () => {
+const BlogPage = ({ selectedCategory, selectedStream }) => {
   const [isFilterOpen, setFilterOpen] = useState(false);
   const [start, setStart] = useState(0);
   const [end, setEnd] = useState(6);
@@ -37,8 +43,8 @@ const BlogPage = () => {
 
   const [selectedFilters, setSelectedFilters] = useState({
     shortBy: "",
-    category: "",
-    stream: "",
+    category: selectedCategory,
+    stream: selectedStream,
   });
 
   const handleFilters = (category, value) => {
@@ -65,13 +71,17 @@ const BlogPage = () => {
   };
 
   useEffect(() => {
-    setIsLoading(true)
+    setIsLoading(true);
     setStart(0);
     setEnd(6);
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `https://api.admissionwala.com/api/get-blog-by-category_id-exam_id?key=123456&stream_id=${selectedFilters.stream}&category_id=${selectedFilters.category}&short_by=${selectedFilters.shortBy}&start=${0}&end=${6}`
+          `https://api.admissionwala.com/api/get-blog-by-category_id-exam_id?key=123456&stream_id=${
+            selectedFilters.stream
+          }&category_id=${selectedFilters.category}&short_by=${
+            selectedFilters.shortBy
+          }&start=${0}&end=${6}`
         );
         if (!response.ok) {
           throw new Error("Network response was not ok");
@@ -86,7 +96,6 @@ const BlogPage = () => {
       setIsLoading(false);
     };
     fetchData();
-
   }, [selectedFilters]);
 
   const isAnyFilterSelected =
@@ -224,7 +233,6 @@ const BlogPage = () => {
 
   return (
     <>
-
       <div className="bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col py-5 md:py-0 md:flex-row md:justify-between h-full items-center text-white gap-3">

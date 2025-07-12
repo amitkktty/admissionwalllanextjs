@@ -11,6 +11,9 @@ import comPareStore from "@/Store/compareStore";
 
 const CollegeCard = ({ object }) => {
   const image_base_url = process.env.NEXT_PUBLIC_IMAGE_URL;
+
+  console.log('popularCollegeCard',object)
+
   return (
     <div className=" bg-[var(--lighter-bg-color)] my-3 hover:shadow-md rounded-lg overflow-hidden  transition-all duration-200 ease-in-out group min-w-[300px]  ">
       <div className="top-section aspect-[2/1]  w-full overflow-hidden relative">

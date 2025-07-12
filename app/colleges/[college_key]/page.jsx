@@ -24,12 +24,12 @@ export async function generateMetadata({ params }) {
   const default_img = `${frontend_url}/meta_img/default.webp`;
 
   // Extract ID from slug
-  const [id] = params.college_key.split("-");
+  const id_slug = params.college_key.split("-")[0];
   const slug = params.college_key;
   const url = `${frontend_url}/colleges/${slug}`;
 
   const res = await fetch(
-    `${frontend_url}/api/seo/data?table=tbl_college&id=${id}`,
+    `${frontend_url}/api/seo/data?table=tbl_college&${isNaN(id_slug) ? `slug=${slug}` : `id=${id_slug}`}`,
     {
       cache: "no-store",
     }
@@ -146,9 +146,35 @@ const CollegeDetails = async ({ params, searchParams }) => {
     return text.replace(/([a-z])([A-Z])/g, "$1 $2");
   }
 
-  const college_id = parseInt(params.college_key.split("-")[0]); // Extract the dynamic route parameter
   const active = addSpacesBetweenWords(searchParams.active);
-  if (!college_id) notFound();
+  
+  const slug = params.college_key;
+  const id_slug = slug.split("-")[0];
+  let college_id = null;
+  if (!isNaN(id_slug)) { 
+     college_id = parseInt(id_slug);
+  } else {
+    const res_id = await fetch(
+      `${frontend_url}/api/find-id-from-slug?table=tbl_college&slugColumn=slug&slugValue=${slug}`,
+      {
+        cache: "no-store",
+      }
+    );
+    const res_id_data = await res_id.json();
+    college_id = res_id_data.id;
+  
+  }
+
+  
+
+  if (!college_id) {
+    return notFound();
+  }
+
+
+
+
+
   async function fetchCollegeData(key) {
     try {
       const full_url = `${frontend_url}/api/colleges/single_college?id=${key}`;
@@ -215,8 +241,8 @@ const CollegeDetails = async ({ params, searchParams }) => {
   const newsData = await fetchNewsData(college_id);
   const faqData = await fetchFaqData(college_id);
 
-  
-  if (!removeDoubleQuotes(collegeData.collegeDetails.college_name)) notFound();
+
+  // if (!removeDoubleQuotes(collegeData?.collegeDetails?.college_name)) notFound();
 
   const categories = [
     "Admissions",

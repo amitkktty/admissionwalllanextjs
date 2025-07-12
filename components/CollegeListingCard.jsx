@@ -11,6 +11,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
 
   const coloredStars = 8 / 2;
 
+  console.log("objectCollege", object);
 
   return (
     <motion.div

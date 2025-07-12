@@ -8,6 +8,7 @@ import { BookOpen, CalendarDays, FileText, PenTool } from "lucide-react";
 import Link from "next/link";
 
 const ExamListingCard = ({ object, gridMode = false }) => {
+  console.log("objectE", object);
   return (
     <div className="w-full bg-white rounded-lg">
       {/* <Badge className="mt-2 bg-[var(--active-color)] hover:bg-[var(--active-color)] mx-2 rounded-full text-[10px] px-2 float-end">

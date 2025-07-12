@@ -36,16 +36,14 @@ const BlogListingCard = ({ object }) => {
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
   const { date, time } = formatDateTime(object.publish_date);
 
+  
+
   return (
     <div className=" rounded-lg relative pb-5 overflow-hidden border hover:shadow-md transition-all duration-200 ease-in-out bg-white">
       <div className=" relative">
         <img
           loading="lazy"
-          src={
-            object.blog_image
-              ? image_url + "/" + object.blog_image
-              : "https://images.pexels.com/photos/28271638/pexels-photo-28271638/free-photo-of-a-desert-landscape-with-mountains-in-the-background.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
-          }
+          src={image_url + "/" + object.blog_image}
           alt={object.title}
           width={150}
           height={150}
@@ -56,9 +54,12 @@ const BlogListingCard = ({ object }) => {
         </Badge>
       </div>
       <div className="px-3 pt-1 pb-3">
-        <h2 className="font-semibold text-lg mb-2 line-clamp-2 text-gray-800">
+        <Link
+          href={`/blogs/${object.id + "-" + formatString(object.title)}`}
+          className="font-semibold hover:underline text-lg mb-2 line-clamp-2 text-gray-800"
+        >
           {object.title}
-        </h2>
+        </Link>
         <p className="text-gray-600 text-sm mb-4 ">
           <span
             className="line-clamp-3 "

@@ -20,12 +20,12 @@ export async function generateMetadata({ params }) {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
   const default_img = `${frontend_url}/meta_img/default.webp`;
 
-  const [id] = params.exam_key.split("-");
+  const id_slug = params.exam_key.split("-")[0];
   const slug = params.exam_key;
   const url = `${frontend_url}/exams/${slug}`;
 
   const res = await fetch(
-    `${frontend_url}/api/seo/data?table=tbl_exam&id=${id}`,
+    `${frontend_url}/api/seo/data?table=tbl_exam&${isNaN(id_slug) ? `slug=${slug}` : `id=${id_slug}`}`,
     {
       cache: "no-store",
     }
@@ -126,7 +126,23 @@ const ExamDetails = async ({ params, searchParams }) => {
 
  
 
-  const exam_id = parseInt(params.exam_key.split("-")[0]); // Extract the dynamic route parameter
+  const slug = params.exam_key;
+  const id_slug = slug.split("-")[0];
+  let exam_id = null;
+  if (!isNaN(id_slug)) { 
+     exam_id = parseInt(id_slug);
+  } else {
+    const res_id = await fetch(
+      `${frontend_url}/api/find-id-from-slug?table=tbl_exam&slugColumn=slug&slugValue=${slug}`,
+      {
+        cache: "no-store",
+      }
+    );
+    const res_id_data = await res_id.json();
+    exam_id = res_id_data.id;
+  }
+
+  // console.log("exam_id1222", exam_id); // Extract the dynamic route parameter
   const active = addSpacesBetweenWords(searchParams.active);
 
   async function fetchExamData(key) {

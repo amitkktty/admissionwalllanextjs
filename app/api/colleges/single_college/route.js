@@ -8,11 +8,12 @@ export async function GET(req) {
   try {
     // Define API requests
     const collegeDetailsRequest = fetch(
-      `${server_url}/college-by-id?table_name=tbl_college`,
+      `${server_url}/college-by-id?table_name=tbl_college&college_id=${searchId}`,
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Type": "application/json",
+          Authorization: `Bearer 12321`,
         },
         body: qs.stringify({
           key: "12321", // Replace with your dynamic key
@@ -50,7 +51,7 @@ export async function GET(req) {
     const collegeDetailsData = await collegeDetailsResponse.json();
     const collegeCourseDetailsData = await collegeCourseDetailsResponse.json();
 
-    console.log("collegeCourseDetailsData12542152", collegeCourseDetailsData);
+    console.log("collegeCourseDetailsData1254215222555", collegeDetailsData);
 
     // Merge the responses into one
     const combinedData = {

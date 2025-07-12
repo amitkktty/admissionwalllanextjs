@@ -80,6 +80,7 @@ const CourseCardsFilled = () => {
       setCollegesData(colleges);
       setIsFilterChange(false);
     }
+    
   }, [colleges]);
 
 

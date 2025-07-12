@@ -65,6 +65,8 @@ const NewsCard = ({ object, className }) => {
   const hasMoreThanFourWords = (text) => {
     return text.trim().split(/\s+/).length > 4;
   };
+
+  console.log('newsCard',object)
   return (
     <div
       className={cn(

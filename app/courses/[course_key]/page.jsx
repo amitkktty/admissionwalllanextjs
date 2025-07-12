@@ -21,12 +21,12 @@ export async function generateMetadata({ params }) {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
   const default_img = `${frontend_url}/meta_img/default.webp`;
 
-  const [id] = params.course_key.split("-");
+  const id_slug = params.course_key.split("-")[0];
   const slug = params.course_key;
   const url = `${frontend_url}/courses/${slug}`;
 
   const res = await fetch(
-    `${frontend_url}/api/seo/data?table=tbl_course&id=${id}`,
+    `${frontend_url}/api/seo/data?table=tbl_course&${isNaN(id_slug) ? `slug=${slug}` : `id=${id_slug}`}`,
     {
       cache: "no-store",
     }
@@ -117,7 +117,27 @@ const Course = async ({ params, searchParams }) => {
   const server_url = process.env.NEXT_PUBLIC_SERVER_URL;
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;
 
-  const course_id = parseInt(params.course_key.split("-")[0]);
+  const slug = params.course_key;
+  const id = slug.split("-")[0];
+  let course_id = null;
+  if (!isNaN(id)) {
+     course_id = parseInt(id);
+  } else {
+    const res_id = await fetch(
+      `${frontend_url}/api/find-id-from-slug?table=tbl_course&slugColumn=slug&slugValue=${slug}`,
+      {
+        cache: "no-store",
+      }
+    );
+    const res_id_data = await res_id.json();
+    course_id = res_id_data.id;
+  }
+
+  if (!course_id) {
+    return notFound();
+  }
+
+
    // Extract the dynamic route parameter
   // const active = addSpacesBetweenWords(searchParams.active);
 

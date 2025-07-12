@@ -24,7 +24,7 @@ const TrendingCourses = ({ object }) => {
     } 
   };
 
-
+console.log("topCourses",topCourses)
   return (
     <>
       <div className="flex gap-3 md:items-center">

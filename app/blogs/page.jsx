@@ -1,7 +1,7 @@
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
 // Dynamically import BlogPage
-const BlogPage = dynamic(() => import('./BlogPage'));
+const BlogPage = dynamic(() => import("./BlogPage"));
 export async function generateMetadata() {
   const frontend_url =
     process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";
@@ -96,10 +96,15 @@ export async function generateMetadata() {
   };
 }
 
-const page = () => {
+const page = ({ searchParams }) => {
+  const selectedCategory = searchParams?.category || "";
+  const selectedStream = searchParams?.stream || "";
   return (
     <>
-      <BlogPage />
+      <BlogPage
+        selectedCategory={selectedCategory}
+        selectedStream={selectedStream}
+      />
     </>
   );
 };

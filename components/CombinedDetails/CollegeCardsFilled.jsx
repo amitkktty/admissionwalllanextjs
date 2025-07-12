@@ -65,7 +65,6 @@ const CollegeCardsFilled = () => {
   // }, []);
 
   useEffect(() => {
-    console.log('collegestghyjmhgfdghj3548325.', colleges.length, isFilterChange);
 
     if (colleges.length > 0 && !isFilterChange) {
       setCollegesData((prev) => {

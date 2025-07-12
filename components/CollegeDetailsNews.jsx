@@ -50,7 +50,7 @@ const CollegeDetailsNews = ({ object }) => {
                 <img
                   loading="lazy"
                   src={image_url + '/'+ removeDoubleQuotes(item.cover_image)}
-                  // alt={removeDoubleQuotes(item.title)}
+                  alt={removeDoubleQuotes(item.title)}
                   className="size-12 rounded-lg bg-[var(--active-color)] "
                 />
               )}
