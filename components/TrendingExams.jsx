@@ -51,6 +51,7 @@ const TrendingExams = () => {
             onClickC={handleNavigate}
             id={exam.id}
             isMerge = {true}
+            slug={exam.slug}
             object={
               removeDoubleQuotes(exam.short_name)
             }

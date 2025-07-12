@@ -251,7 +251,7 @@ const MegaSearch = () => {
               {searchResult.map((data, index) => (
                 <Link
                   href={`/${data.source_table.split("_")[1]}s/${
-                    data.id + "-" + formatString(data.name)
+                    data.slug
                   }`}
                   className="flex items-center group  justify-between text-sm mb-3 cursor-pointer text-[var(--active-color)]"
                   key={index}

@@ -46,7 +46,14 @@ const ExamPreParationSlide = () => {
             <SwiperSlide key={index}>
               <div className="bg-white flex items-center md:items-start  h-full relative p-2 pb-10 rounded-md ">
                 <div>
-                  <Link  href={`/exams/${item.id + "-" + formatString(item.exam_name)}`} className="hover:underline uppercase text-2xl font-raleway font-bold text-[var(--active-color)]">
+                  <Link
+                    href={`/exams/${
+                      item.slug
+                        ? item.slug
+                        : item.id + "-" + formatString(item.exam_name)
+                    }`}
+                    className="hover:underline uppercase text-2xl font-raleway font-bold text-[var(--active-color)]"
+                  >
                     {item.short_name}
                   </Link>
                   <p className="text-sm line-clamp-6 font-sans">
@@ -56,7 +63,11 @@ const ExamPreParationSlide = () => {
                   </p>
                   <div>
                     <Link
-                      href={`/exams/${item.id + "-" + formatString(item.exam_name)}`}
+                      href={`/exams/${
+                        item.slug
+                          ? item.slug
+                          : item.id + "-" + formatString(item.exam_name)
+                      }`}
                       className="flex  absolute bottom-2 items-center justify-center font-semibold gap-2 text-sm bg-[var(--h-bg-color)] text-white hover:bg-[var(--active-color)] hover:scale-95  transition-all duration-200 ease-in-out px-3 py-1 rounded-lg"
                     >
                       Join Now <FaLongArrowAltRight />

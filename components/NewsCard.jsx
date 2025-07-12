@@ -60,13 +60,14 @@ const NewsCard = ({ object, className }) => {
     return returnString;
   }
 
-  const formattedDate = days === 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`;
+  const formattedDate =
+    days === 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`;
 
   const hasMoreThanFourWords = (text) => {
     return text.trim().split(/\s+/).length > 4;
   };
 
-  console.log('newsCard',object)
+  
   return (
     <div
       className={cn(
@@ -101,7 +102,8 @@ const NewsCard = ({ object, className }) => {
       <div>
         <Link
           href={`/news/${
-            object.id + "-" + formatString(object.title)
+            object.slug
+             
           }`}
           className=" hover:underline"
         >
@@ -130,7 +132,8 @@ const NewsCard = ({ object, className }) => {
           </p>
           <Link
             href={`/news/${
-              object.id + "-" + formatString(object.title)
+              object.slug
+          
             }`}
             className="flex  max-w-fit items-center  gap-1 text-xs text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
           >

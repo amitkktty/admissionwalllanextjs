@@ -8,6 +8,7 @@ const SmButton = ({
   onClickC,
   id = null,
   isMerge = false,
+  slug='',
 }) => {
   return (
     <button
@@ -17,6 +18,7 @@ const SmButton = ({
       )}
       onClick={() => {
         if (typeof onClickC === "function") {
+          if(slug) return onClickC(slug);
           if (isreturn) {
             return onClickC(object);
           }

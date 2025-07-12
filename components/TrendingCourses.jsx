@@ -24,7 +24,7 @@ const TrendingCourses = ({ object }) => {
     } 
   };
 
-console.log("topCourses",topCourses)
+
   return (
     <>
       <div className="flex gap-3 md:items-center">
@@ -46,6 +46,7 @@ console.log("topCourses",topCourses)
             onClickC={handleNavigate}
             id={course.id}
             isMerge = {true}
+            slug={course.slug}
             object={
               (course.course_short_name &&
                 removeDoubleQuotes(course.course_short_name)) ||

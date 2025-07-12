@@ -12,8 +12,6 @@ import comPareStore from "@/Store/compareStore";
 const CollegeCard = ({ object }) => {
   const image_base_url = process.env.NEXT_PUBLIC_IMAGE_URL;
 
-  console.log('popularCollegeCard',object)
-
   return (
     <div className=" bg-[var(--lighter-bg-color)] my-3 hover:shadow-md rounded-lg overflow-hidden  transition-all duration-200 ease-in-out group min-w-[300px]  ">
       <div className="top-section aspect-[2/1]  w-full overflow-hidden relative">
@@ -24,11 +22,7 @@ const CollegeCard = ({ object }) => {
           className="absolute object-cover group-hover:scale-110 transition-all duration-200 ease-in-out top-0 left-0 h-full w-full z-[1]"
         />
         <div className=" absolute flex items-end h-full bg-[#0000006e] z-[2] top-0 left-0 text-white w-full ">
-          <Link
-            href={`/colleges/${
-              object.id + "-" + formatString(object.popular_name)
-            }`}
-          >
+          <Link href={`/colleges/${object?.slug}`}>
             <div className="flex gap-3 p-3  ">
               <img
                 loading="lazy"
@@ -83,9 +77,7 @@ const CollegeCard = ({ object }) => {
                   {object.courses &&
                     object.courses.map((item, index) => (
                       <Link
-                        href={`/courses/${
-                          item.id + "-" + formatString(item.course_name)
-                        }`}
+                        href={`/courses/${item?.slug}`}
                         key={index}
                         className="hover:underline hover:font-semibold text-[var(--active-color)]"
                       >
@@ -121,11 +113,7 @@ const CollegeCard = ({ object }) => {
         {/* <hr /> */}
         {/* <p className="py-1 px-2 text-[var(--muted-color)] font-[500] text-xs line-clamp-1 font-sans">{object.description}</p> */}
         <hr />
-        <Link
-          href={`/colleges/${
-            object.id + "-" + formatString(object.popular_name)
-          }?active=CourseFee`}
-        >
+        <Link href={`/colleges/${object?.slug}?active=CourseFee`}>
           <p className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)]  text-xs cursor-pointer p-1 flex  justify-between">
             <span className="">View All Courses & Fees</span>
             <span>
@@ -141,7 +129,10 @@ const CollegeCard = ({ object }) => {
           </span>
         </p>
         <hr />
-        <Link href={`/compare?id=${object.id}&name=${formatString(object.college_name)}`}
+        <Link
+          href={`/compare?id=${object.id}&name=${formatString(
+            object.college_name
+          )}`}
           className="px-2 py-2 hover:bg-white hover:text-[var(--active-color)]  text-xs cursor-pointer p-1 flex  justify-between"
         >
           <span>Compare</span>
