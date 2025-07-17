@@ -147,6 +147,7 @@ const page = async ({ params }) => {
   const post = await fetchBlogData(slug);
   const latestBlogs = await fetchLatestBlogsData();
   const topBlogs = await fetchTopBlogsData();
+  // console.log("Post data:", post);
 
   // if(true) return <div>Loading...</div>;
 

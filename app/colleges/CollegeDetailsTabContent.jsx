@@ -148,9 +148,8 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
     // Return the structured data with headings and rows
     return {
-      heading: `${
-        universityData.college_name
-      } Highlights: ${new Date().getFullYear()}`,
+      heading: `${universityData.college_name
+        } Highlights: ${new Date().getFullYear()}`,
       description: `A comprehensive overview of ${universityData.college_name}'s key features and highlights to assist prospective students in making informed decisions.`,
       columns: ["Particulars", `${universityData.college_name} Highlights`],
       rows: filteredRows,
@@ -695,10 +694,10 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   };
 
 
-const safeHtml = DOMPurify.sanitize(collegeDetails.document_required);
+  const safeHtml = DOMPurify.sanitize(collegeDetails.document_required);
 
- console.log("document",collegeDetails.document_required)
- console.log("safeHtml",safeHtml)
+  console.log("document", collegeDetails.document_required)
+  console.log("safeHtml", safeHtml)
 
   return (
     <>
@@ -720,9 +719,8 @@ const safeHtml = DOMPurify.sanitize(collegeDetails.document_required);
                 </h3>
                 <div className=" mt-1   overflow-hidden">
                   <div
-                    className={`prose prose-p:text-sm text-sm mb-2 ${
-                      !viewAll && "line-clamp-6"
-                    } max-w-none `}
+                    className={`prose prose-p:text-sm text-sm mb-2 ${!viewAll && "line-clamp-6"
+                      } max-w-none `}
                     dangerouslySetInnerHTML={{
                       __html: sanitizeEditorHtml(
                         collegeDetails.about_college
@@ -731,16 +729,14 @@ const safeHtml = DOMPurify.sanitize(collegeDetails.document_required);
                   />
 
                   <div
-                    className={`absolute  bottom-0 w-full  ${
-                      !viewAll &&
+                    className={`absolute  bottom-0 w-full  ${!viewAll &&
                       "bg-gradient-to-t from-white  to-transparent  h-[80%] left-0"
-                    }`}
+                      }`}
                   >
                     <button
                       onClick={() => setViewAll(!viewAll)}
-                      className={` flex justify-center items-center gap-[1px] absolute bottom-[2px] ${
-                        viewAll ? "right-2 bottom-2" : "left-[calc(50%-27px)]"
-                      } text-xs text-[var(--active-color)] hover:underline font-semibold`}
+                      className={` flex justify-center items-center gap-[1px] absolute bottom-[2px] ${viewAll ? "right-2 bottom-2" : "left-[calc(50%-27px)]"
+                        } text-xs text-[var(--active-color)] hover:underline font-semibold`}
                     >
                       {viewAll ? "Read Less" : "Read More"}{" "}
                       {viewAll ? (
@@ -926,14 +922,13 @@ const safeHtml = DOMPurify.sanitize(collegeDetails.document_required);
 
                   <div
                     dangerouslySetInnerHTML={{
-                      __html: sanitizeEditorHtml(
-                        collegeDetails.document_required
-                      ),
+                      __html: collegeDetails.document_required
+
                     }}
                   />
                 </div>
               )}
-             
+
               <div className="mb-5 rounded-md bg-white p-2">
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
                   <span className=" text-[var(--active-color)] ">

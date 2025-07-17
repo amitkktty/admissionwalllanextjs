@@ -55,7 +55,7 @@ const BlogListingCard = ({ object }) => {
       </div>
       <div className="px-3 pt-1 pb-3">
         <Link
-          href={`/blogs/${object.id + "-" + formatString(object.title)}`}
+          href={`/blogs/${object.slug}`}
           className="font-semibold hover:underline text-lg mb-2 line-clamp-2 text-gray-800"
         >
           {object.title}
@@ -67,7 +67,7 @@ const BlogListingCard = ({ object }) => {
           />
 
           <Link
-            href={`/blogs/${object.id + "-" + formatString(object.title)}`}
+            href={`/blogs/${object.slug}`}
             className=" capitalize underline text-sm text-[var(--active-color)] font-semibold"
           >
             read more
