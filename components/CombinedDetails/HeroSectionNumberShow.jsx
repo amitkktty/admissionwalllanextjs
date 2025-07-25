@@ -1,7 +1,7 @@
-"use client";
 
+
+import { getRequest } from "@/app/helperFuncions";
 import dynamic from "next/dynamic";
-import useAppStore from "@/Store/useAppStore"; // stays static – it's a hook, not a component
 import Link from "next/link"; // essential Next.js feature, keep static
 
 // Dynamically import NumberTicker (if it's animation-heavy or large)
@@ -10,8 +10,9 @@ const NumberTicker = dynamic(() => import("../ui/number-ticker"), {
 });
 
 
-const HeroSectionNumberShow = () => {
-  const { universityCount, collegeCount, courseCount, examCount } = useAppStore();
+const HeroSectionNumberShow = async () => {
+  
+  const { college, university, course, exam } = await getRequest("/hero-counters");
 
   return (
     <div className="flex justify-center md:justify-normal items-center gap-[2px] md:gap-2 flex-wrap divide-x h-5 md:h-full overflow-hidden  md:divide-x-2 bg-transparent  md:py-1">
@@ -24,7 +25,7 @@ const HeroSectionNumberShow = () => {
         
         <p className="flex gap-1 items-center ">
           <NumberTicker
-            value={parseInt(collegeCount)}
+            value={parseInt(college)}
             className={"text-sm  font-semibold text-white"}
           />
           <span className="text-xs"><span className="text-sm md:inline hidden font-semibold">+</span> Colleges</span>
@@ -40,7 +41,7 @@ const HeroSectionNumberShow = () => {
         
         <p className="flex gap-1 pl-1 md:pl-2 items-center ">
           <NumberTicker
-            value={parseInt(universityCount)}
+            value={parseInt(university)}
             className={"text-sm  font-semibold text-white"}
           />
           <span className="text-xs"><span className="text-sm md:inline hidden font-semibold">+</span> Universities</span>
@@ -56,7 +57,7 @@ const HeroSectionNumberShow = () => {
         
         <p className="flex gap-1 items-center ">
           <NumberTicker
-            value={parseInt(courseCount)}
+            value={parseInt(course)}
             className={"text-sm  font-semibold text-white"}
           />
           <span className="text-xs"><span className="text-sm md:inline hidden font-semibold">+</span> Courses</span>
@@ -72,7 +73,7 @@ const HeroSectionNumberShow = () => {
         
         <p className="flex gap-1 items-center ">
           <NumberTicker
-            value={parseInt(examCount)}
+            value={parseInt(exam)}
             className={"text-sm  font-semibold text-white"}
           />
           <span className="text-xs"><span className="text-sm md:inline hidden font-semibold">+</span> Exams</span>

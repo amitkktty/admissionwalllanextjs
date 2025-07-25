@@ -3,13 +3,10 @@ import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import { formatString } from "@/app/helperFuncions";
-import useAppStore from "@/Store/useAppStore";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
-const ExamPreParationSlide = () => {
-  const { topExams } = useAppStore();
-
+const ExamPreParationSlide = ({ topExams }) => {
   return (
     <div className=" relative">
       <Swiper
@@ -50,23 +47,21 @@ const ExamPreParationSlide = () => {
                     href={`/exams/${
                       item.slug
                         ? item.slug
-                        : item.id + "-" + formatString(item.exam_name)
+                        : item.id + "-" + formatString(item.name)
                     }`}
                     className="hover:underline uppercase text-2xl font-raleway font-bold text-[var(--active-color)]"
                   >
-                    {item.short_name}
+                    {item.shortName}
                   </Link>
                   <p className="text-sm line-clamp-6 font-sans">
-                    {item.long_description
-                      ? item.long_description
-                      : item.short_description}
+                    {item.shortDesc}
                   </p>
                   <div>
                     <Link
                       href={`/exams/${
                         item.slug
                           ? item.slug
-                          : item.id + "-" + formatString(item.exam_name)
+                          : item.id + "-" + formatString(item.name)
                       }`}
                       className="flex  absolute bottom-2 items-center justify-center font-semibold gap-2 text-sm bg-[var(--h-bg-color)] text-white hover:bg-[var(--active-color)] hover:scale-95  transition-all duration-200 ease-in-out px-3 py-1 rounded-lg"
                     >

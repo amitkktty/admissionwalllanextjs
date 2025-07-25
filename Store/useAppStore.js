@@ -44,7 +44,7 @@ const useAppStore = create((set) => ({
     set((state) => ({ toastQueue: state.toastQueue.slice(1) })),
 
   // Action to toggle the search state
-  activeCourseId: null, // Default state
+  activeCourseId: '', // Default state
   setActiveCourseId: (id) => set({ activeCourseId: id }),
 
   isUserLoggedIn: true, // Default state

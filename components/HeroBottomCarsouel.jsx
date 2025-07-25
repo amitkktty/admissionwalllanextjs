@@ -5,51 +5,13 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { IoTimerOutline } from "react-icons/io5";
+import { formatDateTime } from "@/app/helperFuncions";
 
 const HeroBottomCarsouel = ({ object }) => {
-  function formatDate(date, toReadable = true) {
-    const months = [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December",
-    ];
+  
+ 
 
-    if (toReadable) {
-      const d = new Date(date);
-      return `${d.getDate()} ${months[d.getMonth()]}`;
-    } else {
-      const [day, month, year] = date.split(" ");
-      return `${year}-${(months.indexOf(month) + 1)
-        .toString()
-        .padStart(2, "0")}-${day.padStart(2, "0")}`;
-    }
-  }
-  const convertTo24Hour = (time) => {
-    let [hours, minutes] = time
-      .replace(/(AM|PM)/i, "")
-      .trim()
-      .split(":");
-    const isPM = time.toUpperCase().includes("PM");
-
-    hours = parseInt(hours, 10);
-
-    if (isPM && hours !== 12) {
-      hours += 12; // Convert PM hours to 24-hour format
-    } else if (!isPM && hours === 12) {
-      hours = 0; // Convert 12 AM to 00
-    }
-
-    return `${String(hours).padStart(2, "0")}:${minutes}`;
-  };
+  const imageUrl = process.env.NEXT_PUBLIC_IMAGE_URL;
 
   return (
     <div className="relative h-[100px]">
@@ -86,23 +48,28 @@ const HeroBottomCarsouel = ({ object }) => {
           {object.map((item, index) => (
             <SwiperSlide key={index}>
               <Link
-                href={`/news/${item.id}`}
+                href={`/news/${item.slug || item.id}`}
                 className="flex p-3 border-b-4 border-[var(--active-color)]  cursor-pointer shadow-md bg-white rounded-lg items-center gap-2"
               >
                 <img
                   loading="lazy"
-                  src={item.img}
+                  src={imageUrl + '/' + item.image}
                   alt={"trendingnews" + index}
                   className="h-[67px] w-[55px] rounded-md"
                 />
 
                 <div className="text-xs font-[500]">
-                  <p className="line-clamp-2 ">{item.des}</p>
+                  <p className="line-clamp-2 "
+                  dangerouslySetInnerHTML={{ __html: item.shortDesc }}
+                  />
+
+
+                
                   {/* <div className=" mt-1 flex justify-between items-center font-semibold">
                     <p >
                     By:-{" "}
-                    <Link href={`/news?author=${item.author}`} className="text-[var(--active-color)] hover:underline">
-                      {item.author}
+                    <Link href={`/news?author=${item.authorInfo?.slug}`} className="text-[var(--active-color)] hover:underline">
+                      {item.authorInfo?.name}
                     </Link>
                   </p>
                     <p>
@@ -126,7 +93,7 @@ const HeroBottomCarsouel = ({ object }) => {
                     </p>
                     <span className="flex items-center gap-1">
                       <IoTimerOutline />
-                      {formatDate(item.date)} {convertTo24Hour(item.time)}
+                      {formatDateTime(item.pubDate)}
                     </span>
                     {/* <span className="flex items-center gap-1">
                       <MdOutlineDateRange />

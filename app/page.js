@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { getRequest } from "./helperFuncions";
 
 const Hero = dynamic(() => import("@/components/MajorComponents/Hero"));
 const HeroBottomCarsouel = dynamic(() =>
@@ -128,7 +129,7 @@ export async function generateMetadata() {
   };
 }
 
-const page = () => {
+const page = async () => {
   const data = [
     {
       id: "1",
@@ -186,194 +187,6 @@ const page = () => {
     },
   ];
 
-  const news = [
-    {
-      id: 1,
-      title: "College Fest 2024: A Grand Celebration",
-      date: "2024-12-13",
-      imgUrl: "images/news_2.jpg",
-      description: "A grand event celebrating culture and education.",
-      category: "college",
-    },
-    {
-      id: 2,
-      title: "New Sports Facility Opens in Town",
-      date: "2024-12-11",
-      imgUrl: "images/news_9.jpg",
-      description: "Providing opportunities for the next generation.",
-      category: "college",
-    },
-    {
-      id: 3,
-      title: "Art Exhibition Highlights Local Talent",
-      date: "2024-11-23",
-      imgUrl: "images/news_7.jpg",
-      description: "An artistic journey showcasing incredible talent.",
-      category: "college",
-    },
-    {
-      id: 4,
-      title: "Government Launches Digital Initiative",
-      date: "2024-11-28",
-      imgUrl: "images/news_6.jpg",
-      description: "Pioneers team up for a brighter future.",
-      category: "counselling",
-    },
-    {
-      id: 5,
-      title: "Startup Wins Prestigious Award",
-      date: "2024-11-30",
-      imgUrl: "images/news_2.jpg",
-      description: "Pioneers team up for a brighter future.",
-      category: "counselling",
-    },
-    {
-      id: 6,
-      title: "Art Exhibition Highlights Local Talent",
-      date: "2024-12-09",
-      imgUrl: "images/news_4.jpg",
-      description: "An artistic journey showcasing incredible talent.",
-      category: "counselling",
-    },
-    {
-      id: 7,
-      title: "Tech Giants Announce Collaboration",
-      date: "2024-12-05",
-      imgUrl: "images/news_4.jpg",
-      description: "Pioneers team up for a brighter future.",
-      category: "counselling",
-    },
-    {
-      id: 8,
-      title: "Major Breakthrough in AI Technology",
-      date: "2024-11-30",
-      imgUrl: "images/news_2.jpg",
-      description: "Experts share valuable advice for students.",
-      category: "counselling",
-    },
-    {
-      id: 9,
-      title: "Counseling Sessions: Tips for Students",
-      date: "2024-12-14",
-      imgUrl: "images/news_7.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "college",
-    },
-    {
-      id: 10,
-      title: "Counseling Sessions: Tips for Students",
-      date: "2024-11-28",
-      imgUrl: "images/news_6.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      id: 11,
-      title: "Expert Advice for Students",
-      date: "2024-12-11",
-      imgUrl: "images/news_9.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      id: 12,
-      title: "Counseling Sessions: Tips for Students",
-      date: "2024-11-30",
-      imgUrl: "images/news_2.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      id: 13,
-      title: "Expert Advice for Students",
-      date: "2024-12-14",
-      imgUrl: "images/news_7.jpg",
-      description: "Innovators achieve remarkable milestones.",
-      category: "counselling",
-    },
-    {
-      id: 14,
-      title: "Breaking News: Innovations in Technology",
-      date: "2024-12-19",
-      imgUrl: "images/today_1.jpg",
-      description: "Discover groundbreaking advancements reshaping our future.",
-      category: "today",
-    },
-    {
-      id: 15,
-      title: "Economic Growth Forecast Released",
-      date: "2024-12-19",
-      imgUrl: "images/today_2.jpg",
-      description: "Experts predict steady growth for the coming year.",
-      category: "today",
-    },
-    {
-      id: 16,
-      title: "New Art Museum Opens in Downtown",
-      date: "2024-12-19",
-      imgUrl: "images/today_3.jpg",
-      description:
-        "A celebration of creativity and culture in the heart of the city.",
-      category: "today",
-    },
-    {
-      id: 17,
-      title: "Health Tips for the Winter Season",
-      date: "2024-12-19",
-      imgUrl: "images/today_4.jpg",
-      description: "Stay healthy and active during the colder months.",
-      category: "today",
-    },
-    {
-      id: 18,
-      title: "Major Sports Event Draws Crowds",
-      date: "2024-12-19",
-      imgUrl: "images/today_5.jpg",
-      description: "Fans gather to witness thrilling sports action.",
-      category: "today",
-    },
-    {
-      id: 19,
-      title: "Local Startup Raises Millions in Funding",
-      date: "2024-12-19",
-      imgUrl: "images/today_6.jpg",
-      description: "Innovation and determination lead to success.",
-      category: "today",
-    },
-    {
-      id: 20,
-      title: "Environmental Awareness Campaign Launches",
-      date: "2024-12-19",
-      imgUrl: "images/today_7.jpg",
-      description: "Communities come together to protect the planet.",
-      category: "today",
-    },
-    {
-      id: 21,
-      title: "Education Reforms Announced",
-      date: "2024-12-19",
-      imgUrl: "images/today_8.jpg",
-      description: "New policies aim to improve student outcomes nationwide.",
-      category: "today",
-    },
-    {
-      id: 22,
-      title: "Tech Giants Reveal Latest Gadgets",
-      date: "2024-12-19",
-      imgUrl: "images/today_9.jpg",
-      description: "Cutting-edge technology unveiled at the annual expo.",
-      category: "today",
-    },
-    {
-      id: 23,
-      title: "Community Celebrates Cultural Festival",
-      date: "2024-12-19",
-      imgUrl: "images/today_10.jpg",
-      description: "A vibrant showcase of tradition and heritage.",
-      category: "today",
-    },
-  ];
-
   const admissionTimeLine = [
     {
       title: "Registration",
@@ -402,6 +215,10 @@ const page = () => {
     },
   ];
 
+  const latestNews = await getRequest("/news/list");
+  const topExams = await getRequest("/exam/trending");
+  const collegeCoursesList = await getRequest("/course/filter-for-college");
+
   return (
     <>
       <Hero />
@@ -411,13 +228,13 @@ const page = () => {
         data-aos="fade-up"
         className="  md:-mt-10 z-10 -mt-8  both-side-padding !container mx-auto"
       >
-        <HeroBottomCarsouel object={data} />
+        <HeroBottomCarsouel object={latestNews.news} />
       </div>
       {/* <HeroTest/> */}
       {/* <SelectTest/> */}
       <div className="py-5  both-side-padding !container mx-auto">
         <h2 className="text-xl pb-5  font-bold">Top Colleges</h2>
-        <PopularCollegeCourses />
+        <PopularCollegeCourses collegeCoursesList={collegeCoursesList} />
         <PopularCollegesFilled />
         <h2 data-aos="fade-right" className="text-xl mt-5 pt-5 mb-2  font-bold">
           Popular City
@@ -490,7 +307,7 @@ const page = () => {
           >
             <span className="">Exam Preparation</span>
           </h2>
-          <ExamPreParationSlide />
+          <ExamPreParationSlide topExams={topExams.examList || topExams} />
         </div>
       </div>
       <div className=" both-side-padding !container mx-auto">
@@ -519,7 +336,7 @@ const page = () => {
         <h2 data-aos="fade-right" className="text-xl mb-5  font-bold">
           <span className="">Latest</span> News
         </h2>
-        <News object={news} />
+        <News />
       </div>
       <div data-aos="fade-up" className="custom-bg mt-16  ">
         <div className=" flex justify-between !container both-side-padding mx-auto">

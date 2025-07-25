@@ -8,7 +8,8 @@ const News = dynamic(() => import('@/components/MajorComponents/News'));
 const ShortFilter = dynamic(() => import('@/components/MajorComponents/ShortFilter'));
 
 // Regular import for dummyColleges since it's likely a constant
-import dummyColleges from "@/app/constant";
+import PopularCollegesFilled from '@/components/CombinedDetails/PopularCollegesFilled';
+import { getRequest } from '../helperFuncions';
 
 
 export async function generateMetadata() {
@@ -107,7 +108,9 @@ export async function generateMetadata() {
   };
 }
 
-const CollegeList = ({ searchParams }) => {
+const CollegeList = async ({ searchParams }) => {
+  const filterData = await getRequest('/college/filter');
+  
   return (
     <>
       {/* Banner */}
@@ -154,7 +157,7 @@ const CollegeList = ({ searchParams }) => {
       <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
           <div className=" h-full md:max-h-[calc(100vh-93px)] overflow-hidden  pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
-            <MajorFilter filterPageName={'college'} searchParams={searchParams} />
+            <MajorFilter filterData={filterData} filterPageName={'college'} searchParams={searchParams} />
           </div>
           <div className="pt-1 flex-1">
             <CollegeCardsFilled />
@@ -165,9 +168,10 @@ const CollegeList = ({ searchParams }) => {
           data-aos="fade-right"
           className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize "
         >
-          <span className=" ">College Under 100</span> km around your search
+          <span className=" ">Popular Colleges</span>
         </h2>
-        <CollegeCardSlide object={dummyColleges} />
+        {/* <CollegeCardSlide object={dummyColleges} /> */}
+        <PopularCollegesFilled isAll={true} />
       </div>
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2

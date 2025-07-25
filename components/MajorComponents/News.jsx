@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getRequest } from '@/app/helperFuncions';
 
 
 async function fetchNewsCategories() {
@@ -63,27 +64,21 @@ const News = () => {
   const [newsList, setNewsList] = useState([]);
 
  
-  useEffect(() => {
-    const fetchNews = async () => {
-      const news = await fetchNewsData(selectedNewsCategory);
-      setNewsList(news);
-    };
-    fetchNews();
-  }, [selectedNewsCategory]);
+  // useEffect(() => {
+  //   const fetchNews = async () => {
+  //     const news = await fetchNewsData(selectedNewsCategory);
+  //     setNewsList(news);
+  //   };
+  //   fetchNews();
+  // }, [selectedNewsCategory]);
 
   useEffect(() => {
     const fetchCategories = async () => {
-      const categories = await fetchNewsCategories();
+      const categories = await getRequest('/news/category');
       if (categories.length > 0)  {
-        setNewsCategory(
-          categories
-            .filter(c => c.name?.trim())
-            .sort((a, b) => (a.name === "All" ? -1 : b.name === "All" ? 1 : 0))
-        );
-        
-        
-        setSelectedNewsCategory(categories.find(c => c.name === "All")?.id || categories[0]?.id);
-        const news = await fetchNewsData(categories.find(c => c.name === "All")?.id || categories[0]?.id);
+        setNewsCategory(categories);        
+        setSelectedNewsCategory(categories.find(c => c.category === "All")?.id || categories[0]?.id);
+        const news = await fetchNewsData(categories.find(c => c.category === "All")?.id || categories[0]?.id);
         setNewsList(news);
       }
     };
@@ -156,7 +151,7 @@ const News = () => {
               } capitalize whitespace-nowrap relative text-sm md:text-md hover:text-[var(--active-color)] cursor-pointer before:absolute before:bottom-0 before:left-0 before:h-[2px] before:bg-[var(--active-color)] before:w-0 before:transition-all before:duration-300 before:ease-in-out`}
               disabled={selectedNewsCategory === category.id}
             >
-              {category.name} News
+              {category.category} News
             </button>
           ))}
         </div>

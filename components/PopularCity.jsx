@@ -1,6 +1,5 @@
 import { formatString } from "@/app/helperFuncions";
 import Link from "next/link";
-import React from "react";
 
 const PopularCity = ({ object }) => {
   const image_url = process.env.NEXT_PUBLIC_IMAGE_URL;

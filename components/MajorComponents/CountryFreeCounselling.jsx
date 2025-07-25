@@ -1,4 +1,4 @@
-import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
+import { formatString, getRequest, removeDoubleQuotes } from "@/app/helperFuncions";
 import Link from "next/link";
 
 import { FaLongArrowAltRight } from "react-icons/fa";
@@ -27,7 +27,7 @@ const CountryFreeCounselling = async () => {
       return null;
     }
   }
-  const data = await fetchCountyData();
+  const data = await getRequest('/location/country/top');
   const studyAbroadBenefits = [
     "Personalized university recommendations",
     "Internship & Job Assistance",
@@ -36,7 +36,7 @@ const CountryFreeCounselling = async () => {
     "Global Opportunities & Networking",
   ];
 
-  if (!data) return null;
+  if (data.length === 0) return null;
 
   return (
     <div className="flex flex-col md:flex-row w-full gap-5">
@@ -55,19 +55,19 @@ const CountryFreeCounselling = async () => {
           {data.slice(0, 9).map((item, index) => (
             <Link
               data-aos="fade-up"
-              href={`/country_details/${
-                item.id + "-" + formatString(item.name)
+              href={`/countries/${
+                item?.slug
               }`}
               key={index}
               className="flex mt-2 hover:underline items-center gap-3"
             >
               <img
                 loading="lazy"
-                src={`${image_url + "/" + removeDoubleQuotes(item.flag)}`}
-                alt={item.name}
+                src={`${image_url + "/" + item?.flag}`}
+                alt={item?.name}
                 className="w-6 h-6 object-contain rounded-md"
               />
-              <p className="text-md  font-semibold capitalize ">{item.name}</p>
+              <p className="text-md  font-semibold capitalize ">{item?.name}</p>
             </Link>
           ))}
         </div>

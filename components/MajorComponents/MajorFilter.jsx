@@ -1,6 +1,6 @@
 "use client";
 
-import { removeDoubleQuotes } from "@/app/helperFuncions";
+import { getRequest, removeDoubleQuotes } from "@/app/helperFuncions";
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useRef, useState } from "react";
 import { AiOutlineClear } from "react-icons/ai";
@@ -18,6 +18,16 @@ const CollapsibleFilter = ({
   isOpen,
   onOpen,
 }) => {
+  console.log("category", category);
+  console.log("items", items);
+  console.log("searchQuery", searchQuery);
+  console.log("selectedFilters", selectedFilters);
+  console.log("handleSearchChange", handleSearchChange);
+  console.log("handleCheckboxChange", handleCheckboxChange);
+  console.log("isOpen", isOpen);
+
+  if (category === "Application Date") return null;
+
   const [filteredItems, setFilteredItems] = useState([]);
   const contentRef = useRef(null);
 
@@ -40,15 +50,7 @@ const CollapsibleFilter = ({
         className="flex justify-between items-center px-2 pr-4 py-1 bg-gray-100 md:bg-white cursor-pointer"
         // onClick={() => onOpen(category)}
       >
-        <h2 className="text-md capitalize font-semibold">
-          {
-            category.includes("filter") // Check if the category contains "filter"
-              ? category
-                  .replace(/filter/gi, "") // Remove "filter" (case-insensitive)
-                  .replace(/_/g, " ") // Replace underscores with spaces
-              : category.replace(/_/g, " ") // If "filter" is not present, just replace underscores
-          }
-        </h2>
+        <h2 className="text-md capitalize font-semibold">{category}</h2>
         <button>{isOpen ? "−" : "+"}</button>
       </div>
 
@@ -70,7 +72,7 @@ const CollapsibleFilter = ({
             className="w-full mb-2"
           />
           <div className="max-h-[200px] pr-1 overflow-y-auto">
-            {filteredItems.map((item, index) => (
+            {filteredItems?.map((item, index) => (
               <div
                 key={index}
                 // onClick={() => handleCheckboxChange(category, item.id)}
@@ -107,10 +109,24 @@ const CollapsibleFilter = ({
   );
 };
 
+{
+  /* <CollapsibleFilter
+          // key={index}
+          category={filterData[0]?.name}
+          items={filterData[0]?.data}
+          searchQuery={searchQueries[filterData[0]?.name] || ""}
+          selectedFilters={selectedFilters}
+          handleSearchChange={handleSearchChange}
+          handleCheckboxChange={handleCheckboxChange}
+          isOpen={true} // Always open for now, update logic if needed
+          onOpen={handleOpen}
+        /> */
+}
+
 const MajorFilter = ({ filterPageName, searchParams = {} }) => {
   const {
     loadCollegeFilterData,
-    filterData = {}, // Ensure filterData is always an object
+    // filterData = {}, // Ensure filterData is always an object
     isFilterOpen,
     setFilterOpen,
     setCollegeFilter,
@@ -125,31 +141,16 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
   } = useAppStore();
 
   const [selectedFilters, setSelectedFiltersComponent] = useState({});
+  const [filterData, setFilterData] = useState([]);
   const [searchQueries, setSearchQueries] = useState({});
   const [openCategory, setOpenCategory] = useState("stream"); // Default open category
 
-  // Load filter data once when the component mounts
   useEffect(() => {
-    if (!filterData || Object.keys(filterData).length === 0) {
-      if (filterPageName === "college") {
-        loadCollegeFilterData([
-          "tbl_stream",
-          "tbl_course",
-          "tbl_state",
-          "tbl_city",
-        ]);
-      }
-      if (filterPageName === "course") {
-        console.log("starFetching");
-        loadCourseFilterData();
-        console.log("end fetching");
-      }
-    }
-  }, [filterData]);
-
-  useEffect(() => {
-    setIsFilterChange(true);
-    setSelectedFilters(selectedFilters);
+    const hasValue = Object.values(selectedFilters).some((value) => {
+      return value !== "" && value !== null && value !== undefined;
+    });
+    if (hasValue) setIsFilterChange(true);
+    console.log("selectedFilters", selectedFilters);
   }, [selectedFilters]);
 
   useEffect(() => {
@@ -190,13 +191,18 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
     setFilterOpen(false);
   };
 
+  const fetchFilters = async () => {
+    const filters = await getRequest("/college/filter");
+    setFilterData(filters);
+  };
+
   useEffect(() => {
     if (filterPageName === "college") {
       const courseId = searchParams["course_id"] || "";
       const streamId = searchParams["stream_id"] || "";
       const stateId = searchParams["state_id"] || "";
       const cityId = searchParams["city_id"] || "";
-      
+
       if (courseId || streamId || stateId || cityId) setIsFilterChange(true);
 
       setSelectedFiltersComponent((prev) => ({
@@ -206,8 +212,6 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
         state: stateId,
         city: cityId,
       }));
-
-
     }
     if (filterPageName === "course") {
       const degreeId = searchParams["degree_id"] || "";
@@ -222,9 +226,15 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
         stream: streamId,
         duration: stateId,
       }));
-
     }
   }, []);
+
+  useEffect(() => {
+    if (filterData.length === 0) {
+      fetchFilters();
+    }
+  }, [filterData, filterPageName]);
+
   return (
     <div
       className={`fixed ${
@@ -265,20 +275,13 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
         </button>
       </div>
 
-      <div className="overflow-y-auto max-h-[calc(100vh-140px)]">
-        {Object.entries(filterData).map(([category, items]) => (
-          <CollapsibleFilter
-            key={category}
-            category={category}
-            items={items}
-            searchQuery={searchQueries[category] || ""}
-            selectedFilters={selectedFilters}
-            handleSearchChange={handleSearchChange}
-            handleCheckboxChange={handleCheckboxChange}
-            isOpen={true} // Always open for now, update logic if needed
-            onOpen={handleOpen}
-          />
+      <div className="overflow-y-auto bg-red-700 max-h-[calc(100vh-140px)]">
+        <p>filterData</p>
+        {filterData.map((item, index) => (
+          <div key={index}>Filters - {index}</div>
         ))}
+
+        <p>filterData11</p>
       </div>
     </div>
   );

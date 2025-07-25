@@ -11,24 +11,12 @@ import { removeDoubleQuotes } from "@/app/helperFuncions";
 // Dynamic import for potentially heavier custom component
 const SmButton = dynamic(() => import("../SmButton"));
 
-
-const PopularCollegeCourses = () => {
-  const {
-    courseNameList,
-    fetchCourseNameList,
-    setActiveCourseId,
-    activeCourseId,
-  } = useAppStore();
+const PopularCollegeCourses = ({ collegeCoursesList }) => {
+  const { setActiveCourseId, activeCourseId } = useAppStore();
 
   const scrollContainerRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
-
-  useEffect(() => {
-    if (courseNameList.length === 0) {
-      fetchCourseNameList();
-    }
-  }, []);
 
   useEffect(() => {
     const checkScrollability = () => {
@@ -58,19 +46,16 @@ const PopularCollegeCourses = () => {
         );
       };
     }
-  }, [courseNameList]);
+  }, [collegeCoursesList]);
 
-  if (courseNameList.length === 0) return null;
-
- 
+  if (collegeCoursesList.length === 0) return null;
 
   function course(id) {
     if (!id) return "All";
-    const course = courseNameList.find((course) => course.id === id);
+    const course = collegeCoursesList.find((course) => course.id === id);
     return (
-      (course?.course_short_name &&
-        removeDoubleQuotes(course.course_short_name)) ||
-      removeDoubleQuotes(course?.course_name)
+      (course?.shortName && removeDoubleQuotes(course.shortName)) ||
+      removeDoubleQuotes(course?.name)
     );
   }
 
@@ -87,7 +72,7 @@ const PopularCollegeCourses = () => {
   };
 
   return (
-    <div data-aos='fade-up' className="flex items-center gap-2 w-full">
+    <div data-aos="fade-up" className="flex items-center gap-2 w-full">
       {/* Show left button only if scrollable */}
       {canScrollLeft && (
         <button
@@ -112,15 +97,17 @@ const PopularCollegeCourses = () => {
             }`}
           />
           {/* Scrollable Course List */}
-          {courseNameList.map((course, index) => (
+          {collegeCoursesList.map((course, index) => (
             <SmButton
               key={index}
               onClickC={setActiveCourseId}
               id={course.id}
               object={
-                (course.course_short_name &&
-                  removeDoubleQuotes(course.course_short_name)) ||
-                removeDoubleQuotes(course.course_name)
+                ((course.shortName && removeDoubleQuotes(course.shortName)) ||
+                  removeDoubleQuotes(course.name)) +
+                "  (" +
+                course.collegeCount +
+                ")"
               }
               className={`${
                 activeCourseId === course.id

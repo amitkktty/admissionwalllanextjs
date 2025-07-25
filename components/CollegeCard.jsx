@@ -31,7 +31,7 @@ const CollegeCard = ({ object }) => {
                 className=" aspect-square size-[45px] object-cover  rounded-xl"
               />
               <div>
-                <p className="   text-sm leading-4">{object.popular_name}</p>
+                <p className="   text-sm leading-4">{object.popular_name || object.college_name}</p>
                 <div className="flex justify-between items-start -ml-2 mt-1 mr-3 ">
                   <p className="text-[12px] justify-center whitespace-nowrap items-center flex">
                     <MapPin className="h-3" />
@@ -62,7 +62,7 @@ const CollegeCard = ({ object }) => {
             {object.popular_courses &&
               removeDoubleQuotes(object.popular_courses)}
             {!removeDoubleQuotes(object.popular_courses) &&
-              removeDoubleQuotes(object.courses[0].course_name)}
+              removeDoubleQuotes(object.courses[0].name)}
             <div className={`inline-block course-num `}>
               <button
                 className={`outline-none pl-1 text-[14px] font-bold  border-none font-sans text-[var(--active-color)] cursor-pointer`}
@@ -82,7 +82,7 @@ const CollegeCard = ({ object }) => {
                         className="hover:underline hover:font-semibold text-[var(--active-color)]"
                       >
                         <li className=" text-wrap mb-1 text-sm  cursor-pointer ">
-                          {removeDoubleQuotes(item.course_name)}
+                          {removeDoubleQuotes(item.name)}
                         </li>
                       </Link>
                     ))}
@@ -93,15 +93,15 @@ const CollegeCard = ({ object }) => {
           </h4>
           <p className="flex text-md gap-1 justify-center items-center">
             <FaStar className="text-yellow-500 text-md" />
-            {object.rating || 5}/10
+            {object.rating}/10
           </p>
         </div>
         <div className=" mt-2  font-sans pb-2 text-xs flex justify-between px-4">
           <h4 className="text-[var(--active-color)] font-semibold">
             <span className=" text-xs text-black capitalize">
-              {removeDoubleQuotes(object.fee_duration || "1st Yr Fees")}
+              {removeDoubleQuotes(object.popular_course_fee_duration || "1st Yr Fees")}
             </span>{" "}
-            {removeDoubleQuotes(object.fee || 50000)}
+            {removeDoubleQuotes(object.popular_course_fee || 50000)}
           </h4>
           <p className="flex gap-1 justify-center items-center font-[500]  text-[var(--muted-color)]">
             <span className="text-[var(--active-color)] ">
