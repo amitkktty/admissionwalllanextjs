@@ -1,16 +1,23 @@
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
 // Dynamically import components
-const CollegeCardsFilled = dynamic(() => import('@/components/CombinedDetails/CollegeCardsFilled'));
-const CollegeCardSlide = dynamic(() => import('@/components/MajorComponents/CollegeCardSlide'));
-const MajorFilter = dynamic(() => import('@/components/MajorComponents/MajorFilter'));
-const News = dynamic(() => import('@/components/MajorComponents/News'));
-const ShortFilter = dynamic(() => import('@/components/MajorComponents/ShortFilter'));
+const CollegeCardsFilled = dynamic(() =>
+  import("@/components/CombinedDetails/CollegeCardsFilled")
+);
+const CollegeCardSlide = dynamic(() =>
+  import("@/components/MajorComponents/CollegeCardSlide")
+);
+const MajorFilter = dynamic(() =>
+  import("@/components/MajorComponents/MajorFilter")
+);
+const News = dynamic(() => import("@/components/MajorComponents/News"));
+const ShortFilter = dynamic(() =>
+  import("@/components/MajorComponents/ShortFilter")
+);
 
 // Regular import for dummyColleges since it's likely a constant
-import PopularCollegesFilled from '@/components/CombinedDetails/PopularCollegesFilled';
-import { getRequest } from '../helperFuncions';
-
+import PopularCollegesFilled from "@/components/CombinedDetails/PopularCollegesFilled";
+import SetFilterPageName from "@/components/Common/SetFilterPageName";
 
 export async function generateMetadata() {
   const frontend_url =
@@ -18,7 +25,8 @@ export async function generateMetadata() {
   const default_img = `${frontend_url}/meta_img/default.webp`;
   const url = `${frontend_url}/colleges`;
 
-  const title = "Top Colleges in India 2025 – Explore Engineering, Medical, & More | AdmissionWala";
+  const title =
+    "Top Colleges in India 2025 – Explore Engineering, Medical, & More | AdmissionWala";
   const description =
     "Search and compare top colleges in India for engineering, medical, management & more. Get details on fees, admissions, cutoffs, placements & apply directly via AdmissionWala.";
 
@@ -95,7 +103,7 @@ export async function generateMetadata() {
       type: "website",
     },
     twitter: {
-      card:  default_img,
+      card: default_img,
       title,
       description,
       images: [default_img],
@@ -109,8 +117,6 @@ export async function generateMetadata() {
 }
 
 const CollegeList = async ({ searchParams }) => {
-  const filterData = await getRequest('/college/filter');
-  
   return (
     <>
       {/* Banner */}
@@ -157,7 +163,11 @@ const CollegeList = async ({ searchParams }) => {
       <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
           <div className=" h-full md:max-h-[calc(100vh-93px)] overflow-hidden  pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
-            <MajorFilter filterData={filterData} filterPageName={'college'} searchParams={searchParams} />
+            <MajorFilter />
+            <SetFilterPageName
+              pageName={"college"}
+              searchParams={searchParams}
+            />
           </div>
           <div className="pt-1 flex-1">
             <CollegeCardsFilled />

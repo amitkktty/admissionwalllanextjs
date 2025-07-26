@@ -309,7 +309,7 @@ const CountryDetailsPage = () => {
           {countryData.testimonials.map((testimonial, idx) => (
             <div key={idx} className="bg-[var(--lighter-bg-color)] p-6 rounded shadow flex flex-col items-center text-center">
               <img src={testimonial.avatar} alt={testimonial.name} className="w-16 h-16 rounded-full mb-2 border-2 border-[var(--active-color)]" />
-              <p className="italic text-[var(--muted-color)] mb-2">"{testimonial.text}"</p>
+              <p className="italic text-[var(--muted-color)] mb-2">{testimonial.text}</p>
               <span className="font-bold text-[var(--active-color)]">{testimonial.name}</span>
               <span className="text-xs text-[var(--muted-color)]">{testimonial.country}</span>
             </div>

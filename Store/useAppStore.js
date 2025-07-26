@@ -245,6 +245,8 @@ const useAppStore = create((set) => ({
   // filter Releated
 
   filterPageName: "",
+  filterSearchParams: {},
+  setFilterSearchParams: (params) => set({ filterSearchParams: params }),
   setFilterPageName: (name) => set({ filterPageName: name }),
 
   selectedFilters: {},

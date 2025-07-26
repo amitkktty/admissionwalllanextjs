@@ -18,23 +18,17 @@ const CollapsibleFilter = ({
   isOpen,
   onOpen,
 }) => {
-  console.log("category", category);
-  console.log("items", items);
-  console.log("searchQuery", searchQuery);
-  console.log("selectedFilters", selectedFilters);
-  console.log("handleSearchChange", handleSearchChange);
-  console.log("handleCheckboxChange", handleCheckboxChange);
-  console.log("isOpen", isOpen);
-
-  if (category === "Application Date") return null;
-
-  const [filteredItems, setFilteredItems] = useState([]);
+  // Move hooks to the top level, not inside any condition
+  const [filteredItems, setFilteredItems] = useState(items);
   const contentRef = useRef(null);
 
+  // Early return for Application Date
+  if (category === "Application Date") return null;
+
   // Update the filteredItems when items prop changes
-  useEffect(() => {
-    setFilteredItems(items);
-  }, [items]);
+  // useEffect(() => {
+  //   setFilteredItems(items);
+  // }, [items]);
 
   const handleSearchInputChange = (event) => {
     const query = event.target.value.toLowerCase();
@@ -90,7 +84,7 @@ const CollapsibleFilter = ({
                   value={selectedFilters[category] === item.id ? "" : item.id} // Toggle value for double click
                 />
                 <label
-                  onClick={() => handleCheckboxChange(category, item.id)}
+                  // onClick={() => handleCheckboxChange(category, item.id)}
                   htmlFor={`${category}-${index}`}
                   className="flex justify-between text-sm w-full pt-[2px] cursor-pointer"
                 >
@@ -109,41 +103,22 @@ const CollapsibleFilter = ({
   );
 };
 
-{
-  /* <CollapsibleFilter
-          // key={index}
-          category={filterData[0]?.name}
-          items={filterData[0]?.data}
-          searchQuery={searchQueries[filterData[0]?.name] || ""}
-          selectedFilters={selectedFilters}
-          handleSearchChange={handleSearchChange}
-          handleCheckboxChange={handleCheckboxChange}
-          isOpen={true} // Always open for now, update logic if needed
-          onOpen={handleOpen}
-        /> */
-}
-
-const MajorFilter = ({ filterPageName, searchParams = {} }) => {
+const MajorFilter = () => {
   const {
-    loadCollegeFilterData,
-    // filterData = {}, // Ensure filterData is always an object
     isFilterOpen,
     setFilterOpen,
-    setCollegeFilter,
-    setCollegeData,
-    colleges,
     setIsFilterChange,
-
     setSelectedFilters,
-    collegeSelectedFilters,
-    loadCourseFilterData,
     toggleEmptyFiltersData,
+    filterSearchParams,
+    filterPageName,
   } = useAppStore();
 
   const [selectedFilters, setSelectedFiltersComponent] = useState({});
   const [filterData, setFilterData] = useState([]);
   const [searchQueries, setSearchQueries] = useState({});
   const [openCategory, setOpenCategory] = useState("stream"); // Default open category
+  const searchParams = filterSearchParams || {};
 
   useEffect(() => {
     const hasValue = Object.values(selectedFilters).some((value) => {
@@ -151,12 +126,7 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
     });
     if (hasValue) setIsFilterChange(true);
     console.log("selectedFilters", selectedFilters);
-  }, [selectedFilters]);
-
-  useEffect(() => {
-    toggleEmptyFiltersData();
-    setSelectedFilters({});
-  }, [filterPageName]);
+  }, [selectedFilters, setIsFilterChange]);
 
   const handleCheckboxChange = (category, itemId) => {
     if (!category) return;
@@ -191,13 +161,20 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
     setFilterOpen(false);
   };
 
-  const fetchFilters = async () => {
-    const filters = await getRequest("/college/filter");
-    setFilterData(filters);
-  };
-
   useEffect(() => {
+    if (filterPageName) {
+      toggleEmptyFiltersData();
+      setSelectedFilters({});
+    }
+
+    const fetchFilterData = async () => {
+      const filterDataResponse = await getRequest(`/${filterPageName}/filter`);
+      setFilterData(filterDataResponse);
+    };
+    if (filterData.length === 0 && filterPageName) fetchFilterData();
+
     if (filterPageName === "college") {
+      fetchFilterData();
       const courseId = searchParams["course_id"] || "";
       const streamId = searchParams["stream_id"] || "";
       const stateId = searchParams["state_id"] || "";
@@ -227,13 +204,7 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
         duration: stateId,
       }));
     }
-  }, []);
-
-  useEffect(() => {
-    if (filterData.length === 0) {
-      fetchFilters();
-    }
-  }, [filterData, filterPageName]);
+  }, [filterPageName]);
 
   return (
     <div
@@ -275,13 +246,20 @@ const MajorFilter = ({ filterPageName, searchParams = {} }) => {
         </button>
       </div>
 
-      <div className="overflow-y-auto bg-red-700 max-h-[calc(100vh-140px)]">
-        <p>filterData</p>
+      <div className="overflow-y-auto max-h-[calc(100vh-140px)]">
         {filterData.map((item, index) => (
-          <div key={index}>Filters - {index}</div>
+          <CollapsibleFilter
+            key={index}
+            category={item?.name}
+            items={item?.data}
+            searchQuery={searchQueries[item?.name] || ""}
+            selectedFilters={selectedFilters}
+            handleSearchChange={handleSearchChange}
+            handleCheckboxChange={handleCheckboxChange}
+            isOpen={true} // Always open for now, update logic if needed
+            onOpen={handleOpen}
+          />
         ))}
-
-        <p>filterData11</p>
       </div>
     </div>
   );
