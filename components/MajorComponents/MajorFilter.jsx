@@ -8,6 +8,7 @@ import { FiFilter } from "react-icons/fi";
 import { VscGitStashApply } from "react-icons/vsc";
 import { Input } from "../ui/input";
 import CourseFeeRangeSelector from "./CourseFeeRangeSelector";
+import FilterLoading from "../Common/FilterLoading";
 
 const CollapsibleFilter = ({
   category,
@@ -80,12 +81,8 @@ const CollapsibleFilter = ({
                   id={`${category}-${index}`}
                   className="size-4 cursor-pointer"
                   checked={selectedFilters[category?.toLowerCase()] === item.id} // Check if the category has this item.id
-            
                 />
-                <label
-                
-                  className="flex justify-between text-sm w-full  cursor-pointer"
-                >
+                <label className="flex justify-between text-sm w-full  cursor-pointer">
                   <span>
                     {removeDoubleQuotes(item.name)}
                     {category === "duration" && " years"}
@@ -118,6 +115,7 @@ const MajorFilter = () => {
   const [searchQueries, setSearchQueries] = useState({});
   const [openCategory, setOpenCategory] = useState("stream"); // Default open category
   const searchParams = filterSearchParams || {};
+  const [isFilterLoading, setIsFilterLoading] = useState(false);
 
   useEffect(() => {
     const hasValue = Object.values(selectedFilters).some((value) => {
@@ -164,9 +162,10 @@ const MajorFilter = () => {
 
   useEffect(() => {
     const fetchFilterData = async () => {
+      setIsFilterLoading(true);
       const filterDataResponse = await getRequest(`/${filterPageName}/filter`);
-      console.log("filterDataResponse", filterDataResponse);
       setFilterData(filterDataResponse);
+      setIsFilterLoading(false);
     };
     if (filterPageName) {
       setFilterData([]);
@@ -208,7 +207,7 @@ const MajorFilter = () => {
     }
   }, [filterPageName]);
 
-  
+  if (isFilterLoading) return <FilterLoading />;
 
   return (
     <div

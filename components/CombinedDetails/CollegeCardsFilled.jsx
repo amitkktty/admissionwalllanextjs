@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 // Dynamically import components
 const CollegeListingCard = dynamic(() => import("../CollegeListingCard"));
 const CustomLoading = dynamic(() => import("../CustomLoading"));
-const SearchResults = dynamic(() => import("../MajorComponents/SearchResults"));
+
 const NoResultFound = dynamic(() => import("../NoResultFound"));
 const SearchDropdown = dynamic(() => import("../test/SearchDropdown"));
 
@@ -33,7 +33,6 @@ const CollegeCardsFilled = () => {
     if (fetchId) {
       clearTimeout(fetchId);
     }
-    console.log(selectedFilters, "selectedFilters");
     if (currentPage === 0) {
       setIsLoading(true);
       const data = await getRequest(api);
@@ -120,7 +119,7 @@ const CollegeCardsFilled = () => {
       )}
 
       {/* College Cards */}
-      <div className={`${isGridMode && "md:columns-2"}`}>
+      <div className={`grid gap-5 ${isGridMode && " md:grid-cols-2"}`}>
         {colleges.map((college, index) => (
           <CollegeListingCard
             key={index}

@@ -1,71 +1,138 @@
-'use client';
-import dynamic from 'next/dynamic';
+"use client";
+import dynamic from "next/dynamic";
 
 // Dynamically import components
 const ExamListingCard = dynamic(() => import("../ExamListingCard"));
-const SearchResults = dynamic(() => import("../MajorComponents/SearchResults"));
 const SearchDropdown = dynamic(() => import("../test/SearchDropdown"));
 
 // Regular imports for other modules
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
-import { FaListUl } from "react-icons/fa6";
-import { IoGridOutline } from "react-icons/io5";
+import CustomLoading from "../CustomLoading";
+import { getRequest } from "@/app/helperFuncions";
+import NoResultFound from "../NoResultFound";
+import LoadingButton from "../Common/LoadingButton";
 
 const ExamCardsFilled = () => {
-  
-  const { fetchExams, toggleEmptyExams, exams } = useAppStore();
+  const { selectedFilters, setSelectedFilters } = useAppStore();
+
+  const defaultApi = `/exam/list?limit=10`;
+
+  const [exams, setExams] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [totalCount, setTotalCount] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0);
+
+  const [isGridMode, setIsGridMode] = useState(false);
+
+  let fetchId = null;
+  const fetchData = async (api = defaultApi) => {
+    if (fetchId) {
+      clearTimeout(fetchId);
+    }
+    if (currentPage === 0) {
+      setIsLoading(true);
+      const data = await getRequest(api);
+      setExams(data.examList || []);
+      setTotalCount(data.totalCounts || 0);
+      setTotalPages(data.totalPages || 0);
+      setCurrentPage(data.page || 1);
+      setIsLoading(false);
+      return;
+    }
+
+    fetchId = setTimeout(async () => {
+      setIsLoading(true);
+
+      const data = await getRequest(api);
+      if (isLoadingMore) {
+        // Ensure each college has a unique key/id (e.g., by id or slug)
+        // const mergedColleges = [...colleges, ...data.colleges].reduce((acc, curr) => {
+        //   // Use 'id' as unique key, fallback to 'slug' if needed
+        //   const key = curr.id || curr.slug;
+        //   if (!acc.map.has(key)) {
+        //     acc.map.set(key, true);
+        //     acc.list.push(curr);
+        //   }
+        //   return acc;
+        // }, { list: [], map: new Map() }).list;
+        // setColleges(mergedColleges);
+
+        setExams([...exams, ...data.examList]);
+      } else {
+        setExams(data.examList || []);
+        setTotalCount(data.totalCounts || 0);
+        setTotalPages(data.totalPages || 0);
+      }
+      setCurrentPage(data.page || 1);
+      setIsLoading(false);
+      setIsLoadingMore(false);
+    }, 300);
+  };
 
   useEffect(() => {
-    if (exams.length === 0) {
-      fetchExams();
-    }
+    fetchData();
   }, []);
 
-  
-  const [isGridMode, setIsGridMode] = useState(false);
+  useEffect(() => {
+    let url = "";
+    if (Object.keys(selectedFilters).length > 0) {
+      Object.entries(selectedFilters).forEach(([key, value]) => {
+        url += `&${key}=${value}`;
+      });
+    }
+    if (url) fetchData(defaultApi + url);
+  }, [selectedFilters]);
+
+  // Load more exams
+  const handleLoadMore = () => {
+    setIsLoadingMore(true);
+    setSelectedFilters({ ...selectedFilters, page: currentPage + 1 });
+  };
+
+  if (isLoading && exams.length === 0) return <CustomLoading />;
 
   return (
     <>
-      <div className="flex mb-3 sticky z-10 top-[93px] bg-gradient-to-bl from-[#ececff] to-[#d7f7d7]  py-2 gap-2">
-        <div className="text-2xl hidden md:flex bg-white text-[var(--active-color)] rounded-md gap-2 items-center justify-center">
-          <div
-            onClick={() => setIsGridMode(false)}
-            className={`p-2 cursor-pointer ${
-              !isGridMode && "bg-[var(--active-color)] text-white"
-            } rounded-md`}
-          >
-            <FaListUl />
-          </div>
-          <div
-            onClick={() => setIsGridMode(true)}
-            className={`p-2 cursor-pointer ${
-              isGridMode && "bg-[var(--active-color)] text-white"
-            } rounded-md`}
-          >
-            <IoGridOutline />
-          </div>
-        </div>
-        <div className="flex-1 relative">
-          <SearchDropdown page="exam" />
-          <SearchResults />
-        </div>
-       {/* 
-        <span className=" hidden md:block">
-          <ShortFilter />
-        </span> */}
-      </div>
-      <div className={`grid ${isGridMode && "grid-cols-2"} gap-3 mt-3`}>
-        {exams.map((exam, index) => (
+      {/* Top filters and controls */}
+      <SearchDropdown
+        page="exam"
+        isLoading={isLoading}
+        isGridMode={isGridMode}
+        setIsGridMode={setIsGridMode}
+      />
+
+      {!exams.length && <NoResultFound />}
+      {/* Exam count display */}
+      {exams.length > 0 && !isLoading && (
+        <p className="text-md -mt-3 mb-3 font-semibold">
+          Showing{" "}
+          <span className="text-[var(--active-color)]">{exams.length}</span> out
+          of <span className="text-[var(--active-color)]">{totalCount}</span>{" "}
+          Exams
+        </p>
+      )}
+
+      {/* Exam Cards */}
+      <div className={`grid gap-5 ${isGridMode && " md:grid-cols-2"}`}>
+        {exams.slice(0,4).map((exam, index) => (
           <ExamListingCard key={index} object={exam} gridMode={isGridMode} />
         ))}
       </div>
-      {/* load more button */}
-      {/* <div className="flex justify-center mt-5 my-4">
-        <button className="py-2 px-3  whitespace-nowrap text-xs  border border-[var(--active-color)] text-[var(--active-color)] hover:text-white hover:bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-raleway font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize ">
-          Load More Exmas
-        </button>
-      </div> */}
+
+      {/* Load More Button */}
+
+      <div className="flex justify-center mt-5 my-4">
+        {totalPages > currentPage && (
+          <LoadingButton
+            onClick={handleLoadMore}
+            isLoading={isLoadingMore}
+            text="Load More Exams"
+          />
+        )}
+      </div>
     </>
   );
 };

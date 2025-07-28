@@ -180,7 +180,6 @@ const CollegeList = async ({ searchParams }) => {
         >
           <span className=" ">Popular Colleges</span>
         </h2>
-        {/* <CollegeCardSlide object={dummyColleges} /> */}
         <PopularCollegesFilled isAll={true} />
       </div>
       <div className=" mt-5 both-side-padding !container mx-auto">

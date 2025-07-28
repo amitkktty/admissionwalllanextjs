@@ -1,4 +1,7 @@
+import PopularCollegesFilled from "@/components/CombinedDetails/PopularCollegesFilled";
 import SetFilterPageName from "@/components/Common/SetFilterPageName";
+import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
+import TrendingExams from "@/components/TrendingExams";
 import dynamic from "next/dynamic";
 
 // Dynamically import components
@@ -216,6 +219,7 @@ const page = ({ searchParams }) => {
           </div>
         </div>
       </div>
+
       <div className="sticky md:hidden top-[55px] z-10 bg-white shadow-md">
         <ShortFilter />
       </div>
@@ -225,41 +229,48 @@ const page = ({ searchParams }) => {
             <SetFilterPageName pageName={"exam"} searchParams={searchParams} />
             <MajorFilter />
           </div>
-          <div className=" w-full pt-1 md:w-[75%]">
+          <div className="  flex-1">
             <ExamCardsFilled />
-
-            <div>
-              <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
-                <div
-                  data-aos="fade-right"
-                  className="w-full order-2 bg-white md:order-none border px-2 py-4 md:px-4 rounded-lg h-full"
-                >
-                  <TrendingCourses />
-                </div>
-                <div
-                  data-aos="fade-left"
-                  className="w-full order-1 bg-white border px-2 py-4 md:px-4 rounded-lg h-full"
-                >
-                  {/* <TrendingExams /> */}
-                </div>
-              </div>
-            </div>
-
-            <div className="my-5">
-              <h2
-                data-aos="fade-right"
-                data-aos-delay="100"
-                className="text-xl mb-3  font-bold"
-              >
-                <span className="">Previous Year Question Papers</span>
-              </h2>
-              <PreviousExamPaperSlider object={previousYearQuestionPapers} />
-            </div>
           </div>
         </div>
       </div>
-      <div className="my-5">
-        <RecommendedColleges />
+
+      <AskQuestionSection />
+      <div className="both-side-padding !container mx-auto">
+        <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
+          <div
+            data-aos="fade-right"
+            className="w-full order-2 bg-white md:order-none border px-2 py-4 md:px-4 rounded-lg h-full"
+          >
+            <TrendingCourses />
+          </div>
+          <div
+            data-aos="fade-left"
+            className="w-full order-1 bg-white border px-2 py-4 md:px-4 rounded-lg h-full"
+          >
+            <TrendingExams />
+          </div>
+        </div>
+        <div className="my-5">
+          <h2
+            data-aos="fade-right"
+            data-aos-delay="100"
+            className="text-xl mb-3  font-bold"
+          >
+            <span className="">Previous Year Question Papers</span>
+          </h2>
+          <PreviousExamPaperSlider object={previousYearQuestionPapers} />
+        </div>
+      </div>
+
+      <div className=" mt-5 both-side-padding !container mx-auto">
+        <h2
+          data-aos="fade-right"
+          className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize "
+        >
+          <span className=" ">Popular Colleges</span>
+        </h2>
+        <PopularCollegesFilled isAll={true} />
       </div>
     </>
   );

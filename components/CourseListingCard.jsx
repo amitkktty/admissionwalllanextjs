@@ -16,7 +16,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
         <FaHeart className="hidden group-hover:block" />
       </span>
       <div
-        className={`bg-white  mb-3 p-2 rounded-lg flex-col ${
+        className={`bg-white  p-2 rounded-lg flex-col ${
           !gridMode && "md:flex-row"
         } flex gap-2`}
       >
@@ -27,13 +27,13 @@ const CourseListingCard = ({ object, gridMode = false }) => {
         >
           <h3
             className={`text-[var(--active-color)] ${
-              object?.course_short_name?.includes("+") ||
-              object?.course_name?.includes("+")
+              object?.shortName?.includes("+") ||
+              object?.name?.includes("+")
                 ? "text-lg"
                 : "text-2xl"
             } font-semibold`}
           >
-            {removeDoubleQuotes(object.course_short_name || "")}
+            {removeDoubleQuotes(object.shortName || "")}
           </h3>
         </div>
         <div className="flex-1">
@@ -43,7 +43,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
             }`}
             className="text-lg hover:underline font-bold"
           >
-            {removeDoubleQuotes(object.course_name)}
+            {removeDoubleQuotes(object.name)}
           </Link>
           <div
             className={`text-sm pb-2 text-[var(--muted-color)] flex flex-col ${
@@ -58,7 +58,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
             </p>
             <p>
               <span className="text-black font-semibold">Average Fees :</span>{" "}
-              {removeDoubleQuotes(object.average_fee) || `Coming Soon`}
+              {removeDoubleQuotes(object.averageFee) || `Coming Soon`}
             </p>
           </div>
           <div className="h-[1px] w-full bg-slate-200"></div>
@@ -68,16 +68,16 @@ const CourseListingCard = ({ object, gridMode = false }) => {
             <p className="text-sm">
               <span
                 className={`!line-clamp-2 md:leading-4 text-[var(--muted-color)]  ${
-                  removeDoubleQuotes(object.course_short_description) &&
+                  removeDoubleQuotes(object.shortDesc) &&
                   !gridMode
                     ? "md:mb-7"
                     : "md:mb-0"
                 } ${
-                  removeDoubleQuotes(object.course_short_description) &&
+                  removeDoubleQuotes(object.shortDesc) &&
                   gridMode &&
                   "md:mb-12"
                 } ${
-                  !removeDoubleQuotes(object.course_short_description) &&
+                  !removeDoubleQuotes(object.shortDesc) &&
                   gridMode &&
                   "md:mb-12"
                 }
@@ -85,7 +85,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                  relative`}
               >
                 <span>
-                  {removeDoubleQuotes(object.course_short_description) ||
+                  {removeDoubleQuotes(object.shortDesc) ||
                     "Coming Soon"}
                 </span>
               </span>
@@ -98,7 +98,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                   : " md:justify-between md:items-end md:flex-row md:-bottom-2"
               } left-0 right-2 w-full flex flex-col ${
                 !gridMode &&
-                !removeDoubleQuotes(object.course_short_description) &&
+                !removeDoubleQuotes(object.shortDesc) &&
                 "md:!-bottom-12"
               } gap-2`}
             >
@@ -107,19 +107,19 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                   gridMode ? "flex" : "md:hidden"
                 } gap-2 text-xs font-semibold text-[var(--active-color)]`}
               >
-                {object.colleges &&
-                  object.colleges.length > 0 &&
-                  object.colleges.slice(0, 1).map((college, index) => (
+                {object?.colleges &&
+                  object?.colleges.length > 0 &&
+                  object?.colleges.slice(0, 1).map((college, index) => (
                     <Link
                       key={index}
                       href={`/colleges/${college.slug}`}
                       className=" hover:underline"
                     >
-                      {college.college_name}
-                      {object.colleges.length > index + 1 && <span>,</span>}
+                      {college.name}
+                      {object?.colleges.length > index + 1 && <span>,</span>}
                     </Link>
                   ))}
-                {object.college_count - 2 > 0 && (
+                {object.remaining_colleges - 2 > 0 && (
                   <Link
                     href={`/colleges?course_id=${object.id}`}
                     //   href={`/courses/${
@@ -130,7 +130,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                     and{" "}
                     <span className=" underline">
                       <span className="font-bold">
-                        {object.college_count + 2}
+                        {object.remaining_colleges + 2}
                       </span>{" "}
                       more
                     </span>
@@ -139,19 +139,19 @@ const CourseListingCard = ({ object, gridMode = false }) => {
               </div>
               {!gridMode && (
                 <div className="hidden md:flex gap-2 text-xs font-semibold whitespace-nowrap text-[var(--active-color)]">
-                  {object.colleges &&
-                    object.colleges.length > 0 &&
-                    object.colleges.slice(0, 2).map((college, index) => (
+                  {object?.colleges &&
+                    object?.colleges.length > 0 &&
+                    object?.colleges.slice(0, 2).map((college, index) => (
                       <Link
                         key={index}
                         href={`/colleges/${college.slug}`}
                         className=" hover:underline"
                       >
-                        {college.college_name}
-                        {object.colleges.length > index + 1 && <span>,</span>}
+                        {college.name}
+                        {object?.colleges.length > index + 1 && <span>,</span>}
                       </Link>
                     ))}
-                  {object.college_count > 0 && (
+                  {object.remaining_colleges > 0 && (
                     <Link
                       href={`/colleges?course_id=${object.id}`}
                       //   href={`/courses/${
@@ -163,7 +163,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
                       and{" "}
                       <span className=" underline ">
                         <span className="font-bold">
-                          {object.college_count + 1}
+                          {object.remaining_colleges + 1}
                         </span>{" "}
                         more
                       </span>

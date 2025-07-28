@@ -19,7 +19,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
       transition={{ duration: 0.5 }}
       viewport={{ once: false, amount: 0.1 }}
       data-aos="fade-up"
-      className={`relative overflow-hidden mb-3 border bg-white rounded-lg p-2 ${
+      className={`relative overflow-hidden border bg-white rounded-lg p-2 ${
         GridMode ? "md:p-2" : "md:p-3"
       }`}
     >

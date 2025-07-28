@@ -4,15 +4,13 @@ import dynamic from "next/dynamic";
 // Dynamically import components
 const CourseListingCard = dynamic(() => import("../CourseListingCard"));
 const CustomLoading = dynamic(() => import("../CustomLoading"));
-const SearchResults = dynamic(() => import("../MajorComponents/SearchResults"));
 const NoResultFound = dynamic(() => import("../NoResultFound"));
 const SearchDropdown = dynamic(() => import("../test/SearchDropdown"));
 
 // Regular imports for other modules
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
-import { FaListUl } from "react-icons/fa";
-import { IoGridOutline } from "react-icons/io5";
+
 import { getRequest } from "@/app/helperFuncions";
 import LoadingButton from "../Common/LoadingButton";
 
@@ -35,7 +33,7 @@ const CourseCardsFilled = () => {
     if (fetchId) {
       clearTimeout(fetchId);
     }
-    console.log(selectedFilters, "selectedFilters");
+
     if (currentPage === 0) {
       setIsLoading(true);
       const data = await getRequest(api);
@@ -121,7 +119,7 @@ const CourseCardsFilled = () => {
       )}
 
       {/* Course Cards */}
-      <div className={`${isGridMode && "md:columns-2"}`}>
+      <div className={`grid gap-5 ${isGridMode && " md:grid-cols-2"}`}>
         {courses.map((course, index) => (
           <CourseListingCard
             key={index}

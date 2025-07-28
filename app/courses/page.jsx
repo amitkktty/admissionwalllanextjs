@@ -1,3 +1,4 @@
+import PopularCollegesFilled from "@/components/CombinedDetails/PopularCollegesFilled";
 import SetFilterPageName from "@/components/Common/SetFilterPageName";
 import dynamic from "next/dynamic";
 
@@ -168,9 +169,17 @@ const page = ({ searchParams }) => {
         </div>
       </div>
       <AskQuestionSection />
-      <RecommendedColleges />
 
       <div className=" mt-5 both-side-padding !container mx-auto">
+        <div className=" mb-5">
+          <h2
+            data-aos="fade-right"
+            className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize "
+          >
+            <span className=" ">Popular Colleges</span>
+          </h2>
+          <PopularCollegesFilled isAll={true} />
+        </div>
         <h2 className="text-lg mb-5 font-raleway font-bold">
           <span className="">College</span> Related News
         </h2>
