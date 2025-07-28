@@ -250,22 +250,22 @@ const MajorFilter = () => {
       </div>
 
       <div className="overflow-y-auto max-h-[calc(100vh-140px)]">
-        {filterData.map((item, index) => (
-          
-          <>
-            <CollapsibleFilter
-              key={index}
-              category={item?.name}
-              items={item?.data || []}
-              searchQuery={searchQueries[item?.name] || ""}
-              selectedFilters={selectedFilters}
-              handleSearchChange={handleSearchChange}
-              handleCheckboxChange={handleCheckboxChange}
-              isOpen={true} // Always open for now, update logic if needed
-              onOpen={handleOpen}
-            />
-          </>
-        ))}
+        {filterData?.length > 0 &&
+          filterData?.map((item, index) => (
+            <>
+              <CollapsibleFilter
+                key={index}
+                category={item?.name}
+                items={item?.data || []}
+                searchQuery={searchQueries[item?.name] || ""}
+                selectedFilters={selectedFilters}
+                handleSearchChange={handleSearchChange}
+                handleCheckboxChange={handleCheckboxChange}
+                isOpen={true} // Always open for now, update logic if needed
+                onOpen={handleOpen}
+              />
+            </>
+          ))}
       </div>
     </div>
   );
