@@ -1,15 +1,25 @@
-import dynamic from 'next/dynamic';
+import SetFilterPageName from "@/components/Common/SetFilterPageName";
+import dynamic from "next/dynamic";
 
 // Dynamically import components
-const CourseCardsFilled = dynamic(() => import("@/components/CombinedDetails/CourseCardsFilled"));
-const MajorFilter = dynamic(() => import("@/components/MajorComponents/MajorFilter"));
+const CourseCardsFilled = dynamic(() =>
+  import("@/components/CombinedDetails/CourseCardsFilled")
+);
+const MajorFilter = dynamic(() =>
+  import("@/components/MajorComponents/MajorFilter")
+);
 const News = dynamic(() => import("@/components/MajorComponents/News"));
-const ShortFilter = dynamic(() => import("@/components/MajorComponents/ShortFilter"));
+const ShortFilter = dynamic(() =>
+  import("@/components/MajorComponents/ShortFilter")
+);
 const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
 const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
-const AskQuestionSection = dynamic(() => import("@/components/MajorComponents/AskQuestionSection"));
-const RecommendedColleges = dynamic(() => import("@/components/MajorComponents/RecommendedColleges"));
-
+const AskQuestionSection = dynamic(() =>
+  import("@/components/MajorComponents/AskQuestionSection")
+);
+const RecommendedColleges = dynamic(() =>
+  import("@/components/MajorComponents/RecommendedColleges")
+);
 
 export async function generateMetadata() {
   const frontend_url =
@@ -108,7 +118,7 @@ export async function generateMetadata() {
       type: "website",
     },
     twitter: {
-      card:default_img,
+      card: default_img,
       title,
       description,
       images: [default_img],
@@ -121,14 +131,9 @@ export async function generateMetadata() {
   };
 }
 
-
 const page = ({ searchParams }) => {
-
-
-
   return (
     <>
-
       <div className="md:py-8 pb-5 pt-3 bg-[var(--active-color)] ">
         <div className=" both-side-padding !container mx-auto ">
           <div className="flex flex-col md:flex-row md:justify-between h-full items-center text-white gap-3">
@@ -151,21 +156,25 @@ const page = ({ searchParams }) => {
       <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
           <div className=" h-full max-h-[calc(100vh-93px)] overflow-hidden pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
-            <MajorFilter filterPageName={'course'} searchParams={searchParams} />
+            <SetFilterPageName
+              pageName={"course"}
+              searchParams={searchParams}
+            />
+            <MajorFilter />
           </div>
           <div className=" pt-1 flex-1">
             <CourseCardsFilled />
           </div>
         </div>
       </div>
-      <AskQuestionSection/>
-      <RecommendedColleges/>
+      <AskQuestionSection />
+      <RecommendedColleges />
 
       <div className=" mt-5 both-side-padding !container mx-auto">
         <h2 className="text-lg mb-5 font-raleway font-bold">
           <span className="">College</span> Related News
         </h2>
-        <News  />
+        <News />
       </div>
 
       <div className="both-side-padding mt-3 mb-5 !container mx-auto">
@@ -191,9 +200,7 @@ const page = ({ searchParams }) => {
             <TrendingExams />
           </div>
         </div>
-
       </div>
-  
     </>
   );
 };

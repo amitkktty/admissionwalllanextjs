@@ -60,16 +60,18 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
 
         {/* College Details */}
         <div className="flex-1">
-          <img
-            loading="lazy"
-            src={`/Others/verified.png`}
-            alt=""
-            className={`h-7 float-end ${!GridMode && "md:-mr-2 md:-mt-2"}`}
-          />
+          {object.isVerified && (
+            <img
+              loading="lazy"
+              src={`/Others/verified.png`}
+              alt=""
+              className={`h-7 float-end ${!GridMode && "md:-mr-2 md:-mt-2"}`}
+            />
+          )}
           <Link
             href={`colleges/${
               object.slug
-                ? object.id
+                ? object.slug
                 : object.id + "-" + formatString(object.college_name)
             }`}
             className=" text-sm md:mr-[45px]  flex items-center gap-2 hover:underline underline-[var(--active-color)] text-[var(--active-color)] font-bold"
@@ -131,7 +133,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
             <Link
               href={`colleges/${
                 object.slug
-                  ? object.id
+                  ? object.slug
                   : object.id + "-" + formatString(object.college_name)
               }`}
               className="mt-1 py-2 flex justify-center whitespace-nowrap text-xs border border-[var(--active-color)] text-white bg-[var(--active-color)] hover:shadow-lg hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"

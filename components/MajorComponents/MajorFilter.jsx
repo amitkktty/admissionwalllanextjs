@@ -7,6 +7,7 @@ import { AiOutlineClear } from "react-icons/ai";
 import { FiFilter } from "react-icons/fi";
 import { VscGitStashApply } from "react-icons/vsc";
 import { Input } from "../ui/input";
+import CourseFeeRangeSelector from "./CourseFeeRangeSelector";
 
 const CollapsibleFilter = ({
   category,
@@ -69,24 +70,21 @@ const CollapsibleFilter = ({
             {filteredItems?.map((item, index) => (
               <div
                 key={index}
-                // onClick={() => handleCheckboxChange(category, item.id)}
-                className="flex justify-between items-center gap-2 px-1 pb-[2px] hover:bg-blue-100"
+                onClick={() =>
+                  handleCheckboxChange(category?.toLowerCase(), item.id)
+                }
+                className="flex justify-between items-center gap-2 px-1 py-1 pb-[2px] hover:bg-blue-100"
               >
                 <input
                   type="checkbox"
                   id={`${category}-${index}`}
                   className="size-4 cursor-pointer"
-                  checked={selectedFilters[category] === item.id} // Check if the category has this item.id
-                  onChange={() => handleCheckboxChange(category, item.id)} // Handle single click
-                  // onDoubleClick={(e) =>
-                  //   handleCheckboxChange(category, e.target.value)
-                  // } // Handle double click
-                  value={selectedFilters[category] === item.id ? "" : item.id} // Toggle value for double click
+                  checked={selectedFilters[category?.toLowerCase()] === item.id} // Check if the category has this item.id
+            
                 />
                 <label
-                  // onClick={() => handleCheckboxChange(category, item.id)}
-                  htmlFor={`${category}-${index}`}
-                  className="flex justify-between text-sm w-full pt-[2px] cursor-pointer"
+                
+                  className="flex justify-between text-sm w-full  cursor-pointer"
                 >
                   <span>
                     {removeDoubleQuotes(item.name)}
@@ -108,6 +106,7 @@ const MajorFilter = () => {
     isFilterOpen,
     setFilterOpen,
     setIsFilterChange,
+    isFilterChange,
     setSelectedFilters,
     toggleEmptyFiltersData,
     filterSearchParams,
@@ -124,8 +123,9 @@ const MajorFilter = () => {
     const hasValue = Object.values(selectedFilters).some((value) => {
       return value !== "" && value !== null && value !== undefined;
     });
-    if (hasValue) setIsFilterChange(true);
-    console.log("selectedFilters", selectedFilters);
+    setIsFilterChange(hasValue);
+
+    setSelectedFilters(selectedFilters);
   }, [selectedFilters, setIsFilterChange]);
 
   const handleCheckboxChange = (category, itemId) => {
@@ -155,6 +155,7 @@ const MajorFilter = () => {
     setSelectedFiltersComponent({});
     setSearchQueries({});
     setOpenCategory(null);
+    setSelectedFilters({});
     // setFilterOpen(false);
   };
   const handleFilterClose = () => {
@@ -162,16 +163,17 @@ const MajorFilter = () => {
   };
 
   useEffect(() => {
-    if (filterPageName) {
-      toggleEmptyFiltersData();
-      setSelectedFilters({});
-    }
-
     const fetchFilterData = async () => {
       const filterDataResponse = await getRequest(`/${filterPageName}/filter`);
+      console.log("filterDataResponse", filterDataResponse);
       setFilterData(filterDataResponse);
     };
-    if (filterData.length === 0 && filterPageName) fetchFilterData();
+    if (filterPageName) {
+      setFilterData([]);
+      toggleEmptyFiltersData();
+      setSelectedFilters({});
+      fetchFilterData();
+    }
 
     if (filterPageName === "college") {
       fetchFilterData();
@@ -206,6 +208,8 @@ const MajorFilter = () => {
     }
   }, [filterPageName]);
 
+  
+
   return (
     <div
       className={`fixed ${
@@ -230,7 +234,7 @@ const MajorFilter = () => {
           <FiFilter className="text-2xl text-[var(--active-color)]" />
           Filters
         </p>
-        {Object.keys(selectedFilters).length !== 0 && (
+        {isFilterChange && (
           <button
             onClick={handleFilterClear}
             className="flex md:hover:underline py-4 md:py-0 border md:border-none md:text-red-500 md:font-semibold bg-slate-200 my-2 md:my-0 hover:bg-slate-100 md:bg-transparent md:hover:bg-transparent w-full justify-center md:justify-end rounded-lg items-center gap-2 text-[var(--active-color)]"
@@ -248,17 +252,19 @@ const MajorFilter = () => {
 
       <div className="overflow-y-auto max-h-[calc(100vh-140px)]">
         {filterData.map((item, index) => (
-          <CollapsibleFilter
-            key={index}
-            category={item?.name}
-            items={item?.data}
-            searchQuery={searchQueries[item?.name] || ""}
-            selectedFilters={selectedFilters}
-            handleSearchChange={handleSearchChange}
-            handleCheckboxChange={handleCheckboxChange}
-            isOpen={true} // Always open for now, update logic if needed
-            onOpen={handleOpen}
-          />
+          <>
+            <CollapsibleFilter
+              key={index}
+              category={item?.name}
+              items={item?.data}
+              searchQuery={searchQueries[item?.name] || ""}
+              selectedFilters={selectedFilters}
+              handleSearchChange={handleSearchChange}
+              handleCheckboxChange={handleCheckboxChange}
+              isOpen={true} // Always open for now, update logic if needed
+              onOpen={handleOpen}
+            />
+          </>
         ))}
       </div>
     </div>

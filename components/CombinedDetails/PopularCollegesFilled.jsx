@@ -28,7 +28,7 @@ const PopularCollegesFilled = ({ isAll = false }) => {
 
   useEffect(() => {
     let courseFetchingId = null;
-    if (activeCourseId) clearTimeout(courseFetchingId);
+    if (courseFetchingId) clearTimeout(courseFetchingId);
     setIsLoading(true);
     courseFetchingId = setTimeout(async () => {
       const collegesResponse = await getPopularColleges(isAll ? "" : activeCourseId);

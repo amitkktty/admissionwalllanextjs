@@ -134,7 +134,7 @@ async function getRequest(url) {
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.message || "Request failed");
+    return [];
   }
 
   return result.data || result || [];
@@ -142,8 +142,18 @@ async function getRequest(url) {
 
 function formatDateTime(date, toReadable = true, isTime = false) {
   const months = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
 
   if (toReadable) {
@@ -155,11 +165,13 @@ function formatDateTime(date, toReadable = true, isTime = false) {
     const year = d.getFullYear();
     let hours = d.getHours();
     const minutes = d.getMinutes().toString().padStart(2, "0");
-    const ampm = hours >= 12 ? 'PM' : 'AM';
+    const ampm = hours >= 12 ? "PM" : "AM";
     hours = hours % 12;
     hours = hours ? hours : 12; // 0 => 12
     hours = hours.toString().padStart(2, "0");
-    return `${day} ${month} ${year} ${isTime ? hours : ''} ${isTime ? minutes : ''} ${isTime ? ampm : ''}`;
+    return `${day} ${month} ${year} ${isTime ? hours : ""} ${
+      isTime ? minutes : ""
+    } ${isTime ? ampm : ""}`;
   } else {
     // Accepts "D Month YYYY HH:MM AM/PM" and returns "YYYY-MM-DDTHH:MM"
     if (typeof date === "string") {
@@ -175,13 +187,14 @@ function formatDateTime(date, toReadable = true, isTime = false) {
           hours = 0;
         }
         hours = hours.toString().padStart(2, "0");
-        return `${year}-${(monthIndex + 1).toString().padStart(2, "0")}-${day.padStart(2, "0")}T${hours}:${minutes}`;
+        return `${year}-${(monthIndex + 1)
+          .toString()
+          .padStart(2, "0")}-${day.padStart(2, "0")}T${hours}:${minutes}`;
       }
     }
     return "";
   }
 }
-
 
 export {
   formatString,
