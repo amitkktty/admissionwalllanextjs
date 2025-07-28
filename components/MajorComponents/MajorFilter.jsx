@@ -251,11 +251,12 @@ const MajorFilter = () => {
 
       <div className="overflow-y-auto max-h-[calc(100vh-140px)]">
         {filterData.map((item, index) => (
+          
           <>
             <CollapsibleFilter
               key={index}
               category={item?.name}
-              items={item?.data}
+              items={item?.data || []}
               searchQuery={searchQueries[item?.name] || ""}
               selectedFilters={selectedFilters}
               handleSearchChange={handleSearchChange}
