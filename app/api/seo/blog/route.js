@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 export async function GET() {
   try {
   
-    const [rows] = await pool.query("SELECT id,title as name FROM tbl_blog");
+    const [rows] = await pool.query("SELECT id,title as name,slug FROM tbl_blog");
 
     
     return NextResponse.json({ success: true, data: rows});
