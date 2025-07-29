@@ -1,6 +1,7 @@
 import PopularCollegesFilled from "@/components/CombinedDetails/PopularCollegesFilled";
 import SetFilterPageName from "@/components/Common/SetFilterPageName";
 import AskQuestionSection from "@/components/MajorComponents/AskQuestionSection";
+import News from "@/components/MajorComponents/News";
 import TrendingExams from "@/components/TrendingExams";
 import dynamic from "next/dynamic";
 
@@ -198,6 +199,8 @@ const page = ({ searchParams }) => {
     },
   ];
 
+  const examNewsId = 4;
+
   return (
     <>
       <div className="bg-[var(--active-color)] ">
@@ -271,6 +274,15 @@ const page = ({ searchParams }) => {
           <span className=" ">Popular Colleges</span>
         </h2>
         <PopularCollegesFilled isAll={true} />
+      </div>
+      <div className=" mt-5 both-side-padding !container mx-auto">
+        <h2
+          data-aos="fade-right"
+          className="text-lg mb-5 font-raleway font-bold"
+        >
+          <span className="">Exam</span> Related News
+        </h2>
+        <News newsId={examNewsId} />
       </div>
     </>
   );

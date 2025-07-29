@@ -1,17 +1,12 @@
 // "use client";
-import { formatString } from "@/app/helperFuncions";
+import { formatDateTime, formatString, removeDoubleQuotes } from "@/app/helperFuncions";
 import Link from "next/link";
 import ReactPlayer from "react-player";
 
 const NewsCardLarge = ({ object }) => {
-  function formatDate(dateString) {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  }
+
+  const authorInfo = object.authorInfo;
+  const imgUrl = process.env.NEXT_PUBLIC_IMAGE_URL;
 
   return (
     <div className="flex flex-col pb-5 md:flex-row gap-2 md:gap-5 md:p-2 md:pr-4 rounded-md overflow-hidden items-center bg-white">
@@ -37,7 +32,7 @@ const NewsCardLarge = ({ object }) => {
         /> */}
         <img
           loading="lazy"
-          src={object.imgUrl}
+          src={imgUrl + "/" + object.image}
           alt={object.title}
           className="size-full object-cover"
         />
@@ -53,14 +48,16 @@ const NewsCardLarge = ({ object }) => {
         <p className=" text-sm">
           By-{" "}
           <span className="text-[var(--active-color)] font-semibold">
-            {object.postedBy}
+            {authorInfo?.name || "unknown"}
           </span>{" "}
-          | {formatDate(object.date)} , {object.time}
+          | {formatDateTime(object.pubDate,true,true)}
         </p>
-        <p className=" text-[var(--muted-color)] mt-3 mb-6">{object.desc}</p>
+        <p className=" text-[var(--muted-color)] mt-3 mb-6">
+          <div dangerouslySetInnerHTML={{ __html: removeDoubleQuotes(object.shortDesc) }} />
+        </p>
         <div className=" flex justify-center md:justify-normal">
           <Link
-            href={`/news/${object.id + "-" + formatString(object.title)}`}
+            href={`/news/${object.slug}`}
             className=" text-[var(--active-color)] border border-[var(--active-color)] px-5 py-2 rounded-sm hover:text-white hover:bg-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Continue Reading

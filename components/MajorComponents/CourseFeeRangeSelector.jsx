@@ -6,7 +6,7 @@ export default function CourseFeeRangeSelector({ data, onChange }) {
   const [minMax, setMinMax] = useState({ min: 0, max: 0 });
   const [range, setRange] = useState({ min: 0, max: 0 });
   const [hasInteracted, setHasInteracted] = useState(false);
-  
+
   // Use ref to store onChange to avoid dependency issues
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
@@ -15,10 +15,10 @@ export default function CourseFeeRangeSelector({ data, onChange }) {
   const calculatedMinMax = useMemo(() => {
     if (!data?.length) return { min: 0, max: 0 };
     
-    const allRanges = data.map((item) => item.name.split("-").map(Number));
-    const flatValues = allRanges.flat();
-    const min = Math.min(...flatValues);
-    const max = Math.max(...flatValues);
+      const allRanges = data.map((item) => item.name.split("-").map(Number));
+      const flatValues = allRanges.flat();
+      const min = Math.min(...flatValues);
+      const max = Math.max(...flatValues);
     return { min, max };
   }, [data]);
 
@@ -49,7 +49,7 @@ export default function CourseFeeRangeSelector({ data, onChange }) {
       }
       return { ...prev, min: value };
     });
-    setHasInteracted(true);
+      setHasInteracted(true);
   }, []);
 
   const handleMaxChange = useCallback((e) => {
@@ -61,7 +61,7 @@ export default function CourseFeeRangeSelector({ data, onChange }) {
       }
       return { ...prev, max: value };
     });
-    setHasInteracted(true);
+      setHasInteracted(true);
   }, []);
 
   const getTrackStyle = useCallback(() => {

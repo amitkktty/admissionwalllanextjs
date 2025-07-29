@@ -1,5 +1,5 @@
 "use client";
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
 // Dynamically import NewsCard
 const NewsCard = dynamic(() => import("../NewsCard"));
@@ -9,82 +9,48 @@ import { useEffect, useRef, useState } from "react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { getRequest } from '@/app/helperFuncions';
+import { getRequest } from "@/app/helperFuncions";
+import CustomLoading from "../CustomLoading";
+import NoResultFound from "../NoResultFound";
 
-
-async function fetchNewsCategories() {
-  try {
-    const full_url = `https://api.admissionwala.com/api/fetch-data-by-column?key=12321&table_name=tbl_news_category&columns=id,news_category as name`;
-
-    const response = await fetch(full_url, { method: "GET" });
-
-    if (!response.ok) {
-      console.error(
-        `Failed to fetch college news. Status: ${response.status}`
-      );
-      throw new Error("Failed to fetch college data");
-    }
-
-    const data = await response.json();
-    
-    return data.data;
-  } catch (error) {
-    console.error("Error fetching data:", error.message);
-    return null;
-  }
-}
-
-async function fetchNewsData(key) {
-  try {
-    const full_url = `https://api.admissionwala.com/api/college-course-exam-category-news?category_id=${key}`;
-
-    const response = await fetch(full_url, { method: "GET" });
-
-    if (!response.ok) {
-      console.error(
-        `Failed to fetch college news. Status: ${response.status}`
-      );
-      throw new Error("Failed to fetch college data");
-    }
-
-    const data = await response.json();
-    console.log(data);
-    return data.data || data || [];
-    // console 
-  } catch (error) {
-    console.error("Error fetching data:", error.message);
-    return null;
-  }
-}
-
-
-const News = () => {
+const News = ({ newsId }) => {
   const [newsCategory, setNewsCategory] = useState([]);
-  const [selectedNewsCategory, setSelectedNewsCategory] = useState(null)
+  const [selectedNewsCategory, setSelectedNewsCategory] = useState(null);
   const [newsList, setNewsList] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [onlyNews, setOnlyNews] = useState(false);
 
- 
-  // useEffect(() => {
-  //   const fetchNews = async () => {
-  //     const news = await fetchNewsData(selectedNewsCategory);
-  //     setNewsList(news);
-  //   };
-  //   fetchNews();
-  // }, [selectedNewsCategory]);
+  useEffect(() => {
+    const fetchNews = async () => {
+      setIsLoading(true);
+      const data = await getRequest(
+        `/news/list?category=${selectedNewsCategory}&limit=20`
+      );
+      console.log(data);
+      setNewsList(data?.news || []);
+      setIsLoading(false);
+    };
+    fetchNews();
+  }, [selectedNewsCategory]);
 
   useEffect(() => {
     const fetchCategories = async () => {
-      const categories = await getRequest('/news/category');
-      if (categories.length > 0)  {
-        setNewsCategory(categories);        
-        setSelectedNewsCategory(categories.find(c => c.category === "All")?.id || categories[0]?.id);
-        const news = await fetchNewsData(categories.find(c => c.category === "All")?.id || categories[0]?.id);
-        setNewsList(news);
+      const categories = await getRequest("/news/category");
+      if (categories.length > 0) {
+        const modifiedData = categories.map((item) =>
+          item.category === "All" ? { ...item, id: "" } : item
+        );
+        const hasId = modifiedData.some((item) => item.id === newsId);
+        if (hasId) setOnlyNews(true);
+        setNewsCategory(modifiedData);
+        const allCategoryId =
+          modifiedData.find((c) => c.category === "All")?.id ||
+          modifiedData[0]?.id;
+        setSelectedNewsCategory(hasId ? newsId : allCategoryId);
       }
     };
     fetchCategories();
   }, []);
-
 
   // if(true) return null;
 
@@ -94,7 +60,6 @@ const News = () => {
 
   // Check if scrolling is needed
   useEffect(() => {
-
     const checkScroll = () => {
       if (scrollRef.current) {
         const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
@@ -118,13 +83,9 @@ const News = () => {
     }
   };
 
-
- 
- 
-
   return (
     <>
-      <div data-aos="fade-up" className="relative flex items-center gap-3">
+     {onlyNews ? null : <div data-aos="fade-up" className="relative flex items-center gap-3">
         {/* Left Scroll Button */}
         {canScrollLeft && (
           <button
@@ -165,7 +126,7 @@ const News = () => {
             <ChevronRight className="w-5 h-5" />
           </button>
         )}
-      </div>
+      </div>}
 
       <div data-aos="fade-up" data-aos-delay="100" className="relative mt-5">
         <Swiper
@@ -198,11 +159,17 @@ const News = () => {
           modules={[Autoplay, Navigation, Pagination]}
         >
           <div className="px-5  mx-5">
-            {newsList?.map((news, index) => (
-              <SwiperSlide key={index}>
-                <NewsCard object={news} />
-              </SwiperSlide>
-            ))}
+            {isLoading ? (
+              <CustomLoading />
+            ) : newsList?.length > 0 ? (
+              newsList?.map((news, index) => (
+                <SwiperSlide key={index}>
+                  <NewsCard object={news} />
+                </SwiperSlide>
+              ))
+            ) : (
+              <NoResultFound />
+            )}
           </div>
         </Swiper>
         {

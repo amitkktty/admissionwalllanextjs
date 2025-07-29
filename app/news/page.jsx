@@ -14,7 +14,8 @@ const Marquee = dynamic(() => import("@/components/ui/marquee"));
 // Regular imports for other modules
 import Link from "next/link";
 import dummyColleges from "../constant";
-import { formatString } from "../helperFuncions";
+import { formatString, getRequest } from "../helperFuncions";
+import NewsListingCardDemo from '@/components/test/NewsListingCardDemo';
 
 
 
@@ -509,7 +510,8 @@ const collegeCounselingNews = [
   { id: 17, title: "Internship and Placement Trends for 2025 Graduates" },
 ];
 
-const page = () => {
+const page = async () => {
+  const newsList = await getRequest("/news/list");
   // const marqueTime = collegeCounselingNews.length * 5 + "s";
 
   return (
@@ -542,7 +544,8 @@ const page = () => {
       </div>
 
       {<div className=" both-side-padding !container mx-auto">
-        <NewsUpdatesSlide object={newsCards} />
+        <NewsUpdatesSlide object={newsList?.news || []} />
+        <NewsListingCardDemo />
         <div id="visualStory"></div>
         <VisualStories />
         <div className="grid  md:grid-cols-3 lg:grid-cols-4  gap-5 my-5">

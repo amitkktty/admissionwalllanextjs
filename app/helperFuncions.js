@@ -169,7 +169,7 @@ function formatDateTime(date, toReadable = true, isTime = false) {
     hours = hours % 12;
     hours = hours ? hours : 12; // 0 => 12
     hours = hours.toString().padStart(2, "0");
-    return `${day} ${month} ${year} ${isTime ? hours : ""} ${
+    return `${day} ${month} ${year} ${isTime ? hours + " :" : ""} ${
       isTime ? minutes : ""
     } ${isTime ? ampm : ""}`;
   } else {
@@ -189,7 +189,7 @@ function formatDateTime(date, toReadable = true, isTime = false) {
         hours = hours.toString().padStart(2, "0");
         return `${year}-${(monthIndex + 1)
           .toString()
-          .padStart(2, "0")}-${day.padStart(2, "0")}T${hours}:${minutes}`;
+          .padStart(2, "0")}-${day.padStart(2, "0")}T${hours}-${minutes}`;
       }
     }
     return "";

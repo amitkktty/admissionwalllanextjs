@@ -20,7 +20,7 @@ const TrendingExams = async () => {
           </p>
         </div>
       </div>
-      <div className="flex flex-wrap gap-[1px] mt-3">
+      <div className="flex flex-wrap gap-1.5 mt-3">
         <TrendingExamsDataFilled topExams={topExams.examList || topExams} />
         <Link
           href={"/courses"}

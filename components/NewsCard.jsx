@@ -12,7 +12,8 @@ const NewsCard = ({ object, className }) => {
     const daysDifference = timeDifference / (1000 * 3600 * 24);
     return Math.floor(daysDifference);
   }
-  let days = daysBetweenDates(object.create_at);
+
+  let days = daysBetweenDates(object.pubDate);
 
   function calculateDaysMonthsYears(totalDays) {
     // Calculate years, months, and days from total days
@@ -67,7 +68,8 @@ const NewsCard = ({ object, className }) => {
     return text.trim().split(/\s+/).length > 4;
   };
 
-  
+  const authorInfo = object.authorInfo;
+
   return (
     <div
       className={cn(
@@ -93,48 +95,39 @@ const NewsCard = ({ object, className }) => {
           <span>{formattedDate}</span>
         </h3>
         <Link
-          href={`/news?category=${object.news_category}`}
+          href={`/news?category=${object.category}`}
           className=" capitalize text-end max-w-fit absolute top-2 right-2 z-10 gap-1 whitespace-nowrap text-xs text-[var(--active-color)] font-semibold  bg-[#ffffffbe] rounded-tr-md rounded-bl-md py-[2px] px-1 flex items-center justify-end"
         >
-          {object.news_category}
+          {object.category}
         </Link>
       </div>
       <div>
-        <Link
-          href={`/news/${
-            object.slug
-             
-          }`}
-          className=" hover:underline"
-        >
+        <Link href={`/news/${object.slug}`} className=" hover:underline">
           <h3 className="-mt-3 mb-1 text-sm font-semibold line-clamp-2 text-[var(--active-color)]">
             {object.title}
           </h3>
         </Link>
 
         <p className="text-sm line-clamp-2  text-[var(--muted-color)] font-sans">
-          {removeDoubleQuotes(object.short_description)}
+          <div
+            dangerouslySetInnerHTML={{
+              __html: removeDoubleQuotes(object.shortDesc),
+            }}
+          />
         </p>
 
         <div className="absolute flex justify-between  mt-1 right-2 left-2 bottom-1 ">
           <p className="text-xs">
             By:-{" "}
             <Link
-              href={`/news/author/${
-                object.author_id +
-                  "-" +
-                  formatString(object.author || object.author_name) || "known"
-              }`}
+              href={`/news/author/${authorInfo?.slug || "unknown"}`}
               className="text-[var(--active-color)] capitalize hover:font-semibold hover:underline"
             >
-              {object.author || object.author_name}
+              {authorInfo?.name || "unknown"}
             </Link>
           </p>
           <Link
-            href={`/news/${
-              object.slug
-          
-            }`}
+            href={`/news/${object.slug}`}
             className="flex  max-w-fit items-center  gap-1 text-xs text-[var(--active-color)] hover:underline underline-[var(--active-color)] transition-all duration-200 ease-in-out"
           >
             Read More <FaLongArrowAltRight />

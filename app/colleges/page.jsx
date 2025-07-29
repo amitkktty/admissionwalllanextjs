@@ -117,6 +117,7 @@ export async function generateMetadata() {
 }
 
 const CollegeList = async ({ searchParams }) => {
+  const collegeNewsId = 3;
   return (
     <>
       {/* Banner */}
@@ -189,9 +190,9 @@ const CollegeList = async ({ searchParams }) => {
         >
           <span className="">College</span> Related News
         </h2>
-        <News />
+        <News newsId={collegeNewsId} />
       </div>
-      <div className="both-side-padding mt-3 mb-5 !container mx-auto"></div>
+ 
     </>
   );
 };
