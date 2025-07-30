@@ -22,16 +22,17 @@ const CollapsibleFilter = ({
   filterPageName,
 }) => {
   // Move hooks to the top level, not inside any condition
-  const [filteredItems, setFilteredItems] = useState([]);
+  
   const contentRef = useRef(null);
+  const filteredItems = items;
 
   // Early return for Application Date
   if (category === "Application Date") return null;
 
   // Update the filteredItems when items prop changes
-  useEffect(() => {
-    setFilteredItems(items);
-  }, [items]);
+  // useEffect(() => {
+  //   setFilteredItems(items);
+  // }, [items]);
 
   const handleSearchInputChange = (event) => {
     const query = event.target.value.toLowerCase();
