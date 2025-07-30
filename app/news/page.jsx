@@ -1,23 +1,35 @@
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
 // Dynamically import components
 const News = dynamic(() => import("@/components/MajorComponents/News"));
-const NewsUpdatesSlide = dynamic(() => import("@/components/MajorComponents/NewsUpdatesSlide"));
+const NewsUpdatesSlide = dynamic(() =>
+  import("@/components/MajorComponents/NewsUpdatesSlide")
+);
 const NewsCard = dynamic(() => import("@/components/NewsCard"));
 const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
 const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
-const CollegeCardSlide = dynamic(() => import("@/components/MajorComponents/CollegeCardSlide"));
-const DetailsTabs = dynamic(() => import("@/components/MajorComponents/DetailsTabs"));
-const VisualStories = dynamic(() => import("@/components/MajorComponents/VisualStories"));
+const CollegeCardSlide = dynamic(() =>
+  import("@/components/MajorComponents/CollegeCardSlide")
+);
+const DetailsTabs = dynamic(() =>
+  import("@/components/MajorComponents/DetailsTabs")
+);
+const VisualStories = dynamic(() =>
+  import("@/components/MajorComponents/VisualStories")
+);
 const Marquee = dynamic(() => import("@/components/ui/marquee"));
 
 // Regular imports for other modules
 import Link from "next/link";
 import dummyColleges from "../constant";
 import { formatString, getRequest } from "../helperFuncions";
-import NewsListingCardDemo from '@/components/test/NewsListingCardDemo';
-
-
+import NewsListingCardDemo from "@/components/test/NewsListingCardDemo";
+import ShortFilter from "@/components/MajorComponents/ShortFilter";
+import MajorFilter from "@/components/MajorComponents/MajorFilter";
+import CollegeCardsFilled from "@/components/CombinedDetails/CollegeCardsFilled";
+import PopularCollegesFilled from "@/components/CombinedDetails/PopularCollegesFilled";
+import SetFilterPageName from "@/components/Common/SetFilterPageName";
+import NewsCardFilled from "@/components/CombinedDetails/NewsCardFilled";
 
 export async function generateMetadata() {
   const frontend_url =
@@ -103,9 +115,6 @@ export async function generateMetadata() {
     },
   };
 }
-
-
-
 
 const newsUpdatesTabs = [
   "All News",
@@ -489,7 +498,6 @@ const trendingNews = [
   },
 ];
 
-
 const collegeCounselingNews = [
   { id: 1, title: "NEET 2025 Counseling Schedule Announced" },
   { id: 2, title: "JEE Advanced 2025 Seat Allotment Begins" },
@@ -510,18 +518,17 @@ const collegeCounselingNews = [
   { id: 17, title: "Internship and Placement Trends for 2025 Graduates" },
 ];
 
-const page = async () => {
+const page = async ({ searchParams }) => {
   const newsList = await getRequest("/news/list");
   // const marqueTime = collegeCounselingNews.length * 5 + "s";
 
   return (
     <>
- 
-      <div className="flex bg-white mb-3 justify-center">
+      {/* <div className="flex bg-white mb-3 justify-center">
         <div className="md:max-w-[700px] w-full px-2 md:px-0 pb-1  mx-auto">
           <DetailsTabs isZero object={newsUpdatesTabs} />
         </div>
-      </div>
+      </div> */}
       <div className="flex both-side-padding !container mx-auto items-center pl-2">
         <p className="text-sm text-[var(--active-color)] whitespace-nowrap font-semibold pr-2">
           Today News
@@ -543,20 +550,32 @@ const page = async () => {
         </Marquee>
       </div>
 
-      {<div className=" both-side-padding !container mx-auto">
+      <div className=" both-side-padding !container mx-auto">
         <NewsUpdatesSlide object={newsList?.news || []} />
-        <NewsListingCardDemo />
-        <div id="visualStory"></div>
-        <VisualStories />
-        <div className="grid  md:grid-cols-3 lg:grid-cols-4  gap-5 my-5">
-          {latestNews.map((news, index) => (
-            <NewsCard key={index} object={news} />
-          ))}
+
+        {/* <div id="visualStory"></div>
+        <VisualStories /> */}
+      </div>
+
+      <div
+        data-aos="fade-up"
+        className="sticky md:hidden top-[62px] z-10 bg-white shadow-md"
+      >
+        <ShortFilter />
+      </div>
+      <div className="both-side-padding overflow-visible !container mx-auto">
+        <div className="flex md:gap-5">
+          <div className=" h-full md:max-h-[calc(100vh-93px)] overflow-hidden  pt-3 sticky top-[93px] z-10 md:w-[30%]  lg:w-[25%]">
+            <MajorFilter />
+            <SetFilterPageName pageName={"news"} searchParams={searchParams} />
+          </div>
+          <div className="pt-1 flex-1">
+            <NewsCardFilled />
+          </div>
         </div>
-        
-      </div>}
-      
-      <div className=" text-center py-5 bg-[var(--college-card-bg-color)]">
+      </div>
+
+      <div className=" text-center mt-5 py-5 bg-[var(--college-card-bg-color)]">
         <p className="text-[var(--muted-color)]">
           Join us and get exclusive education updates!{" "}
           <Link
@@ -568,11 +587,14 @@ const page = async () => {
         </p>
       </div>
       <div className=" both-side-padding !container mx-auto my-5">
-        <h2 className="text-lg font-semibold mb-3">Trending News</h2>
-        <News object={trendingNews} />
-        <div className="mt-5">
-          <h2 className="text-lg font-semibold mb-3">Recommended College</h2>
-          <CollegeCardSlide object={dummyColleges} />
+        <div className="">
+          <h2
+            data-aos="fade-right"
+            className="text-lg md:text-xl mt-3 font-raleway font-bold capitalize "
+          >
+            <span className=" ">Popular Colleges</span>
+          </h2>
+          <PopularCollegesFilled isAll={true} />
         </div>
         <div className="flex my-5 flex-col md:flex-row gap-8 justify-between">
           <div className="w-full order-2 bg-white md:order-none border px-2 py-4 md:px-4 rounded-lg h-full">

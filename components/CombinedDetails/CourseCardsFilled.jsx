@@ -94,7 +94,7 @@ const CourseCardsFilled = () => {
     setSelectedFilters({ ...selectedFilters, page: currentPage + 1 });
   };
 
-  if (isLoading && courses.length === 0) return <CustomLoading />;
+
 
   return (
     <>
@@ -105,8 +105,8 @@ const CourseCardsFilled = () => {
         isGridMode={isGridMode}
         setIsGridMode={setIsGridMode}
       />
-
-      {!courses.length && <NoResultFound />}
+      {isLoading && <CustomLoading />}
+      {!courses.length && !isLoading && <NoResultFound />}
       {/* Course count display */}
       {courses.length > 0 && !isLoading && (
         <p className="text-md -mt-3 mb-3 font-semibold">

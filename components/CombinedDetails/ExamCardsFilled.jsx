@@ -92,7 +92,7 @@ const ExamCardsFilled = () => {
     setSelectedFilters({ ...selectedFilters, page: currentPage + 1 });
   };
 
-  if (isLoading && exams.length === 0) return <CustomLoading />;
+
 
   return (
     <>
@@ -103,8 +103,8 @@ const ExamCardsFilled = () => {
         isGridMode={isGridMode}
         setIsGridMode={setIsGridMode}
       />
-
-      {!exams.length && <NoResultFound />}
+      {isLoading && <CustomLoading />}
+      {!exams.length && !isLoading && <NoResultFound />}
       {/* Exam count display */}
       {exams.length > 0 && !isLoading && (
         <p className="text-md -mt-3 mb-3 font-semibold">

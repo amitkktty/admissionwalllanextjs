@@ -32,7 +32,7 @@ export default function NewsListingCard({ object }) {
             )}
             {object?.pubDate && (
               <span className="text-xs text-gray-400 ml-auto">
-                {formatDateTime(object.pubDate,true,true)}
+                {formatDateTime(object.pubDate)}
               </span>
             )}
           </div>

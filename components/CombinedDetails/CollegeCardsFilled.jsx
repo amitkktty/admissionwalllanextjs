@@ -93,7 +93,6 @@ const CollegeCardsFilled = () => {
     setSelectedFilters({ ...selectedFilters, page: currentPage + 1 });
   };
 
-  if (isLoading && colleges.length === 0) return <CustomLoading />;
 
   return (
     <>
@@ -105,8 +104,9 @@ const CollegeCardsFilled = () => {
         isGridMode={isGridMode}
         setIsGridMode={setIsGridMode}
       />
+      {isLoading && <CustomLoading />}
+      {!colleges.length && !isLoading && <NoResultFound />}
 
-      {!colleges.length && <NoResultFound />}
       {/* College count display */}
       {colleges.length > 0 && (
         <p className="text-md -mt-3 mb-3 font-semibold">

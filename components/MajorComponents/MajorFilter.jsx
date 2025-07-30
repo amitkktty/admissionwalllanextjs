@@ -19,9 +19,10 @@ const CollapsibleFilter = ({
   handleCheckboxChange,
   isOpen,
   onOpen,
+  filterPageName,
 }) => {
   // Move hooks to the top level, not inside any condition
-  const [filteredItems, setFilteredItems] = useState(items);
+  const [filteredItems, setFilteredItems] = useState([]);
   const contentRef = useRef(null);
 
   // Early return for Application Date
@@ -39,6 +40,10 @@ const CollapsibleFilter = ({
     );
     handleSearchChange(category, event);
   };
+  let categoryName = category?.toLowerCase();
+  if (filterPageName === "news" && category === "Sort By") {
+    categoryName = "sortBy";
+  }
 
   return (
     <div className="mb-2 border overflow-hidden bg-white rounded-lg">
@@ -72,7 +77,7 @@ const CollapsibleFilter = ({
               <div
                 key={index}
                 onClick={() =>
-                  handleCheckboxChange(category?.toLowerCase(), item.id)
+                  handleCheckboxChange(categoryName, item.id)
                 }
                 className="flex justify-between items-center gap-2 px-1 py-1 pb-[2px] hover:bg-blue-100"
               >
@@ -80,14 +85,16 @@ const CollapsibleFilter = ({
                   type="checkbox"
                   id={`${category}-${index}`}
                   className="size-4 cursor-pointer"
-                  checked={selectedFilters[category?.toLowerCase()] === item.id} // Check if the category has this item.id
+                  checked={selectedFilters[categoryName] === item.id} // Check if the category has this item.id
                 />
                 <label className="flex justify-between text-sm w-full  cursor-pointer">
                   <span>
                     {removeDoubleQuotes(item.name)}
                     {category === "duration" && " years"}
                   </span>
-                  <span className="text-gray-500">{item.count}</span>
+                  {filterPageName !== "news" && (
+                    <span className="text-gray-500">{item.count}</span>
+                  )}
                 </label>
               </div>
             ))}
@@ -263,6 +270,7 @@ const MajorFilter = () => {
                 handleCheckboxChange={handleCheckboxChange}
                 isOpen={true} // Always open for now, update logic if needed
                 onOpen={handleOpen}
+                filterPageName={filterPageName}
               />
             </>
           ))}

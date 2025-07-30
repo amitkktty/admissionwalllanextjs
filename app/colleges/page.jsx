@@ -192,7 +192,6 @@ const CollegeList = async ({ searchParams }) => {
         </h2>
         <News newsId={collegeNewsId} />
       </div>
- 
     </>
   );
 };
