@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { IoTimerOutline } from "react-icons/io5";
 import { formatDateTime } from "@/app/helperFuncions";
+import Image from "next/image";
 
 const HeroBottomCarsouel = ({ object }) => {
   
@@ -51,8 +52,9 @@ const HeroBottomCarsouel = ({ object }) => {
                 href={`/news/${item.slug || item.id}`}
                 className="flex p-3 border-b-4 border-[var(--active-color)]  cursor-pointer shadow-md bg-white rounded-lg items-center gap-2"
               >
-                <img
-                  loading="lazy"
+                <Image
+                  width={55}
+                  height={67}
                   src={imageUrl + '/' + item.image}
                   alt={"trendingnews" + index}
                   className="h-[67px] w-[55px] rounded-md"
