@@ -12,6 +12,7 @@ const SearchDropdown = dynamic(() => import("../test/SearchDropdown"));
 import { getRequest } from "@/app/helperFuncions";
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
+import BarLoaderComponent from "../Common/BarLoader";
 import LoadingButton from "../Common/LoadingButton";
 
 const CollegeCardsFilled = () => {
@@ -64,9 +65,9 @@ const CollegeCardsFilled = () => {
         setColleges([...colleges, ...data.colleges]);
       } else {
         setColleges(data.colleges || []);
-        setTotalCount(data.totalCounts || 0);
-        setTotalPages(data.totalPages || 0);
       }
+      setTotalCount(data.totalCounts || 0);
+      setTotalPages(data.totalPages || 0);
       setCurrentPage(data.page || 1);
       setIsLoading(false);
       setIsLoadingMore(false);
@@ -93,7 +94,6 @@ const CollegeCardsFilled = () => {
     setSelectedFilters({ ...selectedFilters, page: currentPage + 1 });
   };
 
-
   return (
     <>
       {/* Top filters and controls */}
@@ -104,7 +104,7 @@ const CollegeCardsFilled = () => {
         isGridMode={isGridMode}
         setIsGridMode={setIsGridMode}
       />
-      {isLoading && <CustomLoading />}
+      {isLoading && <BarLoaderComponent />}
       {!colleges.length && !isLoading && <NoResultFound />}
 
       {/* College count display */}

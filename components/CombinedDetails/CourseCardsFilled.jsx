@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 
 // Dynamically import components
 const CourseListingCard = dynamic(() => import("../CourseListingCard"));
-const CustomLoading = dynamic(() => import("../CustomLoading"));
+// const CustomLoading = dynamic(() => import("../CustomLoading"));
 const NoResultFound = dynamic(() => import("../NoResultFound"));
 const SearchDropdown = dynamic(() => import("../test/SearchDropdown"));
 
@@ -12,6 +12,7 @@ import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
 
 import { getRequest } from "@/app/helperFuncions";
+import BarLoaderComponent from "../Common/BarLoader";
 import LoadingButton from "../Common/LoadingButton";
 
 const CourseCardsFilled = () => {
@@ -65,9 +66,9 @@ const CourseCardsFilled = () => {
         setCourses([...courses, ...data.courseList]);
       } else {
         setCourses(data.courseList || []);
-        setTotalCount(data.totalCounts || 0);
-        setTotalPages(data.totalPages || 0);
       }
+      setTotalCount(data.totalCounts || 0);
+      setTotalPages(data.totalPages || 0);
       setCurrentPage(data.page || 1);
       setIsLoading(false);
       setIsLoadingMore(false);
@@ -94,8 +95,6 @@ const CourseCardsFilled = () => {
     setSelectedFilters({ ...selectedFilters, page: currentPage + 1 });
   };
 
-
-
   return (
     <>
       {/* Top filters and controls */}
@@ -105,7 +104,7 @@ const CourseCardsFilled = () => {
         isGridMode={isGridMode}
         setIsGridMode={setIsGridMode}
       />
-      {isLoading && <CustomLoading />}
+      {isLoading && <BarLoaderComponent />}
       {!courses.length && !isLoading && <NoResultFound />}
       {/* Course count display */}
       {courses.length > 0 && !isLoading && (

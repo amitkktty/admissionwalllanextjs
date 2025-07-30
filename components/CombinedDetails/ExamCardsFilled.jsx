@@ -8,10 +8,11 @@ const SearchDropdown = dynamic(() => import("../test/SearchDropdown"));
 // Regular imports for other modules
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
-import CustomLoading from "../CustomLoading";
+
 import { getRequest } from "@/app/helperFuncions";
-import NoResultFound from "../NoResultFound";
+import BarLoaderComponent from "../Common/BarLoader";
 import LoadingButton from "../Common/LoadingButton";
+import NoResultFound from "../NoResultFound";
 
 const ExamCardsFilled = () => {
   const { selectedFilters, setSelectedFilters } = useAppStore();
@@ -63,9 +64,9 @@ const ExamCardsFilled = () => {
         setExams([...exams, ...data.examList]);
       } else {
         setExams(data.examList || []);
-        setTotalCount(data.totalCounts || 0);
-        setTotalPages(data.totalPages || 0);
       }
+      setTotalCount(data.totalCounts || 0);
+      setTotalPages(data.totalPages || 0);
       setCurrentPage(data.page || 1);
       setIsLoading(false);
       setIsLoadingMore(false);
@@ -92,8 +93,6 @@ const ExamCardsFilled = () => {
     setSelectedFilters({ ...selectedFilters, page: currentPage + 1 });
   };
 
-
-
   return (
     <>
       {/* Top filters and controls */}
@@ -103,7 +102,7 @@ const ExamCardsFilled = () => {
         isGridMode={isGridMode}
         setIsGridMode={setIsGridMode}
       />
-      {isLoading && <CustomLoading />}
+      {isLoading && <BarLoaderComponent />}
       {!exams.length && !isLoading && <NoResultFound />}
       {/* Exam count display */}
       {exams.length > 0 && !isLoading && (
@@ -117,7 +116,7 @@ const ExamCardsFilled = () => {
 
       {/* Exam Cards */}
       <div className={`grid gap-5 ${isGridMode && " md:grid-cols-2"}`}>
-        {exams.slice(0,4).map((exam, index) => (
+        {exams.slice(0, 4).map((exam, index) => (
           <ExamListingCard key={index} object={exam} gridMode={isGridMode} />
         ))}
       </div>

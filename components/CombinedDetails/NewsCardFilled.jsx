@@ -1,12 +1,12 @@
 "use client";
+import { getRequest } from "@/app/helperFuncions";
 import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
-import CustomLoading from "../CustomLoading";
-import { getRequest } from "@/app/helperFuncions";
-import SearchDropdown from "../test/SearchDropdown";
-import NoResultFound from "../NoResultFound";
-import NewsListingCard from "../NewsListingCard";
+import BarLoaderComponent from "../Common/BarLoader";
 import LoadingButton from "../Common/LoadingButton";
+import NewsListingCard from "../NewsListingCard";
+import NoResultFound from "../NoResultFound";
+import SearchDropdown from "../test/SearchDropdown";
 const NewsCardFilled = () => {
   const { selectedFilters, setSelectedFilters } = useAppStore();
 
@@ -57,9 +57,9 @@ const NewsCardFilled = () => {
         setNews([...news, ...data.news]);
       } else {
         setNews(data.news || []);
-        setTotalCount(data.totalCounts || 0);
-        setTotalPages(data.totalPages || 0);
       }
+      setTotalCount(data.totalCounts || 0);
+      setTotalPages(data.totalPages || 0);
       setCurrentPage(data.page || 1);
       setIsLoading(false);
       setIsLoadingMore(false);
@@ -100,7 +100,7 @@ const NewsCardFilled = () => {
         isGridMode={isGridMode}
         setIsGridMode={setIsGridMode}
       />
-      {isLoading && <CustomLoading />}
+      {isLoading && <BarLoaderComponent />}
       {!news.length && !isLoading && <NoResultFound />}
       {/* College count display */}
       {news.length > 0 && (
