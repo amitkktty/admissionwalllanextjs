@@ -100,7 +100,7 @@ const NewsCardFilled = () => {
         isGridMode={isGridMode}
         setIsGridMode={setIsGridMode}
       />
-      {true && <CustomLoading />}
+      {isLoading && <CustomLoading />}
       {!news.length && !isLoading && <NoResultFound />}
       {/* College count display */}
       {news.length > 0 && (
