@@ -1225,7 +1225,22 @@ const moreMenuItems = [
   { label: "Fill Form", url: "/application-form" },
   // { label: "Job Ready Courses", url: "#" },
   { label: "Compare Colleges", url: "/compare" },
-  { label: "Visual Stories", url: "/news#visualStory" },
+  // { label: "Visual Stories", url: "/news#visualStory" },
+  { label: "Career", url: "/career" },
+  { label: "Join Us", url: "#newsLetter" },
+  { label: "Contact Us", url: "contact" },
+  // { label: "About Us", url: "/about" },
+];
+
+const moreMenuItemsForMobile = [
+  { label: "Blogs", url: "/blogs" },
+  { label: "FAQ's", url: "/faqs" },
+  { label: "Testimonials", url: "/reviews" },
+  { label: "Write Review", url: "/write-review" },
+  { label: "Fill Form", url: "/application-form" },
+  // { label: "Job Ready Courses", url: "#" },
+  { label: "Compare Colleges", url: "/compare" },
+  // { label: "Visual Stories", url: "/news#visualStory" },
   { label: "Career", url: "/career" },
   { label: "Join Us", url: "#newsLetter" },
   { label: "Contact Us", url: "contact" },
@@ -1417,6 +1432,7 @@ const Navbar = () => {
                       src={"/Logo/admission-wala-white-logo.png"}
                       className=" md:h-[5.2rem] h-[3.7rem] py-2 logo-img"
                       alt="logo"
+                      loading="lazy"
                     />
                   </Link>
                 </div>
@@ -1489,7 +1505,7 @@ const Navbar = () => {
                     />
                     {}
                   </li>
-                  <li
+                  {/* <li
                     onClick={() => handleMegaMenu("course")}
                     onMouseEnter={() => handleMegaMenu("course")}
                     className="flex college-nav items-center gap-1  "
@@ -1514,13 +1530,24 @@ const Navbar = () => {
                       }`}
                     />
                     {}
-                  </li>
+                  </li> */}
 
+                  <li className="flex hover:underline items-center gap-1 group ">
+                    {" "}
+                    <Link href={"/courses"}>Courses</Link>
+                  </li>
+                  <li className="flex hover:underline items-center gap-1 group ">
+                    {" "}
+                    <Link href={"/exams"}>Exams</Link>
+                  </li>
                   <li className="flex hover:underline items-center gap-1 group ">
                     {" "}
                     <Link href={"/news"}>News & Updates</Link>
                   </li>
-
+                  <li className="flex hover:underline items-center gap-1 group ">
+                    {" "}
+                    <Link href={"/about"}>About Us</Link>
+                  </li>
                   <li
                     className=" group relative "
                     onClick={() => handleMegaMenu("more")}
@@ -1668,27 +1695,27 @@ const Navbar = () => {
                 </AccordionItem>
 
                 {/* Courses Section */}
-                <AccordionItem value="courses" className="border-b-0">
+                {/* <AccordionItem value="courses" className="border-b-0">
                   <AccordionTrigger className="px-2 h-8 text-sm font-medium rounded-md data-[state=open]:bg-[var(--active-color)] data-[state=open]:text-white">
                     Courses
                   </AccordionTrigger>
                   <AccordionContent className="border-b-0 bg-slate-100">
                     <MenuAccordion data={colleges} />
                   </AccordionContent>
-                </AccordionItem>
+                </AccordionItem> */}
 
                 {/* Exams Section */}
-                <AccordionItem value="exams" className="border-b-0 ">
+                {/* <AccordionItem value="exams" className="border-b-0 ">
                   <AccordionTrigger className="px-2 h-8 text-sm font-medium rounded-md data-[state=open]:bg-[var(--active-color)] data-[state=open]:text-white">
                     Exams
                   </AccordionTrigger>
                   <AccordionContent className="border-b-0  bg-slate-100">
                     <MenuAccordion data={colleges} />
                   </AccordionContent>
-                </AccordionItem>
+                </AccordionItem> */}
               </Accordion>
               {/* Accordion with "multiple" type - Allows multiple sections to be open */}
-              {moreMenuItems.map((item, index) => (
+              {moreMenuItemsForMobile.map((item, index) => (
                 <Link
                   key={index}
                   href={item.url}
