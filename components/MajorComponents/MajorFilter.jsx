@@ -6,9 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { AiOutlineClear } from "react-icons/ai";
 import { FiFilter } from "react-icons/fi";
 import { VscGitStashApply } from "react-icons/vsc";
-import { Input } from "../ui/input";
-import CourseFeeRangeSelector from "./CourseFeeRangeSelector";
 import FilterLoading from "../Common/FilterLoading";
+import { Input } from "../ui/input";
 
 const CollapsibleFilter = ({
   category,
@@ -42,7 +41,7 @@ const CollapsibleFilter = ({
     handleSearchChange(category, event);
   };
   let categoryName = category?.toLowerCase();
-  if (filterPageName === "news" && category === "Sort By") {
+  if ((filterPageName === "news" || filterPageName === "blog") && category === "Sort By") {
     categoryName = "sortBy";
   }
 
@@ -93,7 +92,7 @@ const CollapsibleFilter = ({
                     {removeDoubleQuotes(item.name)}
                     {category === "duration" && " years"}
                   </span>
-                  {filterPageName !== "news" && (
+                  {filterPageName !== "news" && filterPageName !== "blog" && (
                     <span className="text-gray-500">{item.count}</span>
                   )}
                 </label>

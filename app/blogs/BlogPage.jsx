@@ -233,23 +233,7 @@ const BlogPage = ({ selectedCategory, selectedStream }) => {
 
   return (
     <>
-      <div className="bg-[var(--active-color)] ">
-        <div className=" both-side-padding !container mx-auto ">
-          <div className="flex flex-col py-5 md:py-0 md:flex-row md:justify-between h-full items-center text-white gap-3">
-            <h1 className="md:text-[27px] text-[20px] font-raleway font-bold">
-              Our Blogs
-            </h1>
-            <div className="hidden md:block">
-              <img
-                loading="lazy"
-                src="/Others/exam.png"
-                alt=""
-                className="h-[150px]"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+      
 
       <div className="both-side-padding overflow-visible !container mx-auto">
         <div className="flex md:gap-5">
@@ -437,21 +421,7 @@ const BlogPage = ({ selectedCategory, selectedStream }) => {
         </div>
         <CommentForm />
       </div>
-      <div className="both-side-padding mb-5 !container mx-auto">
-        <div className="py-3 mt-5 px-2 rounded-lg">
-          <h2 className="text-lg mb-5 font-raleway font-bold">
-            <span className="">FaQ&apos;S</span> About Blogs
-          </h2>
-          <MajorAccordion object={faQ} />
-          <p className="text-center font-raleway mt-4 text-sm font-semibold text-[var(--muted-color)]">
-            Did you get your answer?
-            <span className="text-[var(--active-color)] cursor-pointer hover:border-b-2 border-[var(--active-color)] ">
-              {" "}
-              Know More
-            </span>
-          </p>
-        </div>
-      </div>
+      
     </>
   );
 };
