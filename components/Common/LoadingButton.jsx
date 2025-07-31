@@ -39,7 +39,7 @@ const LoadingButton = ({
           ></path>
         </svg>
       )}
-      {text}
+      {isLoading ? "Loading..." :text}
     </button>
   );
 };

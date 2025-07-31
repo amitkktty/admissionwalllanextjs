@@ -2,12 +2,10 @@
 import { removeDoubleQuotes } from "@/app/helperFuncions";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
-import useAppStore from "@/Store/useAppStore";
 import { useEffect, useState } from "react";
 import SelectTest from "../test/SelectTest";
 
 const NewsLetter = () => {
-  const { showToast } = useAppStore();
   const [isLoading, setIsLoading] = useState(false);
   const [courses, setCourses] = useState([]);
   const [formData, setFormData] = useState({

@@ -8,7 +8,7 @@ export async function GET(req) {
   try {
     // Define API requests
     const collegeDetailsRequest = fetch(
-      `${server_url}/college-by-id?table_name=tbl_college&college_id=${searchId}`,
+      `${server_url}/college-by-id?table_name=tbl_college&college_id=${searchId}&key=12321`,
       {
         method: "POST",
         headers: {
@@ -23,7 +23,7 @@ export async function GET(req) {
     );
 
     const collegeCourseDetailsRequest = fetch(
-      `${server_url}/college-course-by-id`,
+      `${server_url}/college-course-by-id?key=12321&id=${searchId}`,
       {
         method: "POST",
         headers: {

@@ -18,7 +18,7 @@ import { removeDoubleQuotes } from "@/app/helperFuncions";
 import { toast } from "@/hooks/use-toast";
 
 const Modal = () => {
-  const { isAuthModalOpen, setAuthModalOpen, isUserLoggedIn, setUserLoggedIn } =
+  const { isAuthModalOpen,setAuthModalClose, setAuthModalOpen, isUserLoggedIn, setUserLoggedIn } =
     useAppStore();
   const [isPasswordShow, setIsPasswordShow] = useState(false);
   const [isConfirmPasswordShow, setIsConfirmPasswordShow] = useState(false);
@@ -86,7 +86,7 @@ const Modal = () => {
     let timeout;
     if (!isUserLoggedIn && !isAuthModalOpen) {
       timeout = setTimeout(() => {
-        setAuthModalOpen(true);
+        setAuthModalOpen();
       }, 30000);
     }
     return () => clearTimeout(timeout);
@@ -132,7 +132,7 @@ const Modal = () => {
     <Dialog
       open={isAuthModalOpen && !isUserLoggedIn}
       // open={true}
-      onOpenChange={setAuthModalOpen}
+      onOpenChange={setAuthModalClose}
     >
       <DialogContent className="flex flex-col md:flex-row border-none min-h-[80vh] lg:min-h-[500px] outline-none rounded-lg w-[95dvw] overflow-hidden     max-h-[450px] max-w-[1002px] p-0">
         <div className="md:w-[28%] bg-[var(--h-bg-color)] text-white md:p-2">

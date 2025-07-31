@@ -1468,7 +1468,7 @@ const Navbar = () => {
                       </span>
                     ) : (
                       <button
-                        onClick={() => setAuthModalOpen(true)}
+                        onClick={() => setAuthModalOpen()}
                         title="Login"
                         className=" flex flex-col items-center justify-center text-center"
                       >
@@ -1569,10 +1569,12 @@ const Navbar = () => {
                     </span>
                   ) : (
                     <button
-                      onClick={() => setAuthModalOpen(true)}
-                      className="bg-white py-1 px-4 text-sm font-semibold text-[var(--active-color)] rounded-md border-2 border-white hover:bg-transparent hover:shadow-md hover:shadow-white hover:text-white transition-all duration-150 ease-in-out "
+                      onClick={() => setAuthModalOpen()}
+                      title="Login"
+                      className=" flex flex-col items-center justify-center text-center"
                     >
-                      Login
+                      <LuCircleUser className="text-lg  font-bold" />
+                      <span className=" text-xs font-normal">Login</span>
                     </button>
                   )}
 

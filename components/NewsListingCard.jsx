@@ -2,13 +2,15 @@ import { formatDateTime, removeDoubleQuotes } from "@/app/helperFuncions";
 import Link from "next/link";
 
 export default function NewsListingCard({ object }) {
-
   const imgUrl = process.env.NEXT_PUBLIC_IMAGE_URL;
 
   return (
     <div className="relative overflow-hidden border bg-white rounded-lg p-2  flex flex-col md:flex-row gap-3 shadow hover:shadow-lg transition-shadow duration-200">
       {/* News Image */}
-      <div className="flex-shrink-0 w-full md:w-40   rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
+      <Link
+        href={`/news/${object.slug}`}
+        className="flex-shrink-0 w-full md:w-40   rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center"
+      >
         {object?.image ? (
           <img
             src={imgUrl + "/" + object.image}
@@ -16,11 +18,11 @@ export default function NewsListingCard({ object }) {
             className="w-full h-full object-cover object-center transition-transform duration-200 hover:scale-105"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-300 text-4xl font-bold bg-gray-200">
+          <div className="w-full min-h-24 h-full flex items-center justify-center text-gray-300 text-4xl font-bold bg-gray-200">
             N
           </div>
         )}
-      </div>
+      </Link>
       {/* News Content */}
       <div className="flex-1 flex flex-col justify-between min-w-0">
         <div>
@@ -36,11 +38,17 @@ export default function NewsListingCard({ object }) {
               </span>
             )}
           </div>
-          <h3 className="text-lg font-bold mb-1 line-clamp-2 text-[var(--active-color)]">
-            {object.title}
-          </h3>
+          <Link href={`/news/${object.slug}`}  className=" hover:underline">
+            <h3 className="text-lg font-bold mb-1 line-clamp-2 text-[var(--active-color)]">
+              {object.title}
+            </h3>
+          </Link>
           <p className="text-gray-600 text-sm mb-2 line-clamp-3">
-            <div dangerouslySetInnerHTML={{ __html: removeDoubleQuotes(object.shortDesc) }} />
+            <div
+              dangerouslySetInnerHTML={{
+                __html: removeDoubleQuotes(object.shortDesc),
+              }}
+            />
           </p>
         </div>
         <div className="mt-2 flex gap-2">
@@ -54,4 +62,4 @@ export default function NewsListingCard({ object }) {
       </div>
     </div>
   );
-} 
+}

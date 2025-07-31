@@ -82,7 +82,8 @@ const useAppStore = create((set) => ({
   isAuthModalOpen: false, // Default state
   toggleAuthModal: () =>
     set((state) => ({ isAuthModalOpen: !state.isShareMenuOpen })),
-  setAuthModalOpen: (isOpen) => set({ isAuthModalOpen: isOpen }),
+  setAuthModalOpen: () => set({ isAuthModalOpen: true }),
+  setAuthModalClose: () => set({ isAuthModalOpen: false }),
 
   isFilterOpen: false, // Default state
   toggleFilter: () => set((state) => ({ isFilterOpen: !state.isFilterOpen })),

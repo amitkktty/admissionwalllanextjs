@@ -78,7 +78,7 @@ const AskQuestion = () => {
     }
 
     if (!isUserLoggedIn) {
-      setAuthModalOpen(true);
+      setAuthModalOpen();
       return;
     } else {
       submitQuestion();
