@@ -377,7 +377,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
             <h3 className="text-lg font-semibold pb-3">
               Is this college the right fit for you?
             </h3>
-            <div className="flex gap-2 justify-between">
+            <div className="flex gap-2 whitespace-nowrap justify-between">
               <button className="flex gap-2 py-2 px-4 bg-[var(--dark-green-color)] hover:ring-2 ring-[var(--dark-green-color)] border border-white text-white rounded-full transition-all duration-200 ease-in-out">
                 Apply Now <ExternalLink className="size-5" />
               </button>
@@ -390,7 +390,7 @@ const CollegeDetails = async ({ params, searchParams }) => {
             <h3 className="text-lg font-semibold pb-3">
               Share on Social Media
             </h3>
-            <SocialShare text="Here is the college to see you" />
+            <SocialShare isBig text="Here is the college to see you" />
           </div>
           <div className=" md:h-full space-y-5 md:max-h-[calc(100vh-125px)] md:overflow-hidden md:overflow-y-auto md:sticky md:top-[125px] md:z-10">
             {newsData?.latest.length > 0 && (
