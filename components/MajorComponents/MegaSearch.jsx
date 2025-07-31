@@ -1,6 +1,6 @@
 "use client";
 
-import { formatString, removeDoubleQuotes } from "@/app/helperFuncions";
+import { getRequest, removeDoubleQuotes } from "@/app/helperFuncions";
 import {
   CommandDialog,
   CommandEmpty,
@@ -9,13 +9,12 @@ import {
   CommandSeparator,
 } from "@/components/ui/searchCommand";
 import useAppStore from "@/Store/useAppStore";
+import Cookies from "js-cookie";
 import { BookCheck, BookOpenCheck, School, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { GoHistory } from "react-icons/go";
-import Cookies from "js-cookie";
 import { MdSettingsSuggest } from "react-icons/md";
-import { button } from "@nextui-org/theme";
 
 const EXPIRATION_DAYS = 5;
 
@@ -87,11 +86,28 @@ const MegaSearch = () => {
     setQuery(e.target.value);
   };
 
+  const fetchSearchResults = async (query) => {
+    const data = await getRequest(`/global-search?search=${query}`);
+
+    setSearchResult(data);
+
+    // Cache the results
+    setSessionCache((prev) => ({
+      ...prev,
+      [query]: data,
+    }));
+
+    // Add to session history if not present
+    setSessionSearchHistory((prev) =>
+      prev.includes(query) ? prev : [query, ...prev]
+    );
+  };
+
   useEffect(() => {
     const timer = setTimeout(() => {
       const trimmedQuery = query?.trim().toLowerCase();
 
-      if (!trimmedQuery) {
+      if (trimmedQuery.length < 3) {
         setSearchResult([]);
         return;
       }
@@ -99,32 +115,10 @@ const MegaSearch = () => {
       // Check session cache first
       if (sessionCache[trimmedQuery]) {
         setSearchResult(sessionCache[trimmedQuery]);
-        console.log("Loaded from session cache");
         return;
       }
-
       // Not in cache: fetch from API
-      fetch(`/api/search?q=${trimmedQuery}`)
-        .then((response) => response.json())
-        .then((data) => {
-          const results = data.data || [];
-          setSearchResult(results);
-
-          // Cache the results
-          setSessionCache((prev) => ({
-            ...prev,
-            [trimmedQuery]: results,
-          }));
-
-          // Add to session history if not present
-          setSessionSearchHistory((prev) =>
-            prev.includes(trimmedQuery) ? prev : [trimmedQuery, ...prev]
-          );
-        })
-        .catch((error) => {
-          console.error("Error fetching search results:", error);
-          setSearchResult([]);
-        });
+      fetchSearchResults(trimmedQuery);
     }, 300);
 
     return () => clearTimeout(timer);
@@ -187,56 +181,64 @@ const MegaSearch = () => {
           </span>
         </div>
         <CommandList>
-          {!query && (
+          {(query?.trim().length < 3 || !query) ? (
             <>
-              {searchHistory && (
+              {searchHistory?.length > 0 && (
                 <CommandGroup heading="Recent Searches">
                   {searchHistory
                     .slice(-10)
                     .reverse()
-                    .map((search, index) => (
-                      <p
-                        key={index}
-                        className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm cursor-pointer text-[var(--active-color)]"
+                    .map((search, idx) => (
+                      <button
+                        key={idx}
+                        className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm cursor-pointer text-[var(--active-color)] bg-transparent border-none w-full text-left"
                         onClick={() => setQuery(search)}
+                        tabIndex={0}
+                        aria-label={`Search for ${search}`}
+                        type="button"
                       >
                         <GoHistory className="size-3" />
                         <span>{search}</span>
-                      </p>
+                      </button>
                     ))}
                 </CommandGroup>
               )}
               <CommandGroup heading="Suggestions">
-                <Link
-                  href={`/colleges`}
-                  className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
-                  onClick={toggleSearch}
-                >
-                  <School className="size-4" />
-                  <span>Top Colleges</span>
-                </Link>
-                <Link
-                  href={`/courses`}
-                  className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
-                  onClick={toggleSearch}
-                >
-                  <BookCheck className="size-4" />
-                  <span>Top Courses</span>
-                </Link>
-                <Link
-                  href={`/exams`}
-                  className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
-                  onClick={toggleSearch}
-                >
-                  <BookOpenCheck className="size-4" />
-                  <span>Top Exams</span>
-                </Link>
-                {searchSuggestions.map((suggestion, index) => (
+                {[
+                  {
+                    href: "/colleges",
+                    icon: <School className="size-4" />,
+                    label: "Top Colleges",
+                  },
+                  {
+                    href: "/courses",
+                    icon: <BookCheck className="size-4" />,
+                    label: "Top Courses",
+                  },
+                  {
+                    href: "/exams",
+                    icon: <BookOpenCheck className="size-4" />,
+                    label: "Top Exams",
+                  },
+                ].map((item, idx) => (
                   <Link
-                    key={index}
-                    href={suggestion.url}
-                    className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm  cursor-pointer text-[var(--active-color)]"
+                    key={item.href}
+                    href={item.href}
+                    className="flex items-center hover:underline font-semibold gap-2 text-sm px-2 pt-1 cursor-pointer text-[var(--active-color)]"
                     onClick={toggleSearch}
+                    tabIndex={0}
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </Link>
+                ))}
+                {searchSuggestions.map((suggestion, idx) => (
+                  <Link
+                    key={suggestion.url}
+                    href={suggestion.url}
+                    className="flex items-center hover:underline pt-1 gap-2 px-2 text-sm cursor-pointer text-[var(--active-color)]"
+                    onClick={toggleSearch}
+                    tabIndex={0}
                   >
                     <MdSettingsSuggest className="size-3" />
                     <span>{suggestion.name}</span>
@@ -244,45 +246,43 @@ const MegaSearch = () => {
                 ))}
               </CommandGroup>
             </>
-          )}
-
-          {searchResult.length > 0 && query ? (
+          ) : searchResult.length > 0 && query?.trim().length > 2 ? (
             <CommandGroup heading="Search Results">
-              {searchResult.map((data, index) => (
-                <Link
-                  href={`/${data.source_table.split("_")[1]}s/${
-                    data.slug
-                  }`}
-                  className="flex items-center group  justify-between text-sm mb-3 cursor-pointer text-[var(--active-color)]"
-                  key={index}
-                  onClick={handleSetSearchHistoryInCookies}
-                >
-                  <span className="flex group-hover:underline items-center gap-2">
-                    {data.source_table.split("_")[1] === "college" && (
-                      <School className="size-4" />
-                    )}
-                    {data.source_table.split("_")[1] === "course" && (
-                      <BookCheck className="size-4" />
-                    )}
-                    {data.source_table.split("_")[1] === "exam" && (
-                      <BookOpenCheck className="size-4" />
-                    )}
+              {searchResult.map((data, idx) => {
+                const type = data?.type?.toLowerCase();
+                const url = type && data?.slug ? `/${type}s/${data.slug}` : "#";
+                let icon = null;
+                if (data.type === "College") icon = <School className="size-4" />;
+                else if (data.type === "Course") icon = <BookCheck className="size-4" />;
+                else if (data.type === "Exam") icon = <BookOpenCheck className="size-4" />;
 
-                    <span>
-                      {removeDoubleQuotes(data.name)}[
-                      {data.short_name && removeDoubleQuotes(data.short_name)}]
+                // Compose display name
+                let displayName = data?.name || data?.shortName || "";
+                if (data?.name && data?.shortName && data?.shortName !== data?.name) {
+                  displayName = `${data.name} [${data.shortName}]`;
+                }
+
+                return (
+                  <Link
+                    href={url}
+                    className="flex items-center group justify-between text-sm mb-3 cursor-pointer text-[var(--active-color)]"
+                    key={idx}
+                    onClick={handleSetSearchHistoryInCookies}
+                    tabIndex={0}
+                  >
+                    <span className="flex group-hover:underline items-center gap-2">
+                      {icon}
+                      <span>{displayName}</span>
                     </span>
-                  </span>
-                  <span className=" capitalize">
-                    {removeDoubleQuotes(data.source_table.split("_")[1])}
-                  </span>
-                </Link>
-              ))}
+                    <span className="capitalize">{data.type}</span>
+                  </Link>
+                );
+              })}
             </CommandGroup>
-          ) : !query ? (
-            ""
-          ) : (
+          ) : query ? (
             <CommandEmpty>No results found.</CommandEmpty>
+          ) : (
+            ""
           )}
           <CommandSeparator />
         </CommandList>
