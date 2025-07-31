@@ -21,7 +21,7 @@ const CollapsibleFilter = ({
   filterPageName,
 }) => {
   // Move hooks to the top level, not inside any condition
-  
+
   const contentRef = useRef(null);
   const filteredItems = items;
 
@@ -41,7 +41,10 @@ const CollapsibleFilter = ({
     handleSearchChange(category, event);
   };
   let categoryName = category?.toLowerCase();
-  if ((filterPageName === "news" || filterPageName === "blog") && category === "Sort By") {
+  if (
+    (filterPageName === "news" || filterPageName === "blog") &&
+    category === "Sort By"
+  ) {
     categoryName = "sortBy";
   }
 
@@ -76,9 +79,7 @@ const CollapsibleFilter = ({
             {filteredItems?.map((item, index) => (
               <div
                 key={index}
-                onClick={() =>
-                  handleCheckboxChange(categoryName, item.id)
-                }
+                onClick={() => handleCheckboxChange(categoryName, item.id)}
                 className="flex justify-between items-center gap-2 px-1 py-1 pb-[2px] hover:bg-blue-100"
               >
                 <input
@@ -160,7 +161,9 @@ const MajorFilter = () => {
     setSelectedFiltersComponent({});
     setSearchQueries({});
     setOpenCategory(null);
-    setSelectedFilters({});
+    setSelectedFilters({
+      a2test: "",
+    });
     // setFilterOpen(false);
   };
   const handleFilterClose = () => {
