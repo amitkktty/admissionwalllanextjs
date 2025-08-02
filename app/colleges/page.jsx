@@ -4,9 +4,6 @@ import dynamic from "next/dynamic";
 const CollegeCardsFilled = dynamic(() =>
   import("@/components/CombinedDetails/CollegeCardsFilled")
 );
-const CollegeCardSlide = dynamic(() =>
-  import("@/components/MajorComponents/CollegeCardSlide")
-);
 const MajorFilter = dynamic(() =>
   import("@/components/MajorComponents/MajorFilter")
 );

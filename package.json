@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "setup": "npm i && npm run build && npm run start"
+    "setup": "npm i && npm run build && npm run start",
+    "analyze": "cross-env ANALYZE=true next build"
   },
   "dependencies": {
     "@nextui-org/pagination": "^2.2.8",
@@ -69,6 +70,8 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
+    "@next/bundle-analyzer": "^15.4.5",
+    "cross-env": "^10.0.0",
     "daisyui": "^4.12.14",
     "eslint": "^8",
     "eslint-config-next": "14.2.18",

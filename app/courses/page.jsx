@@ -18,10 +18,6 @@ const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
 const AskQuestionSection = dynamic(() =>
   import("@/components/MajorComponents/AskQuestionSection")
 );
-const RecommendedColleges = dynamic(() =>
-  import("@/components/MajorComponents/RecommendedColleges")
-);
-
 export async function generateMetadata() {
   const frontend_url =
     process.env.NEXT_PUBLIC_FRONTEND_URL || "https://admissionwala.com";

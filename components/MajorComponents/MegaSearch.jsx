@@ -15,6 +15,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { GoHistory } from "react-icons/go";
 import { MdSettingsSuggest } from "react-icons/md";
+import BarLoaderComponent from "../Common/BarLoader";
+import NoResultFound from "../NoResultFound";
 
 const EXPIRATION_DAYS = 5;
 
@@ -26,6 +28,7 @@ const MegaSearch = () => {
   const [searchHistory, setSearchHistory] = useState([]); // Cookie history
   const [sessionSearchHistory, setSessionSearchHistory] = useState([]); // In-memory
   const [sessionCache, setSessionCache] = useState({}); // Cache results in-memory
+  const [isLoading, setIsLoading] = useState(false);
 
   const loadSearchHistory = () => {
     const cookies = Cookies.get();
@@ -101,25 +104,26 @@ const MegaSearch = () => {
     setSessionSearchHistory((prev) =>
       prev.includes(query) ? prev : [query, ...prev]
     );
+    setIsLoading(false);
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const trimmedQuery = query?.trim().toLowerCase();
+    let timer = null;
+    const trimmedQuery = query?.trim().toLowerCase();
 
-      if (trimmedQuery.length < 3) {
-        setSearchResult([]);
-        return;
-      }
-
-      // Check session cache first
-      if (sessionCache[trimmedQuery]) {
-        setSearchResult(sessionCache[trimmedQuery]);
-        return;
-      }
-      // Not in cache: fetch from API
-      fetchSearchResults(trimmedQuery);
-    }, 300);
+    if (trimmedQuery && trimmedQuery?.length > 2) {
+      setIsLoading(true);
+      timer = setTimeout(() => {
+        // Check session cache first
+        if (sessionCache[trimmedQuery]) {
+          setSearchResult(sessionCache[trimmedQuery]);
+          setIsLoading(false);
+          return;
+        }
+        // Not in cache: fetch from API
+        fetchSearchResults(trimmedQuery);
+      }, 300);
+    }
 
     return () => clearTimeout(timer);
   }, [query]);
@@ -154,7 +158,7 @@ const MegaSearch = () => {
   return (
     <>
       <CommandDialog open={isSearchOpen} onOpenChange={toggleSearch}>
-        <div className="flex w-full mr-3 md:mt-5 items-center border rounded-full px-3">
+        <div className=" relative overflow-hidden flex w-full mr-3 md:mt-5 items-center border rounded-full px-3">
           <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
           <input
             placeholder="Search College, Course, Exam..."
@@ -164,8 +168,8 @@ const MegaSearch = () => {
             type="text"
             className="h-12 w-full placeholder:text-sm md:placeholder:text-[16px] border-none focus:outline-none bg-transparent py-3 mr-7 md:mr-0 text-sm"
           />
-          <span title={!query ? "Close" : "Clear"}>
-            {!query ? (
+          <span title={!query?.trim().length < 3 ? "Close" : "Clear"}>
+            {!query?.trim().length < 3 ? (
               <X
                 onClick={handleClose}
                 className=" hover:scale-110 size-6 text-red-600 cursor-pointer shrink-0"
@@ -179,9 +183,16 @@ const MegaSearch = () => {
               </button>
             )}
           </span>
+
+          {isLoading && (
+            <div className=" absolute w-full  left-0 bottom-0 ">
+              <BarLoaderComponent isMargin={false} />
+            </div>
+          )}
         </div>
+
         <CommandList>
-          {(query?.trim().length < 3 || !query) ? (
+          {!query?.trim() || query?.trim().length < 3 ? (
             <>
               {searchHistory?.length > 0 && (
                 <CommandGroup heading="Recent Searches">
@@ -246,19 +257,26 @@ const MegaSearch = () => {
                 ))}
               </CommandGroup>
             </>
-          ) : searchResult.length > 0 && query?.trim().length > 2 ? (
+          ) : searchResult?.length > 0 && !isLoading ? (
             <CommandGroup heading="Search Results">
               {searchResult.map((data, idx) => {
                 const type = data?.type?.toLowerCase();
                 const url = type && data?.slug ? `/${type}s/${data.slug}` : "#";
                 let icon = null;
-                if (data.type === "College") icon = <School className="size-4" />;
-                else if (data.type === "Course") icon = <BookCheck className="size-4" />;
-                else if (data.type === "Exam") icon = <BookOpenCheck className="size-4" />;
+                if (data.type === "College")
+                  icon = <School className="size-4" />;
+                else if (data.type === "Course")
+                  icon = <BookCheck className="size-4" />;
+                else if (data.type === "Exam")
+                  icon = <BookOpenCheck className="size-4" />;
 
                 // Compose display name
                 let displayName = data?.name || data?.shortName || "";
-                if (data?.name && data?.shortName && data?.shortName !== data?.name) {
+                if (
+                  data?.name &&
+                  data?.shortName &&
+                  data?.shortName !== data?.name
+                ) {
                   displayName = `${data.name} [${data.shortName}]`;
                 }
 
@@ -279,10 +297,10 @@ const MegaSearch = () => {
                 );
               })}
             </CommandGroup>
-          ) : query ? (
-            <CommandEmpty>No results found.</CommandEmpty>
           ) : (
-            ""
+            <CommandEmpty>
+              <NoResultFound />
+            </CommandEmpty>
           )}
           <CommandSeparator />
         </CommandList>

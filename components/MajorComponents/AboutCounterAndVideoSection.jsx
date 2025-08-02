@@ -9,8 +9,7 @@ import ReactPlayer from "react-player";
 import NumberTicker from "../ui/number-ticker";
 
 const AboutCounterAndVideoSection = () => {
-  const { universityCount, collegeCount, courseCount, examCount,totalVisitors } = useAppStore();
-
+  return null;
 
   return (
     <>

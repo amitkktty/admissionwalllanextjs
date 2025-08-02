@@ -18,6 +18,7 @@
 // import { Toaster } from "@/components/ui/toaster";
 // import AddAndEditCollegeModal from "./compare/AddAndEditCollegeModal";
 
+import { Toaster } from "@/components/ui/toaster"; // UI component - keep as static if needed immediately
 import dynamic from "next/dynamic";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -44,9 +45,7 @@ const CompareDrawer = dynamic(() =>
 const MajorFilter = dynamic(() =>
   import("@/components/MajorComponents/MajorFilter")
 );
-const ToastManager = dynamic(() =>
-  import("@/components/MajorComponents/ToastManager")
-);
+
 const TypeWritterLoader = dynamic(() =>
   import("@/components/TypeWritterLoader")
 );
@@ -56,7 +55,6 @@ const AddAndEditCollegeModal = dynamic(() =>
 const FetchApiCallClientSide = dynamic(() =>
   import("@/components/FetchApiCallClientSide")
 );
-import { Toaster } from "@/components/ui/toaster"; // UI component - keep as static if needed immediately
 
 export async function generateMetadata() {
   const frontend_url = process.env.NEXT_PUBLIC_FRONTEND_URL;
@@ -174,9 +172,9 @@ export default function RootLayout({ children }) {
           </div>
         </div>
 
-        <Footer />
+        {/* <Footer /> */}
         {/* <FixedIcon/> */}
-        <ToastManager />
+
         <Toaster />
         <AddAndEditCollegeModal />
       </body>

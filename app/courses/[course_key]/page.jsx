@@ -12,8 +12,6 @@ const TrendingCourses = dynamic(() => import("@/components/TrendingCourses"));
 const TrendingExams = dynamic(() => import("@/components/TrendingExams"));
 const CollegeDetailsNews = dynamic(() => import("@/components/CollegeDetailsNews"));
 const AskQuestionSection = dynamic(() => import("@/components/MajorComponents/AskQuestionSection"));
-const RecommendedColleges = dynamic(() => import("@/components/MajorComponents/RecommendedColleges"));
-
 // Regular imports for helper functions
 import { removeDoubleQuotes } from "@/app/helperFuncions";
 
@@ -673,7 +671,7 @@ const Course = async ({ params, searchParams }) => {
           className=" absolute hidden md:block top-0 right-0 h-[80px]"
         />
       </div>
-      <RecommendedColleges />
+      {/* <RecommendedColleges /> */}
       <div className="both-side-padding !container mx-auto">
         <div className="p-3 pb-6 rounded-lg mt-5 bg-[var(--college-card-bg-color)]">
           <MajorTable tableData={bTechCourseHighlight} />

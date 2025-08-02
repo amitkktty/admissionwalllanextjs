@@ -1,21 +1,19 @@
 "use client";
+import { removeDoubleQuotes } from "@/app/helperFuncions";
 import { Dialog, DialogContent } from "@/components/ui/custom-dialog";
+import { toast } from "@/hooks/use-toast";
 import useAppStore from "@/Store/useAppStore";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  FaLock,
   FaRegEye,
   FaRegEyeSlash,
   FaUnlockAlt,
   FaUser,
-  FaUserGraduate,
+  FaUserGraduate
 } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { MdCall, MdEmail } from "react-icons/md";
-import Select from 'react-select';
 import SelectTest from "./SelectTest";
-import { removeDoubleQuotes } from "@/app/helperFuncions";
-import { toast } from "@/hooks/use-toast";
 
 const Modal = () => {
   const { isAuthModalOpen,setAuthModalClose, setAuthModalOpen, isUserLoggedIn, setUserLoggedIn } =

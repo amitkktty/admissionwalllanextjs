@@ -2,16 +2,12 @@
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
+import { formatDateTime } from "@/app/helperFuncions";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { IoTimerOutline } from "react-icons/io5";
-import { formatDateTime } from "@/app/helperFuncions";
-import Image from "next/image";
 
 const HeroBottomCarsouel = ({ object }) => {
-  
- 
-
   const imageUrl = process.env.NEXT_PUBLIC_IMAGE_URL;
 
   return (
@@ -52,21 +48,18 @@ const HeroBottomCarsouel = ({ object }) => {
                 href={`/news/${item.slug || item.id}`}
                 className="flex p-3 border-b-4 border-[var(--active-color)]  cursor-pointer shadow-md bg-white rounded-lg items-center gap-2"
               >
-                <Image
-                  width={55}
-                  height={67}
-                  src={imageUrl + '/' + item.image}
+                <img
+                  src={imageUrl + "/" + item.image}
                   alt={"trendingnews" + index}
                   className="h-[67px] w-[55px] rounded-md"
                 />
 
                 <div className="text-xs font-[500]">
-                  <p className="line-clamp-2 "
-                  dangerouslySetInnerHTML={{ __html: item.shortDesc }}
+                  <p
+                    className="line-clamp-2 "
+                    dangerouslySetInnerHTML={{ __html: item.shortDesc }}
                   />
 
-
-                
                   {/* <div className=" mt-1 flex justify-between items-center font-semibold">
                     <p >
                     By:-{" "}

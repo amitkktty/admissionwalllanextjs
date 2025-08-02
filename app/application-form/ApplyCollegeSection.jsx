@@ -8,14 +8,15 @@ import Link from "next/link";
 import { useEffect } from "react";
 
 const ApplyCollegeSection = () => {
-  const { topColleges, fetchTopColleges, isLoading } = useAppStore();
-  useEffect(() => {
-    if (topColleges.length === 0) {
-      fetchTopColleges();
-    }
-  }, []);
-  if (isLoading) return <CustomLoading />;
-  if (!topColleges && !isLoading) return <NoResultFound />;
+  return null;
+
+  // useEffect(() => {
+  //   if (topColleges.length === 0) {
+  //     fetchTopColleges();
+  //   }
+  // }, []);
+  // if (isLoading) return <CustomLoading />;
+  // if (!topColleges && !isLoading) return <NoResultFound />;
   return (
     <>
       <h2 data-aos="fade-right" className="text-xl mb-5   font-bold">

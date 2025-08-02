@@ -15,9 +15,6 @@ const MajorFilter = dynamic(() =>
 const PreviousExamPaperSlider = dynamic(() =>
   import("@/components/MajorComponents/PreviousExamPaperSlider")
 );
-const RecommendedColleges = dynamic(() =>
-  import("@/components/MajorComponents/RecommendedColleges")
-);
 const ShortFilter = dynamic(() =>
   import("@/components/MajorComponents/ShortFilter")
 );

@@ -110,10 +110,7 @@ const MajorFilter = () => {
   const {
     isFilterOpen,
     setFilterOpen,
-    setIsFilterChange,
-    isFilterChange,
     setSelectedFilters,
-    toggleEmptyFiltersData,
     filterSearchParams,
     filterPageName,
   } = useAppStore();
@@ -124,6 +121,7 @@ const MajorFilter = () => {
   const [openCategory, setOpenCategory] = useState("stream"); // Default open category
   const searchParams = filterSearchParams || {};
   const [isFilterLoading, setIsFilterLoading] = useState(false);
+  const [isFilterChange, setIsFilterChange] = useState(false);
 
   useEffect(() => {
     const hasValue = Object.values(selectedFilters).some((value) => {
@@ -179,7 +177,6 @@ const MajorFilter = () => {
     };
     if (filterPageName) {
       setFilterData([]);
-      toggleEmptyFiltersData();
       setSelectedFilters({});
       fetchFilterData();
     }
