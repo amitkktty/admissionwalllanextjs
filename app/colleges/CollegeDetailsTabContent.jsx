@@ -1213,7 +1213,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
           <img
             loading="lazy"
             src="/Others/apply-college.png"
-            alt=""
+            alt="apply college"
             className="-mb-3 pt-3"
           />
         </div>

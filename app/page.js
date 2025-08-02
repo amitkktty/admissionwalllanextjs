@@ -262,7 +262,7 @@ const page = async () => {
             <img
               loading="lazy"
               src="/tranding-course-and-exam/r-side-img.png"
-              alt=""
+              alt="Trending"
               className=" object-contain"
             />
           </div>
@@ -344,7 +344,7 @@ const page = async () => {
             loading="lazy"
             data-aos="fade-right"
             src="/Others/free-counselling-left-area.png"
-            alt=""
+            alt="free counselling"
             className="lg:h-[220px] md:h-[200px] h-0"
           />
           <div data-aos="fade-left" className="lg:w-[47%] md:w-[35%] py-6">

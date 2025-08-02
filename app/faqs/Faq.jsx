@@ -492,7 +492,7 @@ const Faq = ({ searchParams }) => {
               >
                 <img
                   src="/Others/exam1.png"
-                  alt="counselling"
+                  alt="exam"
                   className="md:h-20 h-16 "
                 />
 
@@ -508,7 +508,7 @@ const Faq = ({ searchParams }) => {
               >
                 <img
                   src="/Others/admission.png"
-                  alt="counselling"
+                  alt="admission"
                   className="md:h-20 h-16 "
                 />
 
@@ -524,7 +524,7 @@ const Faq = ({ searchParams }) => {
               >
                 <img
                   src="/Others/medical-result.png"
-                  alt="counselling"
+                  alt="results"
                   className="md:h-20 h-16 "
                 />
 
@@ -540,7 +540,7 @@ const Faq = ({ searchParams }) => {
               >
                 <img
                   src="/Others/campus.png"
-                  alt="counselling"
+                  alt="campus"
                   className="md:h-20 h-16 "
                 />
 
@@ -556,7 +556,7 @@ const Faq = ({ searchParams }) => {
               >
                 <img
                   src="/Others/placement.png"
-                  alt="counselling"
+                  alt="placement"
                   className="md:h-20 h-16 "
                 />
 
@@ -572,7 +572,7 @@ const Faq = ({ searchParams }) => {
               >
                 <img
                   src="/Others/job.png"
-                  alt="counselling"
+                  alt="job-search"
                   className="md:h-20 h-16 "
                 />
 
@@ -588,7 +588,7 @@ const Faq = ({ searchParams }) => {
               >
                 <img
                   src="/Others/what.png"
-                  alt="counselling"
+                  alt="other"
                   className="md:h-20 h-16 "
                 />
 

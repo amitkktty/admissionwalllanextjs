@@ -712,7 +712,7 @@ const ExamDetails = async ({ params, searchParams }) => {
             <img loading="lazy"
               src="/Others/answer-key-r.png"
               className=" object-contain h-[80%] hidden md:block mr-3"
-              alt=""
+              alt="answer key"
             />
           </div>
         </div>

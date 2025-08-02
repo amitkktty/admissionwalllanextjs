@@ -212,7 +212,7 @@ const page = ({ searchParams }) => {
               <img
                 loading="lazy"
                 src="/Others/exam.png"
-                alt=""
+                alt="exam"
                 className="h-[150px]"
               />
             </div>

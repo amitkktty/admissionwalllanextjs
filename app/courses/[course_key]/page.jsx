@@ -653,7 +653,7 @@ const Course = async ({ params, searchParams }) => {
             <img
               loading="lazy"
               src="/course-page/Blob-b.png"
-              alt=""
+              alt="Blob-b"
               className=" absolute -bottom-1 left-[-58%]"
             />
           </div>
@@ -661,13 +661,13 @@ const Course = async ({ params, searchParams }) => {
         <img
           loading="lazy"
           src="/course-page/Blob-l.png"
-          alt=""
+          alt="Blob-l"
           className=" absolute top-3 h-[250px]"
         />
         <img
           loading="lazy"
           src="/course-page/Blob-t.png"
-          alt=""
+          alt="Blob-t"
           className=" absolute hidden md:block top-0 right-0 h-[80px]"
         />
       </div>
@@ -702,7 +702,7 @@ const Course = async ({ params, searchParams }) => {
             <img
               loading="lazy"
               src="/course-page/Blob-b.png"
-              alt=""
+              alt="Blob-b"
               className=" absolute -bottom-1 left-[-58%]"
             />
           </div>
@@ -710,13 +710,13 @@ const Course = async ({ params, searchParams }) => {
         <img
           loading="lazy"
           src="/course-page/Blob-l.png"
-          alt=""
+          alt="Blob-l"
           className=" absolute top-3 h-[250px]"
         />
         <img
           loading="lazy"
           src="/course-page/Blob-t.png"
-          alt=""
+          alt="Blob-t"
           className=" absolute hidden md:block top-0 right-0 h-[80px]"
         />
       </div>

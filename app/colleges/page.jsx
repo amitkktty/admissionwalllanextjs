@@ -122,7 +122,7 @@ const CollegeList = async ({ searchParams }) => {
         <img
           loading="lazy"
           src="/Banner-img/college-list.png"
-          alt=""
+          alt="college listing"
           className="w-full h-full object-cover absolute top-0 left-0  "
         />
         <div className="absolute h-full w-full bg-[var(--banner-bg-color)] flex flex-col text-center text-white justify-center items-center">
