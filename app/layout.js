@@ -24,6 +24,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./globals.css";
+import FixedIcon from "@/components/FixedIcon";
 
 // Dynamic Imports
 const Navbar = dynamic(() => import("@/components/Navbar"));
@@ -172,8 +173,8 @@ export default function RootLayout({ children }) {
           </div>
         </div>
 
-        {/* <Footer /> */}
-        {/* <FixedIcon/> */}
+        <Footer />
+        <FixedIcon/>
 
         <Toaster />
         <AddAndEditCollegeModal />

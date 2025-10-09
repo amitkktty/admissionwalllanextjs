@@ -68,6 +68,16 @@ const useAppStore = create((set) => ({
   totalVisitors: 0,
   isVisitorsFetch: false,
 
+  // Footer data
+  topColleges: [],
+  topCourses: [],
+  topExams: [],
+  topCountries: [],
+  setTopColleges: (data) => set({ topColleges: data }),
+  setTopCourses: (data) => set({ topCourses: data }),
+  setTopExams: (data) => set({ topExams: data }),
+  setTopCountries: (data) => set({ topCountries: data }),
+
   trackVisitor: async () => {
     set({ loading: true, error: null });
 

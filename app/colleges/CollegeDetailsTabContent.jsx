@@ -32,13 +32,20 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
   const [viewAll, setViewAll] = useState(false);
 
-  const { collegeDetails, collegeCourseDetails } = collegeData;
+  // Safe data extraction with fallbacks - API returns data directly, not nested under 'college'
+  const collegeDetails = collegeData || {};
+  const collegeCourseDetails = Array.isArray(collegeData?.courses) ? collegeData.courses : [];
+  console.log({collegeCourseDetails})
+  // Helper function to safely get values
+  const safeGet = (value, fallback = "") => {
+    if (value === null || value === undefined || value === "") return fallback;
+    return value;
+  };
 
   function generateUniversityDetails(universityData) {
-    // Generate the column key dynamically based on the university name
-    const highlightKey = `${removeDoubleQuotes(
-      universityData?.college_name?.toLowerCase()
-    )} highlights`;
+    // Safely get college name with fallback
+    const collegeName = removeDoubleQuotes(universityData?.college_name) || "College";
+    const highlightKey = `${collegeName.toLowerCase()} highlights`;
 
     /**
      * Helper function to clean input values:
@@ -51,96 +58,96 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       return String(input).replace(/"/g, "").trim();
     }
 
+    // Format placement packages
+    const formatPackage = (value) => {
+      if (!value) return "";
+      const numValue = parseFloat(value);
+      if (isNaN(numValue)) return cleanValue(value);
+      // Convert to lakhs if needed
+      if (numValue >= 100000) {
+        return `₹${(numValue / 100000).toFixed(2)} LPA`;
+      }
+      return `₹${numValue.toLocaleString()}`;
+    };
+
     // Define the rows with particulars and dynamic values
     const rows = [
       {
         particulars: "Popular Name",
-        [highlightKey]: cleanValue(universityData.popular_name),
+        [highlightKey]: cleanValue(universityData?.popular_name),
+      },
+      {
+        particulars: "Short Name",
+        [highlightKey]: cleanValue(universityData?.short_name),
       },
       {
         particulars: "Established Year",
-        [highlightKey]: cleanValue(universityData.established_year),
+        [highlightKey]: cleanValue(universityData?.established_year),
       },
       {
         particulars: "Type of Institute",
-        [highlightKey]: cleanValue(universityData.type_of_institute),
+        [highlightKey]: cleanValue(universityData?.type_of_college),
       },
       {
         particulars: "Popular Courses",
-        [highlightKey]: cleanValue(universityData.popular_courses),
+        [highlightKey]: cleanValue(universityData?.popular_courses),
       },
       {
-        particulars: "Average Placement Packages",
-        [highlightKey]: cleanValue(universityData.avg_placement_package),
+        particulars: "Average Placement Package",
+        [highlightKey]: formatPackage(universityData?.avg_placement_package),
       },
       {
-        particulars: "Average Placement Packages",
-        [highlightKey]: cleanValue(universityData.highest_placement_package),
+        particulars: "Highest Placement Package",
+        [highlightKey]: formatPackage(universityData?.highest_placement_package),
+      },
+      {
+        particulars: "Placement Percentage",
+        [highlightKey]: universityData?.placement_percentage ? `${universityData.placement_percentage}%` : "",
       },
       {
         particulars: "Campus Size",
-        [highlightKey]: cleanValue(universityData.campus_size),
+        [highlightKey]: cleanValue(universityData?.campus_size),
       },
       {
         particulars: "Approved By",
-        [highlightKey]: cleanValue(universityData.approved_by),
+        [highlightKey]: cleanValue(universityData?.approved_by),
       },
       {
         particulars: "Recognized By",
-        [highlightKey]: cleanValue(universityData.recognized_by),
+        [highlightKey]: cleanValue(universityData?.recognized_by),
       },
       {
         particulars: "Fee Range",
-        [highlightKey]: cleanValue(universityData.fee_range),
+        [highlightKey]: cleanValue(universityData?.fee_range),
       },
-      // {
-      //   particulars: "Website",
-      //   [highlightKey]: cleanValue(universityData.website),
-      // },
       {
         particulars: "College Locality",
-        [highlightKey]: cleanValue(universityData.college_locality),
+        [highlightKey]: cleanValue(universityData?.college_locality),
       },
       {
-        particulars: "For more info. Contact US",
-        [highlightKey]: "+91-9117000077",
+        particulars: "Contact Number",
+        [highlightKey]: cleanValue(universityData?.contact_number) || "+91-9117000077",
       },
-      // { particulars: "WhatsApp Number", [highlightKey]: "N/A" }, // Placeholder for WhatsApp number
       {
         particulars: "NAAC Grade",
-        [highlightKey]: cleanValue(universityData.naac_grade),
+        [highlightKey]: cleanValue(universityData?.naac_grade),
       },
       {
         particulars: "Affiliated With",
-        [highlightKey]: cleanValue(universityData.affiliated_with),
+        [highlightKey]: cleanValue(universityData?.affiliated_with),
       },
-      // {
-      //   particulars: "Display Rank",
-      //   [highlightKey]: cleanValue(universityData.display_rank),
-      // },
       {
-        particulars: "Title",
-        [highlightKey]: cleanValue(universityData.title),
+        particulars: "State Rank",
+        [highlightKey]: universityData?.state_rank ? `#${universityData.state_rank}` : "",
       },
-      // {
-      //   particulars: "Hostel Facilities",
-      //   [highlightKey]:
-      //     "Separate hostels for boys and girls with modern amenities.",
-      // },
-      // {
-      //   particulars: "Campus Facilities",
-      //   [highlightKey]:
-      //     "Modern infrastructure with libraries, labs, and sports facilities.",
-      // },
-      // {
-      //   particulars: "Placement",
-      //   [highlightKey]: "Top recruiters include Amazon, TCS, and BYJU’s.",
-      // },
-      // {
-      //   particulars: "Scholarships",
-      //   [highlightKey]:
-      //     "Merit-based scholarships for exceptional academic achievements.",
-      // },
+      {
+        particulars: "Exams for Admission",
+        [highlightKey]: cleanValue(universityData?.exams_for_admission),
+      },
+      {
+        particulars: "Website",
+        [highlightKey]: cleanValue(universityData?.college_website_url),
+      },
     ];
 
     // Filter out rows with empty values in the highlight column
@@ -148,15 +155,17 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
     // Return the structured data with headings and rows
     return {
-      heading: `${universityData.college_name
-        } Highlights: ${new Date().getFullYear()}`,
-      description: `A comprehensive overview of ${universityData.college_name}'s key features and highlights to assist prospective students in making informed decisions.`,
-      columns: ["Particulars", `${universityData.college_name} Highlights`],
+      heading: `${collegeName} Highlights: ${new Date().getFullYear()}`,
+      description: `A comprehensive overview of ${collegeName}'s key features and highlights to assist prospective students in making informed decisions.`,
+      columns: ["Particulars", `${collegeName} Highlights`],
       rows: filteredRows,
     };
   }
 
-  const universityDetails = generateUniversityDetails(collegeDetails);
+  // Only generate university details if we have college data
+  const universityDetails = collegeDetails?.college_name 
+    ? generateUniversityDetails(collegeDetails)
+    : null;
 
   const eligibleByCourse = {
     heading: "NIT Patna Eligibility and Fee Structure : 2024",
@@ -694,10 +703,12 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   };
 
 
-  const safeHtml = DOMPurify.sanitize(collegeDetails.document_required);
+  // Safely sanitize HTML content
+  const safeHtml = collegeDetails?.document_required 
+    ? DOMPurify.sanitize(collegeDetails.document_required)
+    : "";
 
-  console.log("document", collegeDetails.document_required)
-  console.log("safeHtml", safeHtml)
+  console.log("collegeDetails", collegeDetails);
 
   return (
     <>
@@ -715,51 +726,63 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                 </button>
 
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
-                  About {removeDoubleQuotes(collegeData.college_name)}
+                  About {removeDoubleQuotes(collegeDetails?.college_name) || "College"}
                 </h3>
-                <div className=" mt-1   overflow-hidden">
-                  <div
-                    className={`prose prose-p:text-sm text-sm mb-2 ${!viewAll && "line-clamp-6"
-                      } max-w-none `}
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeEditorHtml(
-                        collegeDetails.about_college
-                      ),
-                    }}
-                  />
-
-                  <div
-                    className={`absolute  bottom-0 w-full  ${!viewAll &&
-                      "bg-gradient-to-t from-white  to-transparent  h-[80%] left-0"
-                      }`}
-                  >
-                    <button
-                      onClick={() => setViewAll(!viewAll)}
-                      className={` flex justify-center items-center gap-[1px] absolute bottom-[2px] ${viewAll ? "right-2 bottom-2" : "left-[calc(50%-27px)]"
-                        } text-xs text-[var(--active-color)] hover:underline font-semibold`}
-                    >
-                      {viewAll ? "Read Less" : "Read More"}{" "}
-                      {viewAll ? (
-                        <ChevronUp className="size-4" />
-                      ) : (
-                        <ChevronDown className="size-4" />
-                      )}
-                    </button>
+                {collegeDetails?.about_college ? (
+                  <div className=" mt-1   overflow-hidden">
+                    <div
+                      className={`prose prose-p:text-sm text-sm mb-2 ${!viewAll && "line-clamp-6"
+                        } max-w-none `}
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeEditorHtml(
+                          collegeDetails.about_college
+                        ),
+                      }}
+                    />
                   </div>
+                ) : (
+                  <p className="text-sm text-gray-500 mt-2">
+                    Information about this college will be updated soon.
+                  </p>
+                )}
+
+                  {collegeDetails?.about_college && (
+                    <div
+                      className={`absolute  bottom-0 w-full  ${!viewAll &&
+                        "bg-gradient-to-t from-white  to-transparent  h-[80%] left-0"
+                        }`}
+                    >
+                      <button
+                        onClick={() => setViewAll(!viewAll)}
+                        className={` flex justify-center items-center gap-[1px] absolute bottom-[2px] ${viewAll ? "right-2 bottom-2" : "left-[calc(50%-27px)]"
+                          } text-xs text-[var(--active-color)] hover:underline font-semibold`}
+                      >
+                        {viewAll ? "Read Less" : "Read More"}{" "}
+                        {viewAll ? (
+                          <ChevronUp className="size-4" />
+                        ) : (
+                          <ChevronDown className="size-4" />
+                        )}
+                      </button>
+                    </div>
+                  )}
+              </div>
+              {universityDetails && (
+                <div className="py-3 px-2 my-5 rounded-lg bg-white">
+                  <MajorTable tableData={universityDetails} />
                 </div>
-              </div>
-              <div className="py-3 px-2 my-5 rounded-lg bg-white">
-                <MajorTable tableData={universityDetails} />
-              </div>
+              )}
 
-              <div className="py-3 px-2 my-5 rounded-md">
-                <h3 data-aos="fade-right" className="text-lg  font-bold">
-                  <span className=" text-[var(--active-color)] ">Facility</span>{" "}
-                  of College
-                </h3>
+              {(collegeDetails?.facilities?.length > 0 || collegeDetails?.facility_name) && (
+                <div className="py-3 px-2 my-5 rounded-md">
+                  <h3 data-aos="fade-right" className="text-lg  font-bold">
+                    <span className=" text-[var(--active-color)] ">Facility</span>{" "}
+                    of College
+                  </h3>
 
-                <FacilitiesCard object={collegeDetails.facility_name} />
-              </div>
+                  <FacilitiesCard object={collegeDetails?.facilities || collegeDetails?.facility_name} />
+                </div>
+              )}
 
               <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
                 <img
@@ -769,33 +792,49 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                   className="h-full w-full grayscale-[.5] object-cover"
                 />
               </div>
-              {collegeCourseDetails && collegeCourseDetails.slice(0, 3).map((course, index) => (
-                <CourseListingCard key={index} object={course} />
-              ))}
-              <div className="flex justify-center items-center">
-                <button
-                  onClick={() => setTabActiveTab("Course & Fee")}
-                  className="py-2 px-3 text-sm border hover:border-[var(--active-color)] text-[var(--active-color)] bg-white hover:text-white hover:bg-[var(--active-color)] shadow-lg  hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"
-                >
-                  View All Courses
-                </button>
-              </div>
+              {collegeCourseDetails && collegeCourseDetails.length > 0 && (
+                <>
+                  {collegeCourseDetails.slice(0, 3).map((course, index) => (
+                    <CourseListingCard key={index} object={course} />
+                  ))}
+                  {collegeCourseDetails.length > 3 && (
+                    <div className="flex justify-center items-center">
+                      <button
+                        onClick={() => setTabActiveTab("Course & Fee")}
+                        className="py-2 px-3 text-sm border hover:border-[var(--active-color)] text-[var(--active-color)] bg-white hover:text-white hover:bg-[var(--active-color)] shadow-lg  hover:shadow-[var(--active-color)] font-semibold rounded-lg transition-all duration-200 ease-in-out capitalize"
+                      >
+                        View All Courses
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
             </>
           )}
-          {tabActiveTab === "Course & Fee" && collegeCourseDetails && (
+          {tabActiveTab === "Course & Fee" && (
             <>
-              <h3
-                data-aos="fade-right"
-                className="text-lg  font-bold mt-5 mb-3"
-              >
-                {collegeDetails.college_name}{" "}
-                <span className=" text-[var(--active-color)] ">Popular</span>{" "}
-                Courses
-              </h3>
-              <p className="text-sm text-[var(--muted-color)] ">
-                {removeDoubleQuotes(collegeDetails.short_description)}
-              </p>
-              <PopularCoursesWithPagination object={collegeCourseDetails} />
+              {collegeCourseDetails && collegeCourseDetails.length > 0 ? (
+                <>
+                  <h3
+                    data-aos="fade-right"
+                    className="text-lg  font-bold mt-5 mb-3"
+                  >
+                    {removeDoubleQuotes(collegeDetails?.college_name) || "College"}{" "}
+                    <span className=" text-[var(--active-color)] ">Popular</span>{" "}
+                    Courses
+                  </h3>
+                  {collegeDetails?.short_description && (
+                    <p className="text-sm text-[var(--muted-color)] ">
+                      {removeDoubleQuotes(collegeDetails.short_description)}
+                    </p>
+                  )}
+                  <PopularCoursesWithPagination object={collegeCourseDetails} />
+                </>
+              ) : (
+                <div className="bg-white p-6 rounded-lg text-center">
+                  <p className="text-gray-500">Course information will be updated soon.</p>
+                </div>
+              )}
             </>
           )}
 
@@ -894,7 +933,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
           {tabActiveTab === "Info" && (
             <>
-              {removeDoubleQuotes(collegeDetails.eligibility) && (
+              {collegeDetails?.eligibility && removeDoubleQuotes(collegeDetails.eligibility) && (
                 <div className="mb-5 rounded-md bg-white p-2">
                   <h3 data-aos="fade-right" className="text-lg  font-bold ">
                     <span className=" text-[var(--active-color)] ">
@@ -911,7 +950,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                   />
                 </div>
               )}
-              {removeDoubleQuotes(collegeDetails.document_required) && (
+              {collegeDetails?.document_required && removeDoubleQuotes(collegeDetails.document_required) && (
                 <div className="mb-5 rounded-md bg-white p-2">
                   <h3 data-aos="fade-right" className="text-lg  font-bold ">
                     <span className=" text-[var(--active-color)] ">
@@ -922,31 +961,32 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
                   <div
                     dangerouslySetInnerHTML={{
-                      __html: collegeDetails.document_required
-
+                      __html: safeHtml
                     }}
                   />
                 </div>
               )}
 
-              <div className="mb-5 rounded-md bg-white p-2">
-                <h3 data-aos="fade-right" className="text-lg  font-bold">
-                  <span className=" text-[var(--active-color)] ">
-                    Admission
-                  </span>{" "}
-                  Process
-                </h3>
-                {removeDoubleQuotes(collegeDetails.admission_process) && (
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeEditorHtml(
-                        collegeDetails.admission_process
-                      ),
-                    }}
-                  />
-                )}
-                <MajorTimeLine object={admissionProcess} />
-              </div>
+              {(collegeDetails?.admission_process || admissionProcess.length > 0) && (
+                <div className="mb-5 rounded-md bg-white p-2">
+                  <h3 data-aos="fade-right" className="text-lg  font-bold">
+                    <span className=" text-[var(--active-color)] ">
+                      Admission
+                    </span>{" "}
+                    Process
+                  </h3>
+                  {collegeDetails?.admission_process && removeDoubleQuotes(collegeDetails.admission_process) && (
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeEditorHtml(
+                          collegeDetails.admission_process
+                        ),
+                      }}
+                    />
+                  )}
+                  <MajorTimeLine object={admissionProcess} />
+                </div>
+              )}
               {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   colleges/University{" "}
@@ -976,19 +1016,27 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                 />
               </div>
 
-              {removeDoubleQuotes(collegeDetails.why_study_this_college) && (
+              {collegeDetails?.why_to_take_admission && (
                 <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                   <h3 data-aos="fade-right" className="text-lg  font-bold ">
                     Why Study in{" "}
-                    {removeDoubleQuotes(collegeDetails.college_name)} ?
+                    {removeDoubleQuotes(collegeDetails?.college_name) || "this College"} ?
                   </h3>
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeEditorHtml(
-                        collegeDetails.why_study_this_college
-                      ),
-                    }}
-                  />
+                  {typeof collegeDetails.why_to_take_admission === 'string' ? (
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeEditorHtml(
+                          collegeDetails.why_to_take_admission
+                        ),
+                      }}
+                    />
+                  ) : Array.isArray(parseArrayFromString(collegeDetails.why_to_take_admission)) ? (
+                    <ul className="list-disc pl-6 text-sm text-gray-700 space-y-2 mt-3">
+                      {parseArrayFromString(collegeDetails.why_to_take_admission).map((reason, index) => (
+                        <li key={index}>{reason}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
               )}
               {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
@@ -1015,7 +1063,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
       {tabActiveTab === "Admissions" && (
         <>
-          {removeDoubleQuotes(collegeDetails.eligibility) && (
+          {collegeDetails?.eligibility && removeDoubleQuotes(collegeDetails.eligibility) && (
             <div className="mb-5 rounded-md bg-white p-2">
               <h3 data-aos="fade-right" className="text-lg  font-bold ">
                 <span className=" text-[var(--active-color)] ">
@@ -1032,7 +1080,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
               />
             </div>
           )}
-          {removeDoubleQuotes(collegeDetails.document_required) && (
+          {safeHtml && (
             <div className="mb-5 rounded-md bg-white p-2">
               <h3 data-aos="fade-right" className="text-lg  font-bold ">
                 <span className=" text-[var(--active-color)] ">Documents</span>{" "}
@@ -1041,32 +1089,34 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
               <div
                 dangerouslySetInnerHTML={{
-                  __html: (
-                    safeHtml
-                  ),
+                  __html: safeHtml,
                 }}
               />
             </div>
           )}
-          <div className="rounded-md bg-white p-2">
-            <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
-              <span className=" text-[var(--active-color)] ">Admission</span>{" "}
-              Process
-            </h3>
-            {removeDoubleQuotes(collegeDetails.admission_process) && (
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: sanitizeEditorHtml(
-                    collegeDetails.admission_process
-                  ),
-                }}
-              />
-            )}
-            <MajorTimeLine object={admissionProcess} />
-          </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <MajorTable tableData={universityDetails} />
-          </div>
+          {(collegeDetails?.admission_process || admissionProcess.length > 0) && (
+            <div className="rounded-md bg-white p-2">
+              <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
+                <span className=" text-[var(--active-color)] ">Admission</span>{" "}
+                Process
+              </h3>
+              {collegeDetails?.admission_process && removeDoubleQuotes(collegeDetails.admission_process) && (
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: sanitizeEditorHtml(
+                      collegeDetails.admission_process
+                    ),
+                  }}
+                />
+              )}
+              <MajorTimeLine object={admissionProcess} />
+            </div>
+          )}
+          {universityDetails && (
+            <div className="py-3 px-2 my-5 rounded-lg bg-white">
+              <MajorTable tableData={universityDetails} />
+            </div>
+          )}
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={eligibleByCourse} />
           </div>
@@ -1078,26 +1128,37 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       )}
       {tabActiveTab === "Placement" && (
         <>
-          <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <MajorTable tableData={universityDetails} />
-          </div>
-          <div className="py-3 px-2 my-5 rounded-lg custom-table bg-white">
-            <div
-              className=" prose-p:text-lg prose-p:font-semibold prose-table:mt-3"
-              dangerouslySetInnerHTML={{
-                __html: sanitizeEditorHtml(collegeDetails.placement),
-              }}
-            />
-          </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <div className="custom-table">
+          {universityDetails && (
+            <div className="py-3 px-2 my-5 rounded-lg bg-white">
+              <MajorTable tableData={universityDetails} />
+            </div>
+          )}
+          {collegeDetails?.placement && removeDoubleQuotes(collegeDetails.placement) && (
+            <div className="py-3 px-2 my-5 rounded-lg custom-table bg-white">
               <div
+                className=" prose-p:text-lg prose-p:font-semibold prose-table:mt-3"
                 dangerouslySetInnerHTML={{
-                  __html: sanitizeEditorHtml(collegeDetails.placements),
+                  __html: sanitizeEditorHtml(collegeDetails.placement),
                 }}
               />
             </div>
-          </div>
+          )}
+          {collegeDetails?.placements && removeDoubleQuotes(collegeDetails.placements) && (
+            <div className="py-3 px-2 my-5 rounded-lg bg-white">
+              <div className="custom-table">
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: sanitizeEditorHtml(collegeDetails.placements),
+                  }}
+                />
+              </div>
+            </div>
+          )}
+          {!collegeDetails?.placement && !collegeDetails?.placements && (
+            <div className="py-3 px-2 my-5 rounded-lg bg-white">
+              <p className="text-center text-gray-500">Placement information will be updated soon.</p>
+            </div>
+          )}
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={placementComparison} />
           </div>
@@ -1111,42 +1172,64 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
           <Chart />
         </div>
       )}
-      {tabActiveTab === "Faculty" &&
-        parseArrayFromString(collegeDetails.faculty_details) && (
-          <div>
-            <h1 data-aos="fade-right" className="text-xl font-bold  mb-3 ">
-              {removeDoubleQuotes(collegeDetails.college_name)} Faculties
-            </h1>
-            <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-3">
-              {parseArrayFromString(collegeDetails.faculty_details).map(
-                (faculty, index) => (
-                  <FacalityCard key={index} object={faculty} />
-                )
-              )}
+      {tabActiveTab === "Faculty" && (
+        <div>
+          {collegeDetails?.faculty_details && parseArrayFromString(collegeDetails.faculty_details)?.length > 0 ? (
+            <>
+              <h1 data-aos="fade-right" className="text-xl font-bold  mb-3 ">
+                {removeDoubleQuotes(collegeDetails?.college_name) || "College"} Faculties
+              </h1>
+              <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-3">
+                {parseArrayFromString(collegeDetails.faculty_details).map(
+                  (faculty, index) => (
+                    <FacalityCard key={index} object={faculty} />
+                  )
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="bg-white p-6 rounded-lg text-center">
+              <p className="text-gray-500">Faculty information will be updated soon.</p>
             </div>
-          </div>
-        )}
-      {tabActiveTab === "Hostel & Campus" &&
-        removeDoubleQuotes(collegeDetails.hotel_details) && (
-          <div className="custom-table bg-white py-3 px-2 rounded-md mb-5">
-            <div
-              className=" prose-p:text-sm"
-              dangerouslySetInnerHTML={{
-                __html: sanitizeEditorHtml(
-                  collegeDetails.hotel_details
-                ),
-              }}
-            />
-          </div>
-        )}
+          )}
+        </div>
+      )}
+      {tabActiveTab === "Hostel & Campus" && (
+        <div>
+          {collegeDetails?.hotel_details && removeDoubleQuotes(collegeDetails.hotel_details) ? (
+            <div className="custom-table bg-white py-3 px-2 rounded-md mb-5">
+              <div
+                className=" prose-p:text-sm"
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeEditorHtml(
+                    collegeDetails.hotel_details
+                  ),
+                }}
+              />
+            </div>
+          ) : (
+            <div className="bg-white p-6 rounded-lg text-center">
+              <p className="text-gray-500">Hostel & Campus information will be updated soon.</p>
+            </div>
+          )}
+        </div>
+      )}
       {tabActiveTab === "Scholarship" && (
-        <div className="py-3 px-2 mb-5 rounded-lg bg-white">
-          <div
-            className="custom-table prose-p:text-sm"
-            dangerouslySetInnerHTML={{
-              __html: sanitizeEditorHtml(collegeDetails.scholarship),
-            }}
-          />
+        <div>
+          {collegeDetails?.scholarship && removeDoubleQuotes(collegeDetails.scholarship) ? (
+            <div className="py-3 px-2 mb-5 rounded-lg bg-white">
+              <div
+                className="custom-table prose-p:text-sm"
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeEditorHtml(collegeDetails.scholarship),
+                }}
+              />
+            </div>
+          ) : (
+            <div className="bg-white p-6 rounded-lg text-center">
+              <p className="text-gray-500">Scholarship information will be updated soon.</p>
+            </div>
+          )}
         </div>
       )}
       {/* {tabActiveTab === "News" && (
@@ -1162,31 +1245,37 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
       {(tabActiveTab !== "Review" || tabActiveTab === "Gallery") && (
         <>
-          <div className="w-full  h-[300px] bg-white rounded-lg overflow-hidden ">
-            <ReactPlayer
-              width="100%"
-              height="100%"
-              url={removeDoubleQuotes(collegeDetails.college_video_url)}
-              config={{
-                youtube: {
-                  playerVars: { showinfo: 1 },
-                  rel: 0,
-                },
-              }}
-              light={
-                <img
-                  src={removeDoubleQuotes(collegeDetails.banner)}
-                  className="size-full object-cover"
-                  alt={removeDoubleQuotes(collegeDetails.college_name)}
-                />
-              }
-              controls
-            />
-          </div>
+          {collegeDetails?.college_video_url && removeDoubleQuotes(collegeDetails.college_video_url) && (
+            <div className="w-full  h-[300px] bg-white rounded-lg overflow-hidden ">
+              <ReactPlayer
+                width="100%"
+                height="100%"
+                url={removeDoubleQuotes(collegeDetails.college_video_url)}
+                config={{
+                  youtube: {
+                    playerVars: { showinfo: 1 },
+                    rel: 0,
+                  },
+                }}
+                light={
+                  collegeDetails?.banner ? (
+                    <img
+                      src={removeDoubleQuotes(collegeDetails.banner)}
+                      className="size-full object-cover"
+                      alt={removeDoubleQuotes(collegeDetails?.college_name) || "College"}
+                    />
+                  ) : undefined
+                }
+                controls
+              />
+            </div>
+          )}
 
-          <div className=" my-5">
-            <ImageGallery data={collegeDetails.gallery} />
-          </div>
+          {collegeDetails?.gallery && (Array.isArray(collegeDetails.gallery) ? collegeDetails.gallery.length > 0 : collegeDetails.gallery) && (
+            <div className=" my-5">
+              <ImageGallery data={collegeDetails.gallery} />
+            </div>
+          )}
         </>
       )}
 
@@ -1220,7 +1309,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       </div>
 
       <h3 data-aos="fade-right" className="text-lg my-3  font-bold px-2">
-        {removeDoubleQuotes(collegeDetails.college_name)} Review & Rating
+        {removeDoubleQuotes(collegeDetails?.college_name) || "College"} Review & Rating
       </h3>
       <div className="flex flex-col gap-3 md:flex-row md:gap-5">
         <div

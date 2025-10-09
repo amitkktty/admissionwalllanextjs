@@ -104,52 +104,69 @@ const Footer = () => {
     { name: "News List", link: "/news" },
   ];
 
-  const transformObjects = (data, keyToTransform) => {
+  /**
+   * Transform API data to footer format with slug support
+   * Handles both old and new API structures
+   */
+  const transformObjects = (data, keyToTransform, slugKey = 'slug') => {
+    if (!Array.isArray(data) || data.length === 0) return [];
+    
     return data.map((item) => ({
-      id: item.id,
-      name: item[keyToTransform]?.replace(/"/g, ""), // Removes double quotes
-    }));
+      id: item.id || null,
+      name: removeDoubleQuotes(item[keyToTransform] || item.name || ""),
+      slug: item[slugKey] || item.slug || null,
+    })).filter(item => item.name); // Filter out items with no name
   };
 
   useEffect(() => {
-    if (course.length <= 0)
-      setCourse(transformObjects(topCourses, "course_short_name"));
-    if (colleges.length <= 0)
-      setColleges(transformObjects(topColleges, "college_name"));
-    if (exams.length <= 0) setExams(transformObjects(topExams, "short_name"));
-  }, [topCourses, topColleges, topExams]);
+    // Only update if store data exists and local state is empty
+    if (topCourses?.length > 0 && course.length === 0) {
+      setCourse(transformObjects(topCourses, "course_short_name", "slug"));
+    }
+    if (topColleges?.length > 0 && colleges.length === 0) {
+      setColleges(transformObjects(topColleges, "college_name", "slug"));
+    }
+    if (topExams?.length > 0 && exams.length === 0) {
+      setExams(transformObjects(topExams, "short_name", "slug"));
+    }
+  }, [topCourses, topColleges, topExams, course.length, colleges.length, exams.length]);
 
   const footerItems = [
-    { title: "Trending Links", items: trendingLinks, path: "colleges" },
-    { title: "Top Courses", items: course, path: "course" },
-    { title: "Top Exams", items: exams, path: "exam" },
+    { title: "Trending Links", items: trendingLinks, path: "colleges", useStaticPath: true },
+    { title: "Top Courses", items: course, path: "courses", useSlug: true },
+    { title: "Top Exams", items: exams, path: "exams", useSlug: true },
     {
       title: "Cutoff Predictors",
       items: cutoffPredictors,
       path: "predictors",
+      useStaticPath: true,
     },
     {
       title: "Study Abroad!",
-      items: topCountries,
-      path: "country_details",
+      items: topCountries || [],
+      path: "countries",
+      useSlug: true,
     },
     {
       title: "Trending News",
       items: trendingEducationNews,
-      path: "news_details",
+      path: "news",
+      useStaticPath: true,
     },
-    { title: "Top Colleges", items: colleges, path: "college" },
+    { title: "Top Colleges", items: colleges, path: "colleges", useSlug: true },
     {
       title: "Top Universities",
       items: topUniversities,
-      path: "university",
+      path: "universities",
+      useStaticPath: true,
     },
     {
       title: "Top College Placements",
       items: maxPlacementsByCollege,
-      path: "college",
+      path: "colleges",
+      useStaticPath: true,
     },
-    { title: "Quick Access Links", items: quickAccessLinks, path: "" },
+    { title: "Quick Access Links", items: quickAccessLinks, path: "", useDirectLink: true },
   ];
 
   return (
@@ -164,17 +181,28 @@ const Footer = () => {
               </AccordionTrigger>
               <AccordionContent>
                 <div className="flex flex-col gap-2">
-                  {section.items.slice(0, 10).map((item, i) => (
-                    <Link
-                      key={i}
-                      href={item.link || (`/${section.path}/${
-                        item.id + "-" + formatString(item.name)
-                      }`)}
-                      className="text-[var(--muted-color)] hover:text-white hover:underline text-sm transition-all duration-200 ease-in-out"
-                    >
-                      {removeDoubleQuotes(item.name)}
-                    </Link>
-                  ))}
+                  {section.items?.slice(0, 10).map((item, i) => {
+                    // Generate proper link based on section configuration
+                    let href = "/";
+                    
+                    if (section.useDirectLink && item.link) {
+                      href = item.link;
+                    } else if (section.useSlug && item.slug) {
+                      href = `/${section.path}/${item.slug}`;
+                    } else if (section.path) {
+                      href = `/${section.path}/${item.id ? item.id + "-" : ""}${formatString(item.name)}`;
+                    }
+                    
+                    return (
+                      <Link
+                        key={i}
+                        href={href}
+                        className="text-[var(--muted-color)] hover:text-white hover:underline text-sm transition-all duration-200 ease-in-out"
+                      >
+                        {removeDoubleQuotes(item.name)}
+                      </Link>
+                    );
+                  })}
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -189,17 +217,28 @@ const Footer = () => {
             <h2 className="text-white">{section.title}</h2>
             <ul className="mt-1">
               <li className="flex flex-col gap-[2px]">
-                {section.items.slice(0, 8).map((item, i) => (
-                  <Link
-                    key={i}
-                    href={item.link || (`/${section.path}/${
-                      item.id + "-" + formatString(item.name)
-                    }`)}
-                    className="text-[var(--muted-color)] hover:text-white hover:underline text-xs transition-all duration-200 ease-in-out"
-                  >
-                    {removeDoubleQuotes(item.name)}
-                  </Link>
-                ))}
+                {section.items?.slice(0, 8).map((item, i) => {
+                  // Generate proper link based on section configuration
+                  let href = "/";
+                  
+                  if (section.useDirectLink && item.link) {
+                    href = item.link;
+                  } else if (section.useSlug && item.slug) {
+                    href = `/${section.path}/${item.slug}`;
+                  } else if (section.path) {
+                    href = `/${section.path}/${item.id ? item.id + "-" : ""}${formatString(item.name)}`;
+                  }
+                  
+                  return (
+                    <Link
+                      key={i}
+                      href={href}
+                      className="text-[var(--muted-color)] hover:text-white hover:underline text-xs transition-all duration-200 ease-in-out"
+                    >
+                      {removeDoubleQuotes(item.name)}
+                    </Link>
+                  );
+                })}
               </li>
             </ul>
           </div>
