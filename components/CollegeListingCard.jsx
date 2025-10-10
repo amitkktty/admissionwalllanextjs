@@ -42,7 +42,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
         {/* College Logo */}
         <img
           loading="lazy"
-          src={removeDoubleQuotes(object.logo)}
+          src={`https://apna-api.admissionwala.com/upload/college/${object.img_folder}/logo/${object.logo}`}
           alt={object.college_name}
           className="h-[50px] w-[50px] obj rounded-full object-contain"
           onError={(e) => {
@@ -60,7 +60,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
 
         {/* College Details */}
         <div className="flex-1">
-          {object.isVerified && (
+          {object.isVerified===1 && (
             <img
               loading="lazy"
               src={`/Others/verified.png`}
@@ -111,7 +111,7 @@ const CollegeListingCard = ({ object, GridMode = false }) => {
               {removeDoubleQuotes(object.recognized_by) || "Coming Soon"}
             </p>
             <span className="hidden md:block">|</span>{" "}
-            <p>Type of - {object.type_of_institute}</p>
+            <p>Type of - {object.type_of_college}</p>
           </div>
           <div className="text-sm mt-3 ">
             <p className="flex gap-2 mt-3 items-center text-[var(--muted-color)]">
