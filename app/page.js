@@ -130,90 +130,9 @@ export async function generateMetadata() {
 }
 
 const page = async () => {
-  const data = [
-    {
-      id: "1",
-      des: "IIT Patna has recently introduced a comprehensive AI-based curriculum designed for undergraduate students. This initiative aims to prepare students for the evolving demands of the tech industry, focusing on machine learning, deep learning, and real-world applications.",
-      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
-      date: "2025-01-23",
-      time: "10:00 AM",
-      category: "Education",
-      author: "Dr. Ramesh Kumar",
-    },
-    {
-      id: "2",
-      des: "VIT Vellore continues to shine as one of the top private universities in India. Known for its cutting-edge research and innovation, the institution has recently established a dedicated center for renewable energy and sustainability studies.",
-      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
-      date: "2025-01-22",
-      time: "03:30 PM",
-      category: "Research",
-      author: "Prof. Anita Sharma",
-    },
-    {
-      id: "3",
-      des: "Delhi University has announced its updated admission guidelines for the 2025 academic year. The revised process aims to streamline admissions through a centralized portal while emphasizing diversity and inclusivity in student intake.",
-      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
-      date: "2025-01-21",
-      time: "12:45 PM",
-      category: "Admissions",
-      author: "Dr. Sanjay Mehta",
-    },
-    {
-      id: "4",
-      des: "JNU students have once again showcased their technical expertise by winning the national robotics championship held in Bangalore. The winning team developed a fully autonomous robot designed for disaster response scenarios.",
-      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
-      date: "2025-01-20",
-      time: "05:15 PM",
-      category: "Achievements",
-      author: "Ms. Priya Verma",
-    },
-    {
-      id: "5",
-      des: "Lalit Narayan Mithila University (LNMU) has launched a new scholarship program aimed at supporting economically disadvantaged students. This program is expected to benefit over 1,000 students annually, providing both financial aid and mentorship opportunities.",
-      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
-      date: "2025-01-19",
-      time: "09:30 AM",
-      category: "Scholarship",
-      author: "Dr. Vishal Pandey",
-    },
-    {
-      id: "6",
-      des: "BITS Pilani has partnered with leading tech companies to conduct advanced research in semiconductor technology. This collaboration aims to boost India’s capabilities in microchip production and establish the university as a global hub for semiconductor innovation.",
-      img: "https://images.pexels.com/photos/1369476/pexels-photo-1369476.jpeg?auto=compress&cs=tinysrgb&w=600",
-      date: "2025-01-18",
-      time: "11:00 AM",
-      category: "Technology",
-      author: "Prof. Neha Kapoor",
-    },
-  ];
+  // Removed dummy news data
 
-  const admissionTimeLine = [
-    {
-      title: "Registration",
-      description:
-        "Guide students in creating their accounts on the admission platform. Ensure they input accurate details for a smooth process.",
-    },
-    {
-      title: "Application Form Review",
-      description:
-        "Assist students in filling out their application forms. Double-check for completeness and accuracy before submission.",
-    },
-    {
-      title: "Document Verification",
-      description:
-        "Verify students' documents (mark sheets, ID proof, etc.) to ensure they meet the college’s admission requirements.",
-    },
-    {
-      title: "Fee Payment Assistance",
-      description:
-        "Guide students through the secure online fee payment process. Ensure they keep a record of payment receipts for future reference.",
-    },
-    {
-      title: "Final Confirmation",
-      description:
-        "After application review, confirm the student’s admission. Assist them with the final steps to secure their seat in the college.",
-    },
-  ];
+  // Removed dummy admission timeline data
 
   const latestNews = await getRequest("/news/list");
   const topExams = await getRequest("/exam/trending");
@@ -228,7 +147,7 @@ const page = async () => {
         data-aos="fade-up"
         className="  md:-mt-10 z-10 -mt-8  both-side-padding !container mx-auto"
       >
-        <HeroBottomCarsouel object={latestNews.news} />
+        <HeroBottomCarsouel object={latestNews?.news || []} />
       </div>
       {/* <HeroTest/> */}
       {/* <SelectTest/> */}
@@ -287,12 +206,7 @@ const page = async () => {
           >
             <span className="">Admission Process</span>
           </h2>
-          <div className="hidden md:block">
-            <AdmissionProcessTimeLine object={admissionTimeLine} />
-          </div>
-          <div className=" md:hidden">
-            <MajorVerticalTimeline object={admissionTimeLine} />
-          </div>
+          {/* Removed dummy admission timeline */}
         </div>
       </div>
       <div className="bg-[url('/Others/wave-effect.png')] w-full object-cover  pt-12 pb-5 ">

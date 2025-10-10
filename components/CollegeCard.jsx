@@ -59,9 +59,9 @@ const CollegeCard = ({ object }) => {
         </span>
         <div className="  text-sm  flex justify-between px-4">
           <h4 className=" text-xs  whitespace-nowrap">
-            {object.popular_courses &&
-              removeDoubleQuotes(object.popular_courses)}
-            {!removeDoubleQuotes(object.popular_courses) &&
+            {object.popular_course &&
+              removeDoubleQuotes(object.popular_course)}
+            {!removeDoubleQuotes(object.popular_course) &&
               removeDoubleQuotes(object.courses[0].name)}
             <div className={`inline-block course-num `}>
               <button

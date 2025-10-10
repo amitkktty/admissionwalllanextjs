@@ -18,26 +18,63 @@ function removeDoubleQuotes(input) {
 
 function parseStringIntoArray(string) {
   try {
+    // If already an array, return as is
     if (Array.isArray(string)) {
       return string;
     }
+    
+    // If null, undefined, or empty string
     if (string === null || string === undefined || string === "") {
       return [];
     }
+    
+    // Convert to string if not already
+    const str = String(string).trim();
+    
+    // If it doesn't start with [ or {, it's a plain string
+    if (!str.startsWith('[') && !str.startsWith('{')) {
+      return [str];
+    }
+    
+    // Try to parse the JSON string directly
     try {
-      const parsed = JSON.parse(string);
+      const parsed = JSON.parse(str);
       if (Array.isArray(parsed)) {
         return parsed;
       }
-    } catch (error) {
-      console.error("Invalid JSON string:", error);
+      // If parsed is an object, wrap it in an array
+      if (typeof parsed === 'object' && parsed !== null) {
+        return [parsed];
+      }
+      return [parsed];
+    } catch (firstError) {
+      // If first parse fails, try cleaning the string
+      try {
+        // Remove wrapping quotes if present
+        let cleaned = str.replace(/^["'](.*)["']$/s, '$1');
+        // Try to parse again
+        const secondParsed = JSON.parse(cleaned);
+        if (Array.isArray(secondParsed)) {
+          return secondParsed;
+        }
+        return [secondParsed];
+      } catch (secondError) {
+        // Last attempt: replace single quotes with double quotes
+        try {
+          const finalCleaned = str.replace(/^'|'$/g, "").replace(/'/g, '"');
+          const finalParsed = JSON.parse(finalCleaned);
+          if (Array.isArray(finalParsed)) {
+            return finalParsed;
+          }
+          return [finalParsed];
+        } catch (finalError) {
+          console.error("Error parsing string into array:", finalError);
+          return [];
+        }
+      }
     }
-
-    const cleanedString = string.replace(/^'|'$/g, "").replace(/'/g, '"');
-
-    return JSON.parse(cleanedString);
   } catch (error) {
-    console.error("Error parsing gallery string:", error);
+    console.error("Error parsing string into array:", error);
     return [];
   }
 }

@@ -13,6 +13,14 @@ const CommentForm = dynamic(() => import('@/components/MajorComponents/CommentFo
 const MajorAccordion = dynamic(() => import('@/components/MajorComponents/MajorAccordion'));
 const MajorTable = dynamic(() => import('@/components/MajorComponents/MajorTable'));
 const MajorTimeLine = dynamic(() => import('@/components/MajorComponents/MajorTimeLine'));
+const PlacementStatsCard = dynamic(() => import('@/components/PlacementStatsCard'));
+const PlacementDataVisualizer = dynamic(() => import('@/components/PlacementDataVisualizer'));
+const CollegeDataDisplay = dynamic(() => import('@/components/CollegeDataDisplay'));
+const TopCompaniesSection = dynamic(() => import('@/components/TopCompaniesSection'));
+const ScholarshipSection = dynamic(() => import('@/components/ScholarshipSection'));
+const HostelCampusSection = dynamic(() => import('@/components/HostelCampusSection'));
+const WhyTakeAdmissionSection = dynamic(() => import('@/components/WhyTakeAdmissionSection'));
+const SingleVideoPlayer = dynamic(() => import('@/components/SingleVideoPlayer'));
 const FacilitiesCard = dynamic(() => import('./FacilitiesCard'));
 const PopularCoursesWithPagination = dynamic(() => import('./PopularCoursesWithPagination'));
 
@@ -25,6 +33,7 @@ import { IoPrint } from "react-icons/io5";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
 import { parseArrayFromString, removeDoubleQuotes, sanitizeEditorHtml } from "../helperFuncions";
+import { cleanData, validateCollegeData } from "../../utils/dataHelpers";
 import { useState } from 'react';
 import DOMPurify from "dompurify";
 
@@ -33,12 +42,15 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   const [viewAll, setViewAll] = useState(false);
 
   // Safe data extraction with fallbacks - API returns data directly, not nested under 'college'
-  const collegeDetails = collegeData || {};
+  const collegeDetails = validateCollegeData(collegeData);
   const collegeCourseDetails = Array.isArray(collegeData?.courses) ? collegeData.courses : [];
   console.log({collegeCourseDetails})
-  // Helper function to safely get values
+  
+  // Helper function to safely get values with better handling
   const safeGet = (value, fallback = "") => {
-    if (value === null || value === undefined || value === "") return fallback;
+    if (value === null || value === undefined || value === "" || value === "null" || value === "undefined") {
+      return fallback;
+    }
     return value;
   };
 
@@ -167,540 +179,35 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
     ? generateUniversityDetails(collegeDetails)
     : null;
 
-  const eligibleByCourse = {
-    heading: "NIT Patna Eligibility and Fee Structure : 2024",
-    description:
-      "Comprehensive details about the eligibility criteria and annual fee structure for courses offered at NIT Patna.",
+  // Only create eligibleByCourse if we have actual course data
+  const eligibleByCourse = collegeCourseDetails && collegeCourseDetails.length > 0 ? {
+    heading: `${removeDoubleQuotes(collegeDetails?.college_name) || "College"} Eligibility and Fee Structure : 2024`,
+    description: `Comprehensive details about the eligibility criteria and annual fee structure for courses offered at ${removeDoubleQuotes(collegeDetails?.college_name) || "this college"}.`,
     columns: ["Course", "Eligibility Criteria", "Fee (per year)"],
-    rows: [
-      {
-        course: "B.Tech",
-        "eligibility criteria": "10+2 with JEE Main qualification.",
-        "fee (per year)": "₹1,62,500",
-      },
-      {
-        course: "M.Tech",
-        "eligibility criteria": "B.Tech with GATE qualification.",
-        "fee (per year)": "₹1,10,000",
-      },
-      {
-        course: "MBA",
-        "eligibility criteria": "Graduation with CAT qualification.",
-        "fee (per year)": "₹1,20,000",
-      },
-      {
-        course: "Ph.D.",
-        "eligibility criteria": "Master's degree with GATE/NET qualification.",
-        "fee (per year)": "₹50,000",
-      },
-      {
-        course: "Diploma",
-        "eligibility criteria": "10th pass with relevant entrance test.",
-        "fee (per year)": "₹35,000",
-      },
-      {
-        course: "Certification Programs",
-        "eligibility criteria":
-          "Varies by program; basic qualifications required.",
-        "fee (per year)": "₹15,000 - ₹50,000",
-      },
-    ],
-  };
-  const seatIntakeByCourse = {
-    heading: "NIT Patna Seat Intake : 2024",
-    description:
-      "Details of seat intake for various courses offered at NIT Patna to assist prospective students in understanding the availability of seats.",
+    rows: collegeCourseDetails.map(course => ({
+      course: removeDoubleQuotes(course?.course_name) || "N/A",
+      "eligibility criteria": removeDoubleQuotes(collegeDetails?.eligibility) || "Check college website",
+      "fee (per year)": course?.course_fee ? `₹${parseInt(course.course_fee).toLocaleString()}` : "Contact college"
+    }))
+  } : null;
+  // Only create seatIntakeByCourse if we have actual course data
+  const seatIntakeByCourse = collegeCourseDetails && collegeCourseDetails.length > 0 ? {
+    heading: `${removeDoubleQuotes(collegeDetails?.college_name) || "College"} Seat Intake : 2024`,
+    description: `Details of seat intake for various courses offered at ${removeDoubleQuotes(collegeDetails?.college_name) || "this college"} to assist prospective students in understanding the availability of seats.`,
     columns: ["Course", "Seat Intake"],
-    rows: [
-      {
-        course: "B.Tech",
-        "seat intake": "830",
-      },
-      {
-        course: "M.Tech",
-        "seat intake": "150",
-      },
-      {
-        course: "MBA",
-        "seat intake": "60",
-      },
-      {
-        course: "Ph.D.",
-        "seat intake": "50",
-      },
-      {
-        course: "Diploma",
-        "seat intake": "40",
-      },
-      {
-        course: "Certification Programs",
-        "seat intake": "Varies by program",
-      },
-    ],
-  };
+    rows: collegeCourseDetails.map(course => ({
+      course: removeDoubleQuotes(course?.course_name) || "N/A",
+      "seat intake": course?.seat_intake || "Contact college"
+    }))
+  } : null;
 
-  const popularCollegeCards = [
-    {
-      logo: "https://example.com/logos/college1.png",
-      name: "Indian Institute of Technology, Bombay",
-      desc: "One of India's top engineering institutes, offering world-class education and research opportunities.",
-      location: "Mumbai, Maharashtra",
-      estd: 1958,
-      rating: 5,
-      reviews: 950,
-    },
-    {
-      logo: "https://example.com/logos/college2.png",
-      name: "Delhi University",
-      desc: "Renowned for its academic excellence and cultural diversity, offering courses in arts, science, and commerce.",
-      location: "New Delhi, Delhi",
-      estd: 1922,
-      rating: 4,
-      reviews: 850,
-    },
-    {
-      logo: "https://example.com/logos/college3.png",
-      name: "Indian Institute of Management, Ahmedabad",
-      desc: "A premier management institute shaping the business leaders of tomorrow with innovative programs.",
-      location: "Ahmedabad, Gujarat",
-      estd: 1961,
-      rating: 5,
-      reviews: 900,
-    },
-    {
-      logo: "https://example.com/logos/college4.png",
-      name: "Jawaharlal Nehru University",
-      desc: "Known for its strong focus on research and interdisciplinary studies in arts, sciences, and international studies.",
-      location: "New Delhi, Delhi",
-      estd: 1969,
-      rating: 4,
-      reviews: 750,
-    },
-    {
-      logo: "https://example.com/logos/college5.png",
-      name: "All India Institute of Medical Sciences",
-      desc: "India's leading medical institution providing top-notch healthcare education and research facilities.",
-      location: "New Delhi, Delhi",
-      estd: 1956,
-      rating: 5,
-      reviews: 1000,
-    },
-    {
-      logo: "https://example.com/logos/college6.png",
-      name: "National Institute of Technology, Trichy",
-      desc: "A top engineering college offering quality technical education and extensive research opportunities.",
-      location: "Tiruchirappalli, Tamil Nadu",
-      estd: 1964,
-      rating: 4,
-      reviews: 800,
-    },
-    {
-      logo: "https://example.com/logos/college7.png",
-      name: "Banaras Hindu University",
-      desc: "A prestigious institution fostering education in a wide array of disciplines with a rich cultural heritage.",
-      location: "Varanasi, Uttar Pradesh",
-      estd: 1916,
-      rating: 4,
-      reviews: 600,
-    },
-    {
-      logo: "https://example.com/logos/college8.png",
-      name: "Christ University",
-      desc: "A leading private university offering holistic education with a focus on values and ethics.",
-      location: "Bengaluru, Karnataka",
-      estd: 1969,
-      rating: 4,
-      reviews: 700,
-    },
-    {
-      logo: "https://example.com/logos/college9.png",
-      name: "Vellore Institute of Technology",
-      desc: "A highly ranked private engineering institute with state-of-the-art infrastructure and global collaborations.",
-      location: "Vellore, Tamil Nadu",
-      estd: 1984,
-      rating: 4,
-      reviews: 850,
-    },
-    {
-      logo: "https://example.com/logos/college10.png",
-      name: "Symbiosis International University",
-      desc: "A hub of international education fostering global competence with a wide range of programs.",
-      location: "Pune, Maharashtra",
-      estd: 2002,
-      rating: 4,
-      reviews: 780,
-    },
-  ];
+  // Removed dummy popularCollegeCards data
 
-  const admissionProcess = [
-    "Application",
-    "Examination",
-    "Selection",
-    "Documentation",
-    "Payment",
-  ];
+  // Removed dummy admissionProcess and collegeFeatures data
 
-  const collegeFeatures = [
-    {
-      name: "Infrastructure",
-      rating: 4.6,
-    },
-    {
-      name: "Campus",
-      rating: 3.5,
-    },
-    {
-      name: "Faculty",
-      rating: 5,
-    },
-    {
-      name: "College Life",
-      rating: 4.3,
-    },
-  ];
+  // Removed dummy collegeReviewCards data
 
-  const collegeReviewCards = [
-    // Academics Reviews
-    {
-      id: 1,
-      img: "https://example.com/review1.jpg",
-      name: "Aman Kumar",
-      date: "2024-03-12",
-      rating: 4.5,
-      category: "Academics",
-      branch: "Computer Science Engineering",
-      course: "B.Tech",
-      desc: "The academic curriculum is well-structured and focuses on practical learning. The professors are supportive and knowledgeable.",
-    },
-    {
-      id: 2,
-      img: "https://example.com/review2.jpg",
-      name: "Nidhi Sharma",
-      date: "2024-03-10",
-      rating: 4.7,
-      category: "Academics",
-      branch: "Electronics and Communication",
-      course: "B.Tech",
-      desc: "Faculty members are highly experienced and provide ample resources for study. The labs are well-equipped.",
-    },
-    {
-      id: 3,
-      img: "https://example.com/review3.jpg",
-      name: "Ravi Verma",
-      date: "2024-03-08",
-      rating: 4.3,
-      category: "Academics",
-      branch: "Mechanical Engineering",
-      course: "B.Tech",
-      desc: "Regular seminars and workshops help in gaining industry insights. Great focus on conceptual clarity.",
-    },
-    {
-      id: 4,
-      img: "https://example.com/review4.jpg",
-      name: "Simran Gupta",
-      date: "2024-03-05",
-      rating: 4.6,
-      category: "Academics",
-      branch: "Civil Engineering",
-      course: "B.Tech",
-      desc: "Curriculum includes the latest advancements in technology and provides a strong foundation for research.",
-    },
-    {
-      id: 5,
-      img: "https://example.com/review5.jpg",
-      name: "Rajesh Mehta",
-      date: "2024-03-02",
-      rating: 4.2,
-      category: "Academics",
-      branch: "Information Technology",
-      course: "B.Tech",
-      desc: "The college conducts frequent exams and assessments, which keep students on track and focused.",
-    },
-
-    // Placements Reviews
-    {
-      id: 6,
-      img: "https://example.com/review6.jpg",
-      name: "Priya Sharma",
-      date: "2024-03-04",
-      rating: 4.8,
-      category: "Placements",
-      branch: "Computer Science Engineering",
-      course: "M.Tech",
-      desc: "NIT Patna has excellent placement opportunities, with top recruiters visiting the campus. The placement cell is very active and helpful.",
-    },
-    {
-      id: 7,
-      img: "https://example.com/review7.jpg",
-      name: "Ankit Singh",
-      date: "2024-03-02",
-      rating: 4.6,
-      category: "Placements",
-      branch: "Mechanical Engineering",
-      course: "B.Tech",
-      desc: "The college ensures good placement training and mock interviews. Most students are placed in top companies.",
-    },
-    {
-      id: 8,
-      img: "https://example.com/review8.jpg",
-      name: "Neha Jha",
-      date: "2024-02-28",
-      rating: 4.4,
-      category: "Placements",
-      branch: "Civil Engineering",
-      course: "B.Tech",
-      desc: "The placement percentage is consistently high, and companies from various industries come for hiring.",
-    },
-    {
-      id: 9,
-      img: "https://example.com/review9.jpg",
-      name: "Ravi Kumar",
-      date: "2024-02-25",
-      rating: 4.7,
-      category: "Placements",
-      branch: "Electronics and Communication",
-      course: "B.Tech",
-      desc: "The college provides internships in reputed companies, which later convert into full-time offers.",
-    },
-    {
-      id: 10,
-      img: "https://example.com/review10.jpg",
-      name: "Sneha Roy",
-      date: "2024-02-20",
-      rating: 4.5,
-      category: "Placements",
-      branch: "Information Technology",
-      course: "B.Tech",
-      desc: "The alumni network is strong, which helps in connecting with companies for job opportunities.",
-    },
-
-    // Infrastructure Reviews
-    {
-      id: 11,
-      img: "https://example.com/review11.jpg",
-      name: "Vikash Yadav",
-      date: "2024-02-15",
-      rating: 4.6,
-      category: "Infrastructure",
-      branch: "Computer Science Engineering",
-      course: "B.Tech",
-      desc: "The campus is well-maintained with modern facilities and high-speed internet access across all buildings.",
-    },
-    {
-      id: 12,
-      img: "https://example.com/review12.jpg",
-      name: "Shivam Gupta",
-      date: "2024-02-10",
-      rating: 4.8,
-      category: "Infrastructure",
-      branch: "Mechanical Engineering",
-      course: "M.Tech",
-      desc: "Hostels are spacious, and the mess food quality is decent. The library is well-stocked with academic resources.",
-    },
-    {
-      id: 13,
-      img: "https://example.com/review13.jpg",
-      name: "Preeti Kumari",
-      date: "2024-02-08",
-      rating: 4.4,
-      category: "Infrastructure",
-      branch: "Civil Engineering",
-      course: "B.Tech",
-      desc: "The college has state-of-the-art labs, sports facilities, and clean surroundings, making it a great place to study.",
-    },
-
-    // Extracurricular Activities
-    {
-      id: 14,
-      img: "https://example.com/review14.jpg",
-      name: "Ajay Mehta",
-      date: "2024-02-05",
-      rating: 4.9,
-      category: "Extracurricular",
-      branch: "Electronics and Communication",
-      course: "B.Tech",
-      desc: "There are numerous clubs for cultural, technical, and sports activities, making campus life vibrant and engaging.",
-    },
-    {
-      id: 15,
-      img: "https://example.com/review15.jpg",
-      name: "Ritu Verma",
-      date: "2024-02-01",
-      rating: 4.6,
-      category: "Extracurricular",
-      branch: "Information Technology",
-      course: "B.Tech",
-      desc: "Hackathons and fests are organized regularly, which help in networking with peers and industry experts.",
-    },
-
-    // Research & Collaborations
-    {
-      id: 16,
-      img: "https://example.com/review16.jpg",
-      name: "Siddharth Anand",
-      date: "2024-01-30",
-      rating: 4.7,
-      category: "Research",
-      branch: "Computer Science Engineering",
-      course: "Ph.D.",
-      desc: "The research opportunities are excellent, with well-funded projects and access to the latest technologies.",
-    },
-    {
-      id: 17,
-      img: "https://example.com/review17.jpg",
-      name: "Megha Patel",
-      date: "2024-01-28",
-      rating: 4.8,
-      category: "Research",
-      branch: "Electronics and Communication",
-      course: "M.Tech",
-      desc: "Professors actively encourage research, and there are strong collaborations with top universities worldwide.",
-    },
-    {
-      id: 18,
-      img: "https://example.com/review18.jpg",
-      name: "Rahul Yadav",
-      date: "2024-01-24",
-      rating: 4.7,
-      category: "Research",
-      branch: "Mechanical Engineering",
-      course: "B.Tech",
-      desc: "Good exposure to real-world projects and support for research publications in international journals.",
-    },
-    {
-      id: 19,
-      img: "https://example.com/review19.jpg",
-      name: "Aditi Tiwari",
-      date: "2024-01-20",
-      rating: 4.5,
-      category: "Research",
-      branch: "Civil Engineering",
-      course: "B.Tech",
-      desc: "The college provides grants for innovative research, making it easier for students to work on groundbreaking ideas.",
-    },
-  ];
-
-  const dummyArray = [
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit",
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit",
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit",
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit",
-  ];
-
-  const placementComparison = {
-    heading: "Placement Comparison: NIT Patna vs Other Top Colleges (2025)",
-    description:
-      "A detailed comparison of placement statistics between NIT Patna and other leading engineering colleges in India for the 2025 placement season.",
-    columns: [
-      "College",
-      "Highest Package",
-      "Average Package",
-      "Placement Rate",
-    ],
-    rows: [
-      {
-        college: "NIT Patna",
-        "highest package": "₹50 LPA",
-        "average package": "₹8.2 LPA",
-        "placement rate": "90%",
-      },
-      {
-        college: "IIT Bombay",
-        "highest package": "₹3.2 Cr (International)",
-        "average package": "₹25 LPA",
-        "placement rate": "95%",
-      },
-      {
-        college: "NIT Trichy",
-        "highest package": "₹60 LPA",
-        "average package": "₹12 LPA",
-        "placement rate": "92%",
-      },
-      {
-        college: "BITS Pilani",
-        "highest package": "₹2 Cr (International)",
-        "average package": "₹14 LPA",
-        "placement rate": "93%",
-      },
-      {
-        college: "IIT Kharagpur",
-        "highest package": "₹2.6 Cr (International)",
-        "average package": "₹20 LPA",
-        "placement rate": "94%",
-      },
-      {
-        college: "NIT Surathkal",
-        "highest package": "₹50 LPA",
-        "average package": "₹10 LPA",
-        "placement rate": "90%",
-      },
-    ],
-  };
-  const courseWisePlacement = {
-    heading: "NIT Patna Course-wise Placement Details : 2025",
-    description:
-      "Detailed course-wise placement particulars, including highest and average packages offered during the 2025 placement season at NIT Patna.",
-    columns: [
-      "Course",
-      "Placement Particulars",
-      "Highest Package",
-      "Average Package",
-    ],
-    rows: [
-      {
-        course: "B.Tech (CSE)",
-        "placement particulars":
-          "Top recruiters: Google, Amazon, Microsoft, TCS.",
-        "highest package": "₹50 LPA",
-        "average package": "₹15 LPA",
-      },
-      {
-        course: "B.Tech (ECE)",
-        "placement particulars":
-          "Top recruiters: Qualcomm, Texas Instruments, Bosch.",
-        "highest package": "₹30 LPA",
-        "average package": "₹10 LPA",
-      },
-      {
-        course: "B.Tech (ME)",
-        "placement particulars": "Top recruiters: Tata Motors, Mahindra, L&T.",
-        "highest package": "₹22 LPA",
-        "average package": "₹8 LPA",
-      },
-      {
-        course: "B.Tech (EE)",
-        "placement particulars": "Top recruiters: NTPC, Adani, Siemens.",
-        "highest package": "₹25 LPA",
-        "average package": "₹9 LPA",
-      },
-      {
-        course: "MBA",
-        "placement particulars":
-          "Top recruiters: Deloitte, EY, Cognizant, ICICI Bank.",
-        "highest package": "₹20 LPA",
-        "average package": "₹10 LPA",
-      },
-      {
-        course: "M.Tech (CSE)",
-        "placement particulars": "Top recruiters: Amazon, Wipro, Infosys.",
-        "highest package": "₹30 LPA",
-        "average package": "₹12 LPA",
-      },
-      {
-        course: "M.Tech (ECE)",
-        "placement particulars": "Top recruiters: Samsung, Bosch, Philips.",
-        "highest package": "₹28 LPA",
-        "average package": "₹11 LPA",
-      },
-      {
-        course: "Ph.D.",
-        "placement particulars":
-          "Research roles in top tech firms and universities.",
-        "highest package": "₹20 LPA",
-        "average package": "₹8 LPA",
-      },
-    ],
-  };
+  // Removed dummy data arrays and comparison tables
 
 
   // Safely sanitize HTML content
@@ -708,7 +215,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
     ? DOMPurify.sanitize(collegeDetails.document_required)
     : "";
 
-  console.log("collegeDetails", collegeDetails);
+
 
   return (
     <>
@@ -767,22 +274,34 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                     </div>
                   )}
               </div>
+              {/* Comprehensive College Data Display */}
+              <div className="my-5">
+                <CollegeDataDisplay collegeData={collegeDetails} />
+              </div>
+
+              {/* Top Companies Section */}
+              <div className="my-5">
+                <TopCompaniesSection collegeData={collegeDetails} />
+              </div>
+
               {universityDetails && (
                 <div className="py-3 px-2 my-5 rounded-lg bg-white">
                   <MajorTable tableData={universityDetails} />
                 </div>
               )}
 
-              {(collegeDetails?.facilities?.length > 0 || collegeDetails?.facility_name) && (
-                <div className="py-3 px-2 my-5 rounded-md">
-                  <h3 data-aos="fade-right" className="text-lg  font-bold">
-                    <span className=" text-[var(--active-color)] ">Facility</span>{" "}
-                    of College
+              {/* Facilities Section */}
+              {/* {(collegeDetails?.facilities?.length > 0 || collegeDetails?.facility_name) && (
+                <div className="my-5 bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                  <h3 data-aos="fade-right" className="text-xl font-bold flex items-center mb-6">
+                    <span className="w-3 h-3 bg-gradient-to-r from-orange-500 to-red-500 rounded-full mr-3"></span>
+                    <span className="text-[var(--active-color)]">College</span>{" "}
+                    Facilities
                   </h3>
 
                   <FacilitiesCard object={collegeDetails?.facilities || collegeDetails?.facility_name} />
                 </div>
-              )}
+              )} */}
 
               <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
                 <img
@@ -967,7 +486,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                 </div>
               )}
 
-              {(collegeDetails?.admission_process || admissionProcess.length > 0) && (
+              {collegeDetails?.admission_process && (
                 <div className="mb-5 rounded-md bg-white p-2">
                   <h3 data-aos="fade-right" className="text-lg  font-bold">
                     <span className=" text-[var(--active-color)] ">
@@ -975,7 +494,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                     </span>{" "}
                     Process
                   </h3>
-                  {collegeDetails?.admission_process && removeDoubleQuotes(collegeDetails.admission_process) && (
+                  {removeDoubleQuotes(collegeDetails.admission_process) && (
                     <div
                       dangerouslySetInnerHTML={{
                         __html: sanitizeEditorHtml(
@@ -984,7 +503,6 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                       }}
                     />
                   )}
-                  <MajorTimeLine object={admissionProcess} />
                 </div>
               )}
               {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
@@ -1016,29 +534,21 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                 />
               </div>
 
-              {collegeDetails?.why_to_take_admission && (
-                <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
-                  <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                    Why Study in{" "}
-                    {removeDoubleQuotes(collegeDetails?.college_name) || "this College"} ?
-                  </h3>
-                  {typeof collegeDetails.why_to_take_admission === 'string' ? (
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: sanitizeEditorHtml(
-                          collegeDetails.why_to_take_admission
-                        ),
-                      }}
-                    />
-                  ) : Array.isArray(parseArrayFromString(collegeDetails.why_to_take_admission)) ? (
-                    <ul className="list-disc pl-6 text-sm text-gray-700 space-y-2 mt-3">
-                      {parseArrayFromString(collegeDetails.why_to_take_admission).map((reason, index) => (
-                        <li key={index}>{reason}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              )}
+              {/* Why Study Here Section */}
+              <WhyTakeAdmissionSection collegeData={collegeDetails} />
+
+              {/* College Fest & Cultural Life Video */}
+              <div className="my-5">
+                <SingleVideoPlayer 
+                  videoUrl={collegeDetails?.college_fest_video}
+                  title="College Fest & Cultural Events"
+                  titleIcon="🎭"
+                  titleColor="text-purple-900"
+                  height="400px"
+                  showTitle={true}
+                />
+              </div>
+
               {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   Student life : Hostel & Facilities !
@@ -1094,13 +604,13 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
               />
             </div>
           )}
-          {(collegeDetails?.admission_process || admissionProcess.length > 0) && (
+          {collegeDetails?.admission_process && (
             <div className="rounded-md bg-white p-2">
               <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
                 <span className=" text-[var(--active-color)] ">Admission</span>{" "}
                 Process
               </h3>
-              {collegeDetails?.admission_process && removeDoubleQuotes(collegeDetails.admission_process) && (
+              {removeDoubleQuotes(collegeDetails.admission_process) && (
                 <div
                   dangerouslySetInnerHTML={{
                     __html: sanitizeEditorHtml(
@@ -1109,7 +619,6 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                   }}
                 />
               )}
-              <MajorTimeLine object={admissionProcess} />
             </div>
           )}
           {universityDetails && (
@@ -1117,17 +626,43 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
               <MajorTable tableData={universityDetails} />
             </div>
           )}
+          {eligibleByCourse && (
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={eligibleByCourse} />
           </div>
+          )}
+          {seatIntakeByCourse && (
           <div className="py-3 px-2 my-5 rounded-lg bg-white">
             <MajorTable tableData={seatIntakeByCourse} />
+          </div>
+          )}
+
+          {/* Admission Process Video */}
+          <div className="my-5">
+            <SingleVideoPlayer 
+              videoUrl={collegeDetails?.youtube_admission_process}
+              title="Admission Process & Guidance"
+              titleIcon="📝"
+              titleColor="text-green-900"
+              height="400px"
+              showTitle={true}
+            />
           </div>
 
         </>
       )}
       {tabActiveTab === "Placement" && (
         <>
+          {/* Enhanced Placement Data Visualizer */}
+          <div className="my-5">
+            <PlacementDataVisualizer collegeData={collegeDetails} />
+          </div>
+
+          {/* Original Placement Statistics Card */}
+          <div className="my-5">
+            <PlacementStatsCard collegeData={collegeDetails} />
+          </div>
+          
           {universityDetails && (
             <div className="py-3 px-2 my-5 rounded-lg bg-white">
               <MajorTable tableData={universityDetails} />
@@ -1159,12 +694,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
               <p className="text-center text-gray-500">Placement information will be updated soon.</p>
             </div>
           )}
-          <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <MajorTable tableData={placementComparison} />
-          </div>
-          <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <MajorTable tableData={courseWisePlacement} />
-          </div>
+          {/* Removed dummy placement comparison tables */}
         </>
       )}
       {tabActiveTab === "Cutoff" && (
@@ -1196,40 +726,12 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       )}
       {tabActiveTab === "Hostel & Campus" && (
         <div>
-          {collegeDetails?.hotel_details && removeDoubleQuotes(collegeDetails.hotel_details) ? (
-            <div className="custom-table bg-white py-3 px-2 rounded-md mb-5">
-              <div
-                className=" prose-p:text-sm"
-                dangerouslySetInnerHTML={{
-                  __html: sanitizeEditorHtml(
-                    collegeDetails.hotel_details
-                  ),
-                }}
-              />
-            </div>
-          ) : (
-            <div className="bg-white p-6 rounded-lg text-center">
-              <p className="text-gray-500">Hostel & Campus information will be updated soon.</p>
-            </div>
-          )}
+          <HostelCampusSection collegeData={collegeDetails} />
         </div>
       )}
       {tabActiveTab === "Scholarship" && (
         <div>
-          {collegeDetails?.scholarship && removeDoubleQuotes(collegeDetails.scholarship) ? (
-            <div className="py-3 px-2 mb-5 rounded-lg bg-white">
-              <div
-                className="custom-table prose-p:text-sm"
-                dangerouslySetInnerHTML={{
-                  __html: sanitizeEditorHtml(collegeDetails.scholarship),
-                }}
-              />
-            </div>
-          ) : (
-            <div className="bg-white p-6 rounded-lg text-center">
-              <p className="text-gray-500">Scholarship information will be updated soon.</p>
-            </div>
-          )}
+          <ScholarshipSection collegeData={collegeDetails} />
         </div>
       )}
       {/* {tabActiveTab === "News" && (
@@ -1245,31 +747,18 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
       {(tabActiveTab !== "Review" || tabActiveTab === "Gallery") && (
         <>
-          {collegeDetails?.college_video_url && removeDoubleQuotes(collegeDetails.college_video_url) && (
-            <div className="w-full  h-[300px] bg-white rounded-lg overflow-hidden ">
-              <ReactPlayer
-                width="100%"
-                height="100%"
-                url={removeDoubleQuotes(collegeDetails.college_video_url)}
-                config={{
-                  youtube: {
-                    playerVars: { showinfo: 1 },
-                    rel: 0,
-                  },
-                }}
-                light={
-                  collegeDetails?.banner ? (
-                    <img
-                      src={removeDoubleQuotes(collegeDetails.banner)}
-                      className="size-full object-cover"
-                      alt={removeDoubleQuotes(collegeDetails?.college_name) || "College"}
-                    />
-                  ) : undefined
-                }
-                controls
-              />
-            </div>
-          )}
+          {/* College Campus Tour Video */}
+          <div className="my-5">
+            <SingleVideoPlayer 
+              videoUrl={collegeDetails?.college_video_url}
+              title={`${removeDoubleQuotes(collegeDetails?.college_name) || "College"} Campus Tour`}
+              titleIcon="🏛️"
+              titleColor="text-blue-900"
+              height="400px"
+              showTitle={true}
+              thumbnail={collegeDetails?.banner ? removeDoubleQuotes(collegeDetails.banner) : null}
+            />
+          </div>
 
           {collegeDetails?.gallery && (Array.isArray(collegeDetails.gallery) ? collegeDetails.gallery.length > 0 : collegeDetails.gallery) && (
             <div className=" my-5">
@@ -1359,11 +848,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap gap-5 mt-3">
-        {collegeFeatures.map((feature, index) => (
-          <CollegeFeaturesCard key={index} object={feature} />
-        ))}
-      </div>
+      {/* Removed dummy college features */}
       {tabActiveTab === "Review" && (
         <div className="my-5">
           <CommentForm />
@@ -1382,14 +867,7 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
           </span>
         </p>
       </div>
-      <div className="flex flex-col gap-5 my-5">
-        {(tabActiveTab !== "Review"
-          ? collegeReviewCards.slice(0, 3)
-          : collegeReviewCards
-        ).map((review, index) => (
-          <CollegeReviews key={index} object={review} />
-        ))}
-      </div>
+      {/* Removed dummy college reviews */}
     </>
   );
 };

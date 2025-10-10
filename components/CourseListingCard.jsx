@@ -67,7 +67,7 @@ const CourseListingCard = ({ object, gridMode = false }) => {
   const courseData = normalizeCourseData(object);
 
   return (
-    <div className=" relative">
+    <div className=" relative mb-3">
       <span
         className={`absolute z-[1] ${
           gridMode ? "md:top-3 md:right-3" : "md:top-1 md:right-1"
