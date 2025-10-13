@@ -5,7 +5,6 @@ import { removeDoubleQuotes, sanitizeEditorHtml, parseStringIntoArray } from '..
 const WhyTakeAdmissionSection = ({ collegeData }) => {
   const collegeName = removeDoubleQuotes(collegeData?.college_name) || "this College";
   const whyTakeAdmission = collegeData?.why_to_take_admission;
-
   // If no data, don't render anything
   if (!whyTakeAdmission) {
     return null;
