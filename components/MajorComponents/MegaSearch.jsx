@@ -10,7 +10,15 @@ import {
 } from "@/components/ui/searchCommand";
 import useAppStore from "@/Store/useAppStore";
 import Cookies from "js-cookie";
-import { BookCheck, BookOpenCheck, School, Search, X, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  BookCheck,
+  BookOpenCheck,
+  School,
+  Search,
+  X,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { GoHistory } from "react-icons/go";
@@ -64,17 +72,18 @@ const MegaSearch = () => {
   };
 
   const handleSetSearchHistoryInCookies = (url, type, name) => {
-    if (!query?.trim() || !url) return;
-    const trimmedQuery = query.trim();
-
-    // Set cookie with URL, type, and lastAccessed time
+    if (!url) return;
+    
+    // Use the name (or URL as fallback) as the unique identifier
+    const itemKey = name || url;
     const currentTime = new Date().getTime();
     const expiryTime = currentTime + EXPIRATION_DAYS * 24 * 60 * 60 * 1000;
 
+    // Set/Update cookie with URL, type, and lastAccessed time
     Cookies.set(
-      `search_${trimmedQuery}`,
+      `search_${itemKey}`,
       JSON.stringify({
-        term: name || trimmedQuery,
+        term: name || itemKey,
         url: url,
         type: type || "Other",
         lastAccessed: currentTime,
@@ -93,6 +102,7 @@ const MegaSearch = () => {
     const currentTime = new Date().getTime();
     const expiryTime = currentTime + EXPIRATION_DAYS * 24 * 60 * 60 * 1000;
 
+    // Update the same cookie with new lastAccessed time
     Cookies.set(
       `search_${searchTerm}`,
       JSON.stringify({
@@ -284,51 +294,54 @@ const MegaSearch = () => {
                       <>
                         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 px-2 py-2">
                           {filteredSearchHistory
-                            .slice(0, showAllHistory ? filteredSearchHistory.length : 9)
+                            .slice(
+                              0,
+                              showAllHistory ? filteredSearchHistory.length : 9
+                            )
                             .map((search, idx) => {
-                            let typeIcon = null;
-                            let typeColor = "";
+                              let typeIcon = null;
+                              let typeColor = "";
 
-                            if (search.type === "College") {
-                              typeIcon = <School className="size-3" />;
-                              typeColor = "text-blue-600";
-                            } else if (search.type === "Course") {
-                              typeIcon = <BookCheck className="size-3" />;
-                              typeColor = "text-green-600";
-                            } else if (search.type === "Exam") {
-                              typeIcon = <BookOpenCheck className="size-3" />;
-                              typeColor = "text-purple-600";
-                            }
+                              if (search.type === "College") {
+                                typeIcon = <School className="size-3" />;
+                                typeColor = "text-blue-600";
+                              } else if (search.type === "Course") {
+                                typeIcon = <BookCheck className="size-3" />;
+                                typeColor = "text-green-600";
+                              } else if (search.type === "Exam") {
+                                typeIcon = <BookOpenCheck className="size-3" />;
+                                typeColor = "text-purple-600";
+                              }
 
-                            return (
-                              <Link
-                                key={idx}
-                                href={search.url}
-                                className="flex items-center justify-between hover:bg-blue-50 hover:border-blue-200 transition-all duration-200 gap-2 p-2 text-xs md:text-sm cursor-pointer text-gray-700 bg-gray-50 border border-gray-200 rounded-lg w-full text-left group"
-                                onClick={() =>
-                                  handleRecentSearchClick(
-                                    search.term,
-                                    search.url,
-                                    search.type
-                                  )
-                                }
-                                tabIndex={0}
-                                aria-label={`Go to ${search.term}`}
-                              >
-                                <div className="flex items-center gap-2 min-w-0 flex-1">
-                                  <GoHistory className="size-3 md:size-4 text-gray-500 group-hover:text-blue-600 shrink-0" />
-                                  <span className="truncate group-hover:text-blue-600">
-                                    {search.term}
-                                  </span>
-                                </div>
-                                {typeIcon && (
-                                  <div className={`shrink-0 ${typeColor}`}>
-                                    {typeIcon}
+                              return (
+                                <Link
+                                  key={idx}
+                                  href={search.url}
+                                  className="flex items-center justify-between hover:bg-blue-50 hover:border-blue-200 transition-all duration-200 gap-2 p-2 text-xs md:text-sm cursor-pointer text-gray-700 bg-gray-50 border border-gray-200 rounded-lg w-full text-left group"
+                                  onClick={() =>
+                                    handleRecentSearchClick(
+                                      search.term,
+                                      search.url,
+                                      search.type
+                                    )
+                                  }
+                                  tabIndex={0}
+                                  aria-label={`Go to ${search.term}`}
+                                >
+                                  <div className="flex items-center gap-2 min-w-0 flex-1">
+                                    <GoHistory className="size-3 md:size-4 text-gray-500 group-hover:text-blue-600 shrink-0" />
+                                    <span className="truncate group-hover:text-blue-600">
+                                      {search.term}
+                                    </span>
                                   </div>
-                                )}
-                              </Link>
-                            );
-                          })}
+                                  {typeIcon && (
+                                    <div className={`shrink-0 ${typeColor}`}>
+                                      {typeIcon}
+                                    </div>
+                                  )}
+                                </Link>
+                              );
+                            })}
                         </div>
 
                         {/* View More / View Less Button */}
@@ -345,7 +358,10 @@ const MegaSearch = () => {
                                 </>
                               ) : (
                                 <>
-                                  <span>View More ({filteredSearchHistory.length - 9})</span>
+                                  <span>
+                                    View More (
+                                    {filteredSearchHistory.length - 9})
+                                  </span>
                                   <ChevronDown className="w-4 h-4 group-hover:translate-y-[2px] transition-transform" />
                                 </>
                               )}
@@ -457,6 +473,7 @@ const MegaSearch = () => {
                   let icon = null;
                   let bgColor = "";
                   let iconColor = "";
+                  let otherData = "";
 
                   if (data.type === "College") {
                     icon = <School className="size-4" />;
@@ -476,6 +493,7 @@ const MegaSearch = () => {
                   // Compose display name
                   let displayName = data?.name || data?.shortName || "";
                   let shortName = null;
+                  otherData = data?.cityName || "";
                   if (
                     data?.name &&
                     data?.shortName &&
@@ -514,19 +532,23 @@ const MegaSearch = () => {
                               </span>
                             )}
                           </div>
-                          {data?.city && (
-                            <p className="text-xs text-gray-600 mt-1">
-                              {data.city}
-                              {data?.state && `, ${data.state}`}
-                            </p>
-                          )}
+                      
                         </div>
                       </div>
-                      <span
-                        className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize whitespace-nowrap ${iconColor} bg-white border`}
-                      >
-                        {data.type}
-                      </span>
+                      <div className=" flex items-center gap-1">
+                        <span
+                          className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize whitespace-nowrap ${iconColor} bg-white border`}
+                        >
+                          {data.type}
+                        </span>
+                        {otherData && (
+                          <span
+                            className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize whitespace-nowrap ${iconColor} bg-white border`}
+                          >
+                            {otherData}
+                          </span>
+                        )}
+                      </div>
                     </Link>
                   );
                 })}
