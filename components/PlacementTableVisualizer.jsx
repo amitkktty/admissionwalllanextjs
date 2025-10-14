@@ -121,7 +121,7 @@ const PlacementTableVisualizer = ({ collegeData }) => {
       )}
 
       {/* Raw HTML Table (if needed for reference) */}
-      {validatedData?.placements && (
+      {/* {validatedData?.placements && (
         <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
           <div className="flex items-center mb-6">
             <div className="w-3 h-3 bg-gradient-to-r from-gray-500 to-slate-500 rounded-full mr-3"></div>
@@ -137,7 +137,7 @@ const PlacementTableVisualizer = ({ collegeData }) => {
             />
           </div>
         </div>
-      )}
+      )} */}
     </div>
   );
 };
