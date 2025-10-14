@@ -18,7 +18,7 @@ const NoResultFound = ({ query }) => {
       
       {query && (
         <p className="text-sm text-gray-600 mb-4">
-          We couldn't find any results for <span className="font-semibold text-gray-800">"{query}"</span>
+          We couldn&apos;t find any results for <span className="font-semibold text-gray-800">&quot;{query}&quot;</span>
         </p>
       )}
       
