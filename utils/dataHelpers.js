@@ -144,11 +144,7 @@ export const extractPlacementStats = (collegeData) => {
   return stats;
 };
 
-// Remove double quotes from string
-export const removeDoubleQuotes = (str) => {
-  if (!str) return "";
-  return str.replace(/"/g, "").trim();
-};
+
 
 // Parse array from string (for JSON-like strings)
 export const parseArrayFromString = (str) => {

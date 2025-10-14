@@ -1,28 +1,71 @@
 "use client";
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
 // Dynamically import components
-const CollegeFeaturesCard = dynamic(() => import('@/components/CollegeFeaturesCard'));
-const CollegeReviews = dynamic(() => import('@/components/CollegeReviews'));
-const Confused = dynamic(() => import('@/components/Confused'));
-const CourseListingCard = dynamic(() => import('@/components/CourseListingCard'));
-const FacalityCard = dynamic(() => import('@/components/FacalityCard'));
-const ImageGallery = dynamic(() => import('@/components/ImageGallery'));
-const Chart = dynamic(() => import('@/components/MajorComponents/Chart'));
-const CommentForm = dynamic(() => import('@/components/MajorComponents/CommentForm'));
-const MajorAccordion = dynamic(() => import('@/components/MajorComponents/MajorAccordion'));
-const MajorTable = dynamic(() => import('@/components/MajorComponents/MajorTable'));
-const MajorTimeLine = dynamic(() => import('@/components/MajorComponents/MajorTimeLine'));
-const PlacementStatsCard = dynamic(() => import('@/components/PlacementStatsCard'));
-const PlacementDataVisualizer = dynamic(() => import('@/components/PlacementDataVisualizer'));
-const CollegeDataDisplay = dynamic(() => import('@/components/CollegeDataDisplay'));
-const TopCompaniesSection = dynamic(() => import('@/components/TopCompaniesSection'));
-const ScholarshipSection = dynamic(() => import('@/components/ScholarshipSection'));
-const HostelCampusSection = dynamic(() => import('@/components/HostelCampusSection'));
-const WhyTakeAdmissionSection = dynamic(() => import('@/components/WhyTakeAdmissionSection'));
-const SingleVideoPlayer = dynamic(() => import('@/components/SingleVideoPlayer'));
-const FacilitiesCard = dynamic(() => import('./FacilitiesCard'));
-const PopularCoursesWithPagination = dynamic(() => import('./PopularCoursesWithPagination'));
+const CollegeFeaturesCard = dynamic(() =>
+  import("@/components/CollegeFeaturesCard")
+);
+const CollegeReviews = dynamic(() => import("@/components/CollegeReviews"));
+const Confused = dynamic(() => import("@/components/Confused"));
+const CourseListingCard = dynamic(() =>
+  import("@/components/CourseListingCard")
+);
+const FacalityCard = dynamic(() => import("@/components/FacalityCard"));
+const ImageGallery = dynamic(() => import("@/components/ImageGallery"));
+const Chart = dynamic(() => import("@/components/MajorComponents/Chart"));
+const CommentForm = dynamic(() =>
+  import("@/components/MajorComponents/CommentForm")
+);
+const MajorAccordion = dynamic(() =>
+  import("@/components/MajorComponents/MajorAccordion")
+);
+const MajorTable = dynamic(() =>
+  import("@/components/MajorComponents/MajorTable")
+);
+const MajorTimeLine = dynamic(() =>
+  import("@/components/MajorComponents/MajorTimeLine")
+);
+const PlacementStatsCard = dynamic(() =>
+  import("@/components/PlacementStatsCard")
+);
+const PlacementDataVisualizer = dynamic(() =>
+  import("@/components/PlacementDataVisualizer")
+);
+const CollegeDataDisplay = dynamic(() =>
+  import("@/components/CollegeDataDisplay")
+);
+const TopCompaniesSection = dynamic(() =>
+  import("@/components/TopCompaniesSection")
+);
+const ScholarshipSection = dynamic(() =>
+  import("@/components/ScholarshipSection")
+);
+const HostelCampusSection = dynamic(() =>
+  import("@/components/HostelCampusSection")
+);
+const WhyTakeAdmissionSection = dynamic(() =>
+  import("@/components/WhyTakeAdmissionSection")
+);
+const EligibilitySection = dynamic(() =>
+  import("@/components/EligibilitySection")
+);
+const DocumentsRequiredSection = dynamic(() =>
+  import("@/components/DocumentsRequiredSection")
+);
+const AdmissionProcessSection = dynamic(() =>
+  import("@/components/AdmissionProcessSection")
+);
+const ExamsForAdmissionSection = dynamic(() =>
+  import("@/components/ExamsForAdmissionSection")
+);
+const SingleVideoPlayer = dynamic(() =>
+  import("@/components/SingleVideoPlayer")
+);
+const AdBanner = dynamic(() => import("@/components/AdBanner"));
+const FacilitiesCard = dynamic(() => import("./FacilitiesCard"));
+const PopularCoursesWithPagination = dynamic(() =>
+  import("./PopularCoursesWithPagination")
+);
 
 // Regular imports for other items
 import { Progress } from "@/components/ui/progress";
@@ -32,10 +75,14 @@ import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
 import { IoPrint } from "react-icons/io5";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
 import ReactPlayer from "react-player";
-import { parseArrayFromString, removeDoubleQuotes, sanitizeEditorHtml } from "../helperFuncions";
+import {
+  parseArrayFromString,
+  removeDoubleQuotes,
+  sanitizeEditorHtml,
+} from "../helperFuncions";
 import { cleanData, validateCollegeData } from "../../utils/dataHelpers";
-import { useState } from 'react';
-import DOMPurify from "dompurify";
+import { useState } from "react";
+import Link from "next/link";
 
 const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
@@ -43,12 +90,20 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
   // Safe data extraction with fallbacks - API returns data directly, not nested under 'college'
   const collegeDetails = validateCollegeData(collegeData);
-  const collegeCourseDetails = Array.isArray(collegeData?.courses) ? collegeData.courses : [];
-  console.log({collegeCourseDetails})
-  
+  const collegeCourseDetails = Array.isArray(collegeData?.courses)
+    ? collegeData.courses
+    : [];
+  console.log({ collegeCourseDetails });
+
   // Helper function to safely get values with better handling
   const safeGet = (value, fallback = "") => {
-    if (value === null || value === undefined || value === "" || value === "null" || value === "undefined") {
+    if (
+      value === null ||
+      value === undefined ||
+      value === "" ||
+      value === "null" ||
+      value === "undefined"
+    ) {
       return fallback;
     }
     return value;
@@ -56,7 +111,8 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
   function generateUniversityDetails(universityData) {
     // Safely get college name with fallback
-    const collegeName = removeDoubleQuotes(universityData?.college_name) || "College";
+    const collegeName =
+      removeDoubleQuotes(universityData?.college_name) || "College";
     const highlightKey = `${collegeName.toLowerCase()} highlights`;
 
     /**
@@ -110,11 +166,15 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       },
       {
         particulars: "Highest Placement Package",
-        [highlightKey]: formatPackage(universityData?.highest_placement_package),
+        [highlightKey]: formatPackage(
+          universityData?.highest_placement_package
+        ),
       },
       {
         particulars: "Placement Percentage",
-        [highlightKey]: universityData?.placement_percentage ? `${universityData.placement_percentage}%` : "",
+        [highlightKey]: universityData?.placement_percentage
+          ? `${universityData.placement_percentage}%`
+          : "",
       },
       {
         particulars: "Campus Size",
@@ -138,7 +198,8 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       },
       {
         particulars: "Contact Number",
-        [highlightKey]: cleanValue(universityData?.contact_number) || "+91-9117000077",
+        [highlightKey]:
+          cleanValue(universityData?.contact_number) || "+91-9117000077",
       },
       {
         particulars: "NAAC Grade",
@@ -150,7 +211,9 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       },
       {
         particulars: "State Rank",
-        [highlightKey]: universityData?.state_rank ? `#${universityData.state_rank}` : "",
+        [highlightKey]: universityData?.state_rank
+          ? `#${universityData.state_rank}`
+          : "",
       },
       {
         particulars: "Exams for Admission",
@@ -175,31 +238,49 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   }
 
   // Only generate university details if we have college data
-  const universityDetails = collegeDetails?.college_name 
+  const universityDetails = collegeDetails?.college_name
     ? generateUniversityDetails(collegeDetails)
     : null;
 
   // Only create eligibleByCourse if we have actual course data
-  const eligibleByCourse = collegeCourseDetails && collegeCourseDetails.length > 0 ? {
-    heading: `${removeDoubleQuotes(collegeDetails?.college_name) || "College"} Eligibility and Fee Structure : 2024`,
-    description: `Comprehensive details about the eligibility criteria and annual fee structure for courses offered at ${removeDoubleQuotes(collegeDetails?.college_name) || "this college"}.`,
-    columns: ["Course", "Eligibility Criteria", "Fee (per year)"],
-    rows: collegeCourseDetails.map(course => ({
-      course: removeDoubleQuotes(course?.course_name) || "N/A",
-      "eligibility criteria": removeDoubleQuotes(collegeDetails?.eligibility) || "Check college website",
-      "fee (per year)": course?.course_fee ? `₹${parseInt(course.course_fee).toLocaleString()}` : "Contact college"
-    }))
-  } : null;
+  const eligibleByCourse =
+    collegeCourseDetails && collegeCourseDetails.length > 0
+      ? {
+          heading: `${
+            removeDoubleQuotes(collegeDetails?.college_name) || "College"
+          } Eligibility and Fee Structure : 2024`,
+          description: `Comprehensive details about the eligibility criteria and annual fee structure for courses offered at ${
+            removeDoubleQuotes(collegeDetails?.college_name) || "this college"
+          }.`,
+          columns: ["Course", "Eligibility Criteria", "Fee (per year)"],
+          rows: collegeCourseDetails.map((course) => ({
+            course: removeDoubleQuotes(course?.course_name) || "N/A",
+            "eligibility criteria":
+              removeDoubleQuotes(collegeDetails?.eligibility) ||
+              "Check college website",
+            "fee (per year)": course?.course_fee
+              ? `₹${parseInt(course.course_fee).toLocaleString()}`
+              : "Contact college",
+          })),
+        }
+      : null;
   // Only create seatIntakeByCourse if we have actual course data
-  const seatIntakeByCourse = collegeCourseDetails && collegeCourseDetails.length > 0 ? {
-    heading: `${removeDoubleQuotes(collegeDetails?.college_name) || "College"} Seat Intake : 2024`,
-    description: `Details of seat intake for various courses offered at ${removeDoubleQuotes(collegeDetails?.college_name) || "this college"} to assist prospective students in understanding the availability of seats.`,
-    columns: ["Course", "Seat Intake"],
-    rows: collegeCourseDetails.map(course => ({
-      course: removeDoubleQuotes(course?.course_name) || "N/A",
-      "seat intake": course?.seat_intake || "Contact college"
-    }))
-  } : null;
+  const seatIntakeByCourse =
+    collegeCourseDetails && collegeCourseDetails.length > 0
+      ? {
+          heading: `${
+            removeDoubleQuotes(collegeDetails?.college_name) || "College"
+          } Seat Intake : 2024`,
+          description: `Details of seat intake for various courses offered at ${
+            removeDoubleQuotes(collegeDetails?.college_name) || "this college"
+          } to assist prospective students in understanding the availability of seats.`,
+          columns: ["Course", "Seat Intake"],
+          rows: collegeCourseDetails.map((course) => ({
+            course: removeDoubleQuotes(course?.course_name) || "N/A",
+            "seat intake": course?.seat_intake || "Contact college",
+          })),
+        }
+      : null;
 
   // Removed dummy popularCollegeCards data
 
@@ -208,14 +289,6 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   // Removed dummy collegeReviewCards data
 
   // Removed dummy data arrays and comparison tables
-
-
-  // Safely sanitize HTML content
-  const safeHtml = collegeDetails?.document_required 
-    ? DOMPurify.sanitize(collegeDetails.document_required)
-    : "";
-
-
 
   return (
     <>
@@ -233,13 +306,16 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                 </button>
 
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
-                  About {removeDoubleQuotes(collegeDetails?.college_name) || "College"}
+                  About{" "}
+                  {removeDoubleQuotes(collegeDetails?.college_name) ||
+                    "College"}
                 </h3>
                 {collegeDetails?.about_college ? (
                   <div className=" mt-1   overflow-hidden">
                     <div
-                      className={`prose prose-p:text-sm text-sm mb-2 ${!viewAll && "line-clamp-6"
-                        } max-w-none `}
+                      className={`prose prose-p:text-sm text-sm mb-2 ${
+                        !viewAll && "line-clamp-6"
+                      } max-w-none `}
                       dangerouslySetInnerHTML={{
                         __html: sanitizeEditorHtml(
                           collegeDetails.about_college
@@ -253,26 +329,28 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                   </p>
                 )}
 
-                  {collegeDetails?.about_college && (
-                    <div
-                      className={`absolute  bottom-0 w-full  ${!viewAll &&
-                        "bg-gradient-to-t from-white  to-transparent  h-[80%] left-0"
-                        }`}
+                {collegeDetails?.about_college && (
+                  <div
+                    className={`absolute  bottom-0 w-full  ${
+                      !viewAll &&
+                      "bg-gradient-to-t from-white  to-transparent  h-[80%] left-0"
+                    }`}
+                  >
+                    <button
+                      onClick={() => setViewAll(!viewAll)}
+                      className={` flex justify-center items-center gap-[1px] absolute bottom-[2px] ${
+                        viewAll ? "right-2 bottom-2" : "left-[calc(50%-27px)]"
+                      } text-xs text-[var(--active-color)] hover:underline font-semibold`}
                     >
-                      <button
-                        onClick={() => setViewAll(!viewAll)}
-                        className={` flex justify-center items-center gap-[1px] absolute bottom-[2px] ${viewAll ? "right-2 bottom-2" : "left-[calc(50%-27px)]"
-                          } text-xs text-[var(--active-color)] hover:underline font-semibold`}
-                      >
-                        {viewAll ? "Read Less" : "Read More"}{" "}
-                        {viewAll ? (
-                          <ChevronUp className="size-4" />
-                        ) : (
-                          <ChevronDown className="size-4" />
-                        )}
-                      </button>
-                    </div>
-                  )}
+                      {viewAll ? "Read Less" : "Read More"}{" "}
+                      {viewAll ? (
+                        <ChevronUp className="size-4" />
+                      ) : (
+                        <ChevronDown className="size-4" />
+                      )}
+                    </button>
+                  </div>
+                )}
               </div>
               {/* Comprehensive College Data Display */}
               <div className="my-5">
@@ -283,12 +361,6 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
               <div className="my-5">
                 <TopCompaniesSection collegeData={collegeDetails} />
               </div>
-
-              {universityDetails && (
-                <div className="py-3 px-2 my-5 rounded-lg bg-white">
-                  <MajorTable tableData={universityDetails} />
-                </div>
-              )}
 
               {/* Facilities Section */}
               {/* {(collegeDetails?.facilities?.length > 0 || collegeDetails?.facility_name) && (
@@ -303,14 +375,11 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                 </div>
               )} */}
 
-              <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
-                <img
-                  loading="lazy"
-                  src="/Ad_img/college-details-info.png"
-                  alt="ads"
-                  className="h-full w-full grayscale-[.5] object-cover"
-                />
-              </div>
+              <AdBanner
+                imageUrl="https://shishtechnology.com/images/digital_marketing_services.jpg"
+                linkUrl="https://shishtechnology.com/"
+                alt="Digital Marketing Services"
+              />
               {collegeCourseDetails && collegeCourseDetails.length > 0 && (
                 <>
                   {collegeCourseDetails.slice(0, 3).map((course, index) => (
@@ -338,8 +407,11 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                     data-aos="fade-right"
                     className="text-lg  font-bold mt-5 mb-3"
                   >
-                    {removeDoubleQuotes(collegeDetails?.college_name) || "College"}{" "}
-                    <span className=" text-[var(--active-color)] ">Popular</span>{" "}
+                    {removeDoubleQuotes(collegeDetails?.college_name) ||
+                      "College"}{" "}
+                    <span className=" text-[var(--active-color)] ">
+                      Popular
+                    </span>{" "}
                     Courses
                   </h3>
                   {collegeDetails?.short_description && (
@@ -351,7 +423,9 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                 </>
               ) : (
                 <div className="bg-white p-6 rounded-lg text-center">
-                  <p className="text-gray-500">Course information will be updated soon.</p>
+                  <p className="text-gray-500">
+                    Course information will be updated soon.
+                  </p>
                 </div>
               )}
             </>
@@ -382,17 +456,11 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
           </div> */}
           {tabActiveTab === "Info" && false && (
             <>
-              <div
-                data-aos="fade-up"
-                className="h-[200px] rounded-md overflow-hidden my-5 w-full"
-              >
-                <img
-                  loading="lazy"
-                  src="/Ad_img/college-details-info.png"
-                  alt="ads"
-                  className="h-full w-full grayscale-[.5] object-cover"
-                />
-              </div>
+              <AdBanner
+                imageUrl="https://shishtechnology.com/images/digital_marketing_services.jpg"
+                linkUrl="https://shishtechnology.com/"
+                alt="Digital Marketing Services"
+              />
               <div className="bg-white px-2 py-3  rounded-lg">
                 <h3 data-aos="fade-right" className="text-lg  font-bold">
                   Know More About{" "}
@@ -452,59 +520,17 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
 
           {tabActiveTab === "Info" && (
             <>
-              {collegeDetails?.eligibility && removeDoubleQuotes(collegeDetails.eligibility) && (
-                <div className="mb-5 rounded-md bg-white p-2">
-                  <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                    <span className=" text-[var(--active-color)] ">
-                      Eligibility
-                    </span>{" "}
-                    Criteria
-                  </h3>
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeEditorHtml(
-                        collegeDetails.eligibility
-                      ),
-                    }}
-                  />
-                </div>
-              )}
-              {collegeDetails?.document_required && removeDoubleQuotes(collegeDetails.document_required) && (
-                <div className="mb-5 rounded-md bg-white p-2">
-                  <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                    <span className=" text-[var(--active-color)] ">
-                      Documents
-                    </span>{" "}
-                    Required For Admission
-                  </h3>
+              {/* Eligibility Criteria */}
+              <EligibilitySection collegeData={collegeDetails} />
 
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: safeHtml
-                    }}
-                  />
-                </div>
-              )}
+              {/* Exams for Admission */}
+              <ExamsForAdmissionSection collegeData={collegeDetails} />
 
-              {collegeDetails?.admission_process && (
-                <div className="mb-5 rounded-md bg-white p-2">
-                  <h3 data-aos="fade-right" className="text-lg  font-bold">
-                    <span className=" text-[var(--active-color)] ">
-                      Admission
-                    </span>{" "}
-                    Process
-                  </h3>
-                  {removeDoubleQuotes(collegeDetails.admission_process) && (
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: sanitizeEditorHtml(
-                          collegeDetails.admission_process
-                        ),
-                      }}
-                    />
-                  )}
-                </div>
-              )}
+              {/* Documents Required */}
+              <DocumentsRequiredSection collegeData={collegeDetails} />
+
+              {/* Admission Process */}
+              <AdmissionProcessSection collegeData={collegeDetails} />
               {/* <div className="mb-5 bg-white px-2 py-3 rounded-lg ">
                 <h3 data-aos="fade-right" className="text-lg  font-bold ">
                   colleges/University{" "}
@@ -525,21 +551,33 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
                   <ListMap object={dummyArray} />
                 </ul>
               </div> */}
-              <div className="h-[200px] rounded-md overflow-hidden my-5 w-full">
-                <img
-                  loading="lazy"
-                  src="/Ad_img/college-details-info.png"
-                  alt="ads"
-                  className="h-full w-full grayscale-[.5] object-cover"
+              <AdBanner
+                imageUrl="https://shishtechnology.com/images/digital_marketing_services.jpg"
+                linkUrl="https://shishtechnology.com/"
+                alt="Digital Marketing Services"
+              />
+
+              {/* Why Choose Section */}
+              <WhyTakeAdmissionSection collegeData={collegeDetails} />
+
+              {/* Admission Process Video */}
+              <div className="my-5">
+                <SingleVideoPlayer
+                  videoUrl={collegeDetails?.youtube_admission_process}
+                  title={`${
+                    removeDoubleQuotes(collegeDetails?.college_name) ||
+                    "College"
+                  } Admission Process & Guidance`}
+                  titleIcon="📝"
+                  titleColor="text-green-900"
+                  height="400px"
+                  showTitle={true}
                 />
               </div>
 
-              {/* Why Study Here Section */}
-              <WhyTakeAdmissionSection collegeData={collegeDetails} />
-
               {/* College Fest & Cultural Life Video */}
               <div className="my-5">
-                <SingleVideoPlayer 
+                <SingleVideoPlayer
                   videoUrl={collegeDetails?.college_fest_video}
                   title="College Fest & Cultural Events"
                   titleIcon="🎭"
@@ -572,84 +610,55 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       )}
 
       {tabActiveTab === "Admissions" && (
-        <>
-          {collegeDetails?.eligibility && removeDoubleQuotes(collegeDetails.eligibility) && (
-            <div className="mb-5 rounded-md bg-white p-2">
-              <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                <span className=" text-[var(--active-color)] ">
-                  Eligibility
-                </span>{" "}
-                Criteria
-              </h3>
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: sanitizeEditorHtml(
-                    collegeDetails.eligibility
-                  ),
-                }}
-              />
-            </div>
-          )}
-          {safeHtml && (
-            <div className="mb-5 rounded-md bg-white p-2">
-              <h3 data-aos="fade-right" className="text-lg  font-bold ">
-                <span className=" text-[var(--active-color)] ">Documents</span>{" "}
-                Required For Admission
-              </h3>
+        <div className="space-y-5">
+          {/* Why Choose Section */}
+          <WhyTakeAdmissionSection collegeData={collegeDetails} />
 
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: safeHtml,
-                }}
-              />
-            </div>
-          )}
-          {collegeDetails?.admission_process && (
-            <div className="rounded-md bg-white p-2">
-              <h3 data-aos="fade-right" className="text-lg  font-bold mt-3">
-                <span className=" text-[var(--active-color)] ">Admission</span>{" "}
-                Process
-              </h3>
-              {removeDoubleQuotes(collegeDetails.admission_process) && (
-                <div
-                  dangerouslySetInnerHTML={{
-                    __html: sanitizeEditorHtml(
-                      collegeDetails.admission_process
-                    ),
-                  }}
-                />
-              )}
-            </div>
-          )}
+          {/* Admission Process Video */}
+          <SingleVideoPlayer
+            videoUrl={collegeDetails?.youtube_admission_process}
+            title={`${
+              removeDoubleQuotes(collegeDetails?.college_name) || "College"
+            } Admission Process & Guidance`}
+            titleIcon="📝"
+            titleColor="text-green-900"
+            height="400px"
+            showTitle={true}
+          />
+
+          {/* Eligibility Criteria */}
+          <EligibilitySection collegeData={collegeDetails} />
+
+          {/* Exams for Admission */}
+          <ExamsForAdmissionSection collegeData={collegeDetails} />
+
+          {/* Documents Required */}
+          <DocumentsRequiredSection collegeData={collegeDetails} />
+
+          {/* Admission Process */}
+          <AdmissionProcessSection collegeData={collegeDetails} />
+
+          {/* College Highlights Table */}
           {universityDetails && (
-            <div className="py-3 px-2 my-5 rounded-lg bg-white">
+            <div className="py-3 px-2 rounded-lg bg-white shadow-sm border border-gray-100">
               <MajorTable tableData={universityDetails} />
             </div>
           )}
+
+          {/* Eligibility & Fee Structure Table */}
           {eligibleByCourse && (
-          <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <MajorTable tableData={eligibleByCourse} />
-          </div>
+            <div className="py-3 px-2 rounded-lg bg-white shadow-sm border border-gray-100">
+              <MajorTable tableData={eligibleByCourse} />
+            </div>
           )}
+
+          {/* Seat Intake Table */}
           {seatIntakeByCourse && (
-          <div className="py-3 px-2 my-5 rounded-lg bg-white">
-            <MajorTable tableData={seatIntakeByCourse} />
-          </div>
+            <div className="py-3 px-2 rounded-lg bg-white shadow-sm border border-gray-100">
+              <MajorTable tableData={seatIntakeByCourse} />
+            </div>
           )}
-
-          {/* Admission Process Video */}
-          <div className="my-5">
-            <SingleVideoPlayer 
-              videoUrl={collegeDetails?.youtube_admission_process}
-              title="Admission Process & Guidance"
-              titleIcon="📝"
-              titleColor="text-green-900"
-              height="400px"
-              showTitle={true}
-            />
-          </div>
-
-        </>
+        </div>
       )}
       {tabActiveTab === "Placement" && (
         <>
@@ -662,36 +671,40 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
           <div className="my-5">
             <PlacementStatsCard collegeData={collegeDetails} />
           </div>
-          
+
           {universityDetails && (
             <div className="py-3 px-2 my-5 rounded-lg bg-white">
               <MajorTable tableData={universityDetails} />
             </div>
           )}
-          {collegeDetails?.placement && removeDoubleQuotes(collegeDetails.placement) && (
-            <div className="py-3 px-2 my-5 rounded-lg custom-table bg-white">
-              <div
-                className=" prose-p:text-lg prose-p:font-semibold prose-table:mt-3"
-                dangerouslySetInnerHTML={{
-                  __html: sanitizeEditorHtml(collegeDetails.placement),
-                }}
-              />
-            </div>
-          )}
-          {collegeDetails?.placements && removeDoubleQuotes(collegeDetails.placements) && (
-            <div className="py-3 px-2 my-5 rounded-lg bg-white">
-              <div className="custom-table">
+          {collegeDetails?.placement &&
+            removeDoubleQuotes(collegeDetails.placement) && (
+              <div className="py-3 px-2 my-5 rounded-lg custom-table bg-white">
                 <div
+                  className=" prose-p:text-lg prose-p:font-semibold prose-table:mt-3"
                   dangerouslySetInnerHTML={{
-                    __html: sanitizeEditorHtml(collegeDetails.placements),
+                    __html: sanitizeEditorHtml(collegeDetails.placement),
                   }}
                 />
               </div>
-            </div>
-          )}
+            )}
+          {collegeDetails?.placements &&
+            removeDoubleQuotes(collegeDetails.placements) && (
+              <div className="py-3 px-2 my-5 rounded-lg bg-white">
+                <div className="custom-table">
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeEditorHtml(collegeDetails.placements),
+                    }}
+                  />
+                </div>
+              </div>
+            )}
           {!collegeDetails?.placement && !collegeDetails?.placements && (
             <div className="py-3 px-2 my-5 rounded-lg bg-white">
-              <p className="text-center text-gray-500">Placement information will be updated soon.</p>
+              <p className="text-center text-gray-500">
+                Placement information will be updated soon.
+              </p>
             </div>
           )}
           {/* Removed dummy placement comparison tables */}
@@ -704,10 +717,12 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       )}
       {tabActiveTab === "Faculty" && (
         <div>
-          {collegeDetails?.faculty_details && parseArrayFromString(collegeDetails.faculty_details)?.length > 0 ? (
+          {collegeDetails?.faculty_details &&
+          parseArrayFromString(collegeDetails.faculty_details)?.length > 0 ? (
             <>
               <h1 data-aos="fade-right" className="text-xl font-bold  mb-3 ">
-                {removeDoubleQuotes(collegeDetails?.college_name) || "College"} Faculties
+                {removeDoubleQuotes(collegeDetails?.college_name) || "College"}{" "}
+                Faculties
               </h1>
               <div className="grid grid-cols-1 md:grid-cols-3 w-full mb-3 gap-3">
                 {parseArrayFromString(collegeDetails.faculty_details).map(
@@ -719,7 +734,9 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
             </>
           ) : (
             <div className="bg-white p-6 rounded-lg text-center">
-              <p className="text-gray-500">Faculty information will be updated soon.</p>
+              <p className="text-gray-500">
+                Faculty information will be updated soon.
+              </p>
             </div>
           )}
         </div>
@@ -745,26 +762,127 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
         </div>
       )} */}
 
-      {(tabActiveTab !== "Review" || tabActiveTab === "Gallery") && (
+      {tabActiveTab === "Gallery" && (
+        <div className="space-y-5">
+          {/* 1. Campus Tour Video */}
+          {collegeDetails?.college_video_url && (
+            <SingleVideoPlayer
+              videoUrl={collegeDetails.college_video_url}
+              title={`${
+                removeDoubleQuotes(collegeDetails?.college_name) || "College"
+              } Campus Tour`}
+              titleIcon="🏛️"
+              titleColor="text-blue-900"
+              height="400px"
+              showTitle={false}
+              thumbnail={
+                collegeDetails?.banner
+                  ? removeDoubleQuotes(collegeDetails.banner)
+                  : null
+              }
+            />
+          )}
+          {/* Image Gallery */}
+          {collegeDetails?.gallery &&
+            (Array.isArray(collegeDetails.gallery)
+              ? collegeDetails.gallery.length > 0
+              : collegeDetails.gallery) && (
+              <div>
+                <ImageGallery data={collegeDetails.gallery} />
+              </div>
+            )}
+
+          {/* Videos Section */}
+          <div className="space-y-5">
+            {collegeDetails?.college_video_url && (
+              <SingleVideoPlayer
+                videoUrl={collegeDetails.college_video_url}
+                title={`${
+                  removeDoubleQuotes(collegeDetails?.college_name) || "College"
+                } Campus Tour`}
+                titleIcon="🏛️"
+                titleColor="text-blue-900"
+                height="400px"
+                showTitle={true}
+              />
+            )}
+
+            {/* 2. College Fest Video */}
+            {collegeDetails?.college_fest_video && (
+              <SingleVideoPlayer
+                videoUrl={collegeDetails.college_fest_video}
+                title="College Fest & Cultural Events"
+                titleIcon="🎭"
+                titleColor="text-purple-900"
+                height="400px"
+                showTitle={true}
+              />
+            )}
+
+            {/* 3. Other Videos (Admission Process) */}
+            {collegeDetails?.youtube_admission_process && (
+              <SingleVideoPlayer
+                videoUrl={collegeDetails.youtube_admission_process}
+                title={`${
+                  removeDoubleQuotes(collegeDetails?.college_name) || "College"
+                } Admission Process & Guidance`}
+                titleIcon="📝"
+                titleColor="text-green-900"
+                height="400px"
+                showTitle={true}
+              />
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Videos for other tabs (Info, Admissions) */}
+      {(tabActiveTab === "Info" || tabActiveTab === "Admissions") && (
         <>
           {/* College Campus Tour Video */}
           <div className="my-5">
-            <SingleVideoPlayer 
+            <SingleVideoPlayer
               videoUrl={collegeDetails?.college_video_url}
-              title={`${removeDoubleQuotes(collegeDetails?.college_name) || "College"} Campus Tour`}
+              title={`${
+                removeDoubleQuotes(collegeDetails?.college_name) || "College"
+              } Campus Tour`}
               titleIcon="🏛️"
               titleColor="text-blue-900"
               height="400px"
               showTitle={true}
-              thumbnail={collegeDetails?.banner ? removeDoubleQuotes(collegeDetails.banner) : null}
+              thumbnail={
+                collegeDetails?.banner
+                  ? removeDoubleQuotes(collegeDetails.banner)
+                  : null
+              }
             />
           </div>
 
-          {collegeDetails?.gallery && (Array.isArray(collegeDetails.gallery) ? collegeDetails.gallery.length > 0 : collegeDetails.gallery) && (
-            <div className=" my-5">
-              <ImageGallery data={collegeDetails.gallery} />
-            </div>
-          )}
+          {/* College Fest Video */}
+          <div className="my-5">
+            <SingleVideoPlayer
+              videoUrl={collegeDetails?.college_fest_video}
+              title="College Fest & Cultural Events"
+              titleIcon="🎭"
+              titleColor="text-purple-900"
+              height="400px"
+              showTitle={true}
+            />
+          </div>
+
+          {/* Admission Process Video */}
+          <div className="my-5">
+            <SingleVideoPlayer
+              videoUrl={collegeDetails?.youtube_admission_process}
+              title={`${
+                removeDoubleQuotes(collegeDetails?.college_name) || "College"
+              } Admission Process & Guidance`}
+              titleIcon="📝"
+              titleColor="text-green-900"
+              height="400px"
+              showTitle={true}
+            />
+          </div>
         </>
       )}
 
@@ -798,7 +916,8 @@ const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
       </div>
 
       <h3 data-aos="fade-right" className="text-lg my-3  font-bold px-2">
-        {removeDoubleQuotes(collegeDetails?.college_name) || "College"} Review & Rating
+        {removeDoubleQuotes(collegeDetails?.college_name) || "College"} Review &
+        Rating
       </h3>
       <div className="flex flex-col gap-3 md:flex-row md:gap-5">
         <div

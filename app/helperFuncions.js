@@ -12,69 +12,40 @@ function formatString(input) {
 function removeDoubleQuotes(input) {
   if (!input) return "";
   const strInput = String(input);
-  if (strInput.includes('"')) return strInput.replace(/"/g, "");
+  if (strInput?.includes('"')) return strInput?.replace(/"/g, "");
   return strInput;
 }
 
-function parseStringIntoArray(string) {
+function parseStringIntoArray(str) {
   try {
-    // If already an array, return as is
-    if (Array.isArray(string)) {
-      return string;
-    }
-    
-    // If null, undefined, or empty string
-    if (string === null || string === undefined || string === "") {
-      return [];
-    }
-    
-    // Convert to string if not already
-    const str = String(string).trim();
-    
-    // If it doesn't start with [ or {, it's a plain string
-    if (!str.startsWith('[') && !str.startsWith('{')) {
-      return [str];
-    }
-    
-    // Try to parse the JSON string directly
+    // Clean unwanted escape characters and extra quotes
+    const cleaned = str
+      .trim()
+      .replace(/^"+|"+$/g, "") // remove leading/trailing quotes if any
+      .replace(/\\"/g, '"') // fix escaped quotes
+      .replace(/\\t/g, ""); // remove tabs
+
+    // Try parsing the cleaned JSON
+
+    // Try parsing the cleaned JSON
+    const arr = cleaned
+      .split("\n")
+      .map(
+        (line) =>
+          line
+            .trim() // remove extra spaces
+            .replace(/^["'\[\]]+|["'\[\],]+$/g, "") // remove quotes, commas, [ and ]
+      )
+      .filter((line) => line.length > 0); // remove empty lines;
+
     try {
-      const parsed = JSON.parse(str);
-      if (Array.isArray(parsed)) {
-        return parsed;
-      }
-      // If parsed is an object, wrap it in an array
-      if (typeof parsed === 'object' && parsed !== null) {
-        return [parsed];
-      }
-      return [parsed];
-    } catch (firstError) {
-      // If first parse fails, try cleaning the string
-      try {
-        // Remove wrapping quotes if present
-        let cleaned = str.replace(/^["'](.*)["']$/s, '$1');
-        // Try to parse again
-        const secondParsed = JSON.parse(cleaned);
-        if (Array.isArray(secondParsed)) {
-          return secondParsed;
-        }
-        return [secondParsed];
-      } catch (secondError) {
-        // Last attempt: replace single quotes with double quotes
-        try {
-          const finalCleaned = str.replace(/^'|'$/g, "").replace(/'/g, '"');
-          const finalParsed = JSON.parse(finalCleaned);
-          if (Array.isArray(finalParsed)) {
-            return finalParsed;
-          }
-          return [finalParsed];
-        } catch (finalError) {
-          console.error("Error parsing string into array:", finalError);
-          return [];
-        }
-      }
+      const arrNew = JSON.parse(cleaned);
+      return Array.isArray(arrNew) ? arrNew : [];
+    } catch (error) {
+      return Array.isArray(arr) ? arr : [];
     }
   } catch (error) {
-    console.error("Error parsing string into array:", error);
+    console.error("❌ Parsing failed:", error.message);
     return [];
   }
 }

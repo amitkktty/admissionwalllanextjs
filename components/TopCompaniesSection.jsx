@@ -7,7 +7,7 @@ import {
   Award,
   Briefcase
 } from 'lucide-react';
-import { removeDoubleQuotes } from '../utils/dataHelpers';
+import { removeDoubleQuotes } from '@/app/helperFuncions';
 
 const TopCompaniesSection = ({ collegeData }) => {
   const topCompanies = removeDoubleQuotes(collegeData?.top_visited_companies);

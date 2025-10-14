@@ -325,7 +325,7 @@ const college = async ({ params, searchParams }) => {
           <div className=" both-side-padding !container mx-auto flex h-full justify-between text-white items-center">
             <div className=" ">
               <h1 className="md:text-5xl text-2xl  font-bold ">
-                {removeDoubleQuotes(safeCollegeData.college_name)}
+                {removeDoubleQuotes(safeCollegeData.college_name)} : Admission 2025
               </h1>
               <p className="flex flex-wrap mt-2 -mb-3 md:mb-0 md:flex-nowrap gap-1 text-xs md:gap-3  text-white md:mt-3">
                 {safeCollegeData.city_name !== "N/A" && (
