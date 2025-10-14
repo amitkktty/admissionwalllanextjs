@@ -125,7 +125,7 @@ const PlacementTableVisualizer = ({ collegeData }) => {
         <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
           <div className="flex items-center mb-6">
             <div className="w-3 h-3 bg-gradient-to-r from-gray-500 to-slate-500 rounded-full mr-3"></div>
-            <h3 className="text-xl font-bold text-gray-900">Complete Placement Table</h3>
+            <h3 className="text-xl font-bold text-gray-900">Complete Placement Table.....</h3>
           </div>
           
           <div className="overflow-x-auto">

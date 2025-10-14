@@ -71,18 +71,16 @@ const PopularCoursesWithPagination = dynamic(() =>
 import { Progress } from "@/components/ui/progress";
 import useAppStore from "@/Store/useAppStore";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { useState } from "react";
 import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
 import { IoPrint } from "react-icons/io5";
 import { MdKeyboardArrowRight, MdOutlineFileDownload } from "react-icons/md";
-import ReactPlayer from "react-player";
+import { validateCollegeData } from "../../utils/dataHelpers";
 import {
   parseArrayFromString,
   removeDoubleQuotes,
   sanitizeEditorHtml,
 } from "../helperFuncions";
-import { cleanData, validateCollegeData } from "../../utils/dataHelpers";
-import { useState } from "react";
-import Link from "next/link";
 
 const CollegeDetailsTabContent = ({ collegeData, faqData }) => {
   const { tabActiveTab, setTabActiveTab } = useAppStore();
