@@ -73,7 +73,7 @@ const MegaSearch = () => {
 
   const handleSetSearchHistoryInCookies = (url, type, name) => {
     if (!url) return;
-    
+
     // Use the name (or URL as fallback) as the unique identifier
     const itemKey = name || url;
     const currentTime = new Date().getTime();
@@ -532,7 +532,6 @@ const MegaSearch = () => {
                               </span>
                             )}
                           </div>
-                      
                         </div>
                       </div>
                       <div className=" flex items-center gap-1">

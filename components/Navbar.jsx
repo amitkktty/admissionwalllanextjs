@@ -1462,7 +1462,7 @@ const Navbar = () => {
                       <GoShare className="text-lg  font-bold" />
                       <span className=" text-xs font-normal">Share</span>
                     </li>
-                    {isUserLoggedIn ? (
+                    {isUserLoggedIn && false ? (
                       <span className=" md:hidden">
                         <UserAvatar />
                       </span>
